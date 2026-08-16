@@ -419,3 +419,34 @@ env digest `sha256:f52841f2ab95477d…`（26 个发行版全表在快照内）�
 `mesh_face_normals` 与 `mesh_cell_volumes` 以检查器身份出现（G3）；
 `gauss_cell_grad`、`least_squares_cell_grad`、`mesh_cell_centers` **本题完全未使用**。
 底稿"一次行使五个几何 entry"的说法据此下调，快照 `entries_actually_exercised` 字段留档。
+
+### Append 2026-08-16（同日续）— adapter 层按集成者约定重构后重跑判分
+
+**发生了什么。** 集成者在 `adapters/registry.py` 增加了公开的
+`register(capability, candidate, factory)`（幂等、拒绝覆盖，commit d9bf461），并定下约定：
+新 capability 的 Protocol 放 `adapters/capabilities_fipy_<topic>.py`，候选实现放
+`adapters/candidates/fipy_ad_<topic>.py`（按包命名防撞），driver 启动时 `register()`。
+本题据此重构：
+
+- capability Protocol 从 `src/ad_shadows_bench/fipy_fixture.py`（此前的**寄放**位置）迁到
+  `adapters/capabilities_fipy_*.py`；
+- 单文件 `adapters/candidates/fipy_ad.py` 拆为 `fipy_ad_base.py` + 三个按题的
+  `fipy_ad_<topic>.py`，原文件删除（它从未进过版本库），**不留两处真相**；
+- driver 启动时 `register()`，随后经 registry 解析；快照的 `candidate.resolved_through`
+  由此前的寄放表变为 `adapters/registry.py (registry.register at driver startup)`。
+
+**重构是纯搬迁，这一点是被验证的而不是被声称的。** 重构后重跑判分并与重构前那一趟
+**逐字段比对**：`verdicts` 下所有数值字段（排除计时与编译耗时）**无一处不同**，结构量
+（flops、宿主求解计数、tape 字节）逐位相同。**只有墙钟变了**，因为机器负载变了。
+
+**快照的处置，按"只增不改"办。** 本题的主快照
+[`…-03.json`](../../results/verified/2026-08-16-adbc-fipy-03.json) 在本次重构**之前**
+已被集成者提交，因此**不覆盖、不删除**：上文窗口表与速度栏的数字仍然全部出自它，读者按它复核。
+重构后的重跑另存为新文件
+[`…-03-registry-regrade.json`](../../results/verified/2026-08-16-adbc-fipy-03-registry-regrade.json)，
+其判分量与主快照逐位相同，差别只有 `resolved_through` 与墙钟。
+
+**重跑的墙钟（安静机器，负载 1.52）：** 臂 A **0.6566 s**、臂 B **1.8774 s**，比值 **2.86**（主快照为 0.6957 / 2.1599，比值 3.10）。求解次数不变：1 对 168。
+
+集成者若要让主快照与树上代码的解析路径一致，直接采信 `-registry-regrade` 那份即可；
+本 agent 不替它做这个决定，也不动已提交的记录。

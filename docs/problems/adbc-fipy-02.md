@@ -406,7 +406,38 @@ oracle 调谷后最坏 **4.773e-10**，谷底步长 **1e-5**，`minimum_is_inter
 **隐式路线的墙钟确实随 K 增长，这不是缺陷，§6 与 §10 事先就这么说了。** 它仍然要把前向迭代
 跑 K 遍；被声明为 O(1) 的是**内存**，不是时间。展开路线在每个 K 上都更慢（2.2× 到 4.7×），
 且指数更陡。臂 B 没有 K 轴，其 3.6–5.8 s 的浮动是负载噪声（后两个 K 的负载 7.44 / 6.49 明显
-高于前三个，同机并发所致，如实记录）。
+高于前三个，同机并发所致，如实记录）。安静机器上的重跑见本文末尾的重构块。
 
 **出厂 K = 12（D5）落在 K=8 与 K=16 之间**，两侧的全部判分量都相同（tape 15080，K 无关性
 残差 ~5e-15），故出厂配置落在已验证区间内侧。
+
+### Append 2026-08-16（同日续）— adapter 层按集成者约定重构后重跑判分
+
+**发生了什么。** 集成者在 `adapters/registry.py` 增加了公开的
+`register(capability, candidate, factory)`（幂等、拒绝覆盖，commit d9bf461），并定下约定：
+新 capability 的 Protocol 放 `adapters/capabilities_fipy_<topic>.py`，候选实现放
+`adapters/candidates/fipy_ad_<topic>.py`（按包命名防撞），driver 启动时 `register()`。
+本题据此重构：
+
+- capability Protocol 从 `src/ad_shadows_bench/fipy_fixture.py`（此前的**寄放**位置）迁到
+  `adapters/capabilities_fipy_*.py`；
+- 单文件 `adapters/candidates/fipy_ad.py` 拆为 `fipy_ad_base.py` + 三个按题的
+  `fipy_ad_<topic>.py`，原文件删除（它从未进过版本库），**不留两处真相**；
+- driver 启动时 `register()`，随后经 registry 解析；快照的 `candidate.resolved_through`
+  由此前的寄放表变为 `adapters/registry.py (registry.register at driver startup)`。
+
+**重构是纯搬迁，这一点是被验证的而不是被声称的。** 重构后重跑判分并与重构前那一趟
+**逐字段比对**：`verdicts` 下所有数值字段（排除计时与编译耗时）**无一处不同**，结构量
+（flops、宿主求解计数、tape 字节）逐位相同。**只有墙钟变了**，因为机器负载变了。
+
+**快照的处置，按"只增不改"办。** 本题的主快照
+[`…-02.json`](../../results/verified/2026-08-16-adbc-fipy-02.json) 在本次重构**之前**
+已被集成者提交，因此**不覆盖、不删除**：上文窗口表与速度栏的数字仍然全部出自它，读者按它复核。
+重构后的重跑另存为新文件
+[`…-02-registry-regrade.json`](../../results/verified/2026-08-16-adbc-fipy-02-registry-regrade.json)，
+其判分量与主快照逐位相同，差别只有 `resolved_through` 与墙钟。
+
+**重跑的墙钟（安静机器，负载 1.31–2.72）：** 隐式 1.1413 / 1.7030 / 2.7831 / 4.8924 / 8.9019 s，展开仪器 2.4911 / 5.1126 / 10.2728 / 20.4790 / 40.5061 s，臂 B 3.53–3.79 s（无 K 轴）；墙钟拟合指数隐式 **+0.7449**、展开 **+1.0049**。臂 B 那 0.26 s 的浮动即本机墙钟读数的噪声下界。
+
+集成者若要让主快照与树上代码的解析路径一致，直接采信 `-registry-regrade` 那份即可；
+本 agent 不替它做这个决定，也不动已提交的记录。
