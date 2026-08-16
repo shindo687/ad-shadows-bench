@@ -156,6 +156,7 @@ def build():
                       "transcribed"),
         "governing_contract": "MatrixLab:docs/contracts/AD_BENCH_CHARTER_V0.md",
         "target_size": "about 10 problems per package; this is the first thin slice",
+        "first_batch_acceptance": "A-0016 (2026-08-16): all 14 problems accepted by the project owner; dual role confirmed (package utility evidence + construction-task L2 grading suite)",
         "role_note": ROLE_NOTE,
         "policy": {
             "correctness_is_the_gate": True,

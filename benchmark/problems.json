@@ -1,10 +1,11 @@
 {
   "schema": "ad-shadows-bench/problems/v0",
-  "generated_at_utc": "2026-08-16T14:44:57+00:00",
+  "generated_at_utc": "2026-08-16T14:57:10+00:00",
   "generated_by": "tools/build_problems_manifest.py",
   "authority": "charter section 2: this file is the machine-authoritative problem list. Every measured number here is read from a frozen snapshot, never transcribed",
   "governing_contract": "MatrixLab:docs/contracts/AD_BENCH_CHARTER_V0.md",
   "target_size": "about 10 problems per package; this is the first thin slice",
+  "first_batch_acceptance": "A-0016 (2026-08-16): all 14 problems accepted by the project owner; dual role confirmed (package utility evidence + construction-task L2 grading suite)",
   "role_note": "both pilot problems are `calibration`, not utility evidence: their gates are against truth (a host analytic derivative, an exact identity), which is what makes them able to validate the measurement pipeline itself. Neither is evidence that AD is useful -- their own specs say so in section 8, and the measured speed ratios in their snapshots go the other way.",
   "policy": {
     "correctness_is_the_gate": true,
@@ -264,7 +265,7 @@
         "face_grad"
       ],
       "provenance_note": "classification derived from companion-matrix rows of entries_used; per-problem re-judgments live in spec append blocks and snapshots, review-owned",
-      "spec_sha256_now": "425542bcde94e0bbb61c03b90b6c4b12e2e486783543e35b827100bde1edc67d",
+      "spec_sha256_now": "ca7fe736fe01fe68189947e80361b4f181f4e8180c1efe165989f5c7421ee84c",
       "spec_hash_note": "the whole-file hash moves whenever a dated append block lands, so join on spec_frozen_body_sha256_at_grading -- the spec above its first append, which is the judgement the run was graded against",
       "graded": true,
       "snapshot": "results/verified/2026-08-16-adbc-fipy-01.json",
@@ -307,7 +308,7 @@
         "harmonic_face_value"
       ],
       "provenance_note": "classification derived from companion-matrix rows of entries_used; per-problem re-judgments live in spec append blocks and snapshots, review-owned",
-      "spec_sha256_now": "0dccd9dd07183f0f413e5afe9171c1508201569b89a7a838a26bb01c799ef91a",
+      "spec_sha256_now": "777163a9a0e55bd764826e03456cae2ccb425675a311aa030e06935f16e8b85e",
       "spec_hash_note": "the whole-file hash moves whenever a dated append block lands, so join on spec_frozen_body_sha256_at_grading -- the spec above its first append, which is the judgement the run was graded against",
       "graded": true,
       "snapshot": "results/verified/2026-08-16-adbc-fipy-02.json",
@@ -358,7 +359,7 @@
         "solve_linear_diffusion"
       ],
       "provenance_note": "classification derived from companion-matrix rows of entries_used; per-problem re-judgments live in spec append blocks and snapshots, review-owned",
-      "spec_sha256_now": "5cf56cc67e50c935200006e60cabc83beb9e320469110a89049de549318db8fd",
+      "spec_sha256_now": "d6ac06482ab6af7fe52d4d901bc46ed7af457fbe3d121b7438089f65312420e7",
       "spec_hash_note": "the whole-file hash moves whenever a dated append block lands, so join on spec_frozen_body_sha256_at_grading -- the spec above its first append, which is the judgement the run was graded against",
       "graded": true,
       "snapshot": "results/verified/2026-08-16-adbc-fipy-03.json",
@@ -666,7 +667,7 @@
         "ed_state_vs_time"
       ],
       "provenance_note": "classification derived from companion-matrix rows of entries_used; per-problem re-judgments live in spec append blocks and snapshots, review-owned",
-      "spec_sha256_now": "77431f79b4dfaa9efd99b2654fa55ddbaa9e96c97b2fcec33779f999abed74af",
+      "spec_sha256_now": "9ae9b215f93d26f59df092414db47e24bd124bab25a1d8e0e51e7c1e982a1d55",
       "spec_hash_note": "the whole-file hash moves whenever a dated append block lands, so join on spec_frozen_body_sha256_at_grading -- the spec above its first append, which is the judgement the run was graded against",
       "graded": true,
       "snapshot": "results/verified/2026-08-16-adbc-quspin-02.json",
