@@ -34,6 +34,24 @@ _REGISTRY["band_derivative"] = {"blt2-ad": _blt2_ad}
 _REGISTRY["scalar_coupling_spectrum"] = {"quspin-ad": _quspin_ad}
 
 
+def register(capability: str, candidate: str, factory: Callable[[], object]) -> None:
+    """Public runtime registration (integrator-added 2026-08-16).
+
+    Added so parallel problem agents can contribute new capabilities from their
+    own package-scoped files without editing this shared module: a driver calls
+    register() at startup, then get() as usual. Idempotent for an identical
+    factory; refuses to overwrite a different one -- silently replacing an
+    adapter would put the wrong provenance on a frozen snapshot (same
+    non-clobbering rule as ad-oracle-core's CONTROL_KINDS precedent).
+    """
+    row = _REGISTRY.setdefault(capability, {})
+    if candidate in row and row[candidate] is not factory:
+        raise ValueError(
+            "refusing to overwrite existing adapter %r/%r" % (capability, candidate)
+        )
+    row[candidate] = factory
+
+
 def available(capability: str):
     """Candidate names registered for a capability."""
     return sorted(_REGISTRY.get(capability, {}))
