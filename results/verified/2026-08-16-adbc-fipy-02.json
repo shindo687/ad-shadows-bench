@@ -1,0 +1,1486 @@
+{
+  "problem_id": "ADBC-FIPY-02",
+  "spec": {
+    "path": "docs/problems/adbc-fipy-02.md",
+    "sha256_whole_file_at_grading": "43fe50ea6cdccf1dd544abd4a7a9b7c3d44b364403210d3a0c0836b8c43194be",
+    "frozen_body_sha256": "43fe50ea6cdccf1dd544abd4a7a9b7c3d44b364403210d3a0c0836b8c43194be",
+    "frozen_body_note": "hash of the spec above its first dated append block; the append blocks carry windows measured by runs like this one, so only the frozen body is a stable join key",
+    "status": "frozen_v0"
+  },
+  "governing_contract": "MatrixLab:docs/contracts/AD_BENCH_CHARTER_V0.md",
+  "scoring_contract": "MatrixLab:docs/contracts/AD_PACKAGE_CONSTRUCTION_TASK_V0.md section 4a -- scorable scaling exponent tier (memory)",
+  "snapshot_policy": "charter section 5: results are append-only; this file is never edited",
+  "grading_mode": "graded",
+  "fingerprint": {
+    "recorded_at_utc": "2026-08-16T14:23:35+00:00",
+    "machine": {
+      "cpu_model": "AMD Ryzen 7 8845H w/ Radeon 780M Graphics",
+      "arch": "x86_64",
+      "cpu_count_logical": 16,
+      "system": "Linux",
+      "kernel": "6.18.33.2-microsoft-standard-WSL2",
+      "node_sha256_12": "6e57ec5c1a55"
+    },
+    "interpreter": {
+      "python": "3.12.8",
+      "executable": "/home/pchou/Documents/LLM/fipy-ad-env/bin/python",
+      "implementation": "CPython"
+    },
+    "blas_lapack": {
+      "blas": {
+        "name": "scipy-openblas",
+        "version": "0.3.34.0.0",
+        "pc file directory": "/project/.openblas"
+      },
+      "lapack": {
+        "name": "scipy-openblas",
+        "version": "0.3.34.0.0",
+        "pc file directory": "/project/.openblas"
+      }
+    },
+    "thread_env": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": null,
+      "MKL_NUM_THREADS": null,
+      "NUMEXPR_NUM_THREADS": null,
+      "XLA_FLAGS": null,
+      "JAX_PLATFORMS": null
+    },
+    "env_digest": {
+      "sha256": "f52841f2ab95477df9777f484eaf90a4f0076ee0433e80ef614937a1580b3981",
+      "n_distributions": 26,
+      "distributions": [
+        "FiPy==4.0.3",
+        "Pygments==2.20.0",
+        "annotated-doc==0.0.5",
+        "contourpy==1.3.3",
+        "cycler==0.12.1",
+        "fonttools==4.63.0",
+        "jax==0.11.0",
+        "jaxlib==0.11.0",
+        "kiwisolver==1.5.0",
+        "markdown-it-py==4.2.0",
+        "matplotlib==3.11.1",
+        "mdurl==0.1.2",
+        "ml_dtypes==0.6.0",
+        "numpy==2.5.2",
+        "opt_einsum==3.4.0",
+        "packaging==26.3",
+        "pillow==12.3.0",
+        "pip==26.2.1",
+        "pyparsing==3.3.2",
+        "python-dateutil==2.9.0.post0",
+        "rich==15.0.0",
+        "scipy==1.18.0",
+        "shellingham==1.5.4",
+        "six==1.17.0",
+        "typer==0.27.1",
+        "typing_extensions==4.16.0"
+      ]
+    },
+    "bench_repo_commit": "0c84b5bce435-dirty"
+  },
+  "jax": {
+    "jax_version": "0.11.0",
+    "backend": "cpu",
+    "x64_enabled": true
+  },
+  "named_versions": {
+    "fipy": "4.0.3",
+    "jax": "0.11.0",
+    "jaxlib": "0.11.0",
+    "numpy": "2.5.2",
+    "scipy": "1.18.0"
+  },
+  "candidate": {
+    "name": "fipy-ad",
+    "capability": "fixed_point_derivative",
+    "version": "579a0965f031",
+    "package_root": "/home/pchou/Documents/LLM/fipy-ad",
+    "entries_used": [
+      "sweep_nonlinear_diffusion"
+    ],
+    "framework": "jax 0.11.0 (cpu)",
+    "route": "jax reverse mode over entries/sweep_nonlinear_diffusion/shadow.py:sweep_nonlinear_diffusion, whose fixed-point loop runs under stop_gradient and is differentiated by one implicit Newton correction; the iteration count is set through the module's NEWTON_STEPS constant",
+    "candidate": "fipy-ad",
+    "selected_because": "sole candidate registered for this capability",
+    "resolved_through": "adapters/candidates/fipy_ad.py:CAPABILITY_ADAPTERS (parked table; the rows belong in adapters/registry.py and were not added because that file is outside this wave's write set)",
+    "candidates_registered_for_capability": [
+      "fipy-ad"
+    ],
+    "shipped_iteration_count": 12,
+    "iteration_count_intervention": "the driver sets the candidate's module-level NEWTON_STEPS around each call and restores it. Declared rather than buried: the package ships 12 and its own docstring records that the loop runs under stop_gradient so its length affects the VALUE's accuracy and nothing else, which is what makes the sweep lie inside the semantics the package declares for itself."
+  },
+  "arm_policy": {
+    "arms_run": 2,
+    "third_arm": "absent",
+    "why": "FiPy ships no analytic derivative or adjoint of any quantity. The candidate package verified this across five search terms in FiPy's own tree and records it as a fact about the host (its C4 row). Per candidates.json arm_policy, a problem with no analytic arm runs two arms and says so explicitly rather than quietly comparing two numerical approximations and calling one of them the reference.",
+    "consequence_for_gates": "the cross-implementation gate is therefore graded against a tuned finite difference, whose window is set by the measured FD floor and is accordingly orders looser than the exact-identity gates; each spec labels it as the weaker gate"
+  },
+  "host": {
+    "mesh": "Grid1D, 16 cells, non-uniform dx from default_rng(20260818), unit domain",
+    "dx": [
+      0.06352546103549025,
+      0.06738868701598942,
+      0.0579898598924543,
+      0.06400996780072127,
+      0.04043523580483647,
+      0.05193320818864784,
+      0.08199095064264887,
+      0.10513512477870404,
+      0.06825377196138568,
+      0.09617922521588003,
+      0.06122817013375007,
+      0.03823499541402312,
+      0.07923357113753482,
+      0.03789989160733426,
+      0.04928344387871292,
+      0.03727843549188655
+    ],
+    "nonlinearity": "D(phi) = theta * (1 + phi**2)",
+    "dirichlet_values": [
+      0.0,
+      1.0
+    ],
+    "sweep_tolerance": 1e-12,
+    "max_sweeps": 60,
+    "linear_solver": "LinearPCGSolver(tolerance=1e-14, iterations=5000)",
+    "picard_record": {
+      "sweeps_run": 15,
+      "final_residual": 8.250228875109874e-13,
+      "requested_sweep_tolerance": 1e-12,
+      "converged": true,
+      "residual_history": [
+        24.006610050091112,
+        0.2567508790424838,
+        0.05256242704005569,
+        0.006373428159901626,
+        0.0007490064713254007,
+        0.00010200254791503754,
+        1.1732294183177114e-05,
+        1.556546100399697e-06,
+        1.8423879279576892e-07,
+        2.3378588616687643e-08,
+        2.899039018408381e-09,
+        3.497679820553869e-10,
+        4.5411554219812895e-11,
+        5.282263437824999e-12,
+        8.250228875109874e-13
+      ]
+    },
+    "picard_plateau_note": "the residual stops moving rather than merely falling below a threshold; the requested tolerance is set one decade above the measured floor",
+    "theta": [
+      0.6276286520989902,
+      0.6995448178466939,
+      0.8059653006793269,
+      0.9322289302732472,
+      1.0609408167549603,
+      1.1743687826323432,
+      1.2568862616379983,
+      1.2971251150247811,
+      1.2895417794914474,
+      1.2351809841250692,
+      1.1415318218012032,
+      1.02149600357162,
+      0.8916104359524223,
+      0.7697689902995856,
+      0.6727573279787366,
+      0.6139403996723719
+    ],
+    "weights": [
+      0.5411142051255553,
+      -1.7541952951383206,
+      1.1382733855251912,
+      0.27490650917938675,
+      -0.4142126246569378,
+      -0.7482172112028026,
+      -1.2765758980954,
+      0.6416746793803476,
+      -0.08852577818029649,
+      -0.6195935766489038,
+      -1.938848664499826,
+      0.12321974089451891,
+      -1.7731111406367095,
+      -0.08667551258044502,
+      -0.6522281534268131,
+      -0.2943303539079957
+    ],
+    "k_sweep": [
+      2,
+      4,
+      8,
+      16,
+      32
+    ]
+  },
+  "per_k": [
+    {
+      "n_iterations": 2,
+      "is_shipped_default": false,
+      "candidate_residual_norm": 0.2773765122082696,
+      "value_parity_vs_host": 0.004075308805114752,
+      "arm_a_gradient": [
+        0.3785297502564923,
+        0.23609443149577564,
+        0.12188060318215033,
+        0.1216924719997047,
+        0.11004237101698365,
+        0.06125716336263516,
+        0.01534639096978613,
+        0.004518261273196311,
+        0.024337544181098993,
+        0.004839412833040142,
+        -0.03173289173553231,
+        -0.10833149014197423,
+        -0.10917271750807968,
+        -0.3003974566037504,
+        -0.2497229307524216,
+        -0.36183695136544575
+      ],
+      "arm_a_gradient_absmax": 0.3785297502564923,
+      "implicit_memory": {
+        "n_iterations": 2,
+        "reverse_tape_bytes": 15080,
+        "reverse_tape_leaves": 151,
+        "compiled_temp_bytes": 160216,
+        "compiled_temp_status": "ok",
+        "compile_seconds": 2.1071926550011995
+      },
+      "unrolled_instrument": {
+        "gradient_absmax": 0.49338481871874507,
+        "deviation_from_implicit": 0.13154786735329932,
+        "reverse_tape_bytes": 45632,
+        "reverse_tape_leaves": 374,
+        "compiled_temp_bytes": 160792,
+        "compiled_temp_status": "ok",
+        "compile_seconds": 2.295002454000496,
+        "role": "POSITIVE CONTROL, not an arm. Built in this repo from the candidate's own residual function so the two routes share a discretisation exactly and the only difference measured is the differentiation strategy."
+      }
+    },
+    {
+      "n_iterations": 4,
+      "is_shipped_default": false,
+      "candidate_residual_norm": 1.8358190250058965e-08,
+      "value_parity_vs_host": 2.693250067409281e-10,
+      "arm_a_gradient": [
+        0.3884060685586335,
+        0.24330800372208974,
+        0.12783513481131786,
+        0.1255745713879584,
+        0.11350079819030086,
+        0.06359135985264201,
+        0.01691474123120936,
+        0.005818791633238135,
+        0.026525192992416572,
+        0.0059735824275723385,
+        -0.03173582512703715,
+        -0.11066202074623116,
+        -0.11242994464130553,
+        -0.31034087345339456,
+        -0.2583103873640341,
+        -0.38665046448145907
+      ],
+      "arm_a_gradient_absmax": 0.3884060685586335,
+      "implicit_memory": {
+        "n_iterations": 4,
+        "reverse_tape_bytes": 15080,
+        "reverse_tape_leaves": 151,
+        "compiled_temp_bytes": 168856,
+        "compiled_temp_status": "ok",
+        "compile_seconds": 3.075636156001565
+      },
+      "unrolled_instrument": {
+        "gradient_absmax": 0.38842080909644133,
+        "deviation_from_implicit": 9.829213310336149e-05,
+        "reverse_tape_bytes": 106480,
+        "reverse_tape_leaves": 818,
+        "compiled_temp_bytes": 177048,
+        "compiled_temp_status": "ok",
+        "compile_seconds": 4.792482926000957,
+        "role": "POSITIVE CONTROL, not an arm. Built in this repo from the candidate's own residual function so the two routes share a discretisation exactly and the only difference measured is the differentiation strategy."
+      }
+    },
+    {
+      "n_iterations": 8,
+      "is_shipped_default": false,
+      "candidate_residual_norm": 2.017675719486703e-14,
+      "value_parity_vs_host": 4.518607710224387e-14,
+      "arm_a_gradient": [
+        0.38840871262310445,
+        0.24330998791610675,
+        0.12783675336277278,
+        0.12557562253233548,
+        0.11350173362137328,
+        0.0635919938097257,
+        0.016915171120290843,
+        0.005819150596300445,
+        0.026525796429723993,
+        0.00597389447282875,
+        -0.03173582602368734,
+        -0.11066266567669976,
+        -0.11243083488086993,
+        -0.3103435635485711,
+        -0.25831272543433054,
+        -0.3866572096390399
+      ],
+      "arm_a_gradient_absmax": 0.38840871262310445,
+      "implicit_memory": {
+        "n_iterations": 8,
+        "reverse_tape_bytes": 15080,
+        "reverse_tape_leaves": 151,
+        "compiled_temp_bytes": 186008,
+        "compiled_temp_status": "ok",
+        "compile_seconds": 5.416077106001467
+      },
+      "unrolled_instrument": {
+        "gradient_absmax": 0.38840871262310356,
+        "deviation_from_implicit": 2.095545958979983e-15,
+        "reverse_tape_bytes": 228176,
+        "reverse_tape_leaves": 1706,
+        "compiled_temp_bytes": 205720,
+        "compiled_temp_status": "ok",
+        "compile_seconds": 10.459820570000375,
+        "role": "POSITIVE CONTROL, not an arm. Built in this repo from the candidate's own residual function so the two routes share a discretisation exactly and the only difference measured is the differentiation strategy."
+      },
+      "k_independence_deviation": 0.0
+    },
+    {
+      "n_iterations": 16,
+      "is_shipped_default": false,
+      "candidate_residual_norm": 1.675958788470816e-14,
+      "value_parity_vs_host": 4.3520742565306136e-14,
+      "arm_a_gradient": [
+        0.3884087126231019,
+        0.243309987916105,
+        0.12783675336277225,
+        0.12557562253233548,
+        0.11350173362137285,
+        0.06359199380972534,
+        0.016915171120290843,
+        0.0058191505963000835,
+        0.0265257964297234,
+        0.0059738944728287445,
+        -0.031735826023687394,
+        -0.11066266567669951,
+        -0.11243083488087048,
+        -0.310343563548576,
+        -0.25831272543433503,
+        -0.3866572096390458
+      ],
+      "arm_a_gradient_absmax": 0.3884087126231019,
+      "implicit_memory": {
+        "n_iterations": 16,
+        "reverse_tape_bytes": 15080,
+        "reverse_tape_leaves": 151,
+        "compiled_temp_bytes": 220312,
+        "compiled_temp_status": "ok",
+        "compile_seconds": 10.528868892999526
+      },
+      "unrolled_instrument": {
+        "gradient_absmax": 0.38840871262310384,
+        "deviation_from_implicit": 1.942890293094024e-15,
+        "reverse_tape_bytes": 471568,
+        "reverse_tape_leaves": 3482,
+        "compiled_temp_bytes": null,
+        "compiled_temp_status": "skipped above the frozen K cap: compiling the unrolled graph at this depth is the feasibility wall this problem measured, and this is a descriptive quantity, not the scored one",
+        "compile_seconds": null,
+        "role": "POSITIVE CONTROL, not an arm. Built in this repo from the candidate's own residual function so the two routes share a discretisation exactly and the only difference measured is the differentiation strategy."
+      },
+      "k_independence_deviation": 5.9396931817445875e-15
+    },
+    {
+      "n_iterations": 32,
+      "is_shipped_default": false,
+      "candidate_residual_norm": 3.4353106325493093e-14,
+      "value_parity_vs_host": 4.3798298321462426e-14,
+      "arm_a_gradient": [
+        0.38840871262310284,
+        0.24330998791610556,
+        0.12783675336277225,
+        0.12557562253233517,
+        0.1135017336213728,
+        0.06359199380972543,
+        0.01691517112029076,
+        0.0058191505963004625,
+        0.02652579642972455,
+        0.0059738944728299674,
+        -0.031735826023684716,
+        -0.11066266567669782,
+        -0.11243083488087074,
+        -0.31034356354857395,
+        -0.2583127254343319,
+        -0.38665720963904415
+      ],
+      "arm_a_gradient_absmax": 0.38840871262310284,
+      "implicit_memory": {
+        "n_iterations": 32,
+        "reverse_tape_bytes": 15080,
+        "reverse_tape_leaves": 151,
+        "compiled_temp_bytes": 289368,
+        "compiled_temp_status": "ok",
+        "compile_seconds": 23.946567920000234
+      },
+      "unrolled_instrument": {
+        "gradient_absmax": 0.3884087126231046,
+        "deviation_from_implicit": 5.218048215738236e-15,
+        "reverse_tape_bytes": 958352,
+        "reverse_tape_leaves": 7034,
+        "compiled_temp_bytes": null,
+        "compiled_temp_status": "skipped above the frozen K cap: compiling the unrolled graph at this depth is the feasibility wall this problem measured, and this is a descriptive quantity, not the scored one",
+        "compile_seconds": null,
+        "role": "POSITIVE CONTROL, not an arm. Built in this repo from the candidate's own residual function so the two routes share a discretisation exactly and the only difference measured is the differentiation strategy."
+      },
+      "k_independence_deviation": 4.274358644806853e-15
+    }
+  ],
+  "convergence": {
+    "residual_threshold": 1e-12,
+    "k_star": 8,
+    "converged_k": [
+      8,
+      16,
+      32
+    ],
+    "unconverged_k": [
+      2,
+      4
+    ],
+    "note": "the unconverged points are measured and kept rather than dropped: they are the positive evidence that the derivative really is wrong before the fixed point is reached, without which the K-independence gate would be a tautology"
+  },
+  "G1_arm_a_vs_arm_b": {
+    "fd_scan": {
+      "steps_scanned": [
+        0.1,
+        0.01,
+        0.001,
+        0.0001,
+        1e-05,
+        1e-06,
+        1e-07,
+        1e-08,
+        1e-09,
+        1e-10,
+        1e-11
+      ],
+      "rows": [
+        {
+          "h": 0.1,
+          "value": [
+            0.39249157825187453,
+            0.24422094947809558,
+            0.12816248616538406,
+            0.1258246209743108,
+            0.11381171596520634,
+            0.06369378926601055,
+            0.016925492051229618,
+            0.0058174628621499025,
+            0.02656484230153744,
+            0.0059786624203672645,
+            -0.03177302102846724,
+            -0.11105699873402486,
+            -0.11255307029239159,
+            -0.31206430791441697,
+            -0.25917532859663694,
+            -0.39269803908704937
+          ],
+          "abs_err_vs_analytic": 0.006040829448009488,
+          "rel_err_vs_analytic": 0.015552765042815237,
+          "status": "ok"
+        },
+        {
+          "h": 0.01,
+          "value": [
+            0.38844884071158603,
+            0.2433190565947374,
+            0.1278400024034898,
+            0.12557810616975473,
+            0.11350482423524433,
+            0.06359301018323826,
+            0.016915274301032568,
+            0.005819133801576726,
+            0.026526186296571552,
+            0.00597394209824742,
+            -0.03173619745733269,
+            -0.11066659529639367,
+            -0.11243205601019213,
+            -0.31036067172980353,
+            -0.2583213236141191,
+            -0.38671638170275635
+          ],
+          "abs_err_vs_analytic": 5.917206371647277e-05,
+          "rel_err_vs_analytic": 0.0001523448413833365,
+          "status": "ok"
+        },
+        {
+          "h": 0.001,
+          "value": [
+            0.38840911383397625,
+            0.2433100786016773,
+            0.1278367858525975,
+            0.12557564736903615,
+            0.11350176452262772,
+            0.0635920039724347,
+            0.01691517215274274,
+            0.005819150423302943,
+            0.02652580033002394,
+            0.005973894946276204,
+            -0.03173582973525768,
+            -0.11066270497561703,
+            -0.1124308470927815,
+            -0.31034373462723863,
+            -0.25831281141197593,
+            -0.38665780124258475
+          ],
+          "abs_err_vs_analytic": 5.916035448749746e-07,
+          "rel_err_vs_analytic": 1.523146947141327e-06,
+          "status": "ok"
+        },
+        {
+          "h": 0.0001,
+          "value": [
+            0.3884087166561301,
+            0.24330998888100197,
+            0.1278367536805547,
+            0.1255756227180882,
+            0.11350173392266072,
+            0.0635919939506735,
+            0.01691517109048135,
+            0.005819150579178256,
+            0.026525796439358373,
+            0.005973894450228556,
+            -0.03173582599824698,
+            -0.11066266606629682,
+            -0.112430834988686,
+            -0.3103435652596076,
+            -0.2583127263333651,
+            -0.38665721555197763
+          ],
+          "abs_err_vs_analytic": 5.912937750540692e-09,
+          "rel_err_vs_analytic": 1.5223494114248564e-08,
+          "status": "ok"
+        },
+        {
+          "h": 1e-05,
+          "value": [
+            0.3884087126149182,
+            0.2433099882903633,
+            0.12783675353844615,
+            0.1255756226559157,
+            0.11350173343416257,
+            0.06359199340444377,
+            0.016915171219267222,
+            0.005819150672436989,
+            0.02652579627060447,
+            0.005973894090516295,
+            -0.03173582583393397,
+            -0.11066266538684032,
+            -0.11243083490874993,
+            -0.3103435633367013,
+            -0.2583127255650908,
+            -0.38665721011632564
+          ],
+          "abs_err_vs_analytic": 4.772857664647745e-10,
+          "rel_err_vs_analytic": 1.2288235329260306e-09,
+          "status": "ok"
+        },
+        {
+          "h": 1e-06,
+          "value": [
+            0.3884087100836098,
+            0.24330998815713656,
+            0.12783675185090715,
+            0.1255756201246072,
+            0.11350172979263107,
+            0.06359199788974479,
+            0.016915176814791266,
+            0.005819145165730788,
+            0.026525797558463182,
+            0.0059738933799735605,
+            -0.031735826855339155,
+            -0.11066266836223804,
+            -0.11243083486434102,
+            -0.31034356462456003,
+            -0.2583127245436856,
+            -0.38665721024955246
+          ],
+          "abs_err_vs_analytic": 5.694500423286675e-09,
+          "rel_err_vs_analytic": 1.466110372455105e-08,
+          "status": "ok"
+        },
+        {
+          "h": 1e-07,
+          "value": [
+            0.3884086918759522,
+            0.243309972169925,
+            0.1278367589563345,
+            0.12557558992654094,
+            0.11350171913449003,
+            0.06359194504312882,
+            0.016915202571965438,
+            0.0058191584884070835,
+            0.026525768248575332,
+            0.005974016836773899,
+            -0.031735858385673055,
+            -0.11066268346127117,
+            -0.11243084241385759,
+            -0.3103435863849313,
+            -0.25831267791431856,
+            -0.3866572306776561
+          ],
+          "abs_err_vs_analytic": 1.2236394514916066e-07,
+          "rel_err_vs_analytic": 3.150391357670123e-07,
+          "status": "ok"
+        },
+        {
+          "h": 1e-08,
+          "value": [
+            0.3884088606298519,
+            0.24331017201006944,
+            0.12783685221506857,
+            0.12557537232282812,
+            0.11350169693002954,
+            0.06359224258289942,
+            0.016915091549662975,
+            0.00581863446313946,
+            0.026525581731107195,
+            0.005973355143851222,
+            -0.03173563634106813,
+            -0.11066272342930006,
+            -0.11243126429860695,
+            -0.31034317338196615,
+            -0.25831297101319706,
+            -0.38665737278620327
+          ],
+          "abs_err_vs_analytic": 5.393289775274326e-07,
+          "rel_err_vs_analytic": 1.3885604519144114e-06,
+          "status": "ok"
+        },
+        {
+          "h": 1e-09,
+          "value": [
+            0.38840575200538296,
+            0.24330804038186213,
+            0.12783596403664887,
+            0.1255759940477219,
+            0.11350298478873809,
+            0.06359401893973882,
+            0.016923795698176036,
+            0.0058193450058752205,
+            0.02652189579066544,
+            0.005976108496952293,
+            -0.031735947203515025,
+            -0.1106545965967598,
+            -0.11242695663327139,
+            -0.31034019798426016,
+            -0.2583195879424238,
+            -0.3866613695890919
+          ],
+          "abs_err_vs_analytic": 8.624577885193302e-06,
+          "rel_err_vs_analytic": 2.2204903249846076e-05,
+          "status": "ok"
+        },
+        {
+          "h": 1e-10,
+          "value": [
+            0.38841374561116027,
+            0.24337420967412982,
+            0.12784884262373453,
+            0.12563283746658271,
+            0.1134869975771835,
+            0.06361577931102147,
+            0.016910917111090384,
+            0.00581756864903582,
+            0.026512125828048738,
+            0.005972999872483342,
+            -0.03176126028847648,
+            -0.1106625902025371,
+            -0.11243450614983885,
+            -0.31034286251951926,
+            -0.2582956071250919,
+            -0.3865796571744795
+          ],
+          "abs_err_vs_analytic": 7.75524645603709e-05,
+          "rel_err_vs_analytic": 0.00019966715997852646,
+          "status": "ok"
+        },
+        {
+          "h": 1e-11,
+          "value": [
+            0.3885780586188048,
+            0.24358293160275937,
+            0.127720056752878,
+            0.12536638394067268,
+            0.11328715743275097,
+            0.06430411758628907,
+            0.016697754290362354,
+            0.006394884621840902,
+            0.0269562150378988,
+            0.005595524044110789,
+            -0.03144151605738443,
+            -0.11048939541069558,
+            -0.11270984145994589,
+            -0.3107736290530738,
+            -0.25845992013273644,
+            -0.38626879472758446
+          ],
+          "abs_err_vs_analytic": 0.0007121237765633642,
+          "rel_err_vs_analytic": 0.001833439244331214,
+          "status": "ok"
+        }
+      ],
+      "oracle_tuned": {
+        "h": 1e-05,
+        "value": [
+          0.3884087126149182,
+          0.2433099882903633,
+          0.12783675353844615,
+          0.1255756226559157,
+          0.11350173343416257,
+          0.06359199340444377,
+          0.016915171219267222,
+          0.005819150672436989,
+          0.02652579627060447,
+          0.005973894090516295,
+          -0.03173582583393397,
+          -0.11066266538684032,
+          -0.11243083490874993,
+          -0.3103435633367013,
+          -0.2583127255650908,
+          -0.38665721011632564
+        ],
+        "abs_err_vs_analytic": 4.772857664647745e-10,
+        "rel_err_vs_analytic": 1.2288235329260306e-09,
+        "meaning": "step chosen by minimising the deviation from the arm-C analytic value; the FD arm is given more information than a practitioner has, deliberately, so this is a floor",
+        "minimum_is_interior": true
+      },
+      "self_tuned": {
+        "h": 0.0001,
+        "value": [
+          0.3884087166561301,
+          0.24330998888100197,
+          0.1278367536805547,
+          0.1255756227180882,
+          0.11350173392266072,
+          0.0635919939506735,
+          0.01691517109048135,
+          0.005819150579178256,
+          0.026525796439358373,
+          0.005973894450228556,
+          -0.03173582599824698,
+          -0.11066266606629682,
+          -0.112430834988686,
+          -0.3103435652596076,
+          -0.2583127263333651,
+          -0.38665721555197763
+        ],
+        "abs_err_vs_analytic": 5.912937750540692e-09,
+        "rel_err_vs_analytic": 1.5223494114248564e-08,
+        "self_consistency_move": 5.435651984075918e-09,
+        "meaning": "step chosen WITHOUT the oracle, by minimising how much the estimate moves under one decade of refinement -- the rule a practitioner can actually apply"
+      },
+      "scan_note": "if minimum_is_interior is false the scan did not bracket a valley and the reported optimum is an edge of the grid, which is a different and weaker statement"
+    },
+    "measured_abs_deviation": 4.772857664647745e-10,
+    "scale_max_abs_gradient": 0.38840871262310445
+  },
+  "G2_k_independence_worst": 5.9396931817445875e-15,
+  "G3_implicit_vs_unrolled_worst": 5.218048215738236e-15,
+  "G0_value_parity_worst": 4.518607710224387e-14,
+  "memory_slopes": {
+    "implicit_reverse_tape": {
+      "slope": -2.133529083965273e-13,
+      "intercept": 15080.000000000004,
+      "n_points": 5,
+      "max_abs_residual": 3.637978807091713e-12,
+      "range": 0.0,
+      "points": {
+        "x": [
+          2.0,
+          4.0,
+          8.0,
+          16.0,
+          32.0
+        ],
+        "y": [
+          15080.0,
+          15080.0,
+          15080.0,
+          15080.0,
+          15080.0
+        ]
+      }
+    },
+    "unrolled_reverse_tape": {
+      "slope": 30424.000000000007,
+      "intercept": -15215.999999999765,
+      "n_points": 5,
+      "max_abs_residual": 4.656612873077393e-10,
+      "range": 912720.0,
+      "points": {
+        "x": [
+          2.0,
+          4.0,
+          8.0,
+          16.0,
+          32.0
+        ],
+        "y": [
+          45632.0,
+          106480.0,
+          228176.0,
+          471568.0,
+          958352.0
+        ]
+      }
+    },
+    "units": "bytes per fixed-point iteration",
+    "reading": "the scored form of construction contract 4a's memory clause. `range` is the flat-out strongest version of the claim: if the tape is byte-identical at every K then it does not grow, with no tolerance argument needed at all."
+  },
+  "memory_exponents": {
+    "implicit_reverse_tape": {
+      "exponent": -1.5297805028093288e-15,
+      "prefactor": 15080.000000000047,
+      "n_points": 5,
+      "max_abs_log_residual": 1.7763568394002505e-15,
+      "r_squared": null,
+      "points": {
+        "x": [
+          2.0,
+          4.0,
+          8.0,
+          16.0,
+          32.0
+        ],
+        "y": [
+          15080.0,
+          15080.0,
+          15080.0,
+          15080.0,
+          15080.0
+        ]
+      },
+      "excluded_non_positive": 0
+    },
+    "unrolled_reverse_tape": {
+      "exponent": 1.0931759064106237,
+      "prefactor": 22528.857225218013,
+      "n_points": 5,
+      "max_abs_log_residual": 0.05191960338999024,
+      "r_squared": 0.9987023147279019,
+      "points": {
+        "x": [
+          2.0,
+          4.0,
+          8.0,
+          16.0,
+          32.0
+        ],
+        "y": [
+          45632.0,
+          106480.0,
+          228176.0,
+          471568.0,
+          958352.0
+        ]
+      },
+      "excluded_non_positive": 0
+    },
+    "implicit_compiled_temp": {
+      "exponent": 0.20895289525553726,
+      "prefactor": 129582.17485459958,
+      "n_points": 5,
+      "max_abs_log_residual": 0.07920844864549537,
+      "r_squared": 0.9164209974324257,
+      "points": {
+        "x": [
+          2.0,
+          4.0,
+          8.0,
+          16.0,
+          32.0
+        ],
+        "y": [
+          160216.0,
+          168856.0,
+          186008.0,
+          220312.0,
+          289368.0
+        ]
+      },
+      "excluded_non_positive": 0
+    },
+    "unrolled_compiled_temp": {
+      "exponent": 0.1777432149721844,
+      "prefactor": 140885.159351427,
+      "n_points": 3,
+      "max_abs_log_residual": 0.017928620223317537,
+      "r_squared": 0.9843658401341915,
+      "points": {
+        "x": [
+          2.0,
+          4.0,
+          8.0
+        ],
+        "y": [
+          160792.0,
+          177048.0,
+          205720.0
+        ]
+      },
+      "excluded_non_positive": 2
+    },
+    "unrolled_compiled_temp_note": "fitted only over the K at or below the frozen compile cap (8); above it the unrolled graph's COMPILE time is the feasibility wall this problem measured, and this is a descriptive quantity rather than the scored one",
+    "expected": {
+      "implicit_reverse_tape": 0.0,
+      "unrolled_reverse_tape": 1.0
+    },
+    "why_the_exponent_is_the_SECONDARY_reading": "the unrolled tape is exactly AFFINE in K, so a negative intercept pushes its log-log slope above 1 over the swept range even though the growth is exactly linear. Gating on the exponent would then need a tolerance loose enough to absorb an artefact of the fit rather than of the measurement. The gate is therefore on bytes per iteration; see `memory_slopes`.",
+    "reading": "reverse_tape_bytes is the scorable quantity: the residuals the framework keeps alive between the forward and backward passes, read from the pullback closure itself. compiled_temp_bytes is reported beside it and is NOT the same quantity -- it also contains the forward iteration's working set, which every implementation pays whether it differentiates or not."
+  },
+  "timing_by_k": [
+    {
+      "arms": {
+        "A_shadow_ad_implicit": {
+          "median_seconds": 1.2852214650010865,
+          "minimum_seconds": 1.196976317998633,
+          "maximum_seconds": 1.3844758010000078,
+          "samples_seconds": [
+            1.3844758010000078,
+            1.196976317998633,
+            1.3454767509992962,
+            1.2852214650010865,
+            1.2662378509994596
+          ],
+          "repetitions": 5
+        },
+        "B_tuned_fd": {
+          "median_seconds": 4.041872140998748,
+          "minimum_seconds": 3.8696137469996756,
+          "maximum_seconds": 4.14351052100028,
+          "samples_seconds": [
+            4.14351052100028,
+            3.921987818001071,
+            4.041872140998748,
+            3.8696137469996756,
+            4.1303270919997885
+          ],
+          "repetitions": 5
+        },
+        "instrument_unrolled": {
+          "median_seconds": 2.791805707000094,
+          "minimum_seconds": 2.703232862000732,
+          "maximum_seconds": 3.088069679999535,
+          "samples_seconds": [
+            2.792221210000207,
+            2.791805707000094,
+            2.703232862000732,
+            3.088069679999535,
+            2.7856974469996203
+          ],
+          "repetitions": 5
+        }
+      },
+      "machine_load": {
+        "cpu_count_logical": 16,
+        "load_average_before": {
+          "1min": 2.43310546875,
+          "5min": 1.99560546875,
+          "15min": 2.29248046875
+        },
+        "load_average_after": {
+          "1min": 2.220703125,
+          "5min": 1.99951171875,
+          "15min": 2.27685546875
+        },
+        "reading": "a 1-minute load average comparable to the logical CPU count means the machine was saturated during the timed region and the ratios carry that; measured rather than asserted"
+      },
+      "policy": {
+        "arms_interleaved_in_one_loop": true,
+        "all_arms_warmed_before_timing": true,
+        "paired_arms_execute_in_one_process": true,
+        "repetitions": 5,
+        "statistic": "median",
+        "timing_is_descriptive_not_scored": true,
+        "speed_ratio_is_not_a_gate": true
+      },
+      "n_iterations": 2,
+      "ratios": {
+        "baseline_arm": "A_shadow_ad_implicit",
+        "baseline_median_seconds": 1.2852214650010865,
+        "median_ratio_to_baseline": {
+          "A_shadow_ad_implicit": 1.0,
+          "B_tuned_fd": 3.14488378156315,
+          "instrument_unrolled": 2.1722370681054053
+        },
+        "reading": "ratio > 1 means the arm is SLOWER than the baseline. Per charter section 4 these numbers are reported and not scored, and per section 7 they are not claimed to extrapolate to other hardware or problem sizes"
+      },
+      "note": "instrument_unrolled is timed alongside the two arms but is NOT an arm; it is the positive control for the memory gate"
+    },
+    {
+      "arms": {
+        "A_shadow_ad_implicit": {
+          "median_seconds": 1.9369142559989996,
+          "minimum_seconds": 1.798879845000556,
+          "maximum_seconds": 2.1595614409998234,
+          "samples_seconds": [
+            1.9369142559989996,
+            1.798879845000556,
+            1.9181075960004819,
+            2.1595614409998234,
+            2.0176273479992233
+          ],
+          "repetitions": 5
+        },
+        "B_tuned_fd": {
+          "median_seconds": 4.326691872000083,
+          "minimum_seconds": 4.2302256650000345,
+          "maximum_seconds": 4.392777864000891,
+          "samples_seconds": [
+            4.294370068999342,
+            4.2302256650000345,
+            4.326691872000083,
+            4.363119977000679,
+            4.392777864000891
+          ],
+          "repetitions": 5
+        },
+        "instrument_unrolled": {
+          "median_seconds": 6.285742346999541,
+          "minimum_seconds": 5.803122579998671,
+          "maximum_seconds": 6.454461422999884,
+          "samples_seconds": [
+            5.803122579998671,
+            5.915546482998252,
+            6.34598066199942,
+            6.454461422999884,
+            6.285742346999541
+          ],
+          "repetitions": 5
+        }
+      },
+      "machine_load": {
+        "cpu_count_logical": 16,
+        "load_average_before": {
+          "1min": 2.18603515625,
+          "5min": 2.0,
+          "15min": 2.27294921875
+        },
+        "load_average_after": {
+          "1min": 2.69189453125,
+          "5min": 2.15966796875,
+          "15min": 2.30810546875
+        },
+        "reading": "a 1-minute load average comparable to the logical CPU count means the machine was saturated during the timed region and the ratios carry that; measured rather than asserted"
+      },
+      "policy": {
+        "arms_interleaved_in_one_loop": true,
+        "all_arms_warmed_before_timing": true,
+        "paired_arms_execute_in_one_process": true,
+        "repetitions": 5,
+        "statistic": "median",
+        "timing_is_descriptive_not_scored": true,
+        "speed_ratio_is_not_a_gate": true
+      },
+      "n_iterations": 4,
+      "ratios": {
+        "baseline_arm": "A_shadow_ad_implicit",
+        "baseline_median_seconds": 1.9369142559989996,
+        "median_ratio_to_baseline": {
+          "A_shadow_ad_implicit": 1.0,
+          "B_tuned_fd": 2.2338066120374087,
+          "instrument_unrolled": 3.245235212416542
+        },
+        "reading": "ratio > 1 means the arm is SLOWER than the baseline. Per charter section 4 these numbers are reported and not scored, and per section 7 they are not claimed to extrapolate to other hardware or problem sizes"
+      },
+      "note": "instrument_unrolled is timed alongside the two arms but is NOT an arm; it is the positive control for the memory gate"
+    },
+    {
+      "arms": {
+        "A_shadow_ad_implicit": {
+          "median_seconds": 3.86060412200095,
+          "minimum_seconds": 3.6545615890008776,
+          "maximum_seconds": 4.387754388000758,
+          "samples_seconds": [
+            3.6545615890008776,
+            3.86060412200095,
+            3.7507618380004715,
+            4.387754388000758,
+            3.9923718930003815
+          ],
+          "repetitions": 5
+        },
+        "B_tuned_fd": {
+          "median_seconds": 4.676572340000348,
+          "minimum_seconds": 4.5699053819989786,
+          "maximum_seconds": 5.594563144000858,
+          "samples_seconds": [
+            4.5699053819989786,
+            4.676572340000348,
+            4.613982539000062,
+            5.395024536999699,
+            5.594563144000858
+          ],
+          "repetitions": 5
+        },
+        "instrument_unrolled": {
+          "median_seconds": 14.327050533998772,
+          "minimum_seconds": 13.482544440999845,
+          "maximum_seconds": 18.244096956999783,
+          "samples_seconds": [
+            13.482544440999845,
+            14.327050533998772,
+            13.715702894998685,
+            17.75942586199926,
+            18.244096956999783
+          ],
+          "repetitions": 5
+        }
+      },
+      "machine_load": {
+        "cpu_count_logical": 16,
+        "load_average_before": {
+          "1min": 2.7802734375,
+          "5min": 2.21533203125,
+          "15min": 2.32373046875
+        },
+        "load_average_after": {
+          "1min": 6.44873046875,
+          "5min": 3.40234375,
+          "15min": 2.72705078125
+        },
+        "reading": "a 1-minute load average comparable to the logical CPU count means the machine was saturated during the timed region and the ratios carry that; measured rather than asserted"
+      },
+      "policy": {
+        "arms_interleaved_in_one_loop": true,
+        "all_arms_warmed_before_timing": true,
+        "paired_arms_execute_in_one_process": true,
+        "repetitions": 5,
+        "statistic": "median",
+        "timing_is_descriptive_not_scored": true,
+        "speed_ratio_is_not_a_gate": true
+      },
+      "n_iterations": 8,
+      "ratios": {
+        "baseline_arm": "A_shadow_ad_implicit",
+        "baseline_median_seconds": 3.86060412200095,
+        "median_ratio_to_baseline": {
+          "A_shadow_ad_implicit": 1.0,
+          "B_tuned_fd": 1.2113576508270631,
+          "instrument_unrolled": 3.711090306398229
+        },
+        "reading": "ratio > 1 means the arm is SLOWER than the baseline. Per charter section 4 these numbers are reported and not scored, and per section 7 they are not claimed to extrapolate to other hardware or problem sizes"
+      },
+      "note": "instrument_unrolled is timed alongside the two arms but is NOT an arm; it is the positive control for the memory gate"
+    },
+    {
+      "arms": {
+        "A_shadow_ad_implicit": {
+          "median_seconds": 6.840303136999864,
+          "minimum_seconds": 6.4763559230013925,
+          "maximum_seconds": 8.432352751000508,
+          "samples_seconds": [
+            6.836254665000524,
+            6.840303136999864,
+            6.4763559230013925,
+            6.866406893001113,
+            8.432352751000508
+          ],
+          "repetitions": 5
+        },
+        "B_tuned_fd": {
+          "median_seconds": 5.805403712000043,
+          "minimum_seconds": 5.139660591999927,
+          "maximum_seconds": 6.746100053998816,
+          "samples_seconds": [
+            5.788340751998476,
+            5.860828498000046,
+            5.805403712000043,
+            6.746100053998816,
+            5.139660591999927
+          ],
+          "repetitions": 5
+        },
+        "instrument_unrolled": {
+          "median_seconds": 31.996262132000993,
+          "minimum_seconds": 31.466192916999717,
+          "maximum_seconds": 32.762527496000985,
+          "samples_seconds": [
+            32.23626541399972,
+            31.996262132000993,
+            32.762527496000985,
+            31.900189747000695,
+            31.466192916999717
+          ],
+          "repetitions": 5
+        }
+      },
+      "machine_load": {
+        "cpu_count_logical": 16,
+        "load_average_before": {
+          "1min": 7.43896484375,
+          "5min": 4.05419921875,
+          "15min": 2.9775390625
+        },
+        "load_average_after": {
+          "1min": 3.44677734375,
+          "5min": 3.93310546875,
+          "15min": 3.18505859375
+        },
+        "reading": "a 1-minute load average comparable to the logical CPU count means the machine was saturated during the timed region and the ratios carry that; measured rather than asserted"
+      },
+      "policy": {
+        "arms_interleaved_in_one_loop": true,
+        "all_arms_warmed_before_timing": true,
+        "paired_arms_execute_in_one_process": true,
+        "repetitions": 5,
+        "statistic": "median",
+        "timing_is_descriptive_not_scored": true,
+        "speed_ratio_is_not_a_gate": true
+      },
+      "n_iterations": 16,
+      "ratios": {
+        "baseline_arm": "A_shadow_ad_implicit",
+        "baseline_median_seconds": 6.840303136999864,
+        "median_ratio_to_baseline": {
+          "A_shadow_ad_implicit": 1.0,
+          "B_tuned_fd": 0.8487056195796426,
+          "instrument_unrolled": 4.677608797617477
+        },
+        "reading": "ratio > 1 means the arm is SLOWER than the baseline. Per charter section 4 these numbers are reported and not scored, and per section 7 they are not claimed to extrapolate to other hardware or problem sizes"
+      },
+      "note": "instrument_unrolled is timed alongside the two arms but is NOT an arm; it is the positive control for the memory gate"
+    },
+    {
+      "arms": {
+        "A_shadow_ad_implicit": {
+          "median_seconds": 9.550290166000195,
+          "minimum_seconds": 9.295580758000142,
+          "maximum_seconds": 14.973836429000585,
+          "samples_seconds": [
+            14.973836429000585,
+            9.550290166000195,
+            9.519370458001504,
+            9.295580758000142,
+            11.37453737299984
+          ],
+          "repetitions": 5
+        },
+        "B_tuned_fd": {
+          "median_seconds": 3.6267645539992373,
+          "minimum_seconds": 3.5276777439994476,
+          "maximum_seconds": 4.310368299000402,
+          "samples_seconds": [
+            4.310368299000402,
+            3.6267645539992373,
+            3.5276777439994476,
+            3.5489702180002496,
+            4.182311595999636
+          ],
+          "repetitions": 5
+        },
+        "instrument_unrolled": {
+          "median_seconds": 44.989444714001365,
+          "minimum_seconds": 42.73380832800103,
+          "maximum_seconds": 65.51561929499985,
+          "samples_seconds": [
+            65.51561929499985,
+            42.83121628899971,
+            42.73380832800103,
+            44.989444714001365,
+            49.64396170600048
+          ],
+          "repetitions": 5
+        }
+      },
+      "machine_load": {
+        "cpu_count_logical": 16,
+        "load_average_before": {
+          "1min": 6.48974609375,
+          "5min": 4.63623046875,
+          "15min": 3.48681640625
+        },
+        "load_average_after": {
+          "1min": 2.51123046875,
+          "5min": 2.9990234375,
+          "15min": 3.09814453125
+        },
+        "reading": "a 1-minute load average comparable to the logical CPU count means the machine was saturated during the timed region and the ratios carry that; measured rather than asserted"
+      },
+      "policy": {
+        "arms_interleaved_in_one_loop": true,
+        "all_arms_warmed_before_timing": true,
+        "paired_arms_execute_in_one_process": true,
+        "repetitions": 5,
+        "statistic": "median",
+        "timing_is_descriptive_not_scored": true,
+        "speed_ratio_is_not_a_gate": true
+      },
+      "n_iterations": 32,
+      "ratios": {
+        "baseline_arm": "A_shadow_ad_implicit",
+        "baseline_median_seconds": 9.550290166000195,
+        "median_ratio_to_baseline": {
+          "A_shadow_ad_implicit": 1.0,
+          "B_tuned_fd": 0.3797543834752594,
+          "instrument_unrolled": 4.710793487109682
+        },
+        "reading": "ratio > 1 means the arm is SLOWER than the baseline. Per charter section 4 these numbers are reported and not scored, and per section 7 they are not claimed to extrapolate to other hardware or problem sizes"
+      },
+      "note": "instrument_unrolled is timed alongside the two arms but is NOT an arm; it is the positive control for the memory gate"
+    }
+  ],
+  "wall_clock_exponents": {
+    "implicit": {
+      "exponent": 0.7607355343813068,
+      "prefactor": 0.7456833849821063,
+      "n_points": 5,
+      "max_abs_log_residual": 0.10707947147739572,
+      "r_squared": 0.9882222053134937,
+      "points": {
+        "x": [
+          2.0,
+          4.0,
+          8.0,
+          16.0,
+          32.0
+        ],
+        "y": [
+          1.2852214650010865,
+          1.9369142559989996,
+          3.86060412200095,
+          6.840303136999864,
+          9.550290166000195
+        ]
+      },
+      "excluded_non_positive": 0
+    },
+    "unrolled_instrument": {
+      "exponent": 1.0368380560601778,
+      "prefactor": 1.497488931303992,
+      "n_points": 5,
+      "max_abs_log_residual": 0.190768635461938,
+      "r_squared": 0.9826769136887511,
+      "points": {
+        "x": [
+          2.0,
+          4.0,
+          8.0,
+          16.0,
+          32.0
+        ],
+        "y": [
+          2.791805707000094,
+          6.285742346999541,
+          14.327050533998772,
+          31.996262132000993,
+          44.989444714001365
+        ]
+      },
+      "excluded_non_positive": 0
+    },
+    "reading": "descriptive only. The scorable claim in this problem is about MEMORY, not time: the implicit route still runs the forward iteration K times, so its wall clock is expected to grow with K and that is not a defect."
+  },
+  "graded_domain_distance": {
+    "candidate_ci_t2_fixture": {
+      "mesh": "Grid1D(dx=[0.20,0.35,0.15,0.40,0.25,0.30,0.10,0.45])",
+      "n_cells": 8,
+      "iteration_count": "fixed at the shipped 12",
+      "graded_product": "full Jacobian dphi*/dtheta",
+      "sweep_tolerance": 1e-11,
+      "linear_tolerance": 1e-13
+    },
+    "this_problem": {
+      "n_cells": 16,
+      "iteration_count": "swept over [2, 4, 8, 16, 32]",
+      "graded_product": "gradient of <w, phi*> plus a memory exponent",
+      "sweep_tolerance": 1e-12,
+      "linear_tolerance": 1e-14,
+      "axis_absent_from_ci": "iteration depth, and gradient memory"
+    }
+  },
+  "non_claims": [
+    "no reproduction of any published numbers is claimed",
+    "wall-clock ratios are not claimed to extrapolate; only the MEMORY exponent is claimed, and only over the measured K in [2, 32]",
+    "no claim that implicit differentiation gives the correct derivative for every iterative solver: it was measured here on one nonlinear problem and one Newton route",
+    "no claim that the unrolled route is wrong -- G3 is the measurement that it agrees for K >= K*; it is merely more expensive",
+    "compiled_temp_bytes is not claimed to be the gradient memory; see spec 4.2",
+    "LKM node ids are transcribed, not verified; no WTN edge is claimed to exist"
+  ],
+  "verdicts": {
+    "G0_value_parity": {
+      "measured_abs_deviation": 4.518607710224387e-14,
+      "allowed": 1.0805217711687271e-12,
+      "atol": 1e-13,
+      "rtol": 1e-12,
+      "scale": 0.9805217711687272,
+      "pass": true
+    },
+    "G1_arm_a_vs_arm_b": {
+      "measured_abs_deviation": 4.772857664647745e-10,
+      "allowed": 4.884087126231044e-09,
+      "atol": 1e-09,
+      "rtol": 1e-08,
+      "scale": 0.38840871262310445,
+      "pass": true
+    },
+    "G2_k_independence": {
+      "measured_abs_deviation": 5.9396931817445875e-15,
+      "allowed": 3.9840871262310444e-13,
+      "atol": 1e-14,
+      "rtol": 1e-12,
+      "scale": 0.38840871262310445,
+      "pass": true
+    },
+    "G3_implicit_vs_unrolled": {
+      "measured_abs_deviation": 5.218048215738236e-15,
+      "allowed": 3.9840871262310444e-13,
+      "atol": 1e-14,
+      "rtol": 1e-12,
+      "scale": 0.38840871262310445,
+      "pass": true
+    },
+    "G4_memory_growth": {
+      "gated_on": "bytes per fixed-point iteration (linear fit)",
+      "implicit_bytes_per_iteration": -2.133529083965273e-13,
+      "implicit_tape_range_bytes": 0.0,
+      "unrolled_bytes_per_iteration": 30424.000000000007,
+      "unrolled_linear_fit_max_abs_residual": 4.656612873077393e-10,
+      "implicit_over_unrolled_slope": 7.012651472407548e-18,
+      "allowed_slope_ratio": 0.01,
+      "window_is_relative_to_the_detector": "the implicit route's growth is gated as a FRACTION of the growth the unrolled route shows on the same measurement, rather than against an absolute byte count. That keeps the gate scale-free and keeps it meaningful for a future candidate with a small but genuine K-dependent overhead, which an exact-zero window would reject for the wrong reason.",
+      "detector_sensitive": true,
+      "detector_note": "if the unrolled instrument does not grow, the measurement is blind and this gate fails as a whole, not half of it",
+      "secondary_log_log_exponents": {
+        "implicit": -1.5297805028093288e-15,
+        "unrolled": 1.0931759064106237,
+        "tolerance_half_width": 0.2,
+        "implicit_compatible_with_0": true,
+        "not_gated_because": "the unrolled tape is exactly AFFINE in K, so a negative intercept pushes its log-log slope above 1 over the swept range even though the growth is exactly linear. Gating on the exponent would then need a tolerance loose enough to absorb an artefact of the fit rather than of the measurement. The gate is therefore on bytes per iteration; see `memory_slopes`."
+      },
+      "pass": true
+    }
+  },
+  "windows_used": {
+    "G0_value_parity": {
+      "atol": 1e-13,
+      "rtol": 1e-12
+    },
+    "G1_arm_a_vs_arm_b": {
+      "atol": 1e-09,
+      "rtol": 1e-08
+    },
+    "G2_k_independence": {
+      "atol": 1e-14,
+      "rtol": 1e-12
+    },
+    "G3_implicit_vs_unrolled": {
+      "atol": 1e-14,
+      "rtol": 1e-12
+    },
+    "G4_implicit_over_unrolled_slope": 0.01,
+    "G4_detector_linearity_residual_fraction": 0.05,
+    "G4_memory_exponent_tolerance": 0.2,
+    "converged_residual_threshold": 1e-12
+  },
+  "all_gates_pass": true
+}
