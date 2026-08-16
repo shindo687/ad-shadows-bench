@@ -1,6 +1,6 @@
 {
   "schema": "ad-shadows-bench/problems/v0",
-  "generated_at_utc": "2026-08-16T11:56:44+00:00",
+  "generated_at_utc": "2026-08-16T14:42:39+00:00",
   "generated_by": "tools/build_problems_manifest.py",
   "authority": "charter section 2: this file is the machine-authoritative problem list. Every measured number here is read from a frozen snapshot, never transcribed",
   "governing_contract": "MatrixLab:docs/contracts/AD_BENCH_CHARTER_V0.md",
