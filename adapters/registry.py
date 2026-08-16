@@ -30,20 +30,8 @@ def _quspin_ad():
     return QuspinAdAdapter()
 
 
-def _quspin_ad_control():
-    from adapters.candidates.quspin_ad_control_entropy import QuspinAdPulseControlAdapter
-    return QuspinAdPulseControlAdapter()
-
-
-def _quspin_ad_entanglement():
-    from adapters.candidates.quspin_ad_control_entropy import QuspinAdEntanglementAdapter
-    return QuspinAdEntanglementAdapter()
-
-
 _REGISTRY["band_derivative"] = {"blt2-ad": _blt2_ad}
 _REGISTRY["scalar_coupling_spectrum"] = {"quspin-ad": _quspin_ad}
-_REGISTRY["pulse_control_gradient"] = {"quspin-ad": _quspin_ad_control}
-_REGISTRY["ground_state_entanglement"] = {"quspin-ad": _quspin_ad_entanglement}
 
 
 def register(capability: str, candidate: str, factory: Callable[[], object]) -> None:
