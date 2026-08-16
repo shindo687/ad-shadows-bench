@@ -81,6 +81,26 @@ def central_hessian(f, x0, h):
     return H
 
 
+def central_gradient_of_vector(f, x0, h):
+    """Central first difference of a VECTOR-valued function of a vector. Shape (m, n).
+
+    Used only by descriptive instrument comparisons, never by an arm: reaching a
+    second derivative this way requires the host to ship a first analytic
+    derivative, and the frozen no-AD arm must not assume a host does. Column j is
+    the derivative with respect to x[j], so for f = velocity the result is the
+    curvature in the same axis order the host returns it in.
+    """
+    x0 = np.asarray(x0, dtype=np.float64)
+    columns = []
+    for i in range(x0.size):
+        xp, xm = x0.copy(), x0.copy()
+        xp[i] += h
+        xm[i] -= h
+        columns.append((np.asarray(f(xp), dtype=np.float64)
+                        - np.asarray(f(xm), dtype=np.float64)) / (2.0 * h))
+    return np.stack(columns, axis=1)
+
+
 def central_scalar_derivative(f, x0, h):
     """Central first difference of a scalar function of a scalar."""
     return (f(float(x0) + h) - f(float(x0) - h)) / (2.0 * h)

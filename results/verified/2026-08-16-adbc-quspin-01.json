@@ -1,0 +1,2015 @@
+{
+  "problem_id": "ADBC-QUSPIN-01",
+  "spec": {
+    "path": "docs/problems/adbc-quspin-01.md",
+    "sha256_whole_file_at_grading": "bbae5c1678c62a6351574e51c53a14e255cf9552111adef4725ae9afaa02c900",
+    "frozen_body_sha256": "a47a8aa7bb8ec7f0d7ad4d7bf9f36e17b109bb8c091d6b3a6155875aa7a82857",
+    "frozen_body_note": "hash of the spec above its first dated append block; the append blocks carry windows measured by runs like this one, so only the frozen body is a stable join key",
+    "status": "frozen_v0"
+  },
+  "governing_contract": "MatrixLab:docs/contracts/AD_BENCH_CHARTER_V0.md",
+  "snapshot_policy": "charter section 5: results are append-only; this file is never edited",
+  "grading_mode": "graded",
+  "fingerprint": {
+    "recorded_at_utc": "2026-08-16T11:55:23+00:00",
+    "machine": {
+      "cpu_model": "AMD Ryzen 7 8845H w/ Radeon 780M Graphics",
+      "arch": "x86_64",
+      "cpu_count_logical": 16,
+      "system": "Linux",
+      "kernel": "6.18.33.2-microsoft-standard-WSL2",
+      "node_sha256_12": "6e57ec5c1a55"
+    },
+    "interpreter": {
+      "python": "3.12.13",
+      "executable": "/home/pchou/Documents/LLM/quspin-ad-env/bin/python",
+      "implementation": "CPython"
+    },
+    "blas_lapack": {
+      "blas": {
+        "name": "scipy-openblas",
+        "version": "0.3.34.0.0",
+        "pc file directory": "/project/.openblas"
+      },
+      "lapack": {
+        "name": "scipy-openblas",
+        "version": "0.3.34.0.0",
+        "pc file directory": "/project/.openblas"
+      }
+    },
+    "thread_env": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": null,
+      "MKL_NUM_THREADS": null,
+      "NUMEXPR_NUM_THREADS": null,
+      "XLA_FLAGS": null,
+      "JAX_PLATFORMS": null
+    },
+    "env_digest": {
+      "sha256": "e9003c1e26503e16903f94c45e94b81774dedaf6f6bb69ca0b25f96459ae0068",
+      "n_distributions": 23,
+      "distributions": [
+        "dill==0.4.1",
+        "execnet==2.1.2",
+        "gmpy2==2.3.1",
+        "importlib==1.0.4",
+        "jax==0.11.0",
+        "jaxlib==0.11.0",
+        "joblib==1.5.3",
+        "llvmlite==0.49.0",
+        "ml_dtypes==0.6.0",
+        "numba==0.67.0",
+        "numexpr==2.14.2",
+        "numpy==2.5.2",
+        "opt_einsum==3.4.0",
+        "packaging==26.3",
+        "parallel-sparse-tools==0.2.5",
+        "pip==26.2.1",
+        "pytest-xdist==3.8.0",
+        "quspin-extensions==0.1.8",
+        "quspin==1.0.1",
+        "scipy==1.18.0",
+        "setuptools==84.0.0",
+        "six==1.17.0",
+        "wheel==0.48.0"
+      ]
+    },
+    "bench_repo_commit": "bebc514f70f8-dirty"
+  },
+  "jax": {
+    "jax_version": "0.11.0",
+    "backend": "cpu",
+    "x64_enabled": true
+  },
+  "named_versions": {
+    "quspin": "1.0.1",
+    "quspin-extensions": "0.1.8",
+    "parallel-sparse-tools": "0.2.5",
+    "jax": "0.11.0",
+    "jaxlib": "0.11.0",
+    "numpy": "2.5.2",
+    "scipy": "1.18.0"
+  },
+  "candidate": {
+    "name": "quspin-ad",
+    "capability": "scalar_coupling_spectrum",
+    "version": "5d88f7c1874d",
+    "package_root": "/home/pchou/Documents/LLM/quspin-ad",
+    "entries_used": [
+      "eigvalsh_spectrum"
+    ],
+    "framework": "jax 0.11.0 (cpu)",
+    "route": "jax.grad w.r.t. the scalar h of entries/eigvalsh_spectrum/shadow.py:eigvalsh_spectrum, with the affine h -> theta map inside the differentiated function",
+    "selected_because": "sole candidate registered for this capability",
+    "candidates_registered_for_capability": [
+      "quspin-ad"
+    ]
+  },
+  "host": {
+    "L": 10,
+    "ns": 1024,
+    "J": 1.0,
+    "h_sweep": [
+      0.2,
+      0.5,
+      0.8,
+      1.0,
+      1.2,
+      1.5,
+      2.0
+    ],
+    "boundary": "periodic",
+    "hamiltonian": "H(h) = -J*sum_i sz_i sz_{i+1 mod L} - h*sum_i sx_i",
+    "operator_convention": "Pauli (spin_basis_1d default pauli=1), verified by gate G0(ii)",
+    "matrix_dtype": "complex128",
+    "differentiation_variable": "scalar h",
+    "units": {
+      "energy": "units of J (J == 1)",
+      "h": "units of J",
+      "dE0/dh": "units of J, equals -<sum_i sx_i>"
+    },
+    "model_note": "a finite-size instance of a textbook model; an adaptation, not a reproduction of any published calculation"
+  },
+  "graded_domain_distance": {
+    "candidate_ci_fixture": {
+      "source": "quspin-ad:ci/hostfix.py",
+      "L": 4,
+      "ns": 16,
+      "n_differentiated_parameters": 16,
+      "couplings": "four channels, deliberately non-uniform to avoid translational degeneracy",
+      "spectrum": "deliberately generic (non-degenerate); degeneracy probed separately by a constructed THETA_DEGENERATE point"
+    },
+    "this_problem": {
+      "L": 10,
+      "ns": 1024,
+      "n_differentiated_parameters": 1,
+      "couplings": "uniform; translational symmetry retained",
+      "spectrum": "exactly degenerate over most of the excitation spectrum, measured per h in per_h"
+    },
+    "note": "spec section 9a: dimension, parameter count, coupling structure and degeneracy structure are all deliberately away from the CI point, degeneracy in the direction the CI fixture steers away from"
+  },
+  "convention_probe_g0ii": {
+    "sz_site0_diagonal_unique_values": [
+      -1.0,
+      1.0
+    ],
+    "sz_site0_max_offdiagonal_abs": 0.0,
+    "sx_site0_unique_nonzero_abs": [
+      1.0
+    ],
+    "sx_site0_max_diagonal_abs": 0.0,
+    "expected_under_pauli": {
+      "sz_diagonal": [
+        -1.0,
+        1.0
+      ],
+      "sx_nonzero_abs": [
+        1.0
+      ]
+    },
+    "expected_under_spin_half": {
+      "sz_diagonal": [
+        -0.5,
+        0.5
+      ],
+      "sx_nonzero_abs": [
+        0.5
+      ]
+    }
+  },
+  "hermiticity_probe_g0iii": [
+    {
+      "h": 0.2,
+      "hermiticity_residual_max_abs": 0.0,
+      "imaginary_part_max_abs": 0.0,
+      "matrix_norm_max_abs": 10.0
+    },
+    {
+      "h": 0.5,
+      "hermiticity_residual_max_abs": 0.0,
+      "imaginary_part_max_abs": 0.0,
+      "matrix_norm_max_abs": 10.0
+    },
+    {
+      "h": 0.8,
+      "hermiticity_residual_max_abs": 0.0,
+      "imaginary_part_max_abs": 0.0,
+      "matrix_norm_max_abs": 10.0
+    },
+    {
+      "h": 1.0,
+      "hermiticity_residual_max_abs": 0.0,
+      "imaginary_part_max_abs": 0.0,
+      "matrix_norm_max_abs": 10.0
+    },
+    {
+      "h": 1.2,
+      "hermiticity_residual_max_abs": 0.0,
+      "imaginary_part_max_abs": 0.0,
+      "matrix_norm_max_abs": 10.0
+    },
+    {
+      "h": 1.5,
+      "hermiticity_residual_max_abs": 0.0,
+      "imaginary_part_max_abs": 0.0,
+      "matrix_norm_max_abs": 10.0
+    },
+    {
+      "h": 2.0,
+      "hermiticity_residual_max_abs": 0.0,
+      "imaginary_part_max_abs": 0.0,
+      "matrix_norm_max_abs": 10.0
+    }
+  ],
+  "per_h": [
+    {
+      "h": 0.2,
+      "arm_a_shadow_ad": {
+        "e0": -10.100252558507005,
+        "d_ground_energy": -1.0050775315669536,
+        "d_spectrum_sum": -1.6903769538907044e-13
+      },
+      "arm_b_tuned_fd": {
+        "steps_scanned": [
+          0.1,
+          0.01,
+          0.001,
+          0.0001,
+          1e-05,
+          1e-06,
+          1e-07,
+          1e-08,
+          1e-09,
+          1e-10,
+          1e-11
+        ],
+        "rows": [
+          {
+            "h": 0.1,
+            "value": -1.0064026836070017,
+            "abs_err_vs_analytic": 0.0013251520400530126,
+            "rel_err_vs_analytic": 0.0013184575303231158,
+            "status": "ok"
+          },
+          {
+            "h": 0.01,
+            "value": -1.0050907133657638,
+            "abs_err_vs_analytic": 1.3181798815153911e-05,
+            "rel_err_vs_analytic": 1.3115205942971441e-05,
+            "status": "ok"
+          },
+          {
+            "h": 0.001,
+            "value": -1.0050776633816483,
+            "abs_err_vs_analytic": 1.318146995998859e-07,
+            "rel_err_vs_analytic": 1.3114878749143113e-07,
+            "status": "ok"
+          },
+          {
+            "h": 0.0001,
+            "value": -1.0050775328007688,
+            "abs_err_vs_analytic": 1.2338201571537866e-09,
+            "rel_err_vs_analytic": 1.2275870451807043e-09,
+            "status": "ok"
+          },
+          {
+            "h": 1e-05,
+            "value": -1.0050775314240923,
+            "abs_err_vs_analytic": 1.4285639338140754e-10,
+            "rel_err_vs_analytic": 1.421346999556241e-10,
+            "status": "ok"
+          },
+          {
+            "h": 1e-06,
+            "value": -1.0050775340886275,
+            "abs_err_vs_analytic": 2.521678865718968e-09,
+            "rel_err_vs_analytic": 2.5089396454695278e-09,
+            "status": "ok"
+          },
+          {
+            "h": 1e-07,
+            "value": -1.00507759448476,
+            "abs_err_vs_analytic": 6.291781140532748e-08,
+            "rel_err_vs_analytic": 6.259995814177297e-08,
+            "status": "ok"
+          },
+          {
+            "h": 1e-08,
+            "value": -1.005076555316009,
+            "abs_err_vs_analytic": 9.76250939643819e-07,
+            "rel_err_vs_analytic": 9.713190365740363e-07,
+            "status": "ok"
+          },
+          {
+            "h": 1e-09,
+            "value": -1.0050849041931542,
+            "abs_err_vs_analytic": 7.372626205537358e-06,
+            "rel_err_vs_analytic": 7.335380579091439e-06,
+            "status": "ok"
+          },
+          {
+            "h": 1e-10,
+            "value": -1.0050626997326617,
+            "abs_err_vs_analytic": 1.4831834286965773e-05,
+            "rel_err_vs_analytic": 1.4756905632784825e-05,
+            "status": "ok"
+          },
+          {
+            "h": 1e-11,
+            "value": -1.0050626997326617,
+            "abs_err_vs_analytic": 1.4831834286965773e-05,
+            "rel_err_vs_analytic": 1.4756905632784825e-05,
+            "status": "ok"
+          }
+        ],
+        "oracle_tuned": {
+          "h": 1e-05,
+          "value": -1.0050775314240923,
+          "abs_err_vs_analytic": 1.4285639338140754e-10,
+          "rel_err_vs_analytic": 1.421346999556241e-10,
+          "meaning": "step chosen by minimising the deviation from the arm-C analytic value; the FD arm is given more information than a practitioner has, deliberately, so this is a floor",
+          "minimum_is_interior": true
+        },
+        "self_tuned": {
+          "h": 1e-10,
+          "value": -1.0050626997326617,
+          "abs_err_vs_analytic": 1.4831834286965773e-05,
+          "rel_err_vs_analytic": 1.4756905632784825e-05,
+          "self_consistency_move": 0.0,
+          "meaning": "step chosen WITHOUT the oracle, by minimising how much the estimate moves under one decade of refinement -- the rule a practitioner can actually apply"
+        },
+        "scan_note": "if minimum_is_interior is false the scan did not bracket a valley and the reported optimum is an edge of the grid, which is a different and weaker statement"
+      },
+      "arm_c_hellmann_feynman": {
+        "e0": -10.100252558507007,
+        "d_ground_energy": -1.0050775315669487,
+        "gap": 3.7322436696740624e-08
+      },
+      "gap": 3.7322436696740624e-08,
+      "eigenvalue_resolution": {
+        "h": 0.2,
+        "route_disagreement_max_abs": 4.440892098500626e-14,
+        "route_disagreement_meaning": "host eigvalsh (values only) vs LAPACK eigh (values+vectors)",
+        "degenerate_cluster_tolerance": 1e-08,
+        "n_degenerate_clusters": 220,
+        "n_levels_in_clusters": 960,
+        "max_cluster_spread": 7.37188088351104e-14,
+        "largest_cluster_size": 16,
+        "eps_times_spectral_scale": 2.24270658899673e-15,
+        "measured_resolution_floor": 7.37188088351104e-14
+      },
+      "gap_over_resolution": 506281.0602409639,
+      "value_deviation_a_vs_host": 1.7763568394002505e-15,
+      "g1_deviation_a_vs_c": 4.884981308350689e-15,
+      "g3_trace_identity": 1.6903769538907044e-13,
+      "d2_free_fermion": {
+        "closed_form_e0": -10.100252558507005,
+        "deviation_from_host_e0": 1.7763568394002505e-15
+      },
+      "d3_transverse_magnetisation_per_site": 0.10050775315669487,
+      "n_exact_degenerate_clusters": 220,
+      "spectrum_extremes": [
+        -10.100252558507007,
+        10.100252558507007
+      ]
+    },
+    {
+      "h": 0.5,
+      "arm_a_shadow_ad": {
+        "e0": -10.635604409347968,
+        "d_ground_energy": -2.589695682344019,
+        "d_spectrum_sum": -5.922314754996537e-14
+      },
+      "arm_b_tuned_fd": {
+        "steps_scanned": [
+          0.1,
+          0.01,
+          0.001,
+          0.0001,
+          1e-05,
+          1e-06,
+          1e-07,
+          1e-08,
+          1e-09,
+          1e-10,
+          1e-11
+        ],
+        "rows": [
+          {
+            "h": 0.1,
+            "value": -2.5956282694099553,
+            "abs_err_vs_analytic": 0.00593258706593458,
+            "rel_err_vs_analytic": 0.0022908433243263534,
+            "status": "ok"
+          },
+          {
+            "h": 0.01,
+            "value": -2.5897538455398106,
+            "abs_err_vs_analytic": 5.816319578988427e-05,
+            "rel_err_vs_analytic": 2.245947127549705e-05,
+            "status": "ok"
+          },
+          {
+            "h": 0.001,
+            "value": -2.5896962638656262,
+            "abs_err_vs_analytic": 5.815216055360395e-07,
+            "rel_err_vs_analytic": 2.2455210065828458e-07,
+            "status": "ok"
+          },
+          {
+            "h": 0.0001,
+            "value": -2.589695688328675,
+            "abs_err_vs_analytic": 5.984654105617437e-09,
+            "rel_err_vs_analytic": 2.310948790786308e-09,
+            "status": "ok"
+          },
+          {
+            "h": 1e-05,
+            "value": -2.5896956837634377,
+            "abs_err_vs_analytic": 1.4194170283587937e-09,
+            "rel_err_vs_analytic": 5.481018631015485e-10,
+            "status": "ok"
+          },
+          {
+            "h": 1e-06,
+            "value": -2.58969568367462,
+            "abs_err_vs_analytic": 1.3305991863887812e-09,
+            "rel_err_vs_analytic": 5.138052302672147e-10,
+            "status": "ok"
+          },
+          {
+            "h": 1e-07,
+            "value": -2.589695586863172,
+            "abs_err_vs_analytic": 9.548084856092487e-08,
+            "rel_err_vs_analytic": 3.6869524559156676e-08,
+            "status": "ok"
+          },
+          {
+            "h": 1e-08,
+            "value": -2.5896964572780234,
+            "abs_err_vs_analytic": 7.749340027451979e-07,
+            "rel_err_vs_analytic": 2.9923747721731496e-07,
+            "status": "ok"
+          },
+          {
+            "h": 1e-09,
+            "value": -2.5897017863485416,
+            "abs_err_vs_analytic": 6.104004520945949e-06,
+            "rel_err_vs_analytic": 2.3570354472773457e-06,
+            "status": "ok"
+          },
+          {
+            "h": 1e-10,
+            "value": -2.589644054751261,
+            "abs_err_vs_analytic": 5.162759275956219e-05,
+            "rel_err_vs_analytic": 1.9935775895039652e-05,
+            "status": "ok"
+          },
+          {
+            "h": 1e-11,
+            "value": -2.589573000477685,
+            "abs_err_vs_analytic": 0.0001226818663355722,
+            "rel_err_vs_analytic": 4.7373082162506726e-05,
+            "status": "ok"
+          }
+        ],
+        "oracle_tuned": {
+          "h": 1e-06,
+          "value": -2.58969568367462,
+          "abs_err_vs_analytic": 1.3305991863887812e-09,
+          "rel_err_vs_analytic": 5.138052302672147e-10,
+          "meaning": "step chosen by minimising the deviation from the arm-C analytic value; the FD arm is given more information than a practitioner has, deliberately, so this is a floor",
+          "minimum_is_interior": true
+        },
+        "self_tuned": {
+          "h": 1e-05,
+          "value": -2.5896956837634377,
+          "abs_err_vs_analytic": 1.4194170283587937e-09,
+          "rel_err_vs_analytic": 5.481018631015485e-10,
+          "self_consistency_move": 8.881784197001252e-11,
+          "meaning": "step chosen WITHOUT the oracle, by minimising how much the estimate moves under one decade of refinement -- the rule a practitioner can actually apply"
+        },
+        "scan_note": "if minimum_is_interior is false the scan did not bracket a valley and the reported optimum is an edge of the grid, which is a different and weaker statement"
+      },
+      "arm_c_hellmann_feynman": {
+        "e0": -10.635604409347968,
+        "d_ground_energy": -2.5896956823440207,
+        "gap": 0.00032072668068394705
+      },
+      "gap": 0.00032072668068394705,
+      "eigenvalue_resolution": {
+        "h": 0.5,
+        "route_disagreement_max_abs": 1.0658141036401503e-13,
+        "route_disagreement_meaning": "host eigvalsh (values only) vs LAPACK eigh (values+vectors)",
+        "degenerate_cluster_tolerance": 1e-08,
+        "n_degenerate_clusters": 220,
+        "n_levels_in_clusters": 960,
+        "max_cluster_spread": 9.059419880941277e-14,
+        "largest_cluster_size": 16,
+        "eps_times_spectral_scale": 2.36157857921259e-15,
+        "measured_resolution_floor": 1.0658141036401503e-13
+      },
+      "gap_over_resolution": 3009217832.5333333,
+      "value_deviation_a_vs_host": 0.0,
+      "g1_deviation_a_vs_c": 1.7763568394002505e-15,
+      "g3_trace_identity": 5.922314754996537e-14,
+      "d2_free_fermion": {
+        "closed_form_e0": -10.635604409347968,
+        "deviation_from_host_e0": 0.0
+      },
+      "d3_transverse_magnetisation_per_site": 0.2589695682344021,
+      "n_exact_degenerate_clusters": 220,
+      "spectrum_extremes": [
+        -10.635604409347968,
+        10.635604409347964
+      ]
+    },
+    {
+      "h": 0.8,
+      "arm_a_shadow_ad": {
+        "e0": -11.690935719640823,
+        "d_ground_energy": -4.575919855168836,
+        "d_spectrum_sum": -6.387239641272163e-14
+      },
+      "arm_b_tuned_fd": {
+        "steps_scanned": [
+          0.1,
+          0.01,
+          0.001,
+          0.0001,
+          1e-05,
+          1e-06,
+          1e-07,
+          1e-08,
+          1e-09,
+          1e-10,
+          1e-11
+        ],
+        "rows": [
+          {
+            "h": 0.1,
+            "value": -4.598219873332514,
+            "abs_err_vs_analytic": 0.022300018163710966,
+            "rel_err_vs_analytic": 0.004873341070106729,
+            "status": "ok"
+          },
+          {
+            "h": 0.01,
+            "value": -4.57615276817771,
+            "abs_err_vs_analytic": 0.00023291300890715405,
+            "rel_err_vs_analytic": 5.089971334267654e-05,
+            "status": "ok"
+          },
+          {
+            "h": 0.001,
+            "value": -4.5759221853094445,
+            "abs_err_vs_analytic": 2.33014064132675e-06,
+            "rel_err_vs_analytic": 5.092179747629764e-07,
+            "status": "ok"
+          },
+          {
+            "h": 0.0001,
+            "value": -4.57591987842676,
+            "abs_err_vs_analytic": 2.325795644964046e-08,
+            "rel_err_vs_analytic": 5.082684396967544e-09,
+            "status": "ok"
+          },
+          {
+            "h": 1e-05,
+            "value": -4.575919856097954,
+            "abs_err_vs_analytic": 9.291509783793117e-10,
+            "rel_err_vs_analytic": 2.0305228408442827e-10,
+            "status": "ok"
+          },
+          {
+            "h": 1e-06,
+            "value": -4.5759198474826235,
+            "abs_err_vs_analytic": 7.686179692711903e-09,
+            "rel_err_vs_analytic": 1.6797015542197175e-09,
+            "status": "ok"
+          },
+          {
+            "h": 1e-07,
+            "value": -4.575919927418681,
+            "abs_err_vs_analytic": 7.224987808029937e-08,
+            "rel_err_vs_analytic": 1.5789148491901223e-08,
+            "status": "ok"
+          },
+          {
+            "h": 1e-08,
+            "value": -4.575920087290797,
+            "abs_err_vs_analytic": 2.321219936263219e-07,
+            "rel_err_vs_analytic": 5.07268485841431e-08,
+            "status": "ok"
+          },
+          {
+            "h": 1e-09,
+            "value": -4.575920087290797,
+            "abs_err_vs_analytic": 2.321219936263219e-07,
+            "rel_err_vs_analytic": 5.07268485841431e-08,
+            "status": "ok"
+          },
+          {
+            "h": 1e-10,
+            "value": -4.575886336510848,
+            "abs_err_vs_analytic": 3.351865795497844e-05,
+            "rel_err_vs_analytic": 7.325009837555809e-06,
+            "status": "ok"
+          },
+          {
+            "h": 1e-11,
+            "value": -4.574740586349435,
+            "abs_err_vs_analytic": 0.00117926881936814,
+            "rel_err_vs_analytic": 0.0002577118604986226,
+            "status": "ok"
+          }
+        ],
+        "oracle_tuned": {
+          "h": 1e-05,
+          "value": -4.575919856097954,
+          "abs_err_vs_analytic": 9.291509783793117e-10,
+          "rel_err_vs_analytic": 2.0305228408442827e-10,
+          "meaning": "step chosen by minimising the deviation from the arm-C analytic value; the FD arm is given more information than a practitioner has, deliberately, so this is a floor",
+          "minimum_is_interior": true
+        },
+        "self_tuned": {
+          "h": 1e-08,
+          "value": -4.575920087290797,
+          "abs_err_vs_analytic": 2.321219936263219e-07,
+          "rel_err_vs_analytic": 5.07268485841431e-08,
+          "self_consistency_move": 0.0,
+          "meaning": "step chosen WITHOUT the oracle, by minimising how much the estimate moves under one decade of refinement -- the rule a practitioner can actually apply"
+        },
+        "scan_note": "if minimum_is_interior is false the scan did not bracket a valley and the reported optimum is an edge of the grid, which is a different and weaker statement"
+      },
+      "arm_c_hellmann_feynman": {
+        "e0": -11.690935719640795,
+        "d_ground_energy": -4.575919855168803,
+        "gap": 0.026628435145905627
+      },
+      "gap": 0.026628435145905627,
+      "eigenvalue_resolution": {
+        "h": 0.8,
+        "route_disagreement_max_abs": 8.526512829121202e-14,
+        "route_disagreement_meaning": "host eigvalsh (values only) vs LAPACK eigh (values+vectors)",
+        "degenerate_cluster_tolerance": 1e-08,
+        "n_degenerate_clusters": 220,
+        "n_levels_in_clusters": 960,
+        "max_cluster_spread": 1.4566126083082054e-13,
+        "largest_cluster_size": 16,
+        "eps_times_spectral_scale": 2.5959092030715776e-15,
+        "measured_resolution_floor": 1.4566126083082054e-13
+      },
+      "gap_over_resolution": 182810686891.09756,
+      "value_deviation_a_vs_host": 2.842170943040401e-14,
+      "g1_deviation_a_vs_c": 3.2862601528904634e-14,
+      "g3_trace_identity": 6.387239641272163e-14,
+      "d2_free_fermion": {
+        "closed_form_e0": -11.690935719640812,
+        "deviation_from_host_e0": 1.7763568394002505e-14
+      },
+      "d3_transverse_magnetisation_per_site": 0.4575919855168803,
+      "n_exact_degenerate_clusters": 220,
+      "spectrum_extremes": [
+        -11.690935719640795,
+        11.690935719640814
+      ]
+    },
+    {
+      "h": 1.0,
+      "arm_a_shadow_ad": {
+        "e0": -12.78490644299932,
+        "d_ground_energy": -6.392453221499683,
+        "d_spectrum_sum": 1.9270566045670456e-13
+      },
+      "arm_b_tuned_fd": {
+        "steps_scanned": [
+          0.1,
+          0.01,
+          0.001,
+          0.0001,
+          1e-05,
+          1e-06,
+          1e-07,
+          1e-08,
+          1e-09,
+          1e-10,
+          1e-11
+        ],
+        "rows": [
+          {
+            "h": 0.1,
+            "value": -6.371147071194017,
+            "abs_err_vs_analytic": 0.021306150305647975,
+            "rel_err_vs_analytic": 0.003333016225130791,
+            "status": "ok"
+          },
+          {
+            "h": 0.01,
+            "value": -6.392229637845048,
+            "abs_err_vs_analytic": 0.00022358365461627727,
+            "rel_err_vs_analytic": 3.4976189401637066e-05,
+            "status": "ok"
+          },
+          {
+            "h": 0.001,
+            "value": -6.392450984508358,
+            "abs_err_vs_analytic": 2.2369913068587266e-06,
+            "rel_err_vs_analytic": 3.4994253838809167e-07,
+            "status": "ok"
+          },
+          {
+            "h": 0.0001,
+            "value": -6.392453199293158,
+            "abs_err_vs_analytic": 2.220650685558212e-08,
+            "rel_err_vs_analytic": 3.4738630203652065e-09,
+            "status": "ok"
+          },
+          {
+            "h": 1e-05,
+            "value": -6.392453218495574,
+            "abs_err_vs_analytic": 3.004090309843832e-09,
+            "rel_err_vs_analytic": 4.69943260552961e-10,
+            "status": "ok"
+          },
+          {
+            "h": 1e-06,
+            "value": -6.392453226311545,
+            "abs_err_vs_analytic": 4.81188067169569e-09,
+            "rel_err_vs_analytic": 7.527439787141416e-10,
+            "status": "ok"
+          },
+          {
+            "h": 1e-07,
+            "value": -6.392453109071994,
+            "abs_err_vs_analytic": 1.1242767072872084e-07,
+            "rel_err_vs_analytic": 1.758756252616666e-08,
+            "status": "ok"
+          },
+          {
+            "h": 1e-08,
+            "value": -6.392451457060133,
+            "abs_err_vs_analytic": 1.7644395313709538e-06,
+            "rel_err_vs_analytic": 2.760191541858507e-07,
+            "status": "ok"
+          },
+          {
+            "h": 1e-09,
+            "value": -6.392413709477296,
+            "abs_err_vs_analytic": 3.9512022368626276e-05,
+            "rel_err_vs_analytic": 6.181042081893684e-06,
+            "status": "ok"
+          },
+          {
+            "h": 1e-10,
+            "value": -6.392424367618332,
+            "abs_err_vs_analytic": 2.8853881332224773e-05,
+            "rel_err_vs_analytic": 4.513741490540884e-06,
+            "status": "ok"
+          },
+          {
+            "h": 1e-11,
+            "value": -6.392841811475591,
+            "abs_err_vs_analytic": 0.0003885899759268341,
+            "rel_err_vs_analytic": 6.0788865004110455e-05,
+            "status": "ok"
+          }
+        ],
+        "oracle_tuned": {
+          "h": 1e-05,
+          "value": -6.392453218495574,
+          "abs_err_vs_analytic": 3.004090309843832e-09,
+          "rel_err_vs_analytic": 4.69943260552961e-10,
+          "meaning": "step chosen by minimising the deviation from the arm-C analytic value; the FD arm is given more information than a practitioner has, deliberately, so this is a floor",
+          "minimum_is_interior": true
+        },
+        "self_tuned": {
+          "h": 1e-05,
+          "value": -6.392453218495574,
+          "abs_err_vs_analytic": 3.004090309843832e-09,
+          "rel_err_vs_analytic": 4.69943260552961e-10,
+          "self_consistency_move": 7.815970981539522e-09,
+          "meaning": "step chosen WITHOUT the oracle, by minimising how much the estimate moves under one decade of refinement -- the rule a practitioner can actually apply"
+        },
+        "scan_note": "if minimum_is_interior is false the scan did not bracket a valley and the reported optimum is an edge of the grid, which is a different and weaker statement"
+      },
+      "arm_c_hellmann_feynman": {
+        "e0": -12.78490644299932,
+        "d_ground_energy": -6.3924532214996646,
+        "gap": 0.15740341364923438
+      },
+      "gap": 0.15740341364923438,
+      "eigenvalue_resolution": {
+        "h": 1.0,
+        "route_disagreement_max_abs": 1.6697754290362354e-13,
+        "route_disagreement_meaning": "host eigvalsh (values only) vs LAPACK eigh (values+vectors)",
+        "degenerate_cluster_tolerance": 1e-08,
+        "n_degenerate_clusters": 219,
+        "n_levels_in_clusters": 970,
+        "max_cluster_spread": 1.936228954946273e-13,
+        "largest_cluster_size": 16,
+        "eps_times_spectral_scale": 2.838819500139269e-15,
+        "measured_resolution_floor": 1.936228954946273e-13
+      },
+      "gap_over_resolution": 812938021854.9725,
+      "value_deviation_a_vs_host": 0.0,
+      "g1_deviation_a_vs_c": 1.865174681370263e-14,
+      "g3_trace_identity": 1.9270566045670456e-13,
+      "d2_free_fermion": {
+        "closed_form_e0": -12.784906442999324,
+        "deviation_from_host_e0": 3.552713678800501e-15
+      },
+      "d3_transverse_magnetisation_per_site": 0.6392453221499664,
+      "n_exact_degenerate_clusters": 219,
+      "spectrum_extremes": [
+        -12.78490644299932,
+        12.784906442999322
+      ]
+    },
+    {
+      "h": 1.2,
+      "arm_a_shadow_ad": {
+        "e0": -14.217750523643538,
+        "d_ground_energy": -7.799802955965954,
+        "d_spectrum_sum": 5.464097056762096e-14
+      },
+      "arm_b_tuned_fd": {
+        "steps_scanned": [
+          0.1,
+          0.01,
+          0.001,
+          0.0001,
+          1e-05,
+          1e-06,
+          1e-07,
+          1e-08,
+          1e-09,
+          1e-10,
+          1e-11
+        ],
+        "rows": [
+          {
+            "h": 0.1,
+            "value": -7.770295563977916,
+            "abs_err_vs_analytic": 0.029507391988040865,
+            "rel_err_vs_analytic": 0.0037830945415705773,
+            "status": "ok"
+          },
+          {
+            "h": 0.01,
+            "value": -7.799506732033912,
+            "abs_err_vs_analytic": 0.0002962239320449811,
+            "rel_err_vs_analytic": 3.7978386597369577e-05,
+            "status": "ok"
+          },
+          {
+            "h": 0.001,
+            "value": -7.7997999936236795,
+            "abs_err_vs_analytic": 2.962342277257335e-06,
+            "rel_err_vs_analytic": 3.7979706589786116e-07,
+            "status": "ok"
+          },
+          {
+            "h": 0.0001,
+            "value": -7.799802926298227,
+            "abs_err_vs_analytic": 2.9667729606330795e-08,
+            "rel_err_vs_analytic": 3.803651165782127e-09,
+            "status": "ok"
+          },
+          {
+            "h": 1e-05,
+            "value": -7.799802954178147,
+            "abs_err_vs_analytic": 1.7878099001222836e-09,
+            "rel_err_vs_analytic": 2.2921218782261846e-10,
+            "status": "ok"
+          },
+          {
+            "h": 1e-06,
+            "value": -7.799802971497627,
+            "abs_err_vs_analytic": 1.5531670172208578e-08,
+            "rel_err_vs_analytic": 1.991290069748317e-09,
+            "status": "ok"
+          },
+          {
+            "h": 1e-07,
+            "value": -7.799802954622237,
+            "abs_err_vs_analytic": 1.3437198020938013e-09,
+            "rel_err_vs_analytic": 1.722761215481744e-10,
+            "status": "ok"
+          },
+          {
+            "h": 1e-08,
+            "value": -7.799806844843715,
+            "abs_err_vs_analytic": 3.888877758484455e-06,
+            "rel_err_vs_analytic": 4.985866669246956e-07,
+            "status": "ok"
+          },
+          {
+            "h": 1e-09,
+            "value": -7.799808798836238,
+            "abs_err_vs_analytic": 5.842870280936552e-06,
+            "rel_err_vs_analytic": 7.491048573819964e-07,
+            "status": "ok"
+          },
+          {
+            "h": 1e-10,
+            "value": -7.800027290727485,
+            "abs_err_vs_analytic": 0.00022433476152805554,
+            "rel_err_vs_analytic": 2.8761593439545176e-05,
+            "status": "ok"
+          },
+          {
+            "h": 1e-11,
+            "value": -7.804423773905001,
+            "abs_err_vs_analytic": 0.004620817939044564,
+            "rel_err_vs_analytic": 0.0005924275222247976,
+            "status": "ok"
+          }
+        ],
+        "oracle_tuned": {
+          "h": 1e-07,
+          "value": -7.799802954622237,
+          "abs_err_vs_analytic": 1.3437198020938013e-09,
+          "rel_err_vs_analytic": 1.722761215481744e-10,
+          "meaning": "step chosen by minimising the deviation from the arm-C analytic value; the FD arm is given more information than a practitioner has, deliberately, so this is a floor",
+          "minimum_is_interior": true
+        },
+        "self_tuned": {
+          "h": 1e-06,
+          "value": -7.799802971497627,
+          "abs_err_vs_analytic": 1.5531670172208578e-08,
+          "rel_err_vs_analytic": 1.991290069748317e-09,
+          "self_consistency_move": 1.687538997430238e-08,
+          "meaning": "step chosen WITHOUT the oracle, by minimising how much the estimate moves under one decade of refinement -- the rule a practitioner can actually apply"
+        },
+        "scan_note": "if minimum_is_interior is false the scan did not bracket a valley and the reported optimum is an edge of the grid, which is a different and weaker statement"
+      },
+      "arm_c_hellmann_feynman": {
+        "e0": -14.217750523643529,
+        "d_ground_energy": -7.799802955965957,
+        "gap": 0.44553233734747266
+      },
+      "gap": 0.44553233734747266,
+      "eigenvalue_resolution": {
+        "h": 1.2,
+        "route_disagreement_max_abs": 1.6342482922482304e-13,
+        "route_disagreement_meaning": "host eigvalsh (values only) vs LAPACK eigh (values+vectors)",
+        "degenerate_cluster_tolerance": 1e-08,
+        "n_degenerate_clusters": 220,
+        "n_levels_in_clusters": 960,
+        "max_cluster_spread": 1.794120407794253e-13,
+        "largest_cluster_size": 16,
+        "eps_times_spectral_scale": 3.156974797945073e-15,
+        "measured_resolution_floor": 1.794120407794253e-13
+      },
+      "gap_over_resolution": 2483291173836.1187,
+      "value_deviation_a_vs_host": 8.881784197001252e-15,
+      "g1_deviation_a_vs_c": 2.6645352591003757e-15,
+      "g3_trace_identity": 5.464097056762096e-14,
+      "d2_free_fermion": {
+        "closed_form_e0": -14.21775052364353,
+        "deviation_from_host_e0": 1.7763568394002505e-15
+      },
+      "d3_transverse_magnetisation_per_site": 0.7799802955965957,
+      "n_exact_degenerate_clusters": 220,
+      "spectrum_extremes": [
+        -14.217750523643529,
+        14.217750523643534
+      ]
+    },
+    {
+      "h": 1.5,
+      "arm_a_shadow_ad": {
+        "e0": -16.72302491394843,
+        "d_ground_energy": -8.752422808593906,
+        "d_spectrum_sum": 1.7949140437845124e-13
+      },
+      "arm_b_tuned_fd": {
+        "steps_scanned": [
+          0.1,
+          0.01,
+          0.001,
+          0.0001,
+          1e-05,
+          1e-06,
+          1e-07,
+          1e-08,
+          1e-09,
+          1e-10,
+          1e-11
+        ],
+        "rows": [
+          {
+            "h": 0.1,
+            "value": -8.743784456031705,
+            "abs_err_vs_analytic": 0.00863835256216916,
+            "rel_err_vs_analytic": 0.0009869670091448611,
+            "status": "ok"
+          },
+          {
+            "h": 0.01,
+            "value": -8.752337242218644,
+            "abs_err_vs_analytic": 8.556637522971755e-05,
+            "rel_err_vs_analytic": 9.776307326664018e-06,
+            "status": "ok"
+          },
+          {
+            "h": 0.001,
+            "value": -8.752421953014178,
+            "abs_err_vs_analytic": 8.555796959797135e-07,
+            "rel_err_vs_analytic": 9.775346948957179e-08,
+            "status": "ok"
+          },
+          {
+            "h": 0.0001,
+            "value": -8.752422799993553,
+            "abs_err_vs_analytic": 8.600320455798283e-09,
+            "rel_err_vs_analytic": 9.826216858895066e-10,
+            "status": "ok"
+          },
+          {
+            "h": 1e-05,
+            "value": -8.752422813707028,
+            "abs_err_vs_analytic": 5.113154344371651e-09,
+            "rel_err_vs_analytic": 5.841987363031777e-10,
+            "status": "ok"
+          },
+          {
+            "h": 1e-06,
+            "value": -8.75242277409427,
+            "abs_err_vs_analytic": 3.4499603174253934e-08,
+            "rel_err_vs_analytic": 3.941720358890716e-09,
+            "status": "ok"
+          },
+          {
+            "h": 1e-07,
+            "value": -8.752422537838811,
+            "abs_err_vs_analytic": 2.7075506281448725e-07,
+            "rel_err_vs_analytic": 3.093487011946417e-08,
+            "status": "ok"
+          },
+          {
+            "h": 1e-08,
+            "value": -8.752421720714665,
+            "abs_err_vs_analytic": 1.0878792089386025e-06,
+            "rel_err_vs_analytic": 1.2429463620866555e-07,
+            "status": "ok"
+          },
+          {
+            "h": 1e-09,
+            "value": -8.75241568110141,
+            "abs_err_vs_analytic": 7.127492462899454e-06,
+            "rel_err_vs_analytic": 8.143450812158063e-07,
+            "status": "ok"
+          },
+          {
+            "h": 1e-10,
+            "value": -8.752234492703792,
+            "abs_err_vs_analytic": 0.000188315890081725,
+            "rel_err_vs_analytic": 2.1515858431430028e-05,
+            "status": "ok"
+          },
+          {
+            "h": 1e-11,
+            "value": -8.752110147725034,
+            "abs_err_vs_analytic": 0.00031266086883974253,
+            "rel_err_vs_analytic": 3.5722779358047636e-05,
+            "status": "ok"
+          }
+        ],
+        "oracle_tuned": {
+          "h": 1e-05,
+          "value": -8.752422813707028,
+          "abs_err_vs_analytic": 5.113154344371651e-09,
+          "rel_err_vs_analytic": 5.841987363031777e-10,
+          "meaning": "step chosen by minimising the deviation from the arm-C analytic value; the FD arm is given more information than a practitioner has, deliberately, so this is a floor",
+          "minimum_is_interior": true
+        },
+        "self_tuned": {
+          "h": 0.0001,
+          "value": -8.752422799993553,
+          "abs_err_vs_analytic": 8.600320455798283e-09,
+          "rel_err_vs_analytic": 9.826216858895066e-10,
+          "self_consistency_move": 1.3713474800169934e-08,
+          "meaning": "step chosen WITHOUT the oracle, by minimising how much the estimate moves under one decade of refinement -- the rule a practitioner can actually apply"
+        },
+        "scan_note": "if minimum_is_interior is false the scan did not bracket a valley and the reported optimum is an edge of the grid, which is a different and weaker statement"
+      },
+      "arm_c_hellmann_feynman": {
+        "e0": -16.723024913948436,
+        "d_ground_energy": -8.752422808593874,
+        "gap": 1.0075698441114618
+      },
+      "gap": 1.0075698441114618,
+      "eigenvalue_resolution": {
+        "h": 1.5,
+        "route_disagreement_max_abs": 1.3855583347321954e-13,
+        "route_disagreement_meaning": "host eigvalsh (values only) vs LAPACK eigh (values+vectors)",
+        "degenerate_cluster_tolerance": 1e-08,
+        "n_degenerate_clusters": 220,
+        "n_levels_in_clusters": 960,
+        "max_cluster_spread": 2.2737367544323206e-13,
+        "largest_cluster_size": 16,
+        "eps_times_spectral_scale": 3.71325746016913e-15,
+        "measured_resolution_floor": 2.2737367544323206e-13
+      },
+      "gap_over_resolution": 4431339037588.016,
+      "value_deviation_a_vs_host": 7.105427357601002e-15,
+      "g1_deviation_a_vs_c": 3.197442310920451e-14,
+      "g3_trace_identity": 1.7949140437845124e-13,
+      "d2_free_fermion": {
+        "closed_form_e0": -16.723024913948436,
+        "deviation_from_host_e0": 0.0
+      },
+      "d3_transverse_magnetisation_per_site": 0.8752422808593874,
+      "n_exact_degenerate_clusters": 220,
+      "spectrum_extremes": [
+        -16.723024913948436,
+        16.72302491394844
+      ]
+    },
+    {
+      "h": 2.0,
+      "arm_a_shadow_ad": {
+        "e0": -21.271208818695946,
+        "d_ground_energy": -9.340756568176158,
+        "d_spectrum_sum": 8.508645177318641e-14
+      },
+      "arm_b_tuned_fd": {
+        "steps_scanned": [
+          0.1,
+          0.01,
+          0.001,
+          0.0001,
+          1e-05,
+          1e-06,
+          1e-07,
+          1e-08,
+          1e-09,
+          1e-10,
+          1e-11
+        ],
+        "rows": [
+          {
+            "h": 0.1,
+            "value": -9.338813937456987,
+            "abs_err_vs_analytic": 0.0019426307189718273,
+            "rel_err_vs_analytic": 0.00020797359451485843,
+            "status": "ok"
+          },
+          {
+            "h": 0.01,
+            "value": -9.34073721104074,
+            "abs_err_vs_analytic": 1.935713521916682e-05,
+            "rel_err_vs_analytic": 2.072330552443338e-06,
+            "status": "ok"
+          },
+          {
+            "h": 0.001,
+            "value": -9.340756374605519,
+            "abs_err_vs_analytic": 1.935704396771598e-07,
+            "rel_err_vs_analytic": 2.0723207832720535e-08,
+            "status": "ok"
+          },
+          {
+            "h": 0.0001,
+            "value": -9.340756566764696,
+            "abs_err_vs_analytic": 1.411262218198317e-09,
+            "rel_err_vs_analytic": 1.5108650010283963e-10,
+            "status": "ok"
+          },
+          {
+            "h": 1e-05,
+            "value": -9.340756568931852,
+            "abs_err_vs_analytic": 7.558931258699886e-10,
+            "rel_err_vs_analytic": 8.092418642461182e-11,
+            "status": "ok"
+          },
+          {
+            "h": 1e-06,
+            "value": -9.340756569997666,
+            "abs_err_vs_analytic": 1.8217072295101389e-09,
+            "rel_err_vs_analytic": 1.9502780274958795e-10,
+            "status": "ok"
+          },
+          {
+            "h": 1e-07,
+            "value": -9.34075639946741,
+            "abs_err_vs_analytic": 1.687085493529139e-07,
+            "rel_err_vs_analytic": 1.806155080924659e-08,
+            "status": "ok"
+          },
+          {
+            "h": 1e-08,
+            "value": -9.340754481002023,
+            "abs_err_vs_analytic": 2.0871739359051844e-06,
+            "rel_err_vs_analytic": 2.2344806019420362e-07,
+            "status": "ok"
+          },
+          {
+            "h": 1e-09,
+            "value": -9.340766382592847,
+            "abs_err_vs_analytic": 9.814416888076494e-06,
+            "rel_err_vs_analytic": 1.0507089887680297e-06,
+            "status": "ok"
+          },
+          {
+            "h": 1e-10,
+            "value": -9.340617168618337,
+            "abs_err_vs_analytic": 0.00013939955762154455,
+            "rel_err_vs_analytic": 1.4923797296728628e-05,
+            "status": "ok"
+          },
+          {
+            "h": 1e-11,
+            "value": -9.340439532934397,
+            "abs_err_vs_analytic": 0.0003170352415615696,
+            "rel_err_vs_analytic": 3.394106668422465e-05,
+            "status": "ok"
+          }
+        ],
+        "oracle_tuned": {
+          "h": 1e-05,
+          "value": -9.340756568931852,
+          "abs_err_vs_analytic": 7.558931258699886e-10,
+          "rel_err_vs_analytic": 8.092418642461182e-11,
+          "meaning": "step chosen by minimising the deviation from the arm-C analytic value; the FD arm is given more information than a practitioner has, deliberately, so this is a floor",
+          "minimum_is_interior": true
+        },
+        "self_tuned": {
+          "h": 1e-05,
+          "value": -9.340756568931852,
+          "abs_err_vs_analytic": 7.558931258699886e-10,
+          "rel_err_vs_analytic": 8.092418642461182e-11,
+          "self_consistency_move": 1.0658141036401503e-09,
+          "meaning": "step chosen WITHOUT the oracle, by minimising how much the estimate moves under one decade of refinement -- the rule a practitioner can actually apply"
+        },
+        "scan_note": "if minimum_is_interior is false the scan did not bracket a valley and the reported optimum is an edge of the grid, which is a different and weaker statement"
+      },
+      "arm_c_hellmann_feynman": {
+        "e0": -21.271208818695936,
+        "d_ground_energy": -9.340756568175959,
+        "gap": 2.000641453361368
+      },
+      "gap": 2.000641453361368,
+      "eigenvalue_resolution": {
+        "h": 2.0,
+        "route_disagreement_max_abs": 1.4921397450962104e-13,
+        "route_disagreement_meaning": "host eigvalsh (values only) vs LAPACK eigh (values+vectors)",
+        "degenerate_cluster_tolerance": 1e-08,
+        "n_degenerate_clusters": 220,
+        "n_levels_in_clusters": 960,
+        "max_cluster_spread": 1.8474111129762605e-13,
+        "largest_cluster_size": 16,
+        "eps_times_spectral_scale": 4.723157158425161e-15,
+        "measured_resolution_floor": 1.8474111129762605e-13
+      },
+      "gap_over_resolution": 10829432817139.691,
+      "value_deviation_a_vs_host": 1.0658141036401503e-14,
+      "g1_deviation_a_vs_c": 1.9895196601282805e-13,
+      "g3_trace_identity": 8.508645177318641e-14,
+      "d2_free_fermion": {
+        "closed_form_e0": -21.271208818695936,
+        "deviation_from_host_e0": 0.0
+      },
+      "d3_transverse_magnetisation_per_site": 0.9340756568175959,
+      "n_exact_degenerate_clusters": 220,
+      "spectrum_extremes": [
+        -21.271208818695936,
+        21.271208818695936
+      ]
+    }
+  ],
+  "measured_worst_case": {
+    "g0i_value": 2.842170943040401e-14,
+    "g1": 1.9895196601282805e-13,
+    "g2_min_ratio": 506281.0602409639,
+    "g3": 1.9270566045670456e-13,
+    "d1_oracle_tuned": 5.113154344371651e-09,
+    "d2_closed_form": 1.7763568394002505e-14,
+    "max_abs_d_ground_energy": 9.340756568175959
+  },
+  "timing": [
+    {
+      "arms": {
+        "A_shadow_ad": {
+          "median_seconds": 1.2595503359998474,
+          "minimum_seconds": 1.2245863510001982,
+          "maximum_seconds": 1.3980724080001892,
+          "samples_seconds": [
+            1.2595503359998474,
+            1.3980724080001892,
+            1.2448062849998678,
+            1.2245863510001982,
+            1.2306754709998131,
+            1.3483340640000279,
+            1.3514786119999371
+          ],
+          "repetitions": 7
+        },
+        "B_tuned_fd": {
+          "median_seconds": 0.5285099429997899,
+          "minimum_seconds": 0.47869007799999963,
+          "maximum_seconds": 0.5729849920003289,
+          "samples_seconds": [
+            0.5729849920003289,
+            0.47869007799999963,
+            0.5285099429997899,
+            0.5206514870001229,
+            0.5238534990003245,
+            0.5433449390002352,
+            0.5379261309999492
+          ],
+          "repetitions": 7
+        },
+        "C_hellmann_feynman": {
+          "median_seconds": 0.9048021789999439,
+          "minimum_seconds": 0.8760600119999253,
+          "maximum_seconds": 0.9377412150001874,
+          "samples_seconds": [
+            0.9377412150001874,
+            0.8760600119999253,
+            0.9048021789999439,
+            0.8966400489998705,
+            0.880588531000285,
+            0.9313536730001033,
+            0.9050803240002097
+          ],
+          "repetitions": 7
+        }
+      },
+      "machine_load": {
+        "cpu_count_logical": 16,
+        "load_average_before": {
+          "1min": 2.2177734375,
+          "5min": 2.0693359375,
+          "15min": 1.505859375
+        },
+        "load_average_after": {
+          "1min": 3.31982421875,
+          "5min": 2.337890625,
+          "15min": 1.60791015625
+        },
+        "reading": "a 1-minute load average comparable to the logical CPU count means the machine was saturated during the timed region and the ratios carry that; measured rather than asserted"
+      },
+      "policy": {
+        "arms_interleaved_in_one_loop": true,
+        "all_arms_warmed_before_timing": true,
+        "paired_arms_execute_in_one_process": true,
+        "repetitions": 7,
+        "statistic": "median",
+        "timing_is_descriptive_not_scored": true,
+        "speed_ratio_is_not_a_gate": true
+      },
+      "h": 0.2,
+      "arm_b_step_used": 1e-05,
+      "ratios": {
+        "baseline_arm": "C_hellmann_feynman",
+        "baseline_median_seconds": 0.9048021789999439,
+        "median_ratio_to_baseline": {
+          "A_shadow_ad": 1.3920726156871088,
+          "B_tuned_fd": 0.5841165674290697,
+          "C_hellmann_feynman": 1.0
+        },
+        "reading": "ratio > 1 means the arm is SLOWER than the baseline. Per charter section 4 these numbers are reported and not scored, and per section 7 they are not claimed to extrapolate to other hardware or problem sizes"
+      }
+    },
+    {
+      "arms": {
+        "A_shadow_ad": {
+          "median_seconds": 1.196093731000019,
+          "minimum_seconds": 1.0398480559997552,
+          "maximum_seconds": 1.4089062490002107,
+          "samples_seconds": [
+            1.2454953999999816,
+            1.2890804769999704,
+            1.196093731000019,
+            1.164917298999626,
+            1.156570864999594,
+            1.0398480559997552,
+            1.4089062490002107
+          ],
+          "repetitions": 7
+        },
+        "B_tuned_fd": {
+          "median_seconds": 0.5244218060001913,
+          "minimum_seconds": 0.5050097739999728,
+          "maximum_seconds": 0.5818818689999716,
+          "samples_seconds": [
+            0.5262354069996036,
+            0.5170118689998162,
+            0.5818818689999716,
+            0.5158251170000767,
+            0.5336094969998157,
+            0.5050097739999728,
+            0.5244218060001913
+          ],
+          "repetitions": 7
+        },
+        "C_hellmann_feynman": {
+          "median_seconds": 0.7527092679997622,
+          "minimum_seconds": 0.7293881359996703,
+          "maximum_seconds": 0.7788921559999835,
+          "samples_seconds": [
+            0.7788921559999835,
+            0.7413427029996456,
+            0.7527092679997622,
+            0.7293881359996703,
+            0.7409936419999212,
+            0.76488888699987,
+            0.765576923000026
+          ],
+          "repetitions": 7
+        }
+      },
+      "machine_load": {
+        "cpu_count_logical": 16,
+        "load_average_before": {
+          "1min": 3.31982421875,
+          "5min": 2.337890625,
+          "15min": 1.60791015625
+        },
+        "load_average_after": {
+          "1min": 2.94384765625,
+          "5min": 2.31494140625,
+          "15min": 1.61767578125
+        },
+        "reading": "a 1-minute load average comparable to the logical CPU count means the machine was saturated during the timed region and the ratios carry that; measured rather than asserted"
+      },
+      "policy": {
+        "arms_interleaved_in_one_loop": true,
+        "all_arms_warmed_before_timing": true,
+        "paired_arms_execute_in_one_process": true,
+        "repetitions": 7,
+        "statistic": "median",
+        "timing_is_descriptive_not_scored": true,
+        "speed_ratio_is_not_a_gate": true
+      },
+      "h": 0.5,
+      "arm_b_step_used": 1e-06,
+      "ratios": {
+        "baseline_arm": "C_hellmann_feynman",
+        "baseline_median_seconds": 0.7527092679997622,
+        "median_ratio_to_baseline": {
+          "A_shadow_ad": 1.58905141978456,
+          "B_tuned_fd": 0.696712300877843,
+          "C_hellmann_feynman": 1.0
+        },
+        "reading": "ratio > 1 means the arm is SLOWER than the baseline. Per charter section 4 these numbers are reported and not scored, and per section 7 they are not claimed to extrapolate to other hardware or problem sizes"
+      }
+    },
+    {
+      "arms": {
+        "A_shadow_ad": {
+          "median_seconds": 1.2948437999998532,
+          "minimum_seconds": 1.1609966470000472,
+          "maximum_seconds": 1.3562609189998511,
+          "samples_seconds": [
+            1.2948437999998532,
+            1.3113803829996868,
+            1.3305632020001212,
+            1.1609966470000472,
+            1.1884751829998095,
+            1.2869616819998555,
+            1.3562609189998511
+          ],
+          "repetitions": 7
+        },
+        "B_tuned_fd": {
+          "median_seconds": 0.5429846839997481,
+          "minimum_seconds": 0.4958183270000518,
+          "maximum_seconds": 0.5662341320003179,
+          "samples_seconds": [
+            0.551767325000128,
+            0.5339269430000968,
+            0.5550562220000756,
+            0.5662341320003179,
+            0.5429846839997481,
+            0.5156346939998002,
+            0.4958183270000518
+          ],
+          "repetitions": 7
+        },
+        "C_hellmann_feynman": {
+          "median_seconds": 0.76579952100019,
+          "minimum_seconds": 0.7282551160001276,
+          "maximum_seconds": 0.7819055119998666,
+          "samples_seconds": [
+            0.76579952100019,
+            0.780072802000177,
+            0.7392607159999898,
+            0.7819055119998666,
+            0.7797582889998012,
+            0.7282551160001276,
+            0.7311718450000626
+          ],
+          "repetitions": 7
+        }
+      },
+      "machine_load": {
+        "cpu_count_logical": 16,
+        "load_average_before": {
+          "1min": 2.8681640625,
+          "5min": 2.3095703125,
+          "15min": 1.6201171875
+        },
+        "load_average_after": {
+          "1min": 2.59521484375,
+          "5min": 2.27685546875,
+          "15min": 1.62158203125
+        },
+        "reading": "a 1-minute load average comparable to the logical CPU count means the machine was saturated during the timed region and the ratios carry that; measured rather than asserted"
+      },
+      "policy": {
+        "arms_interleaved_in_one_loop": true,
+        "all_arms_warmed_before_timing": true,
+        "paired_arms_execute_in_one_process": true,
+        "repetitions": 7,
+        "statistic": "median",
+        "timing_is_descriptive_not_scored": true,
+        "speed_ratio_is_not_a_gate": true
+      },
+      "h": 0.8,
+      "arm_b_step_used": 1e-05,
+      "ratios": {
+        "baseline_arm": "C_hellmann_feynman",
+        "baseline_median_seconds": 0.76579952100019,
+        "median_ratio_to_baseline": {
+          "A_shadow_ad": 1.6908391354289343,
+          "B_tuned_fd": 0.7090428618844923,
+          "C_hellmann_feynman": 1.0
+        },
+        "reading": "ratio > 1 means the arm is SLOWER than the baseline. Per charter section 4 these numbers are reported and not scored, and per section 7 they are not claimed to extrapolate to other hardware or problem sizes"
+      }
+    },
+    {
+      "arms": {
+        "A_shadow_ad": {
+          "median_seconds": 1.2952462789999117,
+          "minimum_seconds": 1.1015028459996756,
+          "maximum_seconds": 1.4441682179999589,
+          "samples_seconds": [
+            1.1015028459996756,
+            1.1571343939999679,
+            1.3130044810000072,
+            1.1772177180000654,
+            1.3483878519996324,
+            1.4441682179999589,
+            1.2952462789999117
+          ],
+          "repetitions": 7
+        },
+        "B_tuned_fd": {
+          "median_seconds": 0.493538217999685,
+          "minimum_seconds": 0.4738184339998952,
+          "maximum_seconds": 0.5156875809998382,
+          "samples_seconds": [
+            0.48029367899971476,
+            0.48205149299974437,
+            0.493538217999685,
+            0.5006761130002815,
+            0.5152753679999478,
+            0.4738184339998952,
+            0.5156875809998382
+          ],
+          "repetitions": 7
+        },
+        "C_hellmann_feynman": {
+          "median_seconds": 0.7223886000001585,
+          "minimum_seconds": 0.7093303470001047,
+          "maximum_seconds": 0.7343720709995978,
+          "samples_seconds": [
+            0.7093303470001047,
+            0.7215004250001584,
+            0.7223886000001585,
+            0.7209534400003577,
+            0.7290509069998734,
+            0.7343720709995978,
+            0.7249053129999083
+          ],
+          "repetitions": 7
+        }
+      },
+      "machine_load": {
+        "cpu_count_logical": 16,
+        "load_average_before": {
+          "1min": 2.6279296875,
+          "5min": 2.2890625,
+          "15min": 1.62939453125
+        },
+        "load_average_after": {
+          "1min": 2.26708984375,
+          "5min": 2.22509765625,
+          "15min": 1.619140625
+        },
+        "reading": "a 1-minute load average comparable to the logical CPU count means the machine was saturated during the timed region and the ratios carry that; measured rather than asserted"
+      },
+      "policy": {
+        "arms_interleaved_in_one_loop": true,
+        "all_arms_warmed_before_timing": true,
+        "paired_arms_execute_in_one_process": true,
+        "repetitions": 7,
+        "statistic": "median",
+        "timing_is_descriptive_not_scored": true,
+        "speed_ratio_is_not_a_gate": true
+      },
+      "h": 1.0,
+      "arm_b_step_used": 1e-05,
+      "ratios": {
+        "baseline_arm": "C_hellmann_feynman",
+        "baseline_median_seconds": 0.7223886000001585,
+        "median_ratio_to_baseline": {
+          "A_shadow_ad": 1.7930048716156755,
+          "B_tuned_fd": 0.6832032205375012,
+          "C_hellmann_feynman": 1.0
+        },
+        "reading": "ratio > 1 means the arm is SLOWER than the baseline. Per charter section 4 these numbers are reported and not scored, and per section 7 they are not claimed to extrapolate to other hardware or problem sizes"
+      }
+    },
+    {
+      "arms": {
+        "A_shadow_ad": {
+          "median_seconds": 1.2554142349999893,
+          "minimum_seconds": 1.101335613000174,
+          "maximum_seconds": 1.4386707140001818,
+          "samples_seconds": [
+            1.2554142349999893,
+            1.3565940260000389,
+            1.4386707140001818,
+            1.1039709669998956,
+            1.2608007150001868,
+            1.2339523380001083,
+            1.101335613000174
+          ],
+          "repetitions": 7
+        },
+        "B_tuned_fd": {
+          "median_seconds": 0.5080209150000883,
+          "minimum_seconds": 0.487168512000153,
+          "maximum_seconds": 0.5516883909999706,
+          "samples_seconds": [
+            0.5458997389996512,
+            0.51666646700005,
+            0.5041399500000807,
+            0.5075450270001056,
+            0.5516883909999706,
+            0.487168512000153,
+            0.5080209150000883
+          ],
+          "repetitions": 7
+        },
+        "C_hellmann_feynman": {
+          "median_seconds": 0.6968052209999769,
+          "minimum_seconds": 0.6736957709999842,
+          "maximum_seconds": 0.7124764800000776,
+          "samples_seconds": [
+            0.6968052209999769,
+            0.6900858150002023,
+            0.6976887220002936,
+            0.7124764800000776,
+            0.6986567099997956,
+            0.6736957709999842,
+            0.6803945229999044
+          ],
+          "repetitions": 7
+        }
+      },
+      "machine_load": {
+        "cpu_count_logical": 16,
+        "load_average_before": {
+          "1min": 2.16552734375,
+          "5min": 2.20458984375,
+          "15min": 1.61572265625
+        },
+        "load_average_after": {
+          "1min": 2.18359375,
+          "5min": 2.21044921875,
+          "15min": 1.6279296875
+        },
+        "reading": "a 1-minute load average comparable to the logical CPU count means the machine was saturated during the timed region and the ratios carry that; measured rather than asserted"
+      },
+      "policy": {
+        "arms_interleaved_in_one_loop": true,
+        "all_arms_warmed_before_timing": true,
+        "paired_arms_execute_in_one_process": true,
+        "repetitions": 7,
+        "statistic": "median",
+        "timing_is_descriptive_not_scored": true,
+        "speed_ratio_is_not_a_gate": true
+      },
+      "h": 1.2,
+      "arm_b_step_used": 1e-07,
+      "ratios": {
+        "baseline_arm": "C_hellmann_feynman",
+        "baseline_median_seconds": 0.6968052209999769,
+        "median_ratio_to_baseline": {
+          "A_shadow_ad": 1.8016716826523762,
+          "B_tuned_fd": 0.729071625311638,
+          "C_hellmann_feynman": 1.0
+        },
+        "reading": "ratio > 1 means the arm is SLOWER than the baseline. Per charter section 4 these numbers are reported and not scored, and per section 7 they are not claimed to extrapolate to other hardware or problem sizes"
+      }
+    },
+    {
+      "arms": {
+        "A_shadow_ad": {
+          "median_seconds": 1.1953989670000738,
+          "minimum_seconds": 1.1349195110001347,
+          "maximum_seconds": 1.3433620490000067,
+          "samples_seconds": [
+            1.189053117000185,
+            1.1349195110001347,
+            1.210145212000043,
+            1.3433620490000067,
+            1.2679318479999893,
+            1.1854912839999088,
+            1.1953989670000738
+          ],
+          "repetitions": 7
+        },
+        "B_tuned_fd": {
+          "median_seconds": 0.4974083359998076,
+          "minimum_seconds": 0.48534379500006253,
+          "maximum_seconds": 0.575675666999814,
+          "samples_seconds": [
+            0.4974083359998076,
+            0.49212969099971815,
+            0.575675666999814,
+            0.5157299229999808,
+            0.5118567439999424,
+            0.48534379500006253,
+            0.4937303809997502
+          ],
+          "repetitions": 7
+        },
+        "C_hellmann_feynman": {
+          "median_seconds": 0.6916454619999968,
+          "minimum_seconds": 0.6815105470000162,
+          "maximum_seconds": 0.7159984220002116,
+          "samples_seconds": [
+            0.6916454619999968,
+            0.6815105470000162,
+            0.7011277950000476,
+            0.6934146180001335,
+            0.7159984220002116,
+            0.6905849499999022,
+            0.6884754200000316
+          ],
+          "repetitions": 7
+        }
+      },
+      "machine_load": {
+        "cpu_count_logical": 16,
+        "load_average_before": {
+          "1min": 2.08837890625,
+          "5min": 2.18994140625,
+          "15min": 1.62451171875
+        },
+        "load_average_after": {
+          "1min": 2.0,
+          "5min": 2.1640625,
+          "15min": 1.6259765625
+        },
+        "reading": "a 1-minute load average comparable to the logical CPU count means the machine was saturated during the timed region and the ratios carry that; measured rather than asserted"
+      },
+      "policy": {
+        "arms_interleaved_in_one_loop": true,
+        "all_arms_warmed_before_timing": true,
+        "paired_arms_execute_in_one_process": true,
+        "repetitions": 7,
+        "statistic": "median",
+        "timing_is_descriptive_not_scored": true,
+        "speed_ratio_is_not_a_gate": true
+      },
+      "h": 1.5,
+      "arm_b_step_used": 1e-05,
+      "ratios": {
+        "baseline_arm": "C_hellmann_feynman",
+        "baseline_median_seconds": 0.6916454619999968,
+        "median_ratio_to_baseline": {
+          "A_shadow_ad": 1.7283406494758138,
+          "B_tuned_fd": 0.7191666299110482,
+          "C_hellmann_feynman": 1.0
+        },
+        "reading": "ratio > 1 means the arm is SLOWER than the baseline. Per charter section 4 these numbers are reported and not scored, and per section 7 they are not claimed to extrapolate to other hardware or problem sizes"
+      }
+    },
+    {
+      "arms": {
+        "A_shadow_ad": {
+          "median_seconds": 1.2254170569999587,
+          "minimum_seconds": 1.1453608910001094,
+          "maximum_seconds": 1.3542171409999355,
+          "samples_seconds": [
+            1.3319049199999426,
+            1.3027963599997747,
+            1.2139504100000522,
+            1.1453608910001094,
+            1.1845937329999288,
+            1.2254170569999587,
+            1.3542171409999355
+          ],
+          "repetitions": 7
+        },
+        "B_tuned_fd": {
+          "median_seconds": 0.4904696540002078,
+          "minimum_seconds": 0.48828198299997894,
+          "maximum_seconds": 0.5206555249997109,
+          "samples_seconds": [
+            0.4913050340001064,
+            0.495987740000146,
+            0.48828198299997894,
+            0.5206555249997109,
+            0.4887668650003434,
+            0.4904696540002078,
+            0.48918274700008624
+          ],
+          "repetitions": 7
+        },
+        "C_hellmann_feynman": {
+          "median_seconds": 0.6472345960000894,
+          "minimum_seconds": 0.6320582940002168,
+          "maximum_seconds": 0.6851844339998934,
+          "samples_seconds": [
+            0.6320582940002168,
+            0.6472345960000894,
+            0.6343420729999707,
+            0.6397661609998977,
+            0.6549783200002821,
+            0.6851844339998934,
+            0.665362076999827
+          ],
+          "repetitions": 7
+        }
+      },
+      "machine_load": {
+        "cpu_count_logical": 16,
+        "load_average_before": {
+          "1min": 2.0,
+          "5min": 2.1640625,
+          "15min": 1.6259765625
+        },
+        "load_average_after": {
+          "1min": 2.048828125,
+          "5min": 2.1689453125,
+          "15min": 1.64013671875
+        },
+        "reading": "a 1-minute load average comparable to the logical CPU count means the machine was saturated during the timed region and the ratios carry that; measured rather than asserted"
+      },
+      "policy": {
+        "arms_interleaved_in_one_loop": true,
+        "all_arms_warmed_before_timing": true,
+        "paired_arms_execute_in_one_process": true,
+        "repetitions": 7,
+        "statistic": "median",
+        "timing_is_descriptive_not_scored": true,
+        "speed_ratio_is_not_a_gate": true
+      },
+      "h": 2.0,
+      "arm_b_step_used": 1e-05,
+      "ratios": {
+        "baseline_arm": "C_hellmann_feynman",
+        "baseline_median_seconds": 0.6472345960000894,
+        "median_ratio_to_baseline": {
+          "A_shadow_ad": 1.8933120456987895,
+          "B_tuned_fd": 0.7577927030342798,
+          "C_hellmann_feynman": 1.0
+        },
+        "reading": "ratio > 1 means the arm is SLOWER than the baseline. Per charter section 4 these numbers are reported and not scored, and per section 7 they are not claimed to extrapolate to other hardware or problem sizes"
+      }
+    }
+  ],
+  "complexity_policy": {
+    "reference": "MatrixLab:docs/contracts/AD_PACKAGE_CONSTRUCTION_TASK_V0.md section 4a",
+    "scoreable_scaling_exponent": "not_applicable \u2014 this problem differentiates ONE scalar parameter, so it has no parameter-count axis to take a scaling exponent along",
+    "feasibility_cap": "single-machine seconds per arm; observed, see timing",
+    "constant_factor_speed": "descriptive only, not scored"
+  },
+  "non_claims": [
+    "no claim that any published number is reproduced",
+    "no claim that these speed ratios extrapolate to other L, other parameter counts or other hardware; AD is EXPECTED to lose here and does",
+    "no claim that the AD path survives every degeneracy: the result is limited to the eigenvalue-only route (spec section 9b)",
+    "no claim about the thermodynamic limit or the transition location",
+    "no claim that the LKM node IDs are verified or that a WTN edge exists"
+  ],
+  "window_provenance": {
+    "measured_on": "2026-08-16",
+    "measured_by": "tools/run_adbc_quspin_01.py --measure, this machine, this env digest",
+    "form": "G0(i) and G1 are atol + rtol*scale, never atol alone -- the quantities move by a factor of 9 across the sweep and this project's cross-package checklist records absolute-only windows as a category error on such an axis. G3 is the one deliberate exception and its reason is in the gate block: its true value is exactly zero, so there is no magnitude to take a relative window against, and the honest scale is the CANCELLATION scale, reported next to it.",
+    "measured_maxima_this_pass": {
+      "G0i_value_consistency": 2.842171e-14,
+      "G1_hellmann_feynman": 1.98952e-13,
+      "G2_min_gap_over_resolution": 506281.1,
+      "G3_trace_identity": 1.927057e-13,
+      "spectral_scale_max_abs_E0": 21.27121,
+      "derivative_scale_max_abs_dE0dh": 9.340757
+    },
+    "margins_over_measured": {
+      "G0i_value": "allowed 2.2e-12 against measured 2.8e-14, about 78x",
+      "G1": "allowed 9.5e-12 against measured 2.0e-13, about 48x",
+      "G2": "the ratio floor is 1e3 against a measured worst case of 5.1e5 at h=0.2; it is a tripwire for a future sweep wandering into the unresolved region, not a fit to this run",
+      "G3": "allowed 1e-11 against measured 1.9e-13, about 52x"
+    }
+  },
+  "gates": {
+    "G0i_value_consistency": {
+      "measured_abs_deviation": 2.842170943040401e-14,
+      "allowed": 2.2271208818695936e-12,
+      "atol": 1e-13,
+      "rtol": 1e-13,
+      "scale": 21.271208818695936,
+      "pass": true,
+      "statement": "arm A E0(h) equals the host eigvalsh()[0] at every swept h"
+    },
+    "G0ii_operator_convention": {
+      "statement": "single-site sz is diag(+1,-1) and sx is offdiag(1,1) on THIS basis",
+      "measured": [
+        -1.0,
+        1.0
+      ],
+      "pass": true
+    },
+    "G0iii_hermiticity": {
+      "statement": "Hermiticity residual is zero and Im H is identically zero here",
+      "max_hermiticity_residual": 0.0,
+      "max_imaginary_part": 0.0,
+      "pass": true,
+      "note": "Im H == 0 is a measured property of THIS configuration and an axis of distance from the CI fixture, not a defect"
+    },
+    "G1_hellmann_feynman": {
+      "measured_abs_deviation": 1.9895196601282805e-13,
+      "allowed": 9.440756568175959e-12,
+      "atol": 1e-13,
+      "rtol": 1e-12,
+      "scale": 9.340756568175959,
+      "pass": true,
+      "statement": "|arm A - arm C| at every swept h; Hellmann-Feynman is an exact identity for a non-degenerate ground state, so this is a gate against truth and not a tolerance negotiation"
+    },
+    "G2_gap_resolvable": {
+      "statement": "the ground-state gap is strictly positive and above the measured eigenvalue resolution at this dimension, at every swept h",
+      "min_gap": 3.7322436696740624e-08,
+      "min_gap_at_h": 0.2,
+      "min_gap_over_resolution": 506281.0602409639,
+      "required_min_ratio": 1000.0,
+      "pass": true,
+      "resolution_source": "measured, not eps*||H||: the wider of the host-eigvalsh vs LAPACK-eigh route disagreement and the observed spread within exactly degenerate clusters"
+    },
+    "G3_trace_identity": {
+      "statement": "sum_n dE_n/dh == 0 exactly, since d(Tr H)/dh = -Tr(sum_i sx_i) = 0; this reaches every level including the exactly degenerate ones, which arm A's ground-state derivative alone would not",
+      "measured_max": 1.9270566045670456e-13,
+      "allowed": 1e-11,
+      "pass": true,
+      "degenerate_levels_covered": 970,
+      "cancellation_scale": 10240.0,
+      "cancellation_scale_derivation": "every level's derivative is bounded by ||sum_i sx_i||_2 = L, and Ns of them cancel; so the sum is a cancellation of order Ns*L, and the residual read against THAT is the honest relative figure",
+      "residual_over_cancellation_scale": 1.8818912153975056e-17,
+      "why_absolute_window_here": "the true value is exactly zero, so there is no magnitude to take a relative window against; the atol is declared against the measured residual and the cancellation scale is reported beside it rather than folded into an rtol"
+    },
+    "all_gates_pass": true
+  },
+  "descriptive": {
+    "D1_fd_baseline": {
+      "statement": "arm B at its scan valley versus arm C, per h, with the full scan kept",
+      "worst_oracle_tuned_abs_err": 5.113154344371651e-09,
+      "note": "the oracle-tuned step is chosen by minimising the deviation from arm C, which gives FD strictly more information than a practitioner has; the self-tuned step in each scan is the honest counterpart"
+    },
+    "D2_free_fermion_cross_check": {
+      "status": "achieved",
+      "statement": "Neveu-Schwarz closed form validated against the host E0 at value level before use, per spec D2",
+      "worst_deviation": 1.7763568394002505e-14
+    },
+    "D3_transverse_magnetisation": {
+      "per_site": [
+        {
+          "h": 0.2,
+          "sx_per_site": 0.10050775315669487
+        },
+        {
+          "h": 0.5,
+          "sx_per_site": 0.2589695682344021
+        },
+        {
+          "h": 0.8,
+          "sx_per_site": 0.4575919855168803
+        },
+        {
+          "h": 1.0,
+          "sx_per_site": 0.6392453221499664
+        },
+        {
+          "h": 1.2,
+          "sx_per_site": 0.7799802955965957
+        },
+        {
+          "h": 1.5,
+          "sx_per_site": 0.8752422808593874
+        },
+        {
+          "h": 2.0,
+          "sx_per_site": 0.9340756568175959
+        }
+      ],
+      "note": "descriptive; no transition location is asserted at finite L"
+    }
+  }
+}

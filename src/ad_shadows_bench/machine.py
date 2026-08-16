@@ -13,6 +13,15 @@ transitive pin that moves silently -- a different LAPACK-bearing numpy wheel, sa
 Nothing here is allowed to fail softly into a plausible-looking value: if a fact
 cannot be read it is recorded as unavailable with the reason, because a snapshot
 that reports a wrong CPU model is worse than one that reports none.
+
+TWO DIGESTS, NOT ONE, AND THEY ANSWER DIFFERENT QUESTIONS. `env_digest` hashes
+the WHOLE installed distribution list, so a transitive pin that moves silently --
+a different LAPACK-bearing numpy wheel, say -- changes it. `versions` names the
+handful of distributions a given problem's numbers actually depend on, which is
+the part a human reads and the part that stays stable across unrelated bumps.
+An earlier draft of this repo split those two across two modules with two
+contradictory rationales for which one was correct; they are both correct, for
+different questions, and they live together here.
 """
 
 from __future__ import annotations
@@ -129,6 +138,33 @@ def fingerprint(bench_root: str | None = None) -> dict:
     if bench_root:
         block["bench_repo_commit"] = _git_stamp(bench_root)
     return block
+
+
+def jax_backend() -> dict:
+    """The AD framework's backend. Part of what a correctness window is declared
+    against: an x64-disabled JAX would silently make every arm-A number float32."""
+    try:
+        import jax
+        return {"jax_version": jax.__version__,
+                "backend": jax.default_backend(),
+                "x64_enabled": bool(jax.config.read("jax_enable_x64"))}
+    except Exception as exc:                       # noqa: BLE001
+        return {"status": "unavailable: %s" % (exc,)}
+
+
+def file_digest(path: str) -> dict:
+    """sha256 of a file, or a typed absence. Never a silent empty string."""
+    try:
+        with open(path, "rb") as handle:
+            data = handle.read()
+        return {"path": path, "sha256": hashlib.sha256(data).hexdigest(),
+                "bytes": len(data)}
+    except FileNotFoundError:
+        return {"path": path, "sha256": None, "bytes": None,
+                "status": "file_not_found"}
+    except Exception as exc:                       # noqa: BLE001
+        return {"path": path, "sha256": None, "bytes": None,
+                "status": "unreadable: %s" % (exc,)}
 
 
 def versions(names: list[str]) -> dict:

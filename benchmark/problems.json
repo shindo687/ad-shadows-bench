@@ -1,0 +1,140 @@
+{
+  "schema": "ad-shadows-bench/problems/v0",
+  "generated_at_utc": "2026-08-16T11:56:44+00:00",
+  "generated_by": "tools/build_problems_manifest.py",
+  "authority": "charter section 2: this file is the machine-authoritative problem list. Every measured number here is read from a frozen snapshot, never transcribed",
+  "governing_contract": "MatrixLab:docs/contracts/AD_BENCH_CHARTER_V0.md",
+  "target_size": "about 10 problems per package; this is the first thin slice",
+  "role_note": "both pilot problems are `calibration`, not utility evidence: their gates are against truth (a host analytic derivative, an exact identity), which is what makes them able to validate the measurement pipeline itself. Neither is evidence that AD is useful -- their own specs say so in section 8, and the measured speed ratios in their snapshots go the other way.",
+  "policy": {
+    "correctness_is_the_gate": true,
+    "speed_is_described_not_scored": true,
+    "fd_baseline_step_is_tuned_per_problem": true,
+    "arms": [
+      "A: shadow-AD via adapters",
+      "B: tuned-FD on the host value function",
+      "C: host analytic derivative or exact identity"
+    ],
+    "interface_neutrality": "problems reach a candidate only through `adapters/registry.py` by capability name; no problem file imports or names a candidate package"
+  },
+  "problems": [
+    {
+      "problem_id": "ADBC-BLT2-01",
+      "title": "Band group velocity and curvature, three routes",
+      "spec": "docs/problems/adbc-blt2-01.md",
+      "host": "BoltzTraP2",
+      "capability": "band_derivative",
+      "companion_classification": "helpful",
+      "use_case_category": "sensitivity_analysis",
+      "role": "calibration",
+      "gate_policy_tier": "1+2: exact invariants AND a host-shipped analytic derivative",
+      "environment": "MatrixHarness:envs/blt2",
+      "runner": "tools/run_adbc_blt2_01.py",
+      "snapshot_glob": "results/verified/*-adbc-blt2-01.json",
+      "spec_sha256_now": "7ca86be3146f29b6b05c1dfc3aef536bdaeb3d03393d56a549cbc778790463c8",
+      "spec_hash_note": "the whole-file hash moves whenever a dated append block lands, so join on spec_frozen_body_sha256_at_grading -- the spec above its first append, which is the judgement the run was graded against",
+      "graded": true,
+      "snapshot": "results/verified/2026-08-16-adbc-blt2-01.json",
+      "snapshot_sha256": "1e2422b66bcc0513edbe8b4545ef3ae75ce0515d4ded48c12ae08c340322c941",
+      "spec_frozen_body_sha256_at_grading": "efe4b359dc758a4dc746824ce30e4ed30c770e3a61136da6b6a5f2a3b24438ee",
+      "spec_whole_file_sha256_at_grading": "1053ba501112c1a971b9d8c15dbf012f3e94651a0e48cd6ef104aad3e87d10e6",
+      "candidate_graded": "blt2-ad",
+      "candidate_version": "fc64d95c7230",
+      "candidate_route": "jax.grad and jax.hessian of entries/getbands_energy/shadow.py:band_energy",
+      "gate_verdicts": {
+        "G0_convention_recheck": true,
+        "G1_first_order": true,
+        "G2_second_order": true,
+        "G3_translational_invariance": true,
+        "G4_curvature_symmetry": true
+      },
+      "all_gates_pass": true,
+      "speed_median_ratio_to_baseline": {
+        "A_shadow_ad": 2.6486,
+        "B_tuned_fd": 14.8205,
+        "C_host_analytic": 1.0
+      },
+      "speed_baseline_arm": "C_host_analytic",
+      "speed_is_scored": false,
+      "machine_cpu": "AMD Ryzen 7 8845H w/ Radeon 780M Graphics",
+      "env_digest_sha256": "7e609c1dc9171bb354f6438e371c3d66260d38ca1efcec7c772057ec826f3790",
+      "all_snapshots": [
+        "results/verified/2026-08-16-adbc-blt2-01.json"
+      ]
+    },
+    {
+      "problem_id": "ADBC-QUSPIN-01",
+      "title": "Hellmann-Feynman as an exact gate on a differentiated eigensolver",
+      "spec": "docs/problems/adbc-quspin-01.md",
+      "host": "QuSpin",
+      "capability": "scalar_coupling_spectrum",
+      "companion_classification": "helpful",
+      "use_case_category": "sensitivity_analysis",
+      "role": "calibration",
+      "gate_policy_tier": "1: exact identities needing no external reference",
+      "environment": "quspin-ad-env",
+      "runner": "tools/run_adbc_quspin_01.py",
+      "snapshot_glob": "results/verified/*-adbc-quspin-01.json",
+      "spec_sha256_now": "67024662b4dde841fcac8f8dd64d74bce04adfbeb055beaa8a141c188408baa0",
+      "spec_hash_note": "the whole-file hash moves whenever a dated append block lands, so join on spec_frozen_body_sha256_at_grading -- the spec above its first append, which is the judgement the run was graded against",
+      "graded": true,
+      "snapshot": "results/verified/2026-08-16-adbc-quspin-01.json",
+      "snapshot_sha256": "1a9a66660e59a1c6e21d2105d37aedd5826b63aca5e4eca9a680257d3924da4a",
+      "spec_frozen_body_sha256_at_grading": "a47a8aa7bb8ec7f0d7ad4d7bf9f36e17b109bb8c091d6b3a6155875aa7a82857",
+      "spec_whole_file_sha256_at_grading": "bbae5c1678c62a6351574e51c53a14e255cf9552111adef4725ae9afaa02c900",
+      "candidate_graded": "quspin-ad",
+      "candidate_version": "5d88f7c1874d",
+      "candidate_route": "jax.grad w.r.t. the scalar h of entries/eigvalsh_spectrum/shadow.py:eigvalsh_spectrum, with the affine h -> theta map inside the differentiated function",
+      "gate_verdicts": {
+        "G0i_value_consistency": true,
+        "G0ii_operator_convention": true,
+        "G0iii_hermiticity": true,
+        "G1_hellmann_feynman": true,
+        "G2_gap_resolvable": true,
+        "G3_trace_identity": true
+      },
+      "all_gates_pass": true,
+      "speed_median_ratio_to_baseline": {
+        "A_shadow_ad": [
+          1.3921,
+          1.5891,
+          1.6908,
+          1.793,
+          1.8017,
+          1.7283,
+          1.8933
+        ],
+        "B_tuned_fd": [
+          0.5841,
+          0.6967,
+          0.709,
+          0.6832,
+          0.7291,
+          0.7192,
+          0.7578
+        ],
+        "C_hellmann_feynman": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "speed_baseline_arm": "C_hellmann_feynman",
+      "speed_is_scored": false,
+      "machine_cpu": "AMD Ryzen 7 8845H w/ Radeon 780M Graphics",
+      "env_digest_sha256": "e9003c1e26503e16903f94c45e94b81774dedaf6f6bb69ca0b25f96459ae0068",
+      "all_snapshots": [
+        "results/verified/2026-08-16-adbc-quspin-01.json"
+      ]
+    }
+  ],
+  "non_claims": [
+    "no claim that this list is complete or that its problems cover any package's scientific value",
+    "no claim that any speed ratio extrapolates beyond the machine and size measured",
+    "no claim that either pilot problem is evidence of AD utility; both are calibration"
+  ]
+}

@@ -1,0 +1,4882 @@
+{
+  "problem_id": "ADBC-BLT2-01",
+  "spec": {
+    "path": "docs/problems/adbc-blt2-01.md",
+    "sha256_whole_file_at_grading": "1053ba501112c1a971b9d8c15dbf012f3e94651a0e48cd6ef104aad3e87d10e6",
+    "frozen_body_sha256": "efe4b359dc758a4dc746824ce30e4ed30c770e3a61136da6b6a5f2a3b24438ee",
+    "frozen_body_note": "hash of the spec above its first dated append block; the append blocks carry windows measured by runs like this one, so only the frozen body is a stable join key",
+    "status": "frozen_v0"
+  },
+  "governing_contract": "MatrixLab:docs/contracts/AD_BENCH_CHARTER_V0.md",
+  "snapshot_policy": "charter section 5: results are append-only; this file is never edited",
+  "grading_mode": "graded",
+  "fingerprint": {
+    "recorded_at_utc": "2026-08-16T11:51:40+00:00",
+    "machine": {
+      "cpu_model": "AMD Ryzen 7 8845H w/ Radeon 780M Graphics",
+      "arch": "x86_64",
+      "cpu_count_logical": 16,
+      "system": "Linux",
+      "kernel": "6.18.33.2-microsoft-standard-WSL2",
+      "node_sha256_12": "6e57ec5c1a55"
+    },
+    "interpreter": {
+      "python": "3.12.8",
+      "executable": "/home/pchou/Documents/LLM/MatrixHarness/envs/blt2/bin/python",
+      "implementation": "CPython"
+    },
+    "blas_lapack": {
+      "blas": {
+        "name": "blas",
+        "version": "3.9.0",
+        "pc file directory": "/home/pchou/Documents/LLM/MatrixHarness/envs/blt2/lib/pkgconfig"
+      },
+      "lapack": {
+        "name": "lapack",
+        "version": "3.9.0",
+        "pc file directory": "/home/pchou/Documents/LLM/MatrixHarness/envs/blt2/lib/pkgconfig"
+      }
+    },
+    "thread_env": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": null,
+      "MKL_NUM_THREADS": null,
+      "NUMEXPR_NUM_THREADS": null,
+      "XLA_FLAGS": null,
+      "JAX_PLATFORMS": null
+    },
+    "env_digest": {
+      "sha256": "7e609c1dc9171bb354f6438e371c3d66260d38ca1efcec7c772057ec826f3790",
+      "n_distributions": 33,
+      "distributions": [
+        "BoltzTraP2==26.3.1",
+        "Cython==3.2.9",
+        "ase==3.29.0",
+        "certifi==2026.7.22",
+        "cftime==1.6.5",
+        "contourpy==1.3.3",
+        "cycler==0.12.1",
+        "execnet==2.1.2",
+        "fonttools==4.63.0",
+        "importlib_resources==7.1.0",
+        "jax==0.11.0",
+        "jaxlib==0.11.0",
+        "kiwisolver==1.5.0",
+        "matplotlib==3.11.1",
+        "ml_dtypes==0.6.0",
+        "munkres==1.1.4",
+        "netCDF4==1.7.4",
+        "numpy==2.5.2",
+        "opt_einsum==3.4.0",
+        "packaging==26.3",
+        "pillow==12.3.0",
+        "pip==26.2.1",
+        "pyparsing==3.3.2",
+        "pytest-xdist==3.8.0",
+        "python-dateutil==2.9.0.post0",
+        "scipy==1.18.0",
+        "setuptools==84.0.0",
+        "six==1.17.0",
+        "spglib==2.7.0",
+        "typing_extensions==4.16.0",
+        "unicodedata2==17.0.1",
+        "wheel==0.48.0",
+        "zipp==4.1.0"
+      ]
+    },
+    "bench_repo_commit": "bebc514f70f8-dirty"
+  },
+  "jax": {
+    "jax_version": "0.11.0",
+    "backend": "cpu",
+    "x64_enabled": true
+  },
+  "named_versions": {
+    "BoltzTraP2": "26.3.1",
+    "jax": "0.11.0",
+    "jaxlib": "0.11.0",
+    "numpy": "2.5.2",
+    "scipy": "1.18.0",
+    "spglib": "2.7.0",
+    "ase": "3.29.0"
+  },
+  "candidate": {
+    "name": "blt2-ad",
+    "capability": "band_derivative",
+    "version": "fc64d95c7230",
+    "package_root": "/home/pchou/Documents/LLM/blt2-ad",
+    "entries_used": [
+      "getbands_energy",
+      "getbands_velocity"
+    ],
+    "framework": "jax 0.11.0 (cpu)",
+    "route": "jax.grad and jax.hessian of entries/getbands_energy/shadow.py:band_energy",
+    "selected_because": "sole candidate registered for this capability",
+    "candidates_registered_for_capability": [
+      "blt2-ad"
+    ]
+  },
+  "host": {
+    "a_lattice_angstrom": 4.2,
+    "nk": 10,
+    "injected_effective_mass": 0.7,
+    "band_offset_hartree": 0.5,
+    "interpolation_factor": 4,
+    "seed": 20260816,
+    "band_index": 0,
+    "lattice": "simple cubic, one atom, ase.Atoms('Si', cell=a*I, pbc=True)",
+    "band": "bump-damped parabolic band from an injected effective mass; an adaptation, not any published band structure",
+    "units": {
+      "k": "bohr^-1 (Cartesian)",
+      "E": "Ha",
+      "dE/dk": "Ha*bohr",
+      "d2E/dk2": "Ha*bohr^2",
+      "effective_mass": "electron masses"
+    },
+    "n_irreducible_k": 56,
+    "n_equivalence_classes": 325,
+    "n_star_members_total": 10827
+  },
+  "graded_domain_distance": {
+    "candidate_ci_fixture": {
+      "source": "blt2-ad:fixture.py",
+      "a_lattice_angstrom": 5.0,
+      "nk": 8,
+      "interpolation_factor": 5,
+      "injected_effective_mass": 1.0,
+      "n_star_members_total": 8385
+    },
+    "this_problem": {
+      "a_lattice_angstrom": 4.2,
+      "nk": 10,
+      "interpolation_factor": 4,
+      "injected_effective_mass": 0.7,
+      "n_star_members_total": 10827
+    },
+    "note": "spec section 9a: same host API, same convention, same dtype path, same differentiated function object -- a different fixture instance and different evaluation points"
+  },
+  "per_point": [
+    {
+      "k_cartesian": [
+        0.09274224480950706,
+        0.23451657750545737,
+        0.1906887303298105
+      ],
+      "k_fractional": [
+        0.11715097110846873,
+        0.2962387297420953,
+        0.24087588114201214
+      ],
+      "energy": {
+        "arm_a": 0.5711291544300474,
+        "arm_c_host": 0.5711291544300479,
+        "abs_deviation": 4.440892098500626e-16
+      },
+      "arm_a_shadow_ad": {
+        "velocity": [
+          0.14627980260559154,
+          0.38841270900849223,
+          0.2644431244960902
+        ],
+        "curvature": [
+          [
+            1.4554131165633253,
+            0.00400877044030077,
+            0.5503904374068838
+          ],
+          [
+            0.004008770440300936,
+            2.682160379661881,
+            0.3899214293380432
+          ],
+          [
+            0.5503904374068836,
+            0.38992142933804286,
+            1.4952720968862396
+          ]
+        ]
+      },
+      "arm_b_tuned_fd": {
+        "velocity_scan": {
+          "steps_scanned": [
+            0.1,
+            0.01,
+            0.001,
+            0.0001,
+            1e-05,
+            1e-06,
+            1e-07,
+            1e-08,
+            1e-09,
+            1e-10,
+            1e-11
+          ],
+          "rows": [
+            {
+              "h": 0.1,
+              "value": [
+                0.14305644461387768,
+                0.311853142914586,
+                0.2707395617397623
+              ],
+              "abs_err_vs_analytic": 0.07655956609390208,
+              "rel_err_vs_analytic": 0.1971088080236556,
+              "status": "ok"
+            },
+            {
+              "h": 0.01,
+              "value": [
+                0.1460571285299861,
+                0.38755877122174653,
+                0.26489817309200414
+              ],
+              "abs_err_vs_analytic": 0.0008539377867415321,
+              "rel_err_vs_analytic": 0.0021985320432006536,
+              "status": "ok"
+            },
+            {
+              "h": 0.001,
+              "value": [
+                0.14627750069956535,
+                0.38840416949942336,
+                0.26444770444766785
+              ],
+              "abs_err_vs_analytic": 8.539509064708906e-06,
+              "rel_err_vs_analytic": 2.1985658210072343e-05,
+              "status": "ok"
+            },
+            {
+              "h": 0.0001,
+              "value": [
+                0.14627977958148186,
+                0.38841262361311024,
+                0.26444317029861164
+              ],
+              "abs_err_vs_analytic": 8.539537782459306e-08,
+              "rel_err_vs_analytic": 2.1985732146248307e-07,
+              "status": "ok"
+            },
+            {
+              "h": 1e-05,
+              "value": [
+                0.14627980238213212,
+                0.3884127081521526,
+                0.26444312495876865
+              ],
+              "abs_err_vs_analytic": 8.563354469970363e-10,
+              "rel_err_vs_analytic": 2.204705013857625e-09,
+              "status": "ok"
+            },
+            {
+              "h": 1e-06,
+              "value": [
+                0.14627980260417672,
+                0.388412708940411,
+                0.26444312484219523
+              ],
+              "abs_err_vs_analytic": 3.4611025157005315e-10,
+              "rel_err_vs_analytic": 8.910888947315304e-10,
+              "status": "ok"
+            },
+            {
+              "h": 1e-07,
+              "value": [
+                0.14627980438053356,
+                0.38841271199352434,
+                0.2644431268405967
+              ],
+              "abs_err_vs_analytic": 2.9850362737171565e-09,
+              "rel_err_vs_analytic": 7.685217822396033e-09,
+              "status": "ok"
+            },
+            {
+              "h": 1e-08,
+              "value": [
+                0.14627981603787532,
+                0.3884127186548625,
+                0.2644431285059312
+              ],
+              "abs_err_vs_analytic": 1.3432283063607997e-08,
+              "rel_err_vs_analytic": 3.458250142714681e-08,
+              "status": "ok"
+            },
+            {
+              "h": 1e-09,
+              "value": [
+                0.14627943301093183,
+                0.38841302396619426,
+                0.26444330059050003
+              ],
+              "abs_err_vs_analytic": 3.69594660432071e-07,
+              "rel_err_vs_analytic": 9.515514087464995e-07,
+              "status": "ok"
+            },
+            {
+              "h": 1e-10,
+              "value": [
+                0.14627854483251213,
+                0.38841263538813564,
+                0.26444457734697835
+              ],
+              "abs_err_vs_analytic": 1.4528508933686624e-06,
+              "rel_err_vs_analytic": 3.7404823778227938e-06,
+              "status": "ok"
+            },
+            {
+              "h": 1e-11,
+              "value": [
+                0.14628853683973375,
+                0.38841707628023414,
+                0.26444402223546604
+              ],
+              "abs_err_vs_analytic": 8.734234141494213e-06,
+              "rel_err_vs_analytic": 2.2486993702627122e-05,
+              "status": "ok"
+            }
+          ],
+          "oracle_tuned": {
+            "h": 1e-06,
+            "value": [
+              0.14627980260417672,
+              0.388412708940411,
+              0.26444312484219523
+            ],
+            "abs_err_vs_analytic": 3.4611025157005315e-10,
+            "rel_err_vs_analytic": 8.910888947315304e-10,
+            "meaning": "step chosen by minimising the deviation from the arm-C analytic value; the FD arm is given more information than a practitioner has, deliberately, so this is a floor",
+            "minimum_is_interior": true
+          },
+          "self_tuned": {
+            "h": 1e-05,
+            "value": [
+              0.14627980238213212,
+              0.3884127081521526,
+              0.26444312495876865
+            ],
+            "abs_err_vs_analytic": 8.563354469970363e-10,
+            "rel_err_vs_analytic": 2.204705013857625e-09,
+            "self_consistency_move": 7.882584029950124e-10,
+            "meaning": "step chosen WITHOUT the oracle, by minimising how much the estimate moves under one decade of refinement -- the rule a practitioner can actually apply"
+          },
+          "scan_note": "if minimum_is_interior is false the scan did not bracket a valley and the reported optimum is an edge of the grid, which is a different and weaker statement"
+        },
+        "curvature_scan": {
+          "steps_scanned": [
+            0.1,
+            0.01,
+            0.001,
+            0.0001,
+            1e-05,
+            1e-06,
+            1e-07,
+            1e-08,
+            1e-09,
+            1e-10,
+            1e-11
+          ],
+          "rows": [
+            {
+              "h": 0.1,
+              "value": [
+                [
+                  1.5324370602623925,
+                  -0.4289604658194195,
+                  -0.45649952574308417
+                ],
+                [
+                  -0.4289604658194195,
+                  1.032781912271907,
+                  -0.8782968710019876
+                ],
+                [
+                  -0.45649952574308417,
+                  -0.8782968710019876,
+                  1.4654995135744195
+                ]
+              ],
+              "abs_err_vs_analytic": 1.64937846738997,
+              "rel_err_vs_analytic": 0.6149440130041354,
+              "status": "ok"
+            },
+            {
+              "h": 0.01,
+              "value": [
+                [
+                  1.45902268193554,
+                  -0.003694872829362872,
+                  0.5223486814392997
+                ],
+                [
+                  -0.003694872829362872,
+                  2.6562816758801677,
+                  0.36794971517845054
+                ],
+                [
+                  0.5223486814392997,
+                  0.36794971517845054,
+                  1.5085016621474434
+                ]
+              ],
+              "abs_err_vs_analytic": 0.02804175596758296,
+              "rel_err_vs_analytic": 0.010454913949298589,
+              "status": "ok"
+            },
+            {
+              "h": 0.001,
+              "value": [
+                [
+                  1.4554497117513776,
+                  0.003929906455812926,
+                  0.5501052496303949
+                ],
+                [
+                  0.003929906455812926,
+                  2.6819003960953935,
+                  0.38970175844643684
+                ],
+                [
+                  0.5501052496303949,
+                  0.38970175844643684,
+                  1.495407485618827
+                ]
+              ],
+              "abs_err_vs_analytic": 0.00028518777648778304,
+              "rel_err_vs_analytic": 0.00010632763747100568,
+              "status": "ok"
+            },
+            {
+              "h": 0.0001,
+              "value": [
+                [
+                  1.4554133453970053,
+                  0.004007988385623662,
+                  0.5503875827317373
+                ],
+                [
+                  0.004007988385623662,
+                  2.6821576293301064,
+                  0.3899192413392427
+                ],
+                [
+                  0.5503875827317373,
+                  0.3899192413392427,
+                  1.4952734050943661
+                ]
+              ],
+              "abs_err_vs_analytic": 2.854675145380625e-06,
+              "rel_err_vs_analytic": 1.064319332664401e-06,
+              "status": "ok"
+            },
+            {
+              "h": 1e-05,
+              "value": [
+                [
+                  1.4554069061034622,
+                  0.004008460230409127,
+                  0.5503922317906528
+                ],
+                [
+                  0.004008460230409127,
+                  2.6821522780551272,
+                  0.38992031825557655
+                ],
+                [
+                  0.5503922317906528,
+                  0.38992031825557655,
+                  1.49526502291053
+                ]
+              ],
+              "abs_err_vs_analytic": 8.101606749910673e-06,
+              "rel_err_vs_analytic": 3.0205526900415966e-06,
+              "status": "ok"
+            },
+            {
+              "h": 1e-06,
+              "value": [
+                [
+                  1.45461420686388,
+                  0.004135580766728708,
+                  0.5503653088823057
+                ],
+                [
+                  0.004135580766728708,
+                  2.6815216713771406,
+                  0.389910326248355
+                ],
+                [
+                  0.5503653088823057,
+                  0.389910326248355,
+                  1.4939161019356106
+                ]
+              ],
+              "abs_err_vs_analytic": 0.0013559949506323221,
+              "rel_err_vs_analytic": 0.0005055607266867702,
+              "status": "ok"
+            },
+            {
+              "h": 1e-07,
+              "value": [
+                [
+                  1.409983241273949,
+                  0.0,
+                  0.5523359547510155
+                ],
+                [
+                  0.0,
+                  2.5535129566378605,
+                  0.3747002708109904
+                ],
+                [
+                  0.5523359547510155,
+                  0.3747002708109904,
+                  1.409983241273949
+                ]
+              ],
+              "abs_err_vs_analytic": 0.12864742302401666,
+              "rel_err_vs_analytic": 0.047964105353101374,
+              "status": "ok"
+            },
+            {
+              "h": 1e-08,
+              "value": [
+                [
+                  1.1102230246251563,
+                  0.8326672684688673,
+                  0.8326672684688673
+                ],
+                [
+                  0.8326672684688673,
+                  -5.551115123125782,
+                  -1.1102230246251563
+                ],
+                [
+                  0.8326672684688673,
+                  -1.1102230246251563,
+                  -5.551115123125782
+                ]
+              ],
+              "abs_err_vs_analytic": 8.23327550278766,
+              "rel_err_vs_analytic": 3.0696432492323877,
+              "status": "ok"
+            },
+            {
+              "h": 1e-09,
+              "value": [
+                [
+                  -444.08920985006256,
+                  138.77787807814457,
+                  0.0
+                ],
+                [
+                  138.77787807814457,
+                  -777.1561172376096,
+                  55.51115123125782
+                ],
+                [
+                  0.0,
+                  55.51115123125782,
+                  -333.06690738754696
+                ]
+              ],
+              "abs_err_vs_analytic": 779.8382776172715,
+              "rel_err_vs_analytic": 290.7500548925343,
+              "status": "ok"
+            },
+            {
+              "h": 1e-10,
+              "value": [
+                [
+                  -88817.84197001251,
+                  -5551.115123125782,
+                  -5551.115123125782
+                ],
+                [
+                  -5551.115123125782,
+                  -66613.38147750939,
+                  -8326.672684688674
+                ],
+                [
+                  -5551.115123125782,
+                  -8326.672684688674,
+                  -99920.07221626407
+                ]
+              ],
+              "abs_err_vs_analytic": 99921.56748836096,
+              "rel_err_vs_analytic": 37254.13597413494,
+              "status": "ok"
+            },
+            {
+              "h": 1e-11,
+              "value": [
+                [
+                  -5551115.123125783,
+                  832667.2684688674,
+                  555111.5123125783
+                ],
+                [
+                  832667.2684688674,
+                  -7771561.172376096,
+                  277555.75615628914
+                ],
+                [
+                  555111.5123125783,
+                  277555.75615628914,
+                  -8881784.197001252
+                ]
+              ],
+              "abs_err_vs_analytic": 8881785.692273349,
+              "rel_err_vs_analytic": 3311429.7562597725,
+              "status": "ok"
+            }
+          ],
+          "oracle_tuned": {
+            "h": 0.0001,
+            "value": [
+              [
+                1.4554133453970053,
+                0.004007988385623662,
+                0.5503875827317373
+              ],
+              [
+                0.004007988385623662,
+                2.6821576293301064,
+                0.3899192413392427
+              ],
+              [
+                0.5503875827317373,
+                0.3899192413392427,
+                1.4952734050943661
+              ]
+            ],
+            "abs_err_vs_analytic": 2.854675145380625e-06,
+            "rel_err_vs_analytic": 1.064319332664401e-06,
+            "meaning": "step chosen by minimising the deviation from the arm-C analytic value; the FD arm is given more information than a practitioner has, deliberately, so this is a floor",
+            "minimum_is_interior": true
+          },
+          "self_tuned": {
+            "h": 0.0001,
+            "value": [
+              [
+                1.4554133453970053,
+                0.004007988385623662,
+                0.5503875827317373
+              ],
+              [
+                0.004007988385623662,
+                2.6821576293301064,
+                0.3899192413392427
+              ],
+              [
+                0.5503875827317373,
+                0.3899192413392427,
+                1.4952734050943661
+              ]
+            ],
+            "abs_err_vs_analytic": 2.854675145380625e-06,
+            "rel_err_vs_analytic": 1.064319332664401e-06,
+            "self_consistency_move": 8.382183836141976e-06,
+            "meaning": "step chosen WITHOUT the oracle, by minimising how much the estimate moves under one decade of refinement -- the rule a practitioner can actually apply"
+          },
+          "scan_note": "if minimum_is_interior is false the scan did not bracket a valley and the reported optimum is an edge of the grid, which is a different and weaker statement"
+        },
+        "velocity_at_valley": [
+          0.14627980260417672,
+          0.388412708940411,
+          0.26444312484219523
+        ],
+        "curvature_at_valley": [
+          [
+            1.4554133453970053,
+            0.004007988385623662,
+            0.5503875827317373
+          ],
+          [
+            0.004007988385623662,
+            2.6821576293301064,
+            0.3899192413392427
+          ],
+          [
+            0.5503875827317373,
+            0.3899192413392427,
+            1.4952734050943661
+          ]
+        ]
+      },
+      "arm_c_host_analytic": {
+        "velocity": [
+          0.14627980260559226,
+          0.38841270900848807,
+          0.264443124496085
+        ],
+        "curvature": [
+          [
+            1.4554131165633208,
+            0.0040087704403004186,
+            0.5503904374068826
+          ],
+          [
+            0.0040087704403004186,
+            2.682160379661877,
+            0.38992142933804663
+          ],
+          [
+            0.5503904374068826,
+            0.38992142933804663,
+            1.495272096886243
+          ]
+        ]
+      },
+      "g1_deviation": 5.218048215738236e-15,
+      "g2_deviation": 4.440892098500626e-15,
+      "g4_symmetry_residual": {
+        "arm_a": 3.3306690738754696e-16,
+        "arm_c": 0.0
+      },
+      "g3_translation": {
+        "G_cartesian": [
+          0.7916472559466715,
+          0.0,
+          0.7916472559466715
+        ],
+        "arm_a": {
+          "velocity": 8.881784197001252e-16,
+          "curvature": 1.199040866595169e-14
+        },
+        "arm_b": {
+          "velocity": 5.551115123125783e-11,
+          "curvature": 1.1102230246251565e-08
+        },
+        "arm_c": {
+          "velocity": 1.942890293094024e-16,
+          "curvature": 9.992007221626409e-15
+        },
+        "energy_arm_c": 0.0,
+        "reading": "arm B's residual is dominated by its finite-difference floor, not by any breakdown of periodicity; arms A and C carry the exact-identity reading"
+      },
+      "g0_convention": {
+        "cartesian_tuned_floor": 3.4611025157005315e-10,
+        "fractional_tuned_floor": 0.08092534010830471,
+        "discrimination_ratio": 233813762.35232756,
+        "fractional_scan": {
+          "steps_scanned": [
+            0.1,
+            0.01,
+            0.001,
+            0.0001,
+            1e-05,
+            1e-06,
+            1e-07,
+            1e-08,
+            1e-09,
+            1e-10,
+            1e-11
+          ],
+          "rows": [
+            {
+              "h": 0.1,
+              "value": [
+                0.11398983363772652,
+                0.2673521255530237,
+                0.21928472782058006
+              ],
+              "abs_err_vs_analytic": 0.12106058345546439,
+              "rel_err_vs_analytic": 0.31168028400640935,
+              "status": "ok"
+            },
+            {
+              "h": 0.01,
+              "value": [
+                0.11569013709689657,
+                0.30706218677193364,
+                0.2095719938620566
+              ],
+              "abs_err_vs_analytic": 0.08135052223655442,
+              "rel_err_vs_analytic": 0.20944351291753602,
+              "status": "ok"
+            },
+            {
+              "h": 0.001,
+              "value": [
+                0.11580086214646457,
+                0.307481618558314,
+                0.20934794616483954
+              ],
+              "abs_err_vs_analytic": 0.08093109045017405,
+              "rel_err_vs_analytic": 0.20836365178876123,
+              "status": "ok"
+            },
+            {
+              "h": 0.0001,
+              "value": [
+                0.11580199290872617,
+                0.30748581289430366,
+                0.2093456965879259
+              ],
+              "abs_err_vs_analytic": 0.08092689611418441,
+              "rel_err_vs_analytic": 0.20835285313080704,
+              "status": "ok"
+            },
+            {
+              "h": 1e-05,
+              "value": [
+                0.11580200424132768,
+                0.3074858548168802,
+                0.20934567407926427
+              ],
+              "abs_err_vs_analytic": 0.08092685419160789,
+              "rel_err_vs_analytic": 0.208352745197736,
+              "status": "ok"
+            },
+            {
+              "h": 1e-06,
+              "value": [
+                0.11580200448557676,
+                0.3074858553331339,
+                0.20934567374064628
+              ],
+              "abs_err_vs_analytic": 0.08092685367535418,
+              "rel_err_vs_analytic": 0.20835274386859898,
+              "status": "ok"
+            },
+            {
+              "h": 1e-07,
+              "value": [
+                0.11580200631744475,
+                0.3074858562213123,
+                0.20934567634967038
+              ],
+              "abs_err_vs_analytic": 0.08092685278717576,
+              "rel_err_vs_analytic": 0.20835274158191167,
+              "status": "ok"
+            },
+            {
+              "h": 1e-08,
+              "value": [
+                0.11580201242367139,
+                0.30748587565021523,
+                0.2093456630269941
+              ],
+              "abs_err_vs_analytic": 0.08092683335827283,
+              "rel_err_vs_analytic": 0.20835269156062636,
+              "status": "ok"
+            },
+            {
+              "h": 1e-09,
+              "value": [
+                0.11580175707237571,
+                0.3074858700991001,
+                0.20934548539131015
+              ],
+              "abs_err_vs_analytic": 0.08092683890938795,
+              "rel_err_vs_analytic": 0.20835270585242216,
+              "status": "ok"
+            },
+            {
+              "h": 1e-10,
+              "value": [
+                0.11579903702596539,
+                0.30748736890018336,
+                0.20934531885785645
+              ],
+              "abs_err_vs_analytic": 0.08092534010830471,
+              "rel_err_vs_analytic": 0.20834884706755627,
+              "status": "ok"
+            },
+            {
+              "h": 1e-11,
+              "value": [
+                0.11582401704401947,
+                0.30748736890018336,
+                0.2093158979477039
+              ],
+              "abs_err_vs_analytic": 0.08092534010830471,
+              "rel_err_vs_analytic": 0.20834884706755627,
+              "status": "ok"
+            }
+          ],
+          "oracle_tuned": {
+            "h": 1e-10,
+            "value": [
+              0.11579903702596539,
+              0.30748736890018336,
+              0.20934531885785645
+            ],
+            "abs_err_vs_analytic": 0.08092534010830471,
+            "rel_err_vs_analytic": 0.20834884706755627,
+            "meaning": "step chosen by minimising the deviation from the arm-C analytic value; the FD arm is given more information than a practitioner has, deliberately, so this is a floor",
+            "minimum_is_interior": true
+          },
+          "self_tuned": {
+            "h": 1e-05,
+            "value": [
+              0.11580200424132768,
+              0.3074858548168802,
+              0.20934567407926427
+            ],
+            "abs_err_vs_analytic": 0.08092685419160789,
+            "rel_err_vs_analytic": 0.208352745197736,
+            "self_consistency_move": 5.162537064506978e-10,
+            "meaning": "step chosen WITHOUT the oracle, by minimising how much the estimate moves under one decade of refinement -- the rule a practitioner can actually apply"
+          },
+          "scan_note": "if minimum_is_interior is false the scan did not bracket a valley and the reported optimum is an edge of the grid, which is a different and weaker statement"
+        },
+        "statement": "the host analytic velocity is +dE/dk_cartesian; the ratio shows this evaluation point separates the two conventions rather than sitting where they happen to agree"
+      },
+      "d2_instrument_comparison": {
+        "second_order_from_value_function": {
+          "best_step": 0.0001,
+          "abs_err_vs_analytic": 2.854675145380625e-06
+        },
+        "second_order_from_analytic_velocity": {
+          "best_step": 1e-06,
+          "abs_err_vs_analytic": 3.598450426522959e-10,
+          "full_scan": {
+            "steps_scanned": [
+              0.1,
+              0.01,
+              0.001,
+              0.0001,
+              1e-05,
+              1e-06,
+              1e-07,
+              1e-08,
+              1e-09,
+              1e-10,
+              1e-11
+            ],
+            "rows": [
+              {
+                "h": 0.1,
+                "value": [
+                  [
+                    1.4389287187843143,
+                    -0.27700093475202947,
+                    -0.42692993508976274
+                  ],
+                  [
+                    -0.36729304420253295,
+                    0.07710539272776554,
+                    -0.5463393079238346
+                  ],
+                  [
+                    0.13590720668266304,
+                    -0.48175561962364916,
+                    0.911217827051091
+                  ]
+                ],
+                "abs_err_vs_analytic": 2.6050549869341117,
+                "rel_err_vs_analytic": 0.9712525047672632,
+                "status": "ok"
+              },
+              {
+                "h": 0.01,
+                "value": [
+                  [
+                    1.4625820786432695,
+                    0.0002521308059805216,
+                    0.5305615515155168
+                  ],
+                  [
+                    -6.083330639505835e-05,
+                    2.6305235460298366,
+                    0.37352390198737984
+                  ],
+                  [
+                    0.5420751245746591,
+                    0.38438146120742533,
+                    1.5214220870196082
+                  ]
+                ],
+                "abs_err_vs_analytic": 0.051636833632040524,
+                "rel_err_vs_analytic": 0.01925195600665388,
+                "status": "ok"
+              },
+              {
+                "h": 0.001,
+                "value": [
+                  [
+                    1.4554863038631904,
+                    0.003970690565749391,
+                    0.5501905097553689
+                  ],
+                  [
+                    0.003967973533497426,
+                    2.6816404266095937,
+                    0.3897564700535705
+                  ],
+                  [
+                    0.5503051668213355,
+                    0.38986672137134026,
+                    1.4955428443111096
+                  ]
+                ],
+                "abs_err_vs_analytic": 0.0005199530522834728,
+                "rel_err_vs_analytic": 0.00019385606327874396,
+                "status": "ok"
+              },
+              {
+                "h": 0.0001,
+                "value": [
+                  [
+                    1.45541384858755,
+                    0.004008389590942629,
+                    0.5503884379649826
+                  ],
+                  [
+                    0.004008362461394022,
+                    2.68215517977316,
+                    0.3899197796453091
+                  ],
+                  [
+                    0.5503895844841122,
+                    0.3899208823249234,
+                    1.4952748052976528
+                  ]
+                ],
+                "abs_err_vs_analytic": 5.199888716944656e-06,
+                "rel_err_vs_analytic": 1.938694179652364e-06,
+                "status": "ok"
+              },
+              {
+                "h": 1e-05,
+                "value": [
+                  [
+                    1.4554131238977972,
+                    0.0040087666339228,
+                    0.5503904173934093
+                  ],
+                  [
+                    0.004008766335550362,
+                    2.6821603276411254,
+                    0.3899214128050276
+                  ],
+                  [
+                    0.5503904288578498,
+                    0.38992142384342005,
+                    1.4952721239802622
+                  ]
+                ],
+                "abs_err_vs_analytic": 5.202075170629428e-08,
+                "rel_err_vs_analytic": 1.9395093634502275e-08,
+                "status": "ok"
+              },
+              {
+                "h": 1e-06,
+                "value": [
+                  [
+                    1.4554131166633066,
+                    0.0040087703850888445,
+                    0.5503904372539115
+                  ],
+                  [
+                    0.004008770371211057,
+                    2.682160379380294,
+                    0.3899214289782016
+                  ],
+                  [
+                    0.5503904371984003,
+                    0.38992142914473504,
+                    1.4952720971128652
+                  ]
+                ],
+                "abs_err_vs_analytic": 3.598450426522959e-10,
+                "rel_err_vs_analytic": 1.3416238841678037e-10,
+                "status": "ok"
+              },
+              {
+                "h": 1e-07,
+                "value": [
+                  [
+                    1.4554131173849516,
+                    0.004008771370411779,
+                    0.5503904376702451
+                  ],
+                  [
+                    0.004008768039742705,
+                    2.682160379630094,
+                    0.389921428756157
+                  ],
+                  [
+                    0.5503904368375778,
+                    0.38992142958882425,
+                    1.4952720972516431
+                  ]
+                ],
+                "abs_err_vs_analytic": 2.400557713548579e-09,
+                "rel_err_vs_analytic": 8.950090127911001e-10,
+                "status": "ok"
+              },
+              {
+                "h": 1e-08,
+                "value": [
+                  [
+                    1.4554131011479399,
+                    0.0040087655417409,
+                    0.5503904401682469
+                  ],
+                  [
+                    0.004008782195086269,
+                    2.682160335498729,
+                    0.38992142570304367
+                  ],
+                  [
+                    0.550390433229353,
+                    0.3899214506830617,
+                    1.4952721172356576
+                  ]
+                ],
+                "abs_err_vs_analytic": 4.416314824950973e-08,
+                "rel_err_vs_analytic": 1.646551361521383e-08,
+                "status": "ok"
+              },
+              {
+                "h": 1e-09,
+                "value": [
+                  [
+                    1.4554131649857638,
+                    0.004008723908377476,
+                    0.5503905248227525
+                  ],
+                  [
+                    0.004008710030589668,
+                    2.6821606047278124,
+                    0.38992137296745
+                  ],
+                  [
+                    0.5503903999226623,
+                    0.3899215950120549,
+                    1.4952722393601903
+                  ]
+                ],
+                "abs_err_vs_analytic": 2.2506593522209073e-07,
+                "rel_err_vs_analytic": 8.391218397255699e-08,
+                "status": "ok"
+              },
+              {
+                "h": 1e-10,
+                "value": [
+                  [
+                    1.4554127347743417,
+                    0.004009986787067987,
+                    0.5503901501224817
+                  ],
+                  [
+                    0.004005684672847565,
+                    2.6821589393932754,
+                    0.38992004069982045
+                  ],
+                  [
+                    0.5503919542348967,
+                    0.38992059581133276,
+                    1.495271684248678
+                  ]
+                ],
+                "abs_err_vs_analytic": 3.0857674528537646e-06,
+                "rel_err_vs_analytic": 1.150478351798921e-06,
+                "status": "ok"
+              },
+              {
+                "h": 1e-11,
+                "value": [
+                  [
+                    1.4553885874235561,
+                    0.004007905118896815,
+                    0.5503930644579214
+                  ],
+                  [
+                    0.003988476215965875,
+                    2.682165600731423,
+                    0.3899242040361628
+                  ],
+                  [
+                    0.550376411112552,
+                    0.38992697959372435,
+                    1.4952483695651608
+                  ]
+                ],
+                "abs_err_vs_analytic": 2.4529139764695174e-05,
+                "rel_err_vs_analytic": 9.145291963408768e-06,
+                "status": "ok"
+              }
+            ],
+            "oracle_tuned": {
+              "h": 1e-06,
+              "value": [
+                [
+                  1.4554131166633066,
+                  0.0040087703850888445,
+                  0.5503904372539115
+                ],
+                [
+                  0.004008770371211057,
+                  2.682160379380294,
+                  0.3899214289782016
+                ],
+                [
+                  0.5503904371984003,
+                  0.38992142914473504,
+                  1.4952720971128652
+                ]
+              ],
+              "abs_err_vs_analytic": 3.598450426522959e-10,
+              "rel_err_vs_analytic": 1.3416238841678037e-10,
+              "meaning": "step chosen by minimising the deviation from the arm-C analytic value; the FD arm is given more information than a practitioner has, deliberately, so this is a floor",
+              "minimum_is_interior": true
+            },
+            "self_tuned": {
+              "h": 1e-06,
+              "value": [
+                [
+                  1.4554131166633066,
+                  0.0040087703850888445,
+                  0.5503904372539115
+                ],
+                [
+                  0.004008770371211057,
+                  2.682160379380294,
+                  0.3899214289782016
+                ],
+                [
+                  0.5503904371984003,
+                  0.38992142914473504,
+                  1.4952720971128652
+                ]
+              ],
+              "abs_err_vs_analytic": 3.598450426522959e-10,
+              "rel_err_vs_analytic": 1.3416238841678037e-10,
+              "self_consistency_move": 2.3314683517128287e-09,
+              "meaning": "step chosen WITHOUT the oracle, by minimising how much the estimate moves under one decade of refinement -- the rule a practitioner can actually apply"
+            },
+            "scan_note": "if minimum_is_interior is false the scan did not bracket a valley and the reported optimum is an edge of the grid, which is a different and weaker statement"
+          }
+        },
+        "floor_ratio_value_over_velocity": 7933.06786815731,
+        "why_not_an_arm": "this instrument needs the host to ship a first analytic derivative; the frozen no-AD arm must not assume that, so this stays descriptive (spec section 4)"
+      },
+      "candidate_route_cross_check": {
+        "alternative_curvature": [
+          [
+            1.455413116563325,
+            0.004008770440300877,
+            0.5503904374068836
+          ],
+          [
+            0.004008770440300676,
+            2.6821603796618803,
+            0.3899214293380433
+          ],
+          [
+            0.550390437406884,
+            0.3899214293380434,
+            1.4952720968862383
+          ]
+        ],
+        "deviation_from_primary_route": 1.3322676295501878e-15,
+        "note": "second order by the package's OTHER entry (Jacobian of its closed-form velocity) instead of the second derivative of its energy; recorded so a route disagreement would be visible, never used by a gate"
+      }
+    },
+    {
+      "k_cartesian": [
+        0.22061348592472807,
+        0.17865707693032845,
+        0.16327520321548983
+      ],
+      "k_fractional": [
+        0.2786764992457568,
+        0.2256776305207878,
+        0.2062474188964898
+      ],
+      "energy": {
+        "arm_a": 0.57658791000656,
+        "arm_c_host": 0.5765879100065597,
+        "abs_deviation": 2.220446049250313e-16
+      },
+      "arm_a_shadow_ad": {
+        "velocity": [
+          0.3437018305029207,
+          0.29042059567051803,
+          0.26355679099822876
+        ],
+        "curvature": [
+          [
+            2.5000196432375925,
+            0.1288451460561249,
+            -0.049615401977688184
+          ],
+          [
+            0.12884514605612532,
+            1.8429947472292882,
+            0.30712471012340503
+          ],
+          [
+            -0.04961540197768799,
+            0.307124710123406,
+            2.1507988153247046
+          ]
+        ]
+      },
+      "arm_b_tuned_fd": {
+        "velocity_scan": {
+          "steps_scanned": [
+            0.1,
+            0.01,
+            0.001,
+            0.0001,
+            1e-05,
+            1e-06,
+            1e-07,
+            1e-08,
+            1e-09,
+            1e-10,
+            1e-11
+          ],
+          "rows": [
+            {
+              "h": 0.1,
+              "value": [
+                0.2940891060067369,
+                0.24048515358311706,
+                0.22578682424483631
+              ],
+              "abs_err_vs_analytic": 0.04993544208739964,
+              "rel_err_vs_analytic": 0.14528709961867667,
+              "status": "ok"
+            },
+            {
+              "h": 0.01,
+              "value": [
+                0.34358906223383445,
+                0.28954428368952456,
+                0.26310562181660613
+              ],
+              "abs_err_vs_analytic": 0.0008763119809921394,
+              "rel_err_vs_analytic": 0.0025496284954603637,
+              "status": "ok"
+            },
+            {
+              "h": 0.001,
+              "value": [
+                0.3437007755942578,
+                0.29041173307020607,
+                0.2635522545688662
+              ],
+              "abs_err_vs_analytic": 8.862600310632907e-06,
+              "rel_err_vs_analytic": 2.5785723333695036e-05,
+              "status": "ok"
+            },
+            {
+              "h": 0.0001,
+              "value": [
+                0.34370181996090654,
+                0.2904205070358712,
+                0.26355674563272036
+              ],
+              "abs_err_vs_analytic": 8.863464551200906e-08,
+              "rel_err_vs_analytic": 2.5788237840431103e-07,
+              "status": "ok"
+            },
+            {
+              "h": 1e-05,
+              "value": [
+                0.34370183041310115,
+                0.2904205947840133,
+                0.26355679054734793
+              ],
+              "abs_err_vs_analytic": 8.865034262228733e-10,
+              "rel_err_vs_analytic": 2.579280491249333e-09,
+              "status": "ok"
+            },
+            {
+              "h": 1e-06,
+              "value": [
+                0.34370183049636793,
+                0.2904205955722716,
+                0.26355679100253937
+              ],
+              "abs_err_vs_analytic": 9.824507873901211e-11,
+              "rel_err_vs_analytic": 2.858439205728254e-10,
+              "status": "ok"
+            },
+            {
+              "h": 1e-07,
+              "value": [
+                0.34370182921961145,
+                0.290420595350227,
+                0.26355679139111743
+              ],
+              "abs_err_vs_analytic": 1.2833111240340145e-09,
+              "rel_err_vs_analytic": 3.733791938658593e-09,
+              "status": "ok"
+            },
+            {
+              "h": 1e-08,
+              "value": [
+                0.3437018447627338,
+                0.29042056537420535,
+                0.26355681526091246
+              ],
+              "abs_err_vs_analytic": 3.029631134854327e-08,
+              "rel_err_vs_analytic": 8.814707592395453e-08,
+              "status": "ok"
+            },
+            {
+              "h": 1e-09,
+              "value": [
+                0.3437018447627338,
+                0.2904205764764356,
+                0.2635568985276393
+              ],
+              "abs_err_vs_analytic": 1.0752940793334886e-07,
+              "rel_err_vs_analytic": 3.1285666350978167e-07,
+              "status": "ok"
+            },
+            {
+              "h": 1e-10,
+              "value": [
+                0.3437006235174067,
+                0.29042157567715776,
+                0.2635563989272782
+              ],
+              "abs_err_vs_analytic": 1.206985515866954e-06,
+              "rel_err_vs_analytic": 3.511722687367796e-06,
+              "status": "ok"
+            },
+            {
+              "h": 1e-11,
+              "value": [
+                0.34368063950296346,
+                0.29045099658731033,
+                0.26354474158551966
+              ],
+              "abs_err_vs_analytic": 3.0400916793626998e-05,
+              "rel_err_vs_analytic": 8.845142532160152e-05,
+              "status": "ok"
+            }
+          ],
+          "oracle_tuned": {
+            "h": 1e-06,
+            "value": [
+              0.34370183049636793,
+              0.2904205955722716,
+              0.26355679100253937
+            ],
+            "abs_err_vs_analytic": 9.824507873901211e-11,
+            "rel_err_vs_analytic": 2.858439205728254e-10,
+            "meaning": "step chosen by minimising the deviation from the arm-C analytic value; the FD arm is given more information than a practitioner has, deliberately, so this is a floor",
+            "minimum_is_interior": true
+          },
+          "self_tuned": {
+            "h": 1e-05,
+            "value": [
+              0.34370183041310115,
+              0.2904205947840133,
+              0.26355679054734793
+            ],
+            "abs_err_vs_analytic": 8.865034262228733e-10,
+            "rel_err_vs_analytic": 2.579280491249333e-09,
+            "self_consistency_move": 7.882583474838611e-10,
+            "meaning": "step chosen WITHOUT the oracle, by minimising how much the estimate moves under one decade of refinement -- the rule a practitioner can actually apply"
+          },
+          "scan_note": "if minimum_is_interior is false the scan did not bracket a valley and the reported optimum is an edge of the grid, which is a different and weaker statement"
+        },
+        "curvature_scan": {
+          "steps_scanned": [
+            0.1,
+            0.01,
+            0.001,
+            0.0001,
+            1e-05,
+            1e-06,
+            1e-07,
+            1e-08,
+            1e-09,
+            1e-10,
+            1e-11
+          ],
+          "rows": [
+            {
+              "h": 0.1,
+              "value": [
+                [
+                  0.9346265465492885,
+                  -0.9373634786268207,
+                  -0.8698270680135315
+                ],
+                [
+                  -0.9373634786268207,
+                  1.0519179078663063,
+                  -0.7588644922213893
+                ],
+                [
+                  -0.8698270680135315,
+                  -0.7588644922213893,
+                  1.1076564038814738
+                ]
+              ],
+              "abs_err_vs_analytic": 1.5653930966883032,
+              "rel_err_vs_analytic": 0.6261523188118144,
+              "status": "ok"
+            },
+            {
+              "h": 0.01,
+              "value": [
+                [
+                  2.477058983197944,
+                  0.08466541894514013,
+                  -0.07760902447612184
+                ],
+                [
+                  0.08466541894514013,
+                  1.8313954449755698,
+                  0.2916099174074538
+                ],
+                [
+                  -0.07760902447612184,
+                  0.2916099174074538,
+                  2.1303845094222673
+                ]
+              ],
+              "abs_err_vs_analytic": 0.04417972711098453,
+              "rel_err_vs_analytic": 0.017671751992224594,
+              "status": "ok"
+            },
+            {
+              "h": 0.001,
+              "value": [
+                [
+                  2.499788795184976,
+                  0.1283932095919038,
+                  -0.04990163876561482
+                ],
+                [
+                  0.1283932095919038,
+                  1.8428782468937754,
+                  0.30696938971286336
+                ],
+                [
+                  -0.04990163876561482,
+                  0.30696938971286336,
+                  2.1505928098353166
+                ]
+              ],
+              "abs_err_vs_analytic": 0.0004519364642208423,
+              "rel_err_vs_analytic": 0.00018077316530024245,
+              "status": "ok"
+            },
+            {
+              "h": 0.0001,
+              "value": [
+                [
+                  2.500017359796658,
+                  0.1288406326072078,
+                  -0.04961827060334656
+                ],
+                [
+                  0.1288406326072078,
+                  1.8429935244590467,
+                  0.3071231602369551
+                ],
+                [
+                  -0.04961827060334656,
+                  0.3071231602369551,
+                  2.150796796218657
+                ]
+              ],
+              "abs_err_vs_analytic": 4.513448916859675e-06,
+              "rel_err_vs_analytic": 1.805365381455419e-06,
+              "status": "ok"
+            },
+            {
+              "h": 1e-05,
+              "value": [
+                [
+                  2.500021301088395,
+                  0.1288444351210671,
+                  -0.04961447919171746
+                ],
+                [
+                  0.1288444351210671,
+                  1.8429946457843014,
+                  0.3071254361941555
+                ],
+                [
+                  -0.04961447919171746,
+                  0.3071254361941555,
+                  2.150797318023478
+                ]
+              ],
+              "abs_err_vs_analytic": 1.6578508033049388e-06,
+              "rel_err_vs_analytic": 6.631351108737603e-07,
+              "status": "ok"
+            },
+            {
+              "h": 1e-06,
+              "value": [
+                [
+                  2.49966713994354,
+                  0.1290079154614432,
+                  -0.04979350265443827
+                ],
+                [
+                  0.1290079154614432,
+                  1.8427481762728348,
+                  0.30711544418693393
+                ],
+                [
+                  -0.04979350265443827,
+                  0.30711544418693393,
+                  2.151501199421091
+                ]
+              ],
+              "abs_err_vs_analytic": 0.0007023840963888972,
+              "rel_err_vs_analytic": 0.0002809514310372743,
+              "status": "ok"
+            },
+            {
+              "h": 1e-07,
+              "value": [
+                [
+                  2.5313084961453574,
+                  0.12767564783189303,
+                  -0.0333066907387547
+                ],
+                [
+                  0.12767564783189303,
+                  1.820765760385257,
+                  0.29143354396410365
+                ],
+                [
+                  -0.0333066907387547,
+                  0.29143354396410365,
+                  2.1427304375265526
+                ]
+              ],
+              "abs_err_vs_analytic": 0.03128885290776573,
+              "rel_err_vs_analytic": 0.012515442825579497,
+              "status": "ok"
+            },
+            {
+              "h": 1e-08,
+              "value": [
+                [
+                  6.661338147750938,
+                  1.6653345369377346,
+                  0.5551115123125782
+                ],
+                [
+                  1.6653345369377346,
+                  6.661338147750938,
+                  -0.2775557561562891
+                ],
+                [
+                  0.5551115123125782,
+                  -0.2775557561562891,
+                  -1.1102230246251563
+                ]
+              ],
+              "abs_err_vs_analytic": 4.818343400521649,
+              "rel_err_vs_analytic": 1.9273222166693726,
+              "status": "ok"
+            },
+            {
+              "h": 1e-09,
+              "value": [
+                [
+                  222.04460492503128,
+                  -138.77787807814457,
+                  -83.26672684688674
+                ],
+                [
+                  -138.77787807814457,
+                  -222.04460492503128,
+                  55.51115123125782
+                ],
+                [
+                  -83.26672684688674,
+                  55.51115123125782,
+                  -333.06690738754696
+                ]
+              ],
+              "abs_err_vs_analytic": 335.2177062028717,
+              "rel_err_vs_analytic": 134.0860289276591,
+              "status": "ok"
+            },
+            {
+              "h": 1e-10,
+              "value": [
+                [
+                  66613.38147750939,
+                  -5551.115123125782,
+                  11102.230246251564
+                ],
+                [
+                  -5551.115123125782,
+                  55511.15123125782,
+                  -2775.557561562891
+                ],
+                [
+                  11102.230246251564,
+                  -2775.557561562891,
+                  11102.230246251564
+                ]
+              ],
+              "abs_err_vs_analytic": 66610.88145786615,
+              "rel_err_vs_analytic": 26644.14323225209,
+              "status": "ok"
+            },
+            {
+              "h": 1e-11,
+              "value": [
+                [
+                  4440892.098500626,
+                  -1110223.0246251565,
+                  0.0
+                ],
+                [
+                  -1110223.0246251565,
+                  3330669.0738754696,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  4440892.098500626
+                ]
+              ],
+              "abs_err_vs_analytic": 4440889.947701811,
+              "rel_err_vs_analytic": 1776342.0218373728,
+              "status": "ok"
+            }
+          ],
+          "oracle_tuned": {
+            "h": 1e-05,
+            "value": [
+              [
+                2.500021301088395,
+                0.1288444351210671,
+                -0.04961447919171746
+              ],
+              [
+                0.1288444351210671,
+                1.8429946457843014,
+                0.3071254361941555
+              ],
+              [
+                -0.04961447919171746,
+                0.3071254361941555,
+                2.150797318023478
+              ]
+            ],
+            "abs_err_vs_analytic": 1.6578508033049388e-06,
+            "rel_err_vs_analytic": 6.631351108737603e-07,
+            "meaning": "step chosen by minimising the deviation from the arm-C analytic value; the FD arm is given more information than a practitioner has, deliberately, so this is a floor",
+            "minimum_is_interior": true
+          },
+          "self_tuned": {
+            "h": 0.0001,
+            "value": [
+              [
+                2.500017359796658,
+                0.1288406326072078,
+                -0.04961827060334656
+              ],
+              [
+                0.1288406326072078,
+                1.8429935244590467,
+                0.3071231602369551
+              ],
+              [
+                -0.04961827060334656,
+                0.3071231602369551,
+                2.150796796218657
+              ]
+            ],
+            "abs_err_vs_analytic": 4.513448916859675e-06,
+            "rel_err_vs_analytic": 1.805365381455419e-06,
+            "self_consistency_move": 3.9412917369752165e-06,
+            "meaning": "step chosen WITHOUT the oracle, by minimising how much the estimate moves under one decade of refinement -- the rule a practitioner can actually apply"
+          },
+          "scan_note": "if minimum_is_interior is false the scan did not bracket a valley and the reported optimum is an edge of the grid, which is a different and weaker statement"
+        },
+        "velocity_at_valley": [
+          0.34370183049636793,
+          0.2904205955722716,
+          0.26355679100253937
+        ],
+        "curvature_at_valley": [
+          [
+            2.500021301088395,
+            0.1288444351210671,
+            -0.04961447919171746
+          ],
+          [
+            0.1288444351210671,
+            1.8429946457843014,
+            0.3071254361941555
+          ],
+          [
+            -0.04961447919171746,
+            0.3071254361941555,
+            2.150797318023478
+          ]
+        ]
+      },
+      "arm_c_host_analytic": {
+        "velocity": [
+          0.3437018305029226,
+          0.2904205956705167,
+          0.26355679099823137
+        ],
+        "curvature": [
+          [
+            2.5000196432375916,
+            0.12884514605612465,
+            -0.04961540197768913
+          ],
+          [
+            0.12884514605612465,
+            1.8429947472292891,
+            0.3071247101234059
+          ],
+          [
+            -0.04961540197768913,
+            0.3071247101234059,
+            2.150798815324702
+          ]
+        ]
+      },
+      "g1_deviation": 2.609024107869118e-15,
+      "g2_deviation": 2.6645352591003757e-15,
+      "g4_symmetry_residual": {
+        "arm_a": 9.43689570931383e-16,
+        "arm_c": 0.0
+      },
+      "g3_translation": {
+        "G_cartesian": [
+          0.7916472559466715,
+          0.0,
+          0.7916472559466715
+        ],
+        "arm_a": {
+          "velocity": 5.551115123125783e-16,
+          "curvature": 8.43769498715119e-15
+        },
+        "arm_b": {
+          "velocity": 1.1102230246251565e-10,
+          "curvature": 1.1102230246251565e-06
+        },
+        "arm_c": {
+          "velocity": 2.7755575615628914e-16,
+          "curvature": 3.573530360512223e-15
+        },
+        "energy_arm_c": 0.0,
+        "reading": "arm B's residual is dominated by its finite-difference floor, not by any breakdown of periodicity; arms A and C carry the exact-identity reading"
+      },
+      "g0_convention": {
+        "cartesian_tuned_floor": 9.824507873901211e-11,
+        "fractional_tuned_floor": 0.07161059207383846,
+        "discrimination_ratio": 728897497.8998376,
+        "fractional_scan": {
+          "steps_scanned": [
+            0.1,
+            0.01,
+            0.001,
+            0.0001,
+            1e-05,
+            1e-06,
+            1e-07,
+            1e-08,
+            1e-09,
+            1e-10,
+            1e-11
+          ],
+          "rows": [
+            {
+              "h": 0.1,
+              "value": [
+                0.25158673605179316,
+                0.20204667208781057,
+                0.18943748488132017
+              ],
+              "abs_err_vs_analytic": 0.09211509445112942,
+              "rel_err_vs_analytic": 0.26800873977407036,
+              "status": "ok"
+            },
+            {
+              "h": 0.01,
+              "value": [
+                0.27203601885535944,
+                0.2294740572374665,
+                0.20841971417561722
+              ],
+              "abs_err_vs_analytic": 0.07166581164756314,
+              "rel_err_vs_analytic": 0.20851157976871393,
+              "status": "ok"
+            },
+            {
+              "h": 0.001,
+              "value": [
+                0.27209008774686794,
+                0.2299062704461119,
+                0.20864175967616472
+              ],
+              "abs_err_vs_analytic": 0.07161174275605464,
+              "rel_err_vs_analytic": 0.20835426640372726,
+              "status": "ok"
+            },
+            {
+              "h": 0.0001,
+              "value": [
+                0.27209060574961974,
+                0.22991062365862458,
+                0.2086439878712376
+              ],
+              "abs_err_vs_analytic": 0.07161122475330284,
+              "rel_err_vs_analytic": 0.20835275927543806,
+              "status": "ok"
+            },
+            {
+              "h": 1e-05,
+              "value": [
+                0.27209061094768394,
+                0.22991066716548933,
+                0.20864401018005904
+              ],
+              "abs_err_vs_analytic": 0.07161121955523864,
+              "rel_err_vs_analytic": 0.20835274415167745,
+              "status": "ok"
+            },
+            {
+              "h": 1e-06,
+              "value": [
+                0.2720906112640975,
+                0.2299106680592189,
+                0.20864401018005907
+              ],
+              "abs_err_vs_analytic": 0.07161121923882507,
+              "rel_err_vs_analytic": 0.20835274323107264,
+              "status": "ok"
+            },
+            {
+              "h": 1e-07,
+              "value": [
+                0.2720906117081867,
+                0.22991066994659803,
+                0.20864401040210367
+              ],
+              "abs_err_vs_analytic": 0.07161121879473586,
+              "rel_err_vs_analytic": 0.2083527419389957,
+              "status": "ok"
+            },
+            {
+              "h": 1e-08,
+              "value": [
+                0.27209060005084496,
+                0.2299106682812635,
+                0.20864402427989148
+              ],
+              "abs_err_vs_analytic": 0.07161123045207762,
+              "rel_err_vs_analytic": 0.2083527758560154,
+              "status": "ok"
+            },
+            {
+              "h": 1e-09,
+              "value": [
+                0.27209040576181565,
+                0.22991059056565175,
+                0.20864387995089828
+              ],
+              "abs_err_vs_analytic": 0.07161142474110693,
+              "rel_err_vs_analytic": 0.20835334113967718,
+              "status": "ok"
+            },
+            {
+              "h": 1e-10,
+              "value": [
+                0.2720912384290841,
+                0.22991053505450054,
+                0.20864421301780567
+              ],
+              "abs_err_vs_analytic": 0.07161059207383846,
+              "rel_err_vs_analytic": 0.20835091849541237,
+              "status": "ok"
+            },
+            {
+              "h": 1e-11,
+              "value": [
+                0.272076805529764,
+                0.22992163728474682,
+                0.20863866190268254
+              ],
+              "abs_err_vs_analytic": 0.07162502497315859,
+              "rel_err_vs_analytic": 0.20839291099600224,
+              "status": "ok"
+            }
+          ],
+          "oracle_tuned": {
+            "h": 1e-10,
+            "value": [
+              0.2720912384290841,
+              0.22991053505450054,
+              0.20864421301780567
+            ],
+            "abs_err_vs_analytic": 0.07161059207383846,
+            "rel_err_vs_analytic": 0.20835091849541237,
+            "meaning": "step chosen by minimising the deviation from the arm-C analytic value; the FD arm is given more information than a practitioner has, deliberately, so this is a floor",
+            "minimum_is_interior": true
+          },
+          "self_tuned": {
+            "h": 1e-05,
+            "value": [
+              0.27209061094768394,
+              0.22991066716548933,
+              0.20864401018005904
+            ],
+            "abs_err_vs_analytic": 0.07161121955523864,
+            "rel_err_vs_analytic": 0.20835274415167745,
+            "self_consistency_move": 8.937295625788266e-10,
+            "meaning": "step chosen WITHOUT the oracle, by minimising how much the estimate moves under one decade of refinement -- the rule a practitioner can actually apply"
+          },
+          "scan_note": "if minimum_is_interior is false the scan did not bracket a valley and the reported optimum is an edge of the grid, which is a different and weaker statement"
+        },
+        "statement": "the host analytic velocity is +dE/dk_cartesian; the ratio shows this evaluation point separates the two conventions rather than sitting where they happen to agree"
+      },
+      "d2_instrument_comparison": {
+        "second_order_from_value_function": {
+          "best_step": 1e-05,
+          "abs_err_vs_analytic": 1.6578508033049388e-06
+        },
+        "second_order_from_analytic_velocity": {
+          "best_step": 1e-06,
+          "abs_err_vs_analytic": 8.36410968263479e-10,
+          "full_scan": {
+            "steps_scanned": [
+              0.1,
+              0.01,
+              0.001,
+              0.0001,
+              1e-05,
+              1e-06,
+              1e-07,
+              1e-08,
+              1e-09,
+              1e-10,
+              1e-11
+            ],
+            "rows": [
+              {
+                "h": 0.1,
+                "value": [
+                  [
+                    -0.0968541924484545,
+                    -0.9710017235142058,
+                    -0.8479867565955808
+                  ],
+                  [
+                    -0.869970328834726,
+                    0.5176103618796666,
+                    -0.3466595634620892
+                  ],
+                  [
+                    -0.6938039391717074,
+                    -0.4657809121895153,
+                    0.5840315507990327
+                  ]
+                ],
+                "abs_err_vs_analytic": 2.596873835686046,
+                "rel_err_vs_analytic": 1.0387413725769874,
+                "status": "ok"
+              },
+              {
+                "h": 0.01,
+                "value": [
+                  [
+                    2.454222587851945,
+                    0.10586703999283242,
+                    -0.06357800254821189
+                  ],
+                  [
+                    0.10693825978752292,
+                    1.8198472977553115,
+                    0.3015463848687644
+                  ],
+                  [
+                    -0.06405653508242681,
+                    0.29709274746457515,
+                    2.1101569145050973
+                  ]
+                ],
+                "abs_err_vs_analytic": 0.0457970553856466,
+                "rel_err_vs_analytic": 0.018318678218999192,
+                "status": "ok"
+              },
+              {
+                "h": 0.001,
+                "value": [
+                  [
+                    2.4995579593390103,
+                    0.1286135217785367,
+                    -0.049756127515371285
+                  ],
+                  [
+                    0.12862476168212789,
+                    1.842761751120664,
+                    0.3070690333737969
+                  ],
+                  [
+                    -0.049760955389582806,
+                    0.3070250565744004,
+                    2.1503868221519338
+                  ]
+                ],
+                "abs_err_vs_analytic": 0.0004616838985813665,
+                "rel_err_vs_analytic": 0.0001846721084093058,
+                "status": "ok"
+              },
+              {
+                "h": 0.0001,
+                "value": [
+                  [
+                    2.500015026022928,
+                    0.1288428296283839,
+                    -0.04961680934445489
+                  ],
+                  [
+                    0.12884294207982094,
+                    1.8429924171128875,
+                    0.3071241533658675
+                  ],
+                  [
+                    -0.049616857628054234,
+                    0.3071237136575977,
+                    2.1507946948307044
+                  ]
+                ],
+                "abs_err_vs_analytic": 4.6172146634937405e-06,
+                "rel_err_vs_analytic": 1.8468713539843732e-06,
+                "status": "ok"
+              },
+              {
+                "h": 1e-05,
+                "value": [
+                  [
+                    2.5000195970903416,
+                    0.12884512290145533,
+                    -0.04961541606451902
+                  ],
+                  [
+                    0.12884512402555615,
+                    1.842994723952329,
+                    0.30712470455440677
+                  ],
+                  [
+                    -0.049615416497506,
+                    0.3071247001690258,
+                    2.150798774164242
+                  ]
+                ],
+                "abs_err_vs_analytic": 4.614725002127784e-08,
+                "rel_err_vs_analytic": 1.8458754972627308e-08,
+                "status": "ok"
+              },
+              {
+                "h": 1e-06,
+                "value": [
+                  [
+                    2.5000196428037746,
+                    0.12884514521971369,
+                    -0.049615402120117835
+                  ],
+                  [
+                    0.12884514605238095,
+                    1.8429947467868413,
+                    0.3071247100805419
+                  ],
+                  [
+                    -0.04961540225889571,
+                    0.307124710136053,
+                    2.150798814964938
+                  ]
+                ],
+                "abs_err_vs_analytic": 8.36410968263479e-10,
+                "rel_err_vs_analytic": 3.3456175855494666e-10,
+                "status": "ok"
+              },
+              {
+                "h": 1e-07,
+                "value": [
+                  [
+                    2.500019642970308,
+                    0.12884514233313382,
+                    -0.04961539928904912
+                  ],
+                  [
+                    0.12884514927202773,
+                    1.8429947440390393,
+                    0.30712471205118774
+                  ],
+                  [
+                    -0.04961540095438366,
+                    0.3071247123287435,
+                    2.150798812106114
+                  ]
+                ],
+                "abs_err_vs_analytic": 3.722990832288886e-09,
+                "rel_err_vs_analytic": 1.489184631952537e-09,
+                "status": "ok"
+              },
+              {
+                "h": 1e-08,
+                "value": [
+                  [
+                    2.500019613549398,
+                    0.12884517064382095,
+                    -0.04961542565684596
+                  ],
+                  [
+                    0.1288451234593424,
+                    1.8429947484799314,
+                    0.30712470067140174
+                  ],
+                  [
+                    -0.04961541177905815,
+                    0.3071246895691715,
+                    2.150798827926792
+                  ]
+                ],
+                "abs_err_vs_analytic": 2.9688193681209896e-08,
+                "rel_err_vs_analytic": 1.1875184165658354e-08,
+                "status": "ok"
+              },
+              {
+                "h": 1e-09,
+                "value": [
+                  [
+                    2.500019524731556,
+                    0.1288452677883356,
+                    -0.04961545063686401
+                  ],
+                  [
+                    0.12884465716567206,
+                    1.842994812317755,
+                    0.307124464749009
+                  ],
+                  [
+                    -0.04961531185898593,
+                    0.3071246590380383,
+                    2.1507986225355324
+                  ]
+                ],
+                "abs_err_vs_analytic": 4.888904525934823e-07,
+                "rel_err_vs_analytic": 1.9555464450685524e-07,
+                "status": "ok"
+              },
+              {
+                "h": 1e-10,
+                "value": [
+                  [
+                    2.500019080642346,
+                    0.12884693312287254,
+                    -0.04961420163596131
+                  ],
+                  [
+                    0.12884665556711639,
+                    1.842991592670984,
+                    0.3071251586383994
+                  ],
+                  [
+                    -0.04961642208201056,
+                    0.3071265464171802,
+                    2.1507992609137716
+                  ]
+                ],
+                "abs_err_vs_analytic": 3.1545583052405846e-06,
+                "rel_err_vs_analytic": 1.2618134076560088e-06,
+                "status": "ok"
+              },
+              {
+                "h": 1e-11,
+                "value": [
+                  [
+                    2.5000584935597203,
+                    0.12885525979555723,
+                    -0.04961864252805981
+                  ],
+                  [
+                    0.12888301537117286,
+                    1.8429979764533757,
+                    0.3071237708596186
+                  ],
+                  [
+                    -0.04961031585537512,
+                    0.30713764864742643,
+                    2.1508128611458233
+                  ]
+                ],
+                "abs_err_vs_analytic": 3.885032212869177e-05,
+                "rel_err_vs_analytic": 1.554000674905881e-05,
+                "status": "ok"
+              }
+            ],
+            "oracle_tuned": {
+              "h": 1e-06,
+              "value": [
+                [
+                  2.5000196428037746,
+                  0.12884514521971369,
+                  -0.049615402120117835
+                ],
+                [
+                  0.12884514605238095,
+                  1.8429947467868413,
+                  0.3071247100805419
+                ],
+                [
+                  -0.04961540225889571,
+                  0.307124710136053,
+                  2.150798814964938
+                ]
+              ],
+              "abs_err_vs_analytic": 8.36410968263479e-10,
+              "rel_err_vs_analytic": 3.3456175855494666e-10,
+              "meaning": "step chosen by minimising the deviation from the arm-C analytic value; the FD arm is given more information than a practitioner has, deliberately, so this is a floor",
+              "minimum_is_interior": true
+            },
+            "self_tuned": {
+              "h": 1e-06,
+              "value": [
+                [
+                  2.5000196428037746,
+                  0.12884514521971369,
+                  -0.049615402120117835
+                ],
+                [
+                  0.12884514605238095,
+                  1.8429947467868413,
+                  0.3071247100805419
+                ],
+                [
+                  -0.04961540225889571,
+                  0.307124710136053,
+                  2.150798814964938
+                ]
+              ],
+              "abs_err_vs_analytic": 8.36410968263479e-10,
+              "rel_err_vs_analytic": 3.3456175855494666e-10,
+              "self_consistency_move": 3.219646771412954e-09,
+              "meaning": "step chosen WITHOUT the oracle, by minimising how much the estimate moves under one decade of refinement -- the rule a practitioner can actually apply"
+            },
+            "scan_note": "if minimum_is_interior is false the scan did not bracket a valley and the reported optimum is an edge of the grid, which is a different and weaker statement"
+          }
+        },
+        "floor_ratio_value_over_velocity": 1982.1007449805427,
+        "why_not_an_arm": "this instrument needs the host to ship a first analytic derivative; the frozen no-AD arm must not assume that, so this stays descriptive (spec section 4)"
+      },
+      "candidate_route_cross_check": {
+        "alternative_curvature": [
+          [
+            2.500019643237591,
+            0.12884514605612502,
+            -0.049615401977688045
+          ],
+          [
+            0.1288451460561254,
+            1.8429947472292894,
+            0.30712471012340525
+          ],
+          [
+            -0.049615401977687795,
+            0.30712471012340525,
+            2.150798815324705
+          ]
+        ],
+        "deviation_from_primary_route": 1.3322676295501878e-15,
+        "note": "second order by the package's OTHER entry (Jacobian of its closed-form velocity) instead of the second derivative of its energy; recorded so a route disagreement would be visible, never used by a gate"
+      }
+    },
+    {
+      "k_cartesian": [
+        0.1477880332409838,
+        0.15498438614978294,
+        0.16649567779727967
+      ],
+      "k_fractional": [
+        0.18668419820928348,
+        0.19577455108392783,
+        0.21031548653343082
+      ],
+      "energy": {
+        "arm_a": 0.552556575598458,
+        "arm_c_host": 0.5525565755984584,
+        "abs_deviation": 3.3306690738754696e-16
+      },
+      "arm_a_shadow_ad": {
+        "velocity": [
+          0.205434896736099,
+          0.21025256062707687,
+          0.21750115652713248
+        ],
+        "curvature": [
+          [
+            0.9292330708344518,
+            0.21005387871694126,
+            0.09565467893176786
+          ],
+          [
+            0.21005387871694103,
+            0.8558441739236624,
+            0.1430014956588374
+          ],
+          [
+            0.09565467893176786,
+            0.14300149565883735,
+            0.7960845176628533
+          ]
+        ]
+      },
+      "arm_b_tuned_fd": {
+        "velocity_scan": {
+          "steps_scanned": [
+            0.1,
+            0.01,
+            0.001,
+            0.0001,
+            1e-05,
+            1e-06,
+            1e-07,
+            1e-08,
+            1e-09,
+            1e-10,
+            1e-11
+          ],
+          "rows": [
+            {
+              "h": 0.1,
+              "value": [
+                0.21503678178283525,
+                0.2270386966597815,
+                0.247191845524099
+              ],
+              "abs_err_vs_analytic": 0.029690688996969833,
+              "rel_err_vs_analytic": 0.1365081890645785,
+              "status": "ok"
+            },
+            {
+              "h": 0.01,
+              "value": [
+                0.20531058579274508,
+                0.2102686621161809,
+                0.2178663878173892
+              ],
+              "abs_err_vs_analytic": 0.00036523129026003187,
+              "rel_err_vs_analytic": 0.0016792153940315998,
+              "status": "ok"
+            },
+            {
+              "h": 0.001,
+              "value": [
+                0.20543361188912757,
+                0.21025268023006083,
+                0.21750479879223406
+              ],
+              "abs_err_vs_analytic": 3.6422651048806376e-06,
+              "rel_err_vs_analytic": 1.6745957414834865e-05,
+              "status": "ok"
+            },
+            {
+              "h": 0.0001,
+              "value": [
+                0.20543488388147235,
+                0.21025256181861351,
+                0.21750119294616788
+              ],
+              "abs_err_vs_analytic": 3.64190387014407e-08,
+              "rel_err_vs_analytic": 1.6744296574302633e-07,
+              "status": "ok"
+            },
+            {
+              "h": 1e-05,
+              "value": [
+                0.20543489658852995,
+                0.21025256061735217,
+                0.21750115691276936
+              ],
+              "abs_err_vs_analytic": 3.856401864510417e-10,
+              "rel_err_vs_analytic": 1.7730489005603992e-09,
+              "status": "ok"
+            },
+            {
+              "h": 1e-06,
+              "value": [
+                0.205434896927148,
+                0.21025256091711242,
+                0.217501156363209
+              ],
+              "abs_err_vs_analytic": 2.900350515311345e-10,
+              "rel_err_vs_analytic": 1.3334873991576136e-09,
+              "status": "ok"
+            },
+            {
+              "h": 1e-07,
+              "value": [
+                0.20543489687163685,
+                0.21025256091711242,
+                0.21750115597463093
+              ],
+              "abs_err_vs_analytic": 5.5249824160164e-10,
+              "rel_err_vs_analytic": 2.5402082932498163e-09,
+              "status": "ok"
+            },
+            {
+              "h": 1e-08,
+              "value": [
+                0.20543492462721247,
+                0.21025254870465915,
+                0.21750116152574606
+              ],
+              "abs_err_vs_analytic": 2.7891114084965807e-08,
+              "rel_err_vs_analytic": 1.2823432541834285e-07,
+              "status": "ok"
+            },
+            {
+              "h": 1e-09,
+              "value": [
+                0.2054350023428242,
+                0.2102527041358826,
+                0.21750101719675285
+              ],
+              "abs_err_vs_analytic": 1.4350880522817633e-07,
+              "rel_err_vs_analytic": 6.598070903143741e-07,
+              "status": "ok"
+            },
+            {
+              "h": 1e-10,
+              "value": [
+                0.20543344803058972,
+                0.21025070573443827,
+                0.21750046208524054
+              ],
+              "abs_err_vs_analytic": 1.8548926390971054e-06,
+              "rel_err_vs_analytic": 8.528196671293297e-06,
+              "status": "ok"
+            },
+            {
+              "h": 1e-11,
+              "value": [
+                0.20544677070688522,
+                0.21025403640351215,
+                0.21746493494845254
+              ],
+              "abs_err_vs_analytic": 3.6221578676637334e-05,
+              "rel_err_vs_analytic": 0.0001665351083874323,
+              "status": "ok"
+            }
+          ],
+          "oracle_tuned": {
+            "h": 1e-06,
+            "value": [
+              0.205434896927148,
+              0.21025256091711242,
+              0.217501156363209
+            ],
+            "abs_err_vs_analytic": 2.900350515311345e-10,
+            "rel_err_vs_analytic": 1.3334873991576136e-09,
+            "meaning": "step chosen by minimising the deviation from the arm-C analytic value; the FD arm is given more information than a practitioner has, deliberately, so this is a floor",
+            "minimum_is_interior": true
+          },
+          "self_tuned": {
+            "h": 1e-06,
+            "value": [
+              0.205434896927148,
+              0.21025256091711242,
+              0.217501156363209
+            ],
+            "abs_err_vs_analytic": 2.900350515311345e-10,
+            "rel_err_vs_analytic": 1.3334873991576136e-09,
+            "self_consistency_move": 3.885780586188048e-10,
+            "meaning": "step chosen WITHOUT the oracle, by minimising how much the estimate moves under one decade of refinement -- the rule a practitioner can actually apply"
+          },
+          "scan_note": "if minimum_is_interior is false the scan did not bracket a valley and the reported optimum is an edge of the grid, which is a different and weaker statement"
+        },
+        "curvature_scan": {
+          "steps_scanned": [
+            0.1,
+            0.01,
+            0.001,
+            0.0001,
+            1e-05,
+            1e-06,
+            1e-07,
+            1e-08,
+            1e-09,
+            1e-10,
+            1e-11
+          ],
+          "rows": [
+            {
+              "h": 0.1,
+              "value": [
+                [
+                  1.5016726279460155,
+                  -0.11468779826608874,
+                  -0.1417981749820357
+                ],
+                [
+                  -0.11468779826608874,
+                  1.5563650998598575,
+                  -0.15457055814176998
+                ],
+                [
+                  -0.1417981749820357,
+                  -0.15457055814176998,
+                  1.638699686784528
+                ]
+              ],
+              "abs_err_vs_analytic": 0.8426151691216617,
+              "rel_err_vs_analytic": 0.9067856015552501,
+              "status": "ok"
+            },
+            {
+              "h": 0.01,
+              "value": [
+                [
+                  0.937910935748798,
+                  0.2132773627375184,
+                  0.10313671831047033
+                ],
+                [
+                  0.2132773627375184,
+                  0.8682894767997329,
+                  0.14755640491526112
+                ],
+                [
+                  0.10313671831047033,
+                  0.14755640491526112,
+                  0.814885901088136
+                ]
+              ],
+              "abs_err_vs_analytic": 0.018801383425269602,
+              "rel_err_vs_analytic": 0.02023322674943726,
+              "status": "ok"
+            },
+            {
+              "h": 0.001,
+              "value": [
+                [
+                  0.9293200057269857,
+                  0.2100882177391572,
+                  0.09573279535768364
+                ],
+                [
+                  0.2100882177391572,
+                  0.8559691583309714,
+                  0.14305019330196345
+                ],
+                [
+                  0.09573279535768364,
+                  0.14305019330196345,
+                  0.7962741721545541
+                ]
+              ],
+              "abs_err_vs_analytic": 0.00018965449168772963,
+              "rel_err_vs_analytic": 0.00020409787128800453,
+              "status": "ok"
+            },
+            {
+              "h": 0.0001,
+              "value": [
+                [
+                  0.9292338787325605,
+                  0.2100542267902128,
+                  0.09565547520740125
+                ],
+                [
+                  0.2100542267902128,
+                  0.8558454389628878,
+                  0.14300197415106908
+                ],
+                [
+                  0.09565547520740125,
+                  0.14300197415106908,
+                  0.7960863745992697
+                ]
+              ],
+              "abs_err_vs_analytic": 1.8569364033105273e-06,
+              "rel_err_vs_analytic": 1.99835376246669e-06,
+              "status": "ok"
+            },
+            {
+              "h": 1e-05,
+              "value": [
+                [
+                  0.9292244751435418,
+                  0.21005502892634806,
+                  0.09565376268838575
+                ],
+                [
+                  0.21005502892634806,
+                  0.8558420638848928,
+                  0.1430019991310871
+                ],
+                [
+                  0.09565376268838575,
+                  0.1430019991310871,
+                  0.7960798686923453
+                ]
+              ],
+              "abs_err_vs_analytic": 8.595690922152954e-06,
+              "rel_err_vs_analytic": 9.250306722762145e-06,
+              "status": "ok"
+            },
+            {
+              "h": 1e-06,
+              "value": [
+                [
+                  0.9291456493087935,
+                  0.2101374629859265,
+                  0.09572898029830412
+                ],
+                [
+                  0.2101374629859265,
+                  0.8557599073810707,
+                  0.14296896999610453
+                ],
+                [
+                  0.09572898029830412,
+                  0.14296896999610453,
+                  0.7961409309586998
+                ]
+              ],
+              "abs_err_vs_analytic": 8.742152567042805e-05,
+              "rel_err_vs_analytic": 9.407922340938891e-05,
+              "status": "ok"
+            },
+            {
+              "h": 1e-07,
+              "value": [
+                [
+                  0.8659739592076222,
+                  0.22204460492503134,
+                  0.08604228440844965
+                ],
+                [
+                  0.22204460492503134,
+                  0.7993605777301128,
+                  0.15543122344752194
+                ],
+                [
+                  0.08604228440844965,
+                  0.15543122344752194,
+                  0.8659739592076222
+                ]
+              ],
+              "abs_err_vs_analytic": 0.06988944154475585,
+              "rel_err_vs_analytic": 0.07521196106590802,
+              "status": "ok"
+            },
+            {
+              "h": 1e-08,
+              "value": [
+                [
+                  -2.2204460492503126,
+                  -1.9428902930940237,
+                  1.1102230246251563
+                ],
+                [
+                  -1.9428902930940237,
+                  0.0,
+                  2.775557561562891
+                ],
+                [
+                  1.1102230246251563,
+                  2.775557561562891,
+                  2.2204460492503126
+                ]
+              ],
+              "abs_err_vs_analytic": 3.1496791200847767,
+              "rel_err_vs_analytic": 3.3895469489224292,
+              "status": "ok"
+            },
+            {
+              "h": 1e-09,
+              "value": [
+                [
+                  -444.08920985006256,
+                  0.0,
+                  -83.26672684688674
+                ],
+                [
+                  0.0,
+                  222.04460492503128,
+                  27.75557561562891
+                ],
+                [
+                  -83.26672684688674,
+                  27.75557561562891,
+                  -888.1784197001251
+                ]
+              ],
+              "abs_err_vs_analytic": 888.974504217788,
+              "rel_err_vs_analytic": 956.6754909179855,
+              "status": "ok"
+            },
+            {
+              "h": 1e-10,
+              "value": [
+                [
+                  0.0,
+                  8326.672684688674,
+                  5551.115123125782
+                ],
+                [
+                  8326.672684688674,
+                  -44408.920985006254,
+                  24980.01805406602
+                ],
+                [
+                  5551.115123125782,
+                  24980.01805406602,
+                  0.0
+                ]
+              ],
+              "abs_err_vs_analytic": 44409.77682918018,
+              "rel_err_vs_analytic": 47791.86000052666,
+              "status": "ok"
+            },
+            {
+              "h": 1e-11,
+              "value": [
+                [
+                  0.0,
+                  277555.75615628914,
+                  -2775557.5615628916
+                ],
+                [
+                  277555.75615628914,
+                  -4440892.098500626,
+                  -2220446.049250313
+                ],
+                [
+                  -2775557.5615628916,
+                  -2220446.049250313,
+                  -1110223.0246251565
+                ]
+              ],
+              "abs_err_vs_analytic": 4440892.9543448,
+              "rel_err_vs_analytic": 4779094.8188669365,
+              "status": "ok"
+            }
+          ],
+          "oracle_tuned": {
+            "h": 0.0001,
+            "value": [
+              [
+                0.9292338787325605,
+                0.2100542267902128,
+                0.09565547520740125
+              ],
+              [
+                0.2100542267902128,
+                0.8558454389628878,
+                0.14300197415106908
+              ],
+              [
+                0.09565547520740125,
+                0.14300197415106908,
+                0.7960863745992697
+              ]
+            ],
+            "abs_err_vs_analytic": 1.8569364033105273e-06,
+            "rel_err_vs_analytic": 1.99835376246669e-06,
+            "meaning": "step chosen by minimising the deviation from the arm-C analytic value; the FD arm is given more information than a practitioner has, deliberately, so this is a floor",
+            "minimum_is_interior": true
+          },
+          "self_tuned": {
+            "h": 0.0001,
+            "value": [
+              [
+                0.9292338787325605,
+                0.2100542267902128,
+                0.09565547520740125
+              ],
+              [
+                0.2100542267902128,
+                0.8558454389628878,
+                0.14300197415106908
+              ],
+              [
+                0.09565547520740125,
+                0.14300197415106908,
+                0.7960863745992697
+              ]
+            ],
+            "abs_err_vs_analytic": 1.8569364033105273e-06,
+            "rel_err_vs_analytic": 1.99835376246669e-06,
+            "self_consistency_move": 9.403589018686098e-06,
+            "meaning": "step chosen WITHOUT the oracle, by minimising how much the estimate moves under one decade of refinement -- the rule a practitioner can actually apply"
+          },
+          "scan_note": "if minimum_is_interior is false the scan did not bracket a valley and the reported optimum is an edge of the grid, which is a different and weaker statement"
+        },
+        "velocity_at_valley": [
+          0.205434896927148,
+          0.21025256091711242,
+          0.217501156363209
+        ],
+        "curvature_at_valley": [
+          [
+            0.9292338787325605,
+            0.2100542267902128,
+            0.09565547520740125
+          ],
+          [
+            0.2100542267902128,
+            0.8558454389628878,
+            0.14300197415106908
+          ],
+          [
+            0.09565547520740125,
+            0.14300197415106908,
+            0.7960863745992697
+          ]
+        ]
+      },
+      "arm_c_host_analytic": {
+        "velocity": [
+          0.20543489673609838,
+          0.21025256062707737,
+          0.21750115652712917
+        ],
+        "curvature": [
+          [
+            0.9292330708344639,
+            0.21005387871694384,
+            0.09565467893176909
+          ],
+          [
+            0.21005387871694384,
+            0.8558441739236645,
+            0.1430014956588373
+          ],
+          [
+            0.09565467893176909,
+            0.1430014956588373,
+            0.7960845176628664
+          ]
+        ]
+      },
+      "g1_deviation": 3.3029134982598407e-15,
+      "g2_deviation": 1.3100631690576847e-14,
+      "g4_symmetry_residual": {
+        "arm_a": 2.220446049250313e-16,
+        "arm_c": 0.0
+      },
+      "g3_translation": {
+        "G_cartesian": [
+          0.7916472559466715,
+          0.0,
+          0.7916472559466715
+        ],
+        "arm_a": {
+          "velocity": 3.0531133177191805e-16,
+          "curvature": 5.440092820663267e-15
+        },
+        "arm_b": {
+          "velocity": 1.1102230246251565e-10,
+          "curvature": 2.220446049250313e-08
+        },
+        "arm_c": {
+          "velocity": 3.0531133177191805e-16,
+          "curvature": 4.9682480351975755e-15
+        },
+        "energy_arm_c": 0.0,
+        "reading": "arm B's residual is dominated by its finite-difference floor, not by any breakdown of periodicity; arms A and C carry the exact-identity reading"
+      },
+      "g0_convention": {
+        "cartesian_tuned_floor": 2.900350515311345e-10,
+        "fractional_tuned_floor": 0.04000661778717529,
+        "discrimination_ratio": 137937182.33701378,
+        "fractional_scan": {
+          "steps_scanned": [
+            0.1,
+            0.01,
+            0.001,
+            0.0001,
+            1e-05,
+            1e-06,
+            1e-07,
+            1e-08,
+            1e-09,
+            1e-10,
+            1e-11
+          ],
+          "rows": [
+            {
+              "h": 0.1,
+              "value": [
+                0.1654282789489231,
+                0.17416747684348144,
+                0.18935979369059108
+              ],
+              "abs_err_vs_analytic": 0.04000661778717529,
+              "rel_err_vs_analytic": 0.18393749452171404,
+              "status": "ok"
+            },
+            {
+              "h": 0.01,
+              "value": [
+                0.16256951895451954,
+                0.16645308098989786,
+                0.1723652116924157
+              ],
+              "abs_err_vs_analytic": 0.045135944834713476,
+              "rel_err_vs_analytic": 0.20752048198458023,
+              "status": "ok"
+            },
+            {
+              "h": 0.001,
+              "value": [
+                0.1626313347476982,
+                0.16644592193648666,
+                0.17218600074581092
+              ],
+              "abs_err_vs_analytic": 0.045315155781318256,
+              "rel_err_vs_analytic": 0.20834443597850957,
+              "status": "ok"
+            },
+            {
+              "h": 0.0001,
+              "value": [
+                0.16263196589927364,
+                0.16644586326830524,
+                0.1721842117974326
+              ],
+              "abs_err_vs_analytic": 0.04531694472969658,
+              "rel_err_vs_analytic": 0.2083526609847895,
+              "status": "ok"
+            },
+            {
+              "h": 1e-05,
+              "value": [
+                0.16263197221699777,
+                0.16644586267600125,
+                0.1721841939195112
+              ],
+              "abs_err_vs_analytic": 0.04531696260761797,
+              "rel_err_vs_analytic": 0.20835274318169217,
+              "status": "ok"
+            },
+            {
+              "h": 1e-06,
+              "value": [
+                0.16263197222254888,
+                0.16644586248171223,
+                0.17218419351427983
+              ],
+              "abs_err_vs_analytic": 0.04531696301284935,
+              "rel_err_vs_analytic": 0.20835274504481502,
+              "status": "ok"
+            },
+            {
+              "h": 1e-07,
+              "value": [
+                0.1626319734437942,
+                0.1664458632033572,
+                0.1721841902391219
+              ],
+              "abs_err_vs_analytic": 0.04531696628800727,
+              "rel_err_vs_analytic": 0.2083527601029323,
+              "status": "ok"
+            },
+            {
+              "h": 1e-08,
+              "value": [
+                0.16263195234955674,
+                0.1664458681993608,
+                0.1721841724755535
+              ],
+              "abs_err_vs_analytic": 0.045316984051575665,
+              "rel_err_vs_analytic": 0.20835284177407684,
+              "status": "ok"
+            },
+            {
+              "h": 1e-09,
+              "value": [
+                0.1626321854963919,
+                0.1664457460748281,
+                0.1721841003110569
+              ],
+              "abs_err_vs_analytic": 0.045317056216072266,
+              "rel_err_vs_analytic": 0.20835317356310157,
+              "status": "ok"
+            },
+            {
+              "h": 1e-10,
+              "value": [
+                0.16263379531977762,
+                0.1664457460748281,
+                0.17218670933516478
+              ],
+              "abs_err_vs_analytic": 0.045314447191964397,
+              "rel_err_vs_analytic": 0.20834117811374614,
+              "status": "ok"
+            },
+            {
+              "h": 1e-11,
+              "value": [
+                0.16261436641684668,
+                0.16644463585180347,
+                0.17216228442862302
+              ],
+              "abs_err_vs_analytic": 0.04533887209850615,
+              "rel_err_vs_analytic": 0.2084534759374991,
+              "status": "ok"
+            }
+          ],
+          "oracle_tuned": {
+            "h": 0.1,
+            "value": [
+              0.1654282789489231,
+              0.17416747684348144,
+              0.18935979369059108
+            ],
+            "abs_err_vs_analytic": 0.04000661778717529,
+            "rel_err_vs_analytic": 0.18393749452171404,
+            "meaning": "step chosen by minimising the deviation from the arm-C analytic value; the FD arm is given more information than a practitioner has, deliberately, so this is a floor",
+            "minimum_is_interior": false
+          },
+          "self_tuned": {
+            "h": 1e-05,
+            "value": [
+              0.16263197221699777,
+              0.16644586267600125,
+              0.1721841939195112
+            ],
+            "abs_err_vs_analytic": 0.04531696260761797,
+            "rel_err_vs_analytic": 0.20835274318169217,
+            "self_consistency_move": 4.052313762326065e-10,
+            "meaning": "step chosen WITHOUT the oracle, by minimising how much the estimate moves under one decade of refinement -- the rule a practitioner can actually apply"
+          },
+          "scan_note": "if minimum_is_interior is false the scan did not bracket a valley and the reported optimum is an edge of the grid, which is a different and weaker statement"
+        },
+        "statement": "the host analytic velocity is +dE/dk_cartesian; the ratio shows this evaluation point separates the two conventions rather than sitting where they happen to agree"
+      },
+      "d2_instrument_comparison": {
+        "second_order_from_value_function": {
+          "best_step": 0.0001,
+          "abs_err_vs_analytic": 1.8569364033105273e-06
+        },
+        "second_order_from_analytic_velocity": {
+          "best_step": 1e-06,
+          "abs_err_vs_analytic": 2.870313986491624e-10,
+          "full_scan": {
+            "steps_scanned": [
+              0.1,
+              0.01,
+              0.001,
+              0.0001,
+              1e-05,
+              1e-06,
+              1e-07,
+              1e-08,
+              1e-09,
+              1e-10,
+              1e-11
+            ],
+            "rows": [
+              {
+                "h": 0.1,
+                "value": [
+                  [
+                    1.7708173572672499,
+                    0.10615309008011956,
+                    0.08154837252786443
+                  ],
+                  [
+                    0.14337554712138184,
+                    1.805984929835261,
+                    0.06410151720325039
+                  ],
+                  [
+                    0.13312603180292287,
+                    0.08428411343906539,
+                    1.8187393489151833
+                  ]
+                ],
+                "abs_err_vs_analytic": 1.022654831252317,
+                "rel_err_vs_analytic": 1.100536413683554,
+                "status": "ok"
+              },
+              {
+                "h": 0.01,
+                "value": [
+                  [
+                    0.9465725385761514,
+                    0.2099230865184057,
+                    0.09485532288024678
+                  ],
+                  [
+                    0.21344485980975964,
+                    0.8806808308117808,
+                    0.14253369005411826
+                  ],
+                  [
+                    0.10410572249479888,
+                    0.14821245290541074,
+                    0.8335225231279247
+                  ]
+                ],
+                "abs_err_vs_analytic": 0.03743800546505838,
+                "rel_err_vs_analytic": 0.0402891445000322,
+                "status": "ok"
+              },
+              {
+                "h": 0.001,
+                "value": [
+                  [
+                    0.929406940049976,
+                    0.21005308580133997,
+                    0.09564627434248407
+                  ],
+                  [
+                    0.2100890143144074,
+                    0.8560941369354091,
+                    0.142996610350124
+                  ],
+                  [
+                    0.0957412174541622,
+                    0.14305509812526096,
+                    0.7964638095671606
+                  ]
+                ],
+                "abs_err_vs_analytic": 0.0003792919042941989,
+                "rel_err_vs_analytic": 0.0004081773628155416,
+                "status": "ok"
+              },
+              {
+                "h": 0.0001,
+                "value": [
+                  [
+                    0.9292348095729652,
+                    0.2100538708413313,
+                    0.0956545948427312
+                  ],
+                  [
+                    0.21005423019707092,
+                    0.8558466737107473,
+                    0.1430014467843077
+                  ],
+                  [
+                    0.09565554452181657,
+                    0.143002031833539,
+                    0.796088311076637
+                  ]
+                ],
+                "abs_err_vs_analytic": 3.7934137706585602e-06,
+                "rel_err_vs_analytic": 4.082306032491959e-06,
+                "status": "ok"
+              },
+              {
+                "h": 1e-05,
+                "value": [
+                  [
+                    0.9292330882135212,
+                    0.21005387862843558,
+                    0.09565467808947402
+                  ],
+                  [
+                    0.21005388222000707,
+                    0.8558441989173214,
+                    0.14300149516754956
+                  ],
+                  [
+                    0.09565468759714645,
+                    0.14300150100871045,
+                    0.7960845556140294
+                  ]
+                ],
+                "abs_err_vs_analytic": 3.7951162989990905e-08,
+                "rel_err_vs_analytic": 4.0841382190487735e-08,
+                "status": "ok"
+              },
+              {
+                "h": 1e-06,
+                "value": [
+                  [
+                    0.9292330709897989,
+                    0.210053878707539,
+                    0.09565467876115896
+                  ],
+                  [
+                    0.21005387890182803,
+                    0.8558441742106959,
+                    0.14300149543677865
+                  ],
+                  [
+                    0.09565467895544799,
+                    0.1430014958253567,
+                    0.7960845179316722
+                  ]
+                ],
+                "abs_err_vs_analytic": 2.870313986491624e-10,
+                "rel_err_vs_analytic": 3.088906407424827e-10,
+                "status": "ok"
+              },
+              {
+                "h": 1e-07,
+                "value": [
+                  [
+                    0.9292330704901985,
+                    0.21005387887407245,
+                    0.09565467834482533
+                  ],
+                  [
+                    0.21005387970673972,
+                    0.8558441734474176,
+                    0.14300149717150212
+                  ],
+                  [
+                    0.0956546784836032,
+                    0.14300149522861183,
+                    0.7960845181675946
+                  ]
+                ],
+                "abs_err_vs_analytic": 1.5126648267305143e-09,
+                "rel_err_vs_analytic": 1.6278637450689532e-09,
+                "status": "ok"
+              },
+              {
+                "h": 1e-08,
+                "value": [
+                  [
+                    0.92923307104531,
+                    0.21005388539663272,
+                    0.09565469388794767
+                  ],
+                  [
+                    0.21005386180439345,
+                    0.8558441483286217,
+                    0.1430014953673897
+                  ],
+                  [
+                    0.09565468556127499,
+                    0.1430014953673897,
+                    0.7960845080368095
+                  ]
+                ],
+                "abs_err_vs_analytic": 2.55950428629248e-08,
+                "rel_err_vs_analytic": 2.7544265982634584e-08,
+                "status": "ok"
+              },
+              {
+                "h": 1e-09,
+                "value": [
+                  [
+                    0.9292330377386192,
+                    0.21005391870332346,
+                    0.09565466474459328
+                  ],
+                  [
+                    0.21005384931438442,
+                    0.8558440345307616,
+                    0.14300133299727236
+                  ],
+                  [
+                    0.09565462311122985,
+                    0.14300166606417974,
+                    0.796084517751261
+                  ]
+                ],
+                "abs_err_vs_analytic": 1.7040534244783245e-07,
+                "rel_err_vs_analytic": 1.8338277854748124e-07,
+                "status": "ok"
+              },
+              {
+                "h": 1e-10,
+                "value": [
+                  [
+                    0.9292323854825923,
+                    0.21005322481393307,
+                    0.09565431779989808
+                  ],
+                  [
+                    0.21005294725817691,
+                    0.8558433128857956,
+                    0.14300241546472137
+                  ],
+                  [
+                    0.09565473413353232,
+                    0.14300144401957482,
+                    0.7960843095844439
+                  ]
+                ],
+                "abs_err_vs_analytic": 9.314587669229102e-07,
+                "rel_err_vs_analytic": 1.0023951968115466e-06,
+                "status": "ok"
+              },
+              {
+                "h": 1e-11,
+                "value": [
+                  [
+                    0.9292136504690519,
+                    0.21006668626810665,
+                    0.09564987690779958
+                  ],
+                  [
+                    0.21006113515298352,
+                    0.8558515007806022,
+                    0.14300644002318563
+                  ],
+                  [
+                    0.09564571357145724,
+                    0.1429870111202547,
+                    0.7960784809135646
+                  ]
+                ],
+                "abs_err_vs_analytic": 1.9420365412026186e-05,
+                "rel_err_vs_analytic": 2.0899348098520035e-05,
+                "status": "ok"
+              }
+            ],
+            "oracle_tuned": {
+              "h": 1e-06,
+              "value": [
+                [
+                  0.9292330709897989,
+                  0.210053878707539,
+                  0.09565467876115896
+                ],
+                [
+                  0.21005387890182803,
+                  0.8558441742106959,
+                  0.14300149543677865
+                ],
+                [
+                  0.09565467895544799,
+                  0.1430014958253567,
+                  0.7960845179316722
+                ]
+              ],
+              "abs_err_vs_analytic": 2.870313986491624e-10,
+              "rel_err_vs_analytic": 3.088906407424827e-10,
+              "meaning": "step chosen by minimising the deviation from the arm-C analytic value; the FD arm is given more information than a practitioner has, deliberately, so this is a floor",
+              "minimum_is_interior": true
+            },
+            "self_tuned": {
+              "h": 1e-06,
+              "value": [
+                [
+                  0.9292330709897989,
+                  0.210053878707539,
+                  0.09565467876115896
+                ],
+                [
+                  0.21005387890182803,
+                  0.8558441742106959,
+                  0.14300149543677865
+                ],
+                [
+                  0.09565467895544799,
+                  0.1430014958253567,
+                  0.7960845179316722
+                ]
+              ],
+              "abs_err_vs_analytic": 2.870313986491624e-10,
+              "rel_err_vs_analytic": 3.088906407424827e-10,
+              "self_consistency_move": 1.734723475976807e-09,
+              "meaning": "step chosen WITHOUT the oracle, by minimising how much the estimate moves under one decade of refinement -- the rule a practitioner can actually apply"
+            },
+            "scan_note": "if minimum_is_interior is false the scan did not bracket a valley and the reported optimum is an edge of the grid, which is a different and weaker statement"
+          }
+        },
+        "floor_ratio_value_over_velocity": 6469.4539066099005,
+        "why_not_an_arm": "this instrument needs the host to ship a first analytic derivative; the frozen no-AD arm must not assume that, so this stays descriptive (spec section 4)"
+      },
+      "candidate_route_cross_check": {
+        "alternative_curvature": [
+          [
+            0.9292330708344523,
+            0.21005387871694067,
+            0.09565467893176831
+          ],
+          [
+            0.21005387871694114,
+            0.8558441739236613,
+            0.14300149565883727
+          ],
+          [
+            0.09565467893176823,
+            0.14300149565883724,
+            0.7960845176628533
+          ]
+        ],
+        "deviation_from_primary_route": 1.1102230246251565e-15,
+        "note": "second order by the package's OTHER entry (Jacobian of its closed-form velocity) instead of the second derivative of its energy; recorded so a route disagreement would be visible, never used by a gate"
+      }
+    },
+    {
+      "k_cartesian": [
+        0.23867699456416225,
+        0.2546480790509623,
+        0.07460184687100126
+      ],
+      "k_fractional": [
+        0.30149412225113614,
+        0.32166861836266686,
+        0.09423622239654013
+      ],
+      "energy": {
+        "arm_a": 0.5917490735714472,
+        "arm_c_host": 0.591749073571447,
+        "abs_deviation": 2.220446049250313e-16
+      },
+      "arm_a_shadow_ad": {
+        "velocity": [
+          0.338389718911117,
+          0.4060314237760986,
+          0.08582733060739411
+        ],
+        "curvature": [
+          [
+            1.0395363689559733,
+            -2.947731528801562,
+            -1.040851173493936
+          ],
+          [
+            -2.947731528801561,
+            0.8099411290819822,
+            -1.1313444871634062
+          ],
+          [
+            -1.0408511734939356,
+            -1.1313444871634064,
+            1.674449758810171
+          ]
+        ]
+      },
+      "arm_b_tuned_fd": {
+        "velocity_scan": {
+          "steps_scanned": [
+            0.1,
+            0.01,
+            0.001,
+            0.0001,
+            1e-05,
+            1e-06,
+            1e-07,
+            1e-08,
+            1e-09,
+            1e-10,
+            1e-11
+          ],
+          "rows": [
+            {
+              "h": 0.1,
+              "value": [
+                0.25135024795262084,
+                0.25888029450683636,
+                0.08229691356382407
+              ],
+              "abs_err_vs_analytic": 0.147151129269261,
+              "rel_err_vs_analytic": 0.36241315487543707,
+              "status": "ok"
+            },
+            {
+              "h": 0.01,
+              "value": [
+                0.33746028954104723,
+                0.4036802304211662,
+                0.08611890690089496
+              ],
+              "abs_err_vs_analytic": 0.002351193354931169,
+              "rel_err_vs_analytic": 0.005790668448922109,
+              "status": "ok"
+            },
+            {
+              "h": 0.001,
+              "value": [
+                0.33838041393924323,
+                0.40600777432953095,
+                0.0858303214858469
+              ],
+              "abs_err_vs_analytic": 2.3649446566409438e-05,
+              "rel_err_vs_analytic": 5.824536028879067e-05,
+              "status": "ok"
+            },
+            {
+              "h": 0.0001,
+              "value": [
+                0.3383896258590813,
+                0.40603118726834087,
+                0.08582736052531459
+              ],
+              "abs_err_vs_analytic": 2.3650775649031175e-07,
+              "rel_err_vs_analytic": 5.824863363795507e-07,
+              "status": "ok"
+            },
+            {
+              "h": 1e-05,
+              "value": [
+                0.33838971798538786,
+                0.4060314214293647,
+                0.0858273308812496
+              ],
+              "abs_err_vs_analytic": 2.3467326415449463e-09,
+              "rel_err_vs_analytic": 5.77968232044777e-09,
+              "status": "ok"
+            },
+            {
+              "h": 1e-06,
+              "value": [
+                0.3383897190234464,
+                0.4060314237608331,
+                0.08582733068696058
+              ],
+              "abs_err_vs_analytic": 1.1232759167256745e-10,
+              "rel_err_vs_analytic": 2.7664753291240226e-10,
+              "status": "ok"
+            },
+            {
+              "h": 1e-07,
+              "value": [
+                0.33838971680300034,
+                0.40603142181794283,
+                0.0858273319082059
+              ],
+              "abs_err_vs_analytic": 2.1081184575777456e-09,
+              "rel_err_vs_analytic": 5.1920081405823655e-09,
+              "status": "ok"
+            },
+            {
+              "h": 1e-08,
+              "value": [
+                0.3383897162478888,
+                0.40603140849526653,
+                0.08582732302642171
+              ],
+              "abs_err_vs_analytic": 1.528083082291687e-08,
+              "rel_err_vs_analytic": 3.76346014818384e-08,
+              "status": "ok"
+            },
+            {
+              "h": 1e-09,
+              "value": [
+                0.3383895941233561,
+                0.4060313751885758,
+                0.08582762278663836
+              ],
+              "abs_err_vs_analytic": 2.9217924395197326e-07,
+              "rel_err_vs_analytic": 7.195976144769846e-07,
+              "status": "ok"
+            },
+            {
+              "h": 1e-10,
+              "value": [
+                0.3383909819021369,
+                0.40603465034649844,
+                0.08582690114167235
+              ],
+              "abs_err_vs_analytic": 3.2265704010825402e-06,
+              "rel_err_vs_analytic": 7.946602681820523e-06,
+              "status": "ok"
+            },
+            {
+              "h": 1e-11,
+              "value": [
+                0.3383682223301321,
+                0.40600856010541975,
+                0.08581468868840147
+              ],
+              "abs_err_vs_analytic": 2.286367067760864e-05,
+              "rel_err_vs_analytic": 5.6310101481743e-05,
+              "status": "ok"
+            }
+          ],
+          "oracle_tuned": {
+            "h": 1e-06,
+            "value": [
+              0.3383897190234464,
+              0.4060314237608331,
+              0.08582733068696058
+            ],
+            "abs_err_vs_analytic": 1.1232759167256745e-10,
+            "rel_err_vs_analytic": 2.7664753291240226e-10,
+            "meaning": "step chosen by minimising the deviation from the arm-C analytic value; the FD arm is given more information than a practitioner has, deliberately, so this is a floor",
+            "minimum_is_interior": true
+          },
+          "self_tuned": {
+            "h": 1e-06,
+            "value": [
+              0.3383897190234464,
+              0.4060314237608331,
+              0.08582733068696058
+            ],
+            "abs_err_vs_analytic": 1.1232759167256745e-10,
+            "rel_err_vs_analytic": 2.7664753291240226e-10,
+            "self_consistency_move": 2.220446049250313e-09,
+            "meaning": "step chosen WITHOUT the oracle, by minimising how much the estimate moves under one decade of refinement -- the rule a practitioner can actually apply"
+          },
+          "scan_note": "if minimum_is_interior is false the scan did not bracket a valley and the reported optimum is an edge of the grid, which is a different and weaker statement"
+        },
+        "curvature_scan": {
+          "steps_scanned": [
+            0.1,
+            0.01,
+            0.001,
+            0.0001,
+            1e-05,
+            1e-06,
+            1e-07,
+            1e-08,
+            1e-09,
+            1e-10,
+            1e-11
+          ],
+          "rows": [
+            {
+              "h": 0.1,
+              "value": [
+                [
+                  -0.5159305132624191,
+                  -1.4737228800207027,
+                  -0.6331981512839784
+                ],
+                [
+                  -1.4737228800207027,
+                  -0.8182985831248656,
+                  -0.58228350386946
+                ],
+                [
+                  -0.6331981512839784,
+                  -0.58228350386946,
+                  1.091260575526953
+                ]
+              ],
+              "abs_err_vs_analytic": 1.6282397122068422,
+              "rel_err_vs_analytic": 0.5523704232552084,
+              "status": "ok"
+            },
+            {
+              "h": 0.01,
+              "value": [
+                [
+                  1.00913027932803,
+                  -2.91359110560524,
+                  -1.0365652269361814
+                ],
+                [
+                  -2.91359110560524,
+                  0.7782180408755224,
+                  -1.1393464883796556
+                ],
+                [
+                  -1.0365652269361814,
+                  -1.1393464883796556,
+                  1.6540541144094423
+                ]
+              ],
+              "abs_err_vs_analytic": 0.03414042319632404,
+              "rel_err_vs_analytic": 0.011581931007877182,
+              "status": "ok"
+            },
+            {
+              "h": 0.001,
+              "value": [
+                [
+                  1.0392298942507594,
+                  -2.9473878647157115,
+                  -1.0408075174772602
+                ],
+                [
+                  -2.9473878647157115,
+                  0.8096221986164664,
+                  -1.131431921402859
+                ],
+                [
+                  -1.0408075174772602,
+                  -1.131431921402859,
+                  1.674242032678741
+                ]
+              ],
+              "abs_err_vs_analytic": 0.00034366408585251307,
+              "rel_err_vs_analytic": 0.0001165859517716099,
+              "status": "ok"
+            },
+            {
+              "h": 0.0001,
+              "value": [
+                [
+                  1.0395333038815124,
+                  -2.94772809217303,
+                  -1.040850730604781
+                ],
+                [
+                  -2.94772809217303,
+                  0.8099379500414727,
+                  -1.1313453590622302
+                ],
+                [
+                  -1.040850730604781,
+                  -1.1313453590622302,
+                  1.6744477138175284
+                ]
+              ],
+              "abs_err_vs_analytic": 3.436628534192465e-06,
+              "rel_err_vs_analytic": 1.1658553367611698e-06,
+              "status": "ok"
+            },
+            {
+              "h": 1e-05,
+              "value": [
+                [
+                  1.0395384553163465,
+                  -2.9477315033332725,
+                  -1.0408532369332588
+                ],
+                [
+                  -2.9477315033332725,
+                  0.8099387827087411,
+                  -1.131345295224406
+                ],
+                [
+                  -1.0408532369332588,
+                  -1.131345295224406,
+                  1.674452798638981
+                ]
+              ],
+              "abs_err_vs_analytic": 3.03982880534015e-06,
+              "rel_err_vs_analytic": 1.0312434411474472e-06,
+              "status": "ok"
+            },
+            {
+              "h": 1e-06,
+              "value": [
+                [
+                  1.0398348848639216,
+                  -2.9476421303797906,
+                  -1.0409728634641624
+                ],
+                [
+                  -2.9476421303797906,
+                  0.8099076964640517,
+                  -1.1311784842149564
+                ],
+                [
+                  -1.0409728634641624,
+                  -1.1311784842149564,
+                  1.674438365739661
+                ]
+              ],
+              "abs_err_vs_analytic": 0.0002985159079600397,
+              "rel_err_vs_analytic": 0.00010126970690624765,
+              "status": "ok"
+            },
+            {
+              "h": 1e-07,
+              "value": [
+                [
+                  1.0991207943789052,
+                  -2.9365399001335395,
+                  -1.0380585280245216
+                ],
+                [
+                  -2.9365399001335395,
+                  0.7993605777301128,
+                  -1.1463052729254744
+                ],
+                [
+                  -1.0380585280245216,
+                  -1.1463052729254744,
+                  1.6875389974302382
+                ]
+              ],
+              "abs_err_vs_analytic": 0.05958442542294362,
+              "rel_err_vs_analytic": 0.020213654072889192,
+              "status": "ok"
+            },
+            {
+              "h": 1e-08,
+              "value": [
+                [
+                  2.2204460492503126,
+                  -1.6653345369377346,
+                  -1.3877787807814455
+                ],
+                [
+                  -1.6653345369377346,
+                  2.2204460492503126,
+                  -0.5551115123125782
+                ],
+                [
+                  -1.3877787807814455,
+                  -0.5551115123125782,
+                  0.0
+                ]
+              ],
+              "abs_err_vs_analytic": 1.6744497588101757,
+              "rel_err_vs_analytic": 0.5680469006249506,
+              "status": "ok"
+            },
+            {
+              "h": 1e-09,
+              "value": [
+                [
+                  -111.02230246251564,
+                  138.77787807814457,
+                  -111.02230246251564
+                ],
+                [
+                  138.77787807814457,
+                  -111.02230246251564,
+                  83.26672684688674
+                ],
+                [
+                  -111.02230246251564,
+                  83.26672684688674,
+                  -111.02230246251564
+                ]
+              ],
+              "abs_err_vs_analytic": 141.72560960694614,
+              "rel_err_vs_analytic": 48.07955141849923,
+              "status": "ok"
+            },
+            {
+              "h": 1e-10,
+              "value": [
+                [
+                  55511.15123125782,
+                  2775.557561562891,
+                  -19428.902930940236
+                ],
+                [
+                  2775.557561562891,
+                  11102.230246251564,
+                  8326.672684688674
+                ],
+                [
+                  -19428.902930940236,
+                  8326.672684688674,
+                  22204.460492503127
+                ]
+              ],
+              "abs_err_vs_analytic": 55510.11169488887,
+              "rel_err_vs_analytic": 18831.467911006526,
+              "status": "ok"
+            },
+            {
+              "h": 1e-11,
+              "value": [
+                [
+                  3330669.0738754696,
+                  277555.75615628914,
+                  832667.2684688674
+                ],
+                [
+                  277555.75615628914,
+                  -2220446.049250313,
+                  832667.2684688674
+                ],
+                [
+                  832667.2684688674,
+                  832667.2684688674,
+                  1110223.0246251565
+                ]
+              ],
+              "abs_err_vs_analytic": 3330668.0343391006,
+              "rel_err_vs_analytic": 1129908.8813875883,
+              "status": "ok"
+            }
+          ],
+          "oracle_tuned": {
+            "h": 1e-05,
+            "value": [
+              [
+                1.0395384553163465,
+                -2.9477315033332725,
+                -1.0408532369332588
+              ],
+              [
+                -2.9477315033332725,
+                0.8099387827087411,
+                -1.131345295224406
+              ],
+              [
+                -1.0408532369332588,
+                -1.131345295224406,
+                1.674452798638981
+              ]
+            ],
+            "abs_err_vs_analytic": 3.03982880534015e-06,
+            "rel_err_vs_analytic": 1.0312434411474472e-06,
+            "meaning": "step chosen by minimising the deviation from the arm-C analytic value; the FD arm is given more information than a practitioner has, deliberately, so this is a floor",
+            "minimum_is_interior": true
+          },
+          "self_tuned": {
+            "h": 0.0001,
+            "value": [
+              [
+                1.0395333038815124,
+                -2.94772809217303,
+                -1.040850730604781
+              ],
+              [
+                -2.94772809217303,
+                0.8099379500414727,
+                -1.1313453590622302
+              ],
+              [
+                -1.040850730604781,
+                -1.1313453590622302,
+                1.6744477138175284
+              ]
+            ],
+            "abs_err_vs_analytic": 3.436628534192465e-06,
+            "rel_err_vs_analytic": 1.1658553367611698e-06,
+            "self_consistency_move": 5.151434834038682e-06,
+            "meaning": "step chosen WITHOUT the oracle, by minimising how much the estimate moves under one decade of refinement -- the rule a practitioner can actually apply"
+          },
+          "scan_note": "if minimum_is_interior is false the scan did not bracket a valley and the reported optimum is an edge of the grid, which is a different and weaker statement"
+        },
+        "velocity_at_valley": [
+          0.3383897190234464,
+          0.4060314237608331,
+          0.08582733068696058
+        ],
+        "curvature_at_valley": [
+          [
+            1.0395384553163465,
+            -2.9477315033332725,
+            -1.0408532369332588
+          ],
+          [
+            -2.9477315033332725,
+            0.8099387827087411,
+            -1.131345295224406
+          ],
+          [
+            -1.0408532369332588,
+            -1.131345295224406,
+            1.674452798638981
+          ]
+        ]
+      },
+      "arm_c_host_analytic": {
+        "velocity": [
+          0.3383897189111188,
+          0.40603142377609736,
+          0.0858273306073944
+        ],
+        "curvature": [
+          [
+            1.0395363689559616,
+            -2.947731528801564,
+            -1.0408511734939419
+          ],
+          [
+            -2.947731528801564,
+            0.8099411290819767,
+            -1.1313444871634168
+          ],
+          [
+            -1.0408511734939419,
+            -1.1313444871634168,
+            1.6744497588101757
+          ]
+        ]
+      },
+      "g1_deviation": 1.7763568394002505e-15,
+      "g2_deviation": 1.176836406102666e-14,
+      "g4_symmetry_residual": {
+        "arm_a": 1.3322676295501878e-15,
+        "arm_c": 0.0
+      },
+      "g3_translation": {
+        "G_cartesian": [
+          0.7916472559466715,
+          0.0,
+          0.7916472559466715
+        ],
+        "arm_a": {
+          "velocity": 5.551115123125783e-16,
+          "curvature": 1.2212453270876722e-14
+        },
+        "arm_b": {
+          "velocity": 5.551115123125783e-11,
+          "curvature": 2.220446049250313e-06
+        },
+        "arm_c": {
+          "velocity": 3.3306690738754696e-16,
+          "curvature": 1.2212453270876722e-14
+        },
+        "energy_arm_c": 0.0,
+        "reading": "arm B's residual is dominated by its finite-difference floor, not by any breakdown of periodicity; arms A and C carry the exact-identity reading"
+      },
+      "g0_convention": {
+        "cartesian_tuned_floor": 1.1232759167256745e-10,
+        "fractional_tuned_floor": 0.0845496936505139,
+        "discrimination_ratio": 752706368.858815,
+        "fractional_scan": {
+          "steps_scanned": [
+            0.1,
+            0.01,
+            0.001,
+            0.0001,
+            1e-05,
+            1e-06,
+            1e-07,
+            1e-08,
+            1e-09,
+            1e-10,
+            1e-11
+          ],
+          "rows": [
+            {
+              "h": 0.1,
+              "value": [
+                0.22286107300196756,
+                0.23567940725079062,
+                0.06880739689140769
+              ],
+              "abs_err_vs_analytic": 0.17035201652530674,
+              "rel_err_vs_analytic": 0.41955377478184036,
+              "status": "ok"
+            },
+            {
+              "h": 0.01,
+              "value": [
+                0.2674239800717071,
+                0.3202646041404744,
+                0.06809102848322479
+              ],
+              "abs_err_vs_analytic": 0.08576681963562294,
+              "rel_err_vs_analytic": 0.21123197519539358,
+              "status": "ok"
+            },
+            {
+              "h": 0.001,
+              "value": [
+                0.2678806759240926,
+                0.3214219290111897,
+                0.06794645476543293
+              ],
+              "abs_err_vs_analytic": 0.08460949476490764,
+              "rel_err_vs_analytic": 0.2083816419380507,
+              "status": "ok"
+            },
+            {
+              "h": 0.0001,
+              "value": [
+                0.2678852462528747,
+                0.3214335451229289,
+                0.06794498560280804
+              ],
+              "abs_err_vs_analytic": 0.08459787865316848,
+              "rel_err_vs_analytic": 0.20835303303967742,
+              "status": "ok"
+            },
+            {
+              "h": 1e-05,
+              "value": [
+                0.2678852919602015,
+                0.3214336612988866,
+                0.06794497089956941
+              ],
+              "abs_err_vs_analytic": 0.08459776247721074,
+              "rel_err_vs_analytic": 0.20835274691414393,
+              "status": "ok"
+            },
+            {
+              "h": 1e-06,
+              "value": [
+                0.26788529267074424,
+                0.32143366285319885,
+                0.06794497081630269
+              ],
+              "abs_err_vs_analytic": 0.0845977609228985,
+              "rel_err_vs_analytic": 0.20835274308608495,
+              "status": "ok"
+            },
+            {
+              "h": 1e-07,
+              "value": [
+                0.2678852900617201,
+                0.32143366135439777,
+                0.06794497020568002
+              ],
+              "abs_err_vs_analytic": 0.08459776242169958,
+              "rel_err_vs_analytic": 0.20835274677742754,
+              "status": "ok"
+            },
+            {
+              "h": 1e-08,
+              "value": [
+                0.26788530838040003,
+                0.3214336630197323,
+                0.06794496631989944
+              ],
+              "abs_err_vs_analytic": 0.08459776075636505,
+              "rel_err_vs_analytic": 0.2083527426759358,
+              "status": "ok"
+            },
+            {
+              "h": 1e-09,
+              "value": [
+                0.2678854915671991,
+                0.3214336574686172,
+                0.06794509399554727
+              ],
+              "abs_err_vs_analytic": 0.08459776630748017,
+              "rel_err_vs_analytic": 0.20835275634757497,
+              "status": "ok"
+            },
+            {
+              "h": 1e-10,
+              "value": [
+                0.2678840482772671,
+                0.3214345456470369,
+                0.06794564910705958
+              ],
+              "abs_err_vs_analytic": 0.08459687812906047,
+              "rel_err_vs_analytic": 0.20835056888530556,
+              "status": "ok"
+            },
+            {
+              "h": 1e-11,
+              "value": [
+                0.26787461138155777,
+                0.32148173012558345,
+                0.06795675133730583
+              ],
+              "abs_err_vs_analytic": 0.0845496936505139,
+              "rel_err_vs_analytic": 0.20823435995224382,
+              "status": "ok"
+            }
+          ],
+          "oracle_tuned": {
+            "h": 1e-11,
+            "value": [
+              0.26787461138155777,
+              0.32148173012558345,
+              0.06795675133730583
+            ],
+            "abs_err_vs_analytic": 0.0845496936505139,
+            "rel_err_vs_analytic": 0.20823435995224382,
+            "meaning": "step chosen by minimising the deviation from the arm-C analytic value; the FD arm is given more information than a practitioner has, deliberately, so this is a floor",
+            "minimum_is_interior": false
+          },
+          "self_tuned": {
+            "h": 1e-05,
+            "value": [
+              0.2678852919602015,
+              0.3214336612988866,
+              0.06794497089956941
+            ],
+            "abs_err_vs_analytic": 0.08459776247721074,
+            "rel_err_vs_analytic": 0.20835274691414393,
+            "self_consistency_move": 1.5543122344752192e-09,
+            "meaning": "step chosen WITHOUT the oracle, by minimising how much the estimate moves under one decade of refinement -- the rule a practitioner can actually apply"
+          },
+          "scan_note": "if minimum_is_interior is false the scan did not bracket a valley and the reported optimum is an edge of the grid, which is a different and weaker statement"
+        },
+        "statement": "the host analytic velocity is +dE/dk_cartesian; the ratio shows this evaluation point separates the two conventions rather than sitting where they happen to agree"
+      },
+      "d2_instrument_comparison": {
+        "second_order_from_value_function": {
+          "best_step": 1e-05,
+          "abs_err_vs_analytic": 3.03982880534015e-06
+        },
+        "second_order_from_analytic_velocity": {
+          "best_step": 1e-06,
+          "abs_err_vs_analytic": 6.091009918662849e-10,
+          "full_scan": {
+            "steps_scanned": [
+              0.1,
+              0.01,
+              0.001,
+              0.0001,
+              1e-05,
+              1e-06,
+              1e-07,
+              1e-08,
+              1e-09,
+              1e-10,
+              1e-11
+            ],
+            "rows": [
+              {
+                "h": 0.1,
+                "value": [
+                  [
+                    -1.1343373589849863,
+                    -1.6403883193382618,
+                    -1.012433921322587
+                  ],
+                  [
+                    -1.8061515506189925,
+                    -1.3057052922782775,
+                    -1.3057944181158316
+                  ],
+                  [
+                    -0.6585536644941131,
+                    -0.6017655491088406,
+                    0.9277508666346951
+                  ]
+                ],
+                "abs_err_vs_analytic": 2.173873727940948,
+                "rel_err_vs_analytic": 0.7374734458347239,
+                "status": "ok"
+              },
+              {
+                "h": 0.01,
+                "value": [
+                  [
+                    0.9789665193203206,
+                    -2.9256181748386623,
+                    -1.040610778835771
+                  ],
+                  [
+                    -2.9356284663886343,
+                    0.7466671896100341,
+                    -1.1459533836445905
+                  ],
+                  [
+                    -1.0367418061734703,
+                    -1.1251691888806563,
+                    1.6340347484269573
+                  ]
+                ],
+                "abs_err_vs_analytic": 0.0632739394719426,
+                "rel_err_vs_analytic": 0.02146529928309563,
+                "status": "ok"
+              },
+              {
+                "h": 0.001,
+                "value": [
+                  [
+                    1.038923443430928,
+                    -2.947508911677915,
+                    -1.0408484642141225
+                  ],
+                  [
+                    -2.947610474455714,
+                    0.8093032846669679,
+                    -1.1314933841574948
+                  ],
+                  [
+                    -1.040810219983944,
+                    -1.131283069023499,
+                    1.6740343458825357
+                  ]
+                ],
+                "abs_err_vs_analytic": 0.0006378444150088036,
+                "rel_err_vs_analytic": 0.00021638483992744313,
+                "status": "ok"
+              },
+              {
+                "h": 0.0001,
+                "value": [
+                  [
+                    1.039530238974018,
+                    -2.947729302479052,
+                    -1.0408511463683157
+                  ],
+                  [
+                    -2.9477303182556813,
+                    0.8099347501283605,
+                    -1.1313459764131228
+                  ],
+                  [
+                    -1.0408507639731583,
+                    -1.131343873016291,
+                    1.6744456035359956
+                  ]
+                ],
+                "abs_err_vs_analytic": 6.3789536162150995e-06,
+                "rel_err_vs_analytic": 2.164021232560667e-06,
+                "status": "ok"
+              },
+              {
+                "h": 1e-05,
+                "value": [
+                  [
+                    1.0395363076481923,
+                    -2.9477315065445926,
+                    -1.040851173256252
+                  ],
+                  [
+                    -2.947731516766971,
+                    0.809941065318953,
+                    -1.1313445020644242
+                  ],
+                  [
+                    -1.0408511693940636,
+                    -1.1313444810215345,
+                    1.6744497172517523
+                  ]
+                ],
+                "abs_err_vs_analytic": 6.37630236388631e-08,
+                "rel_err_vs_analytic": 2.1631218113267843e-08,
+                "status": "ok"
+              },
+              {
+                "h": 1e-06,
+                "value": [
+                  [
+                    1.0395363683468606,
+                    -2.9477315286186023,
+                    -1.040851173306212
+                  ],
+                  [
+                    -2.94773152825778,
+                    0.8099411285822367,
+                    -1.1313444876759338
+                  ],
+                  [
+                    -1.0408511734935622,
+                    -1.1313444870930667,
+                    1.6744497584320062
+                  ]
+                ],
+                "abs_err_vs_analytic": 6.091009918662849e-10,
+                "rel_err_vs_analytic": 2.0663380837600303e-10,
+                "status": "ok"
+              },
+              {
+                "h": 1e-07,
+                "value": [
+                  [
+                    1.0395363619908338,
+                    -2.947731530533737,
+                    -1.040851172195989
+                  ],
+                  [
+                    -2.947731532754183,
+                    0.8099411250017674,
+                    -1.131344486149377
+                  ],
+                  [
+                    -1.040851174555213,
+                    -1.1313444882310453,
+                    1.6744497584320062
+                  ]
+                ],
+                "abs_err_vs_analytic": 6.965127807845306e-09,
+                "rel_err_vs_analytic": 2.362877263343268e-09,
+                "status": "ok"
+              },
+              {
+                "h": 1e-08,
+                "value": [
+                  [
+                    1.0395363680970604,
+                    -2.947731547742194,
+                    -1.0408511719184332
+                  ],
+                  [
+                    -2.9477315005577154,
+                    0.8099411558104563,
+                    -1.1313444958638286
+                  ],
+                  [
+                    -1.040851176775659,
+                    -1.1313444882310453,
+                    1.6744497594034513
+                  ]
+                ],
+                "abs_err_vs_analytic": 2.824384859323459e-08,
+                "rel_err_vs_analytic": 9.581553922828742e-09,
+                "status": "ok"
+              },
+              {
+                "h": 1e-09,
+                "value": [
+                  [
+                    1.0395367622262341,
+                    -2.9477314478221217,
+                    -1.0408511552650879
+                  ],
+                  [
+                    -2.9477319751780584,
+                    0.8099413362216978,
+                    -1.1313446290905915
+                  ],
+                  [
+                    -1.0408511760817696,
+                    -1.1313445597016525,
+                    1.674449780220133
+                  ]
+                ],
+                "abs_err_vs_analytic": 4.4637649443401983e-07,
+                "rel_err_vs_analytic": 1.514305119284386e-07,
+                "status": "ok"
+              },
+              {
+                "h": 1e-10,
+                "value": [
+                  [
+                    1.0395365124260536,
+                    -2.9477303931102483,
+                    -1.0408490735969167
+                  ],
+                  [
+                    -2.9477362217811276,
+                    0.8099393378202535,
+                    -1.1313439074456255
+                  ],
+                  [
+                    -1.0408519185434173,
+                    -1.1313453646133453,
+                    1.674448912858395
+                  ]
+                ],
+                "abs_err_vs_analytic": 4.692979563625244e-06,
+                "rel_err_vs_analytic": 1.592064785334515e-06,
+                "status": "ok"
+              },
+              {
+                "h": 1e-11,
+                "value": [
+                  [
+                    1.0395351246472728,
+                    -2.947753152682253,
+                    -1.0408451878163305
+                  ],
+                  [
+                    -2.94774760156713,
+                    0.8099271253669826,
+                    -1.131378324359389
+                  ],
+                  [
+                    -1.0408521267102344,
+                    -1.1313450176686501,
+                    1.6744446107441746
+                  ]
+                ],
+                "abs_err_vs_analytic": 3.3837195972052925e-05,
+                "rel_err_vs_analytic": 1.1479063015555506e-05,
+                "status": "ok"
+              }
+            ],
+            "oracle_tuned": {
+              "h": 1e-06,
+              "value": [
+                [
+                  1.0395363683468606,
+                  -2.9477315286186023,
+                  -1.040851173306212
+                ],
+                [
+                  -2.94773152825778,
+                  0.8099411285822367,
+                  -1.1313444876759338
+                ],
+                [
+                  -1.0408511734935622,
+                  -1.1313444870930667,
+                  1.6744497584320062
+                ]
+              ],
+              "abs_err_vs_analytic": 6.091009918662849e-10,
+              "rel_err_vs_analytic": 2.0663380837600303e-10,
+              "meaning": "step chosen by minimising the deviation from the arm-C analytic value; the FD arm is given more information than a practitioner has, deliberately, so this is a floor",
+              "minimum_is_interior": true
+            },
+            "self_tuned": {
+              "h": 1e-06,
+              "value": [
+                [
+                  1.0395363683468606,
+                  -2.9477315286186023,
+                  -1.040851173306212
+                ],
+                [
+                  -2.94773152825778,
+                  0.8099411285822367,
+                  -1.1313444876759338
+                ],
+                [
+                  -1.0408511734935622,
+                  -1.1313444870930667,
+                  1.6744497584320062
+                ]
+              ],
+              "abs_err_vs_analytic": 6.091009918662849e-10,
+              "rel_err_vs_analytic": 2.0663380837600303e-10,
+              "self_consistency_move": 6.356026815979021e-09,
+              "meaning": "step chosen WITHOUT the oracle, by minimising how much the estimate moves under one decade of refinement -- the rule a practitioner can actually apply"
+            },
+            "scan_note": "if minimum_is_interior is false the scan did not bracket a valley and the reported optimum is an edge of the grid, which is a different and weaker statement"
+          }
+        },
+        "floor_ratio_value_over_velocity": 4990.681095471734,
+        "why_not_an_arm": "this instrument needs the host to ship a first analytic derivative; the frozen no-AD arm must not assume that, so this stays descriptive (spec section 4)"
+      },
+      "candidate_route_cross_check": {
+        "alternative_curvature": [
+          [
+            1.0395363689559733,
+            -2.947731528801561,
+            -1.040851173493936
+          ],
+          [
+            -2.9477315288015613,
+            0.809941129081981,
+            -1.1313444871634055
+          ],
+          [
+            -1.0408511734939365,
+            -1.1313444871634062,
+            1.6744497588101726
+          ]
+        ],
+        "deviation_from_primary_route": 1.5543122344752192e-15,
+        "note": "second order by the package's OTHER entry (Jacobian of its closed-form velocity) instead of the second derivative of its energy; recorded so a route disagreement would be visible, never used by a gate"
+      }
+    }
+  ],
+  "measured_worst_case": {
+    "g1": 5.218048215738236e-15,
+    "g2": 1.3100631690576847e-14,
+    "g3_exact_arms": 1.2212453270876722e-14,
+    "g3_arm_b": 2.220446049250313e-06,
+    "g4": 1.3322676295501878e-15,
+    "g0_min_discrimination_ratio": 137937182.33701378,
+    "energy": 4.440892098500626e-16,
+    "d1_velocity": 3.4611025157005315e-10,
+    "d1_curvature": 3.03982880534015e-06,
+    "route_cross_check": 1.5543122344752192e-15,
+    "velocity_scale": 0.40603142377609736,
+    "curvature_scale": 2.947731528801564
+  },
+  "d3_effective_mass": {
+    "near_gamma_fractional": [
+      0.02,
+      0.02,
+      0.02
+    ],
+    "near_gamma_cartesian": [
+      0.01583294511893343,
+      0.01583294511893343,
+      0.01583294511893343
+    ],
+    "injected_effective_mass": 0.7,
+    "effective_mass_eigenvalues_arm_a": [
+      0.631514371256611,
+      0.6478669471717917,
+      0.6478669471717919
+    ],
+    "effective_mass_eigenvalues_arm_c": [
+      0.6315143712566119,
+      0.6478669471717902,
+      0.6478669471717905
+    ],
+    "effective_mass_eigenvalues_at_gamma_arm_c": [
+      0.6300964625313925,
+      0.6300964625313932,
+      0.6300964625313935
+    ],
+    "why_not_a_gate": "the residual against the injected mass is dominated by interpolation error -- finite mesh plus bump damping -- not by differentiation error; gating on it would judge the derivative with a number that measures the fit"
+  },
+  "timing": {
+    "arms": {
+      "A_shadow_ad": {
+        "median_seconds": 0.049602448999849,
+        "minimum_seconds": 0.046424354999999196,
+        "maximum_seconds": 0.0519840629999635,
+        "samples_seconds": [
+          0.051541839000037726,
+          0.046424354999999196,
+          0.0519840629999635,
+          0.049308179000036034,
+          0.049602448999849,
+          0.04771507699979338,
+          0.049800049000168656
+        ],
+        "repetitions": 7
+      },
+      "B_tuned_fd": {
+        "median_seconds": 0.27755288099979225,
+        "minimum_seconds": 0.2724553170000945,
+        "maximum_seconds": 0.28503287899957286,
+        "samples_seconds": [
+          0.27744807299995955,
+          0.28085409999994226,
+          0.2724553170000945,
+          0.28503287899957286,
+          0.27871538299996246,
+          0.2769009349999578,
+          0.27755288099979225
+        ],
+        "repetitions": 7
+      },
+      "C_host_analytic": {
+        "median_seconds": 0.018727651000062906,
+        "minimum_seconds": 0.018287775999851874,
+        "maximum_seconds": 0.019839169000078982,
+        "samples_seconds": [
+          0.01866375599956882,
+          0.019839169000078982,
+          0.018379233000359818,
+          0.018727651000062906,
+          0.01876387100037391,
+          0.018287775999851874,
+          0.019191220000266185
+        ],
+        "repetitions": 7
+      }
+    },
+    "machine_load": {
+      "cpu_count_logical": 16,
+      "load_average_before": {
+        "1min": 1.66015625,
+        "5min": 2.00439453125,
+        "15min": 1.431640625
+      },
+      "load_average_after": {
+        "1min": 1.66015625,
+        "5min": 2.00439453125,
+        "15min": 1.431640625
+      },
+      "reading": "a 1-minute load average comparable to the logical CPU count means the machine was saturated during the timed region and the ratios carry that; measured rather than asserted"
+    },
+    "policy": {
+      "arms_interleaved_in_one_loop": true,
+      "all_arms_warmed_before_timing": true,
+      "paired_arms_execute_in_one_process": true,
+      "repetitions": 7,
+      "statistic": "median",
+      "timing_is_descriptive_not_scored": true,
+      "speed_ratio_is_not_a_gate": true
+    },
+    "workload": "velocity and curvature at all 4 frozen evaluation points, identical scientific product on every arm",
+    "ratios": {
+      "baseline_arm": "C_host_analytic",
+      "baseline_median_seconds": 0.018727651000062906,
+      "median_ratio_to_baseline": {
+        "A_shadow_ad": 2.6486209615761416,
+        "B_tuned_fd": 14.82048554828686,
+        "C_host_analytic": 1.0
+      },
+      "reading": "ratio > 1 means the arm is SLOWER than the baseline. Per charter section 4 these numbers are reported and not scored, and per section 7 they are not claimed to extrapolate to other hardware or problem sizes"
+    }
+  },
+  "complexity_policy": {
+    "reference": "MatrixLab:docs/contracts/AD_PACKAGE_CONSTRUCTION_TASK_V0.md section 4a",
+    "scoreable_scaling_exponent": "not_applicable \u2014 three differentiation variables, fixed; this problem has no parameter-count axis",
+    "feasibility_cap": "single-machine seconds per arm; observed, see timing",
+    "constant_factor_speed": "descriptive only, not scored; here it is close to meaningless on its own terms -- the host analytic derivative is free and the two measured routes sit in two different runtimes"
+  },
+  "non_claims": [
+    "no claim that any BoltzTraP/BoltzTraP2 published number is reproduced",
+    "no claim that these speed ratios extrapolate to other hardware, band counts or fixtures",
+    "no claim that AD beats FD or beats the host analytic derivative here; the host derivative is free and this problem exists to calibrate",
+    "no claim beyond branch-free entries: the conclusion does not extrapolate to entries that do have a branch (spec section 9b)",
+    "no claim that the LKM node IDs are verified or that a WTN edge exists",
+    "no claim of covering blt2-ad's scientific value: one route through one of 8 entries"
+  ],
+  "window_provenance": {
+    "measured_on": "2026-08-16",
+    "measured_by": "tools/run_adbc_blt2_01.py --measure, this machine, this env digest",
+    "form": "every window is atol + rtol*scale, never atol alone: the quantities here span orders of magnitude across components and derivative orders, and this project's cross-package checklist records absolute-only windows as a category error on such an axis. G4 was in fact first written atol-only at 1e-16 and the measure pass rejected it at 1.33e-15 -- kept here because it is the clause earning its place, not a hypothetical",
+    "measured_maxima_this_pass": {
+      "G1_first_order": 5.218048e-15,
+      "G2_second_order": 1.310063e-14,
+      "G3_translation_exact_arms": 1.221245e-14,
+      "G4_curvature_symmetry": 1.332268e-15,
+      "G0_min_discrimination_ratio": 137937200.0,
+      "velocity_scale": 0.4060314,
+      "curvature_scale": 2.947732
+    },
+    "margins_over_measured": {
+      "G1": "allowed 4.2e-14 against measured 5.2e-15, about 8x",
+      "G2": "allowed 3.0e-13 against measured 1.3e-14, about 23x",
+      "G3": "allowed 3.1e-12 against measured 1.2e-14, about 250x -- looser on purpose: the identity is exact, so the window only has to exclude a real breakage",
+      "G4": "allowed 3.0e-14 against measured 1.3e-15, about 22x",
+      "G0": "floor 1e4 against measured 1.4e8; a tripwire for a future evaluation point drifting to where the two conventions agree, not a fit to this run"
+    },
+    "independence_note": "G2 is declared from its own measurement and does not inherit G1's numbers, per spec section 6"
+  },
+  "gates": {
+    "G0_convention_recheck": {
+      "statement": "the host analytic velocity is +dE/dk_cartesian, re-measured on THIS fixture; the fractional reading must be decisively worse, which proves the evaluation points discriminate",
+      "min_discrimination_ratio": 137937182.33701378,
+      "required_min_ratio": 10000.0,
+      "pass": true,
+      "note": "both readings are step-scanned, so this compares two tuned floors and not a tuned number against an untuned one"
+    },
+    "G1_first_order": {
+      "statement": "arm A velocity equals arm C analytic velocity componentwise; no finite difference appears anywhere in this gate",
+      "measured_abs_deviation": 5.218048215738236e-15,
+      "allowed": 4.160314237760974e-14,
+      "atol": 1e-15,
+      "rtol": 1e-13,
+      "scale": 0.40603142377609736,
+      "pass": true
+    },
+    "G2_second_order": {
+      "statement": "arm A curvature equals arm C analytic curvature componentwise; window declared independently of G1",
+      "measured_abs_deviation": 1.3100631690576847e-14,
+      "allowed": 3.0477315288015643e-13,
+      "atol": 1e-14,
+      "rtol": 1e-13,
+      "scale": 2.947731528801564,
+      "pass": true
+    },
+    "G3_translational_invariance": {
+      "statement": "E, v and C are invariant under a reciprocal lattice vector. The star-function interpolant is periodic by construction, so this is an exact identity and needs no external reference",
+      "measured_max_exact_arms": 1.2212453270876722e-14,
+      "allowed": 3.047731528801564e-12,
+      "pass": true,
+      "measured_max_arm_b": 2.220446049250313e-06,
+      "arm_b_reading": "arm B is held to the same identity but its residual is dominated by the finite-difference floor rather than by any breakage of periodicity; the two readings are kept apart rather than pooled into one verdict"
+    },
+    "G4_curvature_symmetry": {
+      "statement": "the curvature tensor is symmetric; exact identity, arms A and C separately",
+      "measured_abs_deviation": 1.3322676295501878e-15,
+      "allowed": 2.9577315288015643e-14,
+      "atol": 1e-16,
+      "rtol": 1e-14,
+      "scale": 2.947731528801564,
+      "pass": true
+    },
+    "all_gates_pass": true
+  },
+  "descriptive": {
+    "D1_fd_baseline": {
+      "statement": "arm B at its scan valley versus arm C, both orders, full scans kept",
+      "worst_first_order_abs_err": 3.4611025157005315e-10,
+      "worst_second_order_abs_err": 3.03982880534015e-06,
+      "note": "the oracle-tuned step is chosen by minimising the deviation from arm C, which hands FD more information than a practitioner has; each scan also carries a self-tuned step chosen without the oracle"
+    },
+    "D2_instrument_comparison": "per point, see per_point[*].d2_instrument_comparison",
+    "D3_effective_mass": {
+      "near_gamma_fractional": [
+        0.02,
+        0.02,
+        0.02
+      ],
+      "near_gamma_cartesian": [
+        0.01583294511893343,
+        0.01583294511893343,
+        0.01583294511893343
+      ],
+      "injected_effective_mass": 0.7,
+      "effective_mass_eigenvalues_arm_a": [
+        0.631514371256611,
+        0.6478669471717917,
+        0.6478669471717919
+      ],
+      "effective_mass_eigenvalues_arm_c": [
+        0.6315143712566119,
+        0.6478669471717902,
+        0.6478669471717905
+      ],
+      "effective_mass_eigenvalues_at_gamma_arm_c": [
+        0.6300964625313925,
+        0.6300964625313932,
+        0.6300964625313935
+      ],
+      "why_not_a_gate": "the residual against the injected mass is dominated by interpolation error -- finite mesh plus bump damping -- not by differentiation error; gating on it would judge the derivative with a number that measures the fit"
+    },
+    "candidate_route_cross_check_worst": 1.5543122344752192e-15
+  }
+}
