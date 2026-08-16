@@ -77,37 +77,60 @@ def _from_snapshot(path):
     gates = snap.get("gates") or {}
     verdicts = {name: block["pass"] for name, block in gates.items()
                 if isinstance(block, dict) and "pass" in block}
-    timing = snap["timing"]
-    if isinstance(timing, list):                    # per-sweep-point timing (QuSpin)
-        ratios = {name: [round(t["ratios"]["median_ratio_to_baseline"][name], 4)
-                         for t in timing]
-                  for name in timing[0]["arms"]}
-        baseline = timing[0]["ratios"]["baseline_arm"]
-    else:
-        ratios = {k: round(v, 4) for k, v
-                  in timing["ratios"]["median_ratio_to_baseline"].items()}
-        baseline = timing["ratios"]["baseline_arm"]
+    # Fan-out snapshots use per-agent schemas (verdicts dict, verdict.gate_results,
+    # timing_by_k, ...). Extract defensively: summary fields are conveniences; the
+    # snapshot is the authority (see module docstring).
+    if not verdicts:
+        vd = snap.get("verdicts") or {}
+        if isinstance(vd, dict):
+            verdicts = {k: (v.get("pass") if isinstance(v, dict) else bool(v))
+                        for k, v in vd.items() if not isinstance(v, dict) or "pass" in v}
+    if not verdicts and isinstance(snap.get("verdict"), dict):
+        verdicts = dict(snap["verdict"].get("gate_results") or {})
+    all_pass = gates.get("all_gates_pass")
+    if all_pass is None:
+        all_pass = snap.get("all_gates_pass")
+    if all_pass is None and isinstance(snap.get("verdict"), dict):
+        all_pass = snap["verdict"].get("all_gates_pass")
+    try:
+        timing = snap["timing"]
+        if isinstance(timing, list):                # per-sweep-point timing (QuSpin)
+            ratios = {name: [round(t["ratios"]["median_ratio_to_baseline"][name], 4)
+                             for t in timing]
+                      for name in timing[0]["arms"]}
+            baseline = timing[0]["ratios"]["baseline_arm"]
+        else:
+            ratios = {k: round(v, 4) for k, v
+                      in timing["ratios"]["median_ratio_to_baseline"].items()}
+            baseline = timing["ratios"]["baseline_arm"]
+    except (KeyError, TypeError, IndexError):
+        ratios = "see snapshot (schema differs per agent; speed is descriptive only)"
+        baseline = None
     return {
-        "graded": snap["grading_mode"] == "graded",
+        "graded": snap.get("grading_mode", "graded") == "graded",
         "snapshot": os.path.relpath(path, REPO),
         "snapshot_sha256": _sha256(path),
-        "spec_frozen_body_sha256_at_grading": snap["spec"]["frozen_body_sha256"],
-        "spec_whole_file_sha256_at_grading": snap["spec"]["sha256_whole_file_at_grading"],
-        "candidate_graded": snap["candidate"]["name"],
-        "candidate_version": snap["candidate"]["version"],
-        "candidate_route": snap["candidate"]["route"],
+        "spec_frozen_body_sha256_at_grading": (snap.get("spec") or {}).get("frozen_body_sha256"),
+        "spec_whole_file_sha256_at_grading": (snap.get("spec") or {}).get("sha256_whole_file_at_grading"),
+        "candidate_graded": (snap.get("candidate") or {}).get("name"),
+        "candidate_version": (snap.get("candidate") or {}).get("version"),
+        "candidate_route": (snap.get("candidate") or {}).get("route"),
         "gate_verdicts": verdicts,
-        "all_gates_pass": gates.get("all_gates_pass"),
+        "all_gates_pass": all_pass,
         "speed_median_ratio_to_baseline": ratios,
         "speed_baseline_arm": baseline,
         "speed_is_scored": False,
-        "machine_cpu": snap["fingerprint"]["machine"]["cpu_model"],
-        "env_digest_sha256": snap["fingerprint"]["env_digest"]["sha256"],
+        "machine_cpu": ((snap.get("fingerprint") or {}).get("machine") or {}).get("cpu_model"),
+        "env_digest_sha256": ((snap.get("fingerprint") or {}).get("env_digest") or {}).get("sha256"),
     }
 
 
 def build():
     entries = []
+    extra = os.path.join(REPO, "benchmark", "problems_extra.json")
+    if os.path.exists(extra):
+        with open(extra) as fh:
+            PROBLEMS.extend(json.load(fh)["problems"])
     for problem in PROBLEMS:
         entry = dict(problem)
         entry["spec_sha256_now"] = _sha256(os.path.join(REPO, problem["spec"]))

@@ -1,0 +1,267 @@
+{
+ "comment": "first-batch problems beyond the two calibration entries hard-coded in build_problems_manifest.py; loaded by the builder",
+ "problems": [
+  {
+   "problem_id": "ADBC-BLT2-02",
+   "title": "Chemical potential that maximises the thermoelectric power factor",
+   "spec": "docs/problems/adbc-blt2-02.md",
+   "host": "BoltzTraP2",
+   "capability": "transport_chemical_potential",
+   "companion_classification": "helpful",
+   "use_case_category": "sensitivity_analysis",
+   "role": "first_batch",
+   "gate_policy_tier": "Analytic gate in a constructible limit: for a single parabolic band in the degenerate, low-temperature regime the Sommerfeld expansion gives the Mott relation between the Seebeck coefficient and the l",
+   "environment": "MatrixHarness:envs/blt2",
+   "runner": "tools/run_adbc_blt2_02.py",
+   "snapshot_glob": "results/verified/*-adbc-blt2-02.json",
+   "entries_used": [
+    "onsager_seebeck",
+    "fd_dfdde",
+    "fd_occupancy",
+    "dos_weights",
+    "getbands_energy",
+    "calc_cv"
+   ],
+   "provenance_note": "classification derived from companion-matrix rows of entries_used; per-problem re-judgments live in spec append blocks and snapshots, review-owned"
+  },
+  {
+   "problem_id": "ADBC-BLT2-03",
+   "title": "Recovering a scattering exponent that the constant-relaxation-time approximation cannot express",
+   "spec": "docs/problems/adbc-blt2-03.md",
+   "host": "BoltzTraP2",
+   "capability": "scattering_model_fit",
+   "companion_classification": "conditional",
+   "use_case_category": "parameter_fitting",
+   "role": "first_batch",
+   "gate_policy_tier": "Self-consistency gate: data are generated with an injected exponent and the fit must return it within the declared fit tolerance, so the oracle is constructed rather than borrowed. Report the iteratio",
+   "environment": "MatrixHarness:envs/blt2",
+   "runner": "tools/run_adbc_blt2_03.py",
+   "snapshot_glob": "results/verified/*-adbc-blt2-03.json",
+   "entries_used": [
+    "lambda_to_tau",
+    "onsager_seebeck",
+    "dos_weights",
+    "fd_dfdde"
+   ],
+   "provenance_note": "classification derived from companion-matrix rows of entries_used; per-problem re-judgments live in spec append blocks and snapshots, review-owned"
+  },
+  {
+   "problem_id": "ADBC-FIPY-01",
+   "title": "Inverse diffusion coefficient, with parameter count as the swept variable",
+   "spec": "docs/problems/adbc-fipy-01.md",
+   "host": "FiPy",
+   "capability": "block_diffusivity_solve",
+   "companion_classification": "helpful",
+   "use_case_category": "parameter_fitting_inverse_problem",
+   "role": "first_batch",
+   "gate_policy_tier": "Correctness gate that needs no reference solution: the adjoint dot-product identity, comparing the inner product of the tangent-propagated perturbation with the adjoint-propagated one, must hold to ma",
+   "environment": "fipy-ad-env",
+   "runner": "tools/run_adbc_fipy_01.py",
+   "snapshot_glob": "results/verified/*-adbc-fipy-01.json",
+   "entries_used": [
+    "solve_linear_diffusion",
+    "harmonic_face_value",
+    "add_over_faces",
+    "mesh_cell_distances",
+    "mesh_cell_volumes",
+    "face_grad"
+   ],
+   "provenance_note": "classification derived from companion-matrix rows of entries_used; per-problem re-judgments live in spec append blocks and snapshots, review-owned"
+  },
+  {
+   "problem_id": "ADBC-FIPY-02",
+   "title": "Differentiating a Picard fixed point without unrolling it",
+   "spec": "docs/problems/adbc-fipy-02.md",
+   "host": "FiPy",
+   "capability": "fixed_point_derivative",
+   "companion_classification": "essential",
+   "use_case_category": "parameter_fitting_inverse_problem",
+   "role": "first_batch",
+   "gate_policy_tier": "Science gate: the implicit derivative must match the tuned finite difference within the declared window, which is the whole point since the implicit-function route is an assumption until measured. Sec",
+   "environment": "fipy-ad-env",
+   "runner": "tools/run_adbc_fipy_02.py",
+   "snapshot_glob": "results/verified/*-adbc-fipy-02.json",
+   "entries_used": [
+    "sweep_nonlinear_diffusion",
+    "solve_linear_diffusion",
+    "harmonic_face_value"
+   ],
+   "provenance_note": "classification derived from companion-matrix rows of entries_used; per-problem re-judgments live in spec append blocks and snapshots, review-owned"
+  },
+  {
+   "problem_id": "ADBC-FIPY-03",
+   "title": "Shape sensitivity of a diffusive flux to every boundary vertex",
+   "spec": "docs/problems/adbc-fipy-03.md",
+   "host": "FiPy",
+   "capability": "vertex_shape_sensitivity",
+   "companion_classification": "helpful",
+   "use_case_category": "shape_topology_optimization",
+   "role": "first_batch",
+   "gate_policy_tier": "Correctness gate: per-vertex AD sensitivity against finite differences on a mesh small enough for the finite-difference arm to be run exhaustively. Invariant gate: a rigid translation of the whole mes",
+   "environment": "fipy-ad-env",
+   "runner": "tools/run_adbc_fipy_03.py",
+   "snapshot_glob": "results/verified/*-adbc-fipy-03.json",
+   "entries_used": [
+    "mesh_face_normals",
+    "mesh_face_areas",
+    "mesh_cell_volumes",
+    "mesh_cell_distances",
+    "mesh_cell_centers",
+    "gauss_cell_grad",
+    "least_squares_cell_grad",
+    "solve_linear_diffusion"
+   ],
+   "provenance_note": "classification derived from companion-matrix rows of entries_used; per-problem re-judgments live in spec append blocks and snapshots, review-owned"
+  },
+  {
+   "problem_id": "ADBC-MDA-01",
+   "title": "Float32 storage as the finite-difference floor for a collective-variable bias force",
+   "spec": "docs/problems/adbc-mda-01.md",
+   "host": "MDAnalysis",
+   "capability": "coordinate_gradient",
+   "companion_classification": "not_central",
+   "use_case_category": "sensitivity_analysis",
+   "role": "first_batch",
+   "gate_policy_tier": "Science gate: the AD gradient must match the closed-form dRg/dx_i to the entry's declared window. Utility measurement: report the FD step-scan valley and its floor. The already-measured behaviour on t",
+   "environment": "MatrixHarness:envs/ad1",
+   "runner": "tools/run_adbc_mda_01.py",
+   "snapshot_glob": "results/verified/*-adbc-mda-01.json",
+   "entries_used": [
+    "atomgroup_radius_of_gyration",
+    "atomgroup_moment_of_inertia",
+    "mdamath_pnorm"
+   ],
+   "provenance_note": "classification derived from companion-matrix rows of entries_used; per-problem re-judgments live in spec append blocks and snapshots, review-owned"
+  },
+  {
+   "problem_id": "ADBC-MDA-02",
+   "title": "Gradient of the optimal-superposition rotation, which no standard tool exposes",
+   "spec": "docs/problems/adbc-mda-02.md",
+   "host": "MDAnalysis",
+   "capability": "superposition_gradient",
+   "companion_classification": "helpful",
+   "use_case_category": "enhanced_sampling_bias_force",
+   "role": "first_batch",
+   "gate_policy_tier": "Science gate: at the superposition optimum the RMSD derivative must satisfy the envelope identity, i.e. it must agree with the derivative taken at fixed optimal rotation, since the rotation is station",
+   "environment": "MatrixHarness:envs/ad1",
+   "runner": "tools/run_adbc_mda_02.py",
+   "snapshot_glob": "results/verified/*-adbc-mda-02.json",
+   "entries_used": [
+    "qcprot_calc_rmsd_rotational_matrix",
+    "align_rotation_matrix",
+    "rms_rmsd",
+    "mdamath_sarrus_det"
+   ],
+   "provenance_note": "classification derived from companion-matrix rows of entries_used; per-problem re-judgments live in spec append blocks and snapshots, review-owned"
+  },
+  {
+   "problem_id": "ADBC-PMG-01",
+   "title": "Ewald energy differentiated into forces, against the host's own analytic forces",
+   "spec": "docs/problems/adbc-pmg-01.md",
+   "host": "pymatgen",
+   "capability": "periodic_electrostatic_force",
+   "companion_classification": "not_central",
+   "use_case_category": "structure_relaxation_forces",
+   "role": "first_batch",
+   "gate_policy_tier": "Science gate: the AD forces must match the host's analytic forces to the entry's declared window. Invariant gate, needing no reference at all: the AD forces must sum to zero over all sites to machine ",
+   "environment": "MatrixHarness:envs/ad3",
+   "runner": "tools/run_adbc_pmg_01.py",
+   "snapshot_glob": "results/verified/*-adbc-pmg-01.json",
+   "entries_used": [
+    "ewald_total_energy",
+    "ewald_forces",
+    "lattice_get_cartesian_coords",
+    "coord_pbc_diff"
+   ],
+   "provenance_note": "classification derived from companion-matrix rows of entries_used; per-problem re-judgments live in spec append blocks and snapshots, review-owned"
+  },
+  {
+   "problem_id": "ADBC-PMG-02",
+   "title": "Where the elastic-property gradient chain actually ends",
+   "spec": "docs/problems/adbc-pmg-02.md",
+   "host": "pymatgen",
+   "capability": "elastic_moduli_jacobian",
+   "companion_classification": "helpful",
+   "use_case_category": "sensitivity_analysis",
+   "role": "first_batch",
+   "gate_policy_tier": "Science gate: forward moduli must match the published values for the chosen material, with the reference taken from the cited elasticity database at implementation time rather than asserted here. Anal",
+   "environment": "MatrixHarness:envs/ad3",
+   "runner": "tools/run_adbc_pmg_02.py",
+   "snapshot_glob": "results/verified/*-adbc-pmg-02.json",
+   "entries_used": [
+    "elastic_compliance_tensor",
+    "elastic_k_voigt",
+    "elastic_k_reuss",
+    "elastic_k_vrh",
+    "elastic_g_vrh",
+    "elastic_universal_anisotropy",
+    "elastic_y_mod"
+   ],
+   "provenance_note": "classification derived from companion-matrix rows of entries_used; per-problem re-judgments live in spec append blocks and snapshots, review-owned"
+  },
+  {
+   "problem_id": "ADBC-PMG-03",
+   "title": "Cell-parameter refinement against diffraction peak positions",
+   "spec": "docs/problems/adbc-pmg-03.md",
+   "host": "pymatgen",
+   "capability": "interplanar_spacing_jacobian",
+   "companion_classification": "helpful",
+   "use_case_category": "parameter_fitting",
+   "role": "first_batch",
+   "gate_policy_tier": "Invariant gate needing no external data: d_hkl must be numerically identical across symmetry-equivalent {hkl} families of the chosen space group, and must scale exactly as the cell is uniformly dilate",
+   "environment": "MatrixHarness:envs/ad3",
+   "runner": "tools/run_adbc_pmg_03.py",
+   "snapshot_glob": "results/verified/*-adbc-pmg-03.json",
+   "entries_used": [
+    "lattice_d_hkl",
+    "lattice_volume",
+    "lattice_get_fractional_coords"
+   ],
+   "provenance_note": "classification derived from companion-matrix rows of entries_used; per-problem re-judgments live in spec append blocks and snapshots, review-owned"
+  },
+  {
+   "problem_id": "ADBC-QUSPIN-02",
+   "title": "Pulse shaping where the gradient has one component per time slice",
+   "spec": "docs/problems/adbc-quspin-02.md",
+   "host": "QuSpin",
+   "capability": "pulse_control_gradient",
+   "companion_classification": "helpful",
+   "use_case_category": "optimization_optimal_control",
+   "role": "first_batch",
+   "gate_policy_tier": "Three-way agreement between AD, the hand-derived control gradient and finite differences, with the finite-difference arm held to its own step-scan valley. Invariant gate: the propagated state norm mus",
+   "environment": "quspin-ad-env",
+   "runner": "tools/run_adbc_quspin_02.py",
+   "snapshot_glob": "results/verified/*-adbc-quspin-02.json",
+   "entries_used": [
+    "evolve_schrodinger",
+    "expm_multiply_krylov",
+    "groundstate_projector",
+    "hamiltonian_dense",
+    "ed_state_vs_time"
+   ],
+   "provenance_note": "classification derived from companion-matrix rows of entries_used; per-problem re-judgments live in spec append blocks and snapshots, review-owned"
+  },
+  {
+   "problem_id": "ADBC-QUSPIN-03",
+   "title": "A derivative with no closed form: entanglement entropy across a quantum critical point",
+   "spec": "docs/problems/adbc-quspin-03.md",
+   "host": "QuSpin",
+   "capability": "ground_state_entanglement",
+   "companion_classification": "helpful",
+   "use_case_category": "sensitivity_analysis",
+   "role": "first_batch",
+   "gate_policy_tier": "Physics gate: the peak of the entropy derivative must approach the known critical point as the chain lengthens, a convergence statement rather than a single-value match. Invariant gates needing no ora",
+   "environment": "quspin-ad-env",
+   "runner": "tools/run_adbc_quspin_03.py",
+   "snapshot_glob": "results/verified/*-adbc-quspin-03.json",
+   "entries_used": [
+    "ent_entropy",
+    "partial_trace_rdm",
+    "quant_fluct",
+    "eigvalsh_spectrum",
+    "groundstate_projector"
+   ],
+   "provenance_note": "classification derived from companion-matrix rows of entries_used; per-problem re-judgments live in spec append blocks and snapshots, review-owned"
+  }
+ ]
+}
