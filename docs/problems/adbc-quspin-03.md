@@ -503,3 +503,55 @@ G1 的 scale 取判分扫描（不含 h = 1.0）上 \|参照值\| 的最大值 =
 `sole candidate registered for this capability`，`staging` 字段消失，而**全部正确性数字与冻结
 快照逐位相同**，全部共享门的判定相同。冻结快照因此**不改写**（章程 §5：只增不改）——它们如实
 记录了当时的解析路径，而复现路径现在完全在仓内。
+
+---
+
+## Append 2026-08-16（第三块）— 注册路径归位，判分重跑
+
+集成者裁决（2026-08-16）：`adapters/registry.py` 增加公开的
+`register(capability, candidate, factory)`，新 capability 的 Protocol 与候选实现各自放**包内新文件**，
+driver 启动时注册，共享文件保持只读。本题与 ADBC-QUSPIN-02 共用一套归位，详情见
+[该题第四块 append](adbc-quspin-02.md)：新建
+`adapters/capabilities_quspin_control_entropy.py`（含本题的
+`GroundStateEntanglementCapability`），driver 改为 `_ensure_registered()` + `registry.get()`，
+**`--candidate-adapter` 暂存兜底与 `importlib` 依赖已删除**。
+
+**重跑判分：** [`results/verified/2026-08-16-adbc-quspin-03-registry-resolved.json`](../../results/verified/2026-08-16-adbc-quspin-03-registry-resolved.json)。
+**八门全过**，`measured_worst_case` 的全部正确性数字与首份冻结快照**逐位相同**
+（G0(i) 5.662e-15、G1 8.514e-12、G2 6.442e-16、最小 ρ_A 本征值 −6.066e-17、G3 平台散布 1.550e-10、
+指标序 6.796e-12、参照带 2.132e-14、D1 2.310e-10、D2 4.232e-11、D3 2.442e-15、厄米 0.0、
+迹偏差 4.441e-16）。首份快照**不改写**（章程 §5）；新快照的意义是**可从仓库 HEAD 原样复现**。
+
+**G4 与 D5 逐条复现，与首趟同结论：**
+
+- G4 判定**过**；臂 A 在 h = 1.0 精确点仍为 **NaN**，参照仍为 **−0.903629122386**（自测带 2.1e-14），
+  两侧极限仍收敛到它；定位仍为 **H 的本征分解**（非 ρ_A 的）。
+- D5 峰位 **0.78125 / 0.84375 / 0.88125 / 0.90625**（L = 6/8/10/12），|h_peak − 1| =
+  **0.2188 / 0.1562 / 0.1187 / 0.0937**，**单调趋近**，四个峰全部落在扫描区间内部。
+
+速度（只描述）：A/B = **0.53 – 0.60**，负载 2.99 – 3.26，与首趟的 0.55 – 0.63 同量级。
+**两趟之间速度比值在动而全部正确性数字逐位相同**——章程 §4"速度只描述不计分"的又一次实证，
+与 ADBC-QUSPIN-01 append 块记录的同一现象一致。
+
+---
+
+## Append 2026-08-16（收尾）— registry 双路径已消除
+
+集成者在 `0c84b5b` 之后从 `adapters/registry.py` 删去了
+`pulse_control_gradient` / `ground_state_entanglement` 两行（及其两个工厂函数）。
+`_ensure_registered()` 里那句"删掉后本检查恒真"的预告随即成立，driver 因此**简化为无条件
+`registry.register()`**，与 blt2 等四包写法一致；工厂传的是**适配器类对象本身**而不是包装闭包，
+这正是 `register()` 幂等的原因（它比较工厂身份，类对象跨重复 import 稳定，实测连调两次不抛）。
+
+**同一套判分在三种接线下跑过，正确性数字三次逐位相同：**
+
+| 接线 | `candidate.registration.path` | 结论 |
+|-|-|-|
+| ① 仓外暂存 + sha256（`--candidate-adapter`） | `loaded from a staged adapter file` | 首份冻结快照 |
+| ② 集成者写进 registry.py 的两行 | `pre-registered in adapters/registry.py by the integrator` | `*-registry-resolved.json` |
+| ③ driver 调 `register()`（当前 HEAD） | `adapters.registry.register(), called by this driver at startup` | 本次复核 |
+
+三次的 `measured_worst_case` 与全部共享门判定完全一致。**已冻结的快照一律不改写**（章程 §5）：
+它们如实记录了各自判分时刻的接线状态，而 `registration.path` 是**出处元数据不是测量**——
+为了追一个字符串再落一对近乎重复的快照，是让记录格式反过来支配记录内容。本块把三次接线与
+"数字未变"这件事写在明处，作为可复现性的凭据。

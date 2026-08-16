@@ -65,33 +65,27 @@ SPEC = "docs/problems/adbc-quspin-02.md"
 def _ensure_registered():
     """Register this problem's capability at startup. Returns the provenance recorded.
 
-    The house convention is for a driver to call `registry.register()` so a problem
-    agent never edits the shared registry module. This problem's two rows were ALSO
-    written directly into `adapters/registry.py` by the integrator, in parallel with
-    `register()` being added -- both landed the same day. `register()` compares
-    factory IDENTITY and is deliberately non-clobbering, so an unconditional call
-    here would raise against the integrator's row rather than being a no-op.
-
-    What the driver actually needs is the INVARIANT that the capability resolves to
-    this candidate, so that is what is checked. Once the two quspin rows are removed
-    from `registry.py` the check is vacuously true and the call below becomes the
-    only registration path, matching the other four packages.
+    The house convention: a driver registers its own capability so that a problem
+    agent never edits the shared registry module. The ADAPTER CLASS is passed as the
+    factory rather than a wrapper closure, which is what makes the call idempotent --
+    `register()` compares factory identity, and the class object is stable across
+    repeated imports, so a second driver in the same process registering the same
+    adapter is a no-op instead of a clobber.
     """
-    already = "quspin-ad" in registry.available(CAPABILITY)
-    if not already:
-        registry.register(CAPABILITY, "quspin-ad", QuspinAdPulseControlAdapter)
+    registry.register(CAPABILITY, "quspin-ad", QuspinAdPulseControlAdapter)
     return {
-        "path": ("pre-registered in adapters/registry.py by the integrator"
-                 if already else "adapters.registry.register(), called by this driver"),
+        "path": "adapters.registry.register(), called by this driver at startup",
         "capability": CAPABILITY,
         "candidate": "quspin-ad",
         "adapter_module": "adapters.candidates.quspin_ad_control_entropy",
         "adapter_class": "QuspinAdPulseControlAdapter",
         "capability_protocol_module": "adapters.capabilities_quspin_control_entropy",
-        "note": ("an earlier revision of this driver loaded the adapter from a path given "
-                 "on the command line, as a stopgap while adapters/ was read-only for the "
-                 "problem agent; that stopgap is gone, and the frozen snapshots it produced "
-                 "record a sha256 equal to the file now in the repository"),
+        "note": ("two earlier revisions of this driver reached the adapter differently: one "
+                 "loaded it from a command-line path while adapters/ was read-only for the "
+                 "problem agent, and one deferred to rows the integrator had written into "
+                 "registry.py directly. Both are gone; the snapshots they produced record a "
+                 "sha256 equal to the adapter now in the repository, and their measured "
+                 "numbers are bit-identical to this path's"),
     }
 
 

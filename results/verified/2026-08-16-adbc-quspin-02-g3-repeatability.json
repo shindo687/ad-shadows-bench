@@ -1,0 +1,268 @@
+{
+  "problem_id": "ADBC-QUSPIN-02",
+  "record_kind": "gate_G3_repeatability",
+  "purpose": "G3 is the only SCORED timing-derived gate in this batch. This record measures its run-to-run spread so the gate's margin can be read against the spread rather than against a single fit",
+  "governing_contract": "MatrixLab:docs/contracts/AD_BENCH_CHARTER_V0.md",
+  "snapshot_policy": "charter section 5: append-only; this file is never edited",
+  "primary_snapshot": "results/verified/2026-08-16-adbc-quspin-02.json",
+  "windows_under_test": {
+    "G3_ad_exponent_max": 0.35,
+    "G3_fd_exponent_min": 0.8,
+    "G3_separation_min": 0.45
+  },
+  "fingerprint": {
+    "recorded_at_utc": "2026-08-16T13:52:58+00:00",
+    "machine": {
+      "cpu_model": "AMD Ryzen 7 8845H w/ Radeon 780M Graphics",
+      "arch": "x86_64",
+      "cpu_count_logical": 16,
+      "system": "Linux",
+      "kernel": "6.18.33.2-microsoft-standard-WSL2",
+      "node_sha256_12": "6e57ec5c1a55"
+    },
+    "interpreter": {
+      "python": "3.12.13",
+      "executable": "/home/pchou/Documents/LLM/quspin-ad-env/bin/python",
+      "implementation": "CPython"
+    },
+    "blas_lapack": {
+      "blas": {
+        "name": "scipy-openblas",
+        "version": "0.3.34.0.0",
+        "pc file directory": "/project/.openblas"
+      },
+      "lapack": {
+        "name": "scipy-openblas",
+        "version": "0.3.34.0.0",
+        "pc file directory": "/project/.openblas"
+      }
+    },
+    "thread_env": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": null,
+      "MKL_NUM_THREADS": null,
+      "NUMEXPR_NUM_THREADS": null,
+      "XLA_FLAGS": null,
+      "JAX_PLATFORMS": null
+    },
+    "env_digest": {
+      "sha256": "e9003c1e26503e16903f94c45e94b81774dedaf6f6bb69ca0b25f96459ae0068",
+      "n_distributions": 23,
+      "distributions": [
+        "dill==0.4.1",
+        "execnet==2.1.2",
+        "gmpy2==2.3.1",
+        "importlib==1.0.4",
+        "jax==0.11.0",
+        "jaxlib==0.11.0",
+        "joblib==1.5.3",
+        "llvmlite==0.49.0",
+        "ml_dtypes==0.6.0",
+        "numba==0.67.0",
+        "numexpr==2.14.2",
+        "numpy==2.5.2",
+        "opt_einsum==3.4.0",
+        "packaging==26.3",
+        "parallel-sparse-tools==0.2.5",
+        "pip==26.2.1",
+        "pytest-xdist==3.8.0",
+        "quspin-extensions==0.1.8",
+        "quspin==1.0.1",
+        "scipy==1.18.0",
+        "setuptools==84.0.0",
+        "six==1.17.0",
+        "wheel==0.48.0"
+      ]
+    },
+    "bench_repo_commit": "222d81996fbe-dirty"
+  },
+  "candidate": {
+    "name": "quspin-ad",
+    "capability": "pulse_control_gradient",
+    "version": "5d88f7c1874d",
+    "package_root": "/home/pchou/Documents/LLM/quspin-ad",
+    "entries_used": [
+      "evolve_schrodinger"
+    ],
+    "framework": "jax 0.11.0 (cpu)",
+    "route": "jax.grad w.r.t. the control vector u of P chained calls to entries/evolve_schrodinger/shadow.py:evolve_schrodinger, with the slice map H_p = H0 + u_p*Hc applied inside the differentiated function",
+    "graded_domain_note": "the entry's own CI differentiates this function w.r.t. its FIRST argument (the state) and holds h_matrix constant; this problem differentiates through the second argument",
+    "staging": null
+  },
+  "runs": [
+    {
+      "run_index": 1,
+      "seconds": 60.992442523000136,
+      "per_size": [
+        {
+          "L": 5,
+          "ns": 32,
+          "normalised_exponents": {
+            "A_shadow_ad": 0.1875998671120569,
+            "B_tuned_fd": 1.0623649882309367,
+            "C_exact_grape": 0.1328477489646324
+          },
+          "raw_exponents": {
+            "one_value": 0.8296937995826604,
+            "A_shadow_ad": 1.017293666694717,
+            "B_tuned_fd": 1.8920587878135966,
+            "C_exact_grape": 0.962541548547292
+          }
+        },
+        {
+          "L": 6,
+          "ns": 64,
+          "normalised_exponents": {
+            "A_shadow_ad": 0.08812545819254647,
+            "B_tuned_fd": 0.9876874330025931,
+            "C_exact_grape": 0.027774676552010144
+          },
+          "raw_exponents": {
+            "one_value": 0.8843736151191341,
+            "A_shadow_ad": 0.97249907331168,
+            "B_tuned_fd": 1.8720610481217268,
+            "C_exact_grape": 0.9121482916711436
+          }
+        }
+      ]
+    },
+    {
+      "run_index": 2,
+      "seconds": 42.779728116000115,
+      "per_size": [
+        {
+          "L": 5,
+          "ns": 32,
+          "normalised_exponents": {
+            "A_shadow_ad": 0.03660761317143273,
+            "B_tuned_fd": 0.9261961732359119,
+            "C_exact_grape": -0.011721393342205233
+          },
+          "raw_exponents": {
+            "one_value": 0.9657209573123299,
+            "A_shadow_ad": 1.0023285704837628,
+            "B_tuned_fd": 1.8919171305482418,
+            "C_exact_grape": 0.9539995639701245
+          }
+        },
+        {
+          "L": 6,
+          "ns": 64,
+          "normalised_exponents": {
+            "A_shadow_ad": 0.12671661884055724,
+            "B_tuned_fd": 0.9944911378318342,
+            "C_exact_grape": 0.05912416443090791
+          },
+          "raw_exponents": {
+            "one_value": 0.8702253011803557,
+            "A_shadow_ad": 0.9969419200209133,
+            "B_tuned_fd": 1.8647164390121898,
+            "C_exact_grape": 0.9293494656112641
+          }
+        }
+      ]
+    },
+    {
+      "run_index": 3,
+      "seconds": 42.82308748300056,
+      "per_size": [
+        {
+          "L": 5,
+          "ns": 32,
+          "normalised_exponents": {
+            "A_shadow_ad": 0.09893442754230185,
+            "B_tuned_fd": 1.0135319072878701,
+            "C_exact_grape": 0.05299606424730985
+          },
+          "raw_exponents": {
+            "one_value": 0.9027755954904966,
+            "A_shadow_ad": 1.0017100230327987,
+            "B_tuned_fd": 1.9163075027783671,
+            "C_exact_grape": 0.9557716597378072
+          }
+        },
+        {
+          "L": 6,
+          "ns": 64,
+          "normalised_exponents": {
+            "A_shadow_ad": 0.11284932557250722,
+            "B_tuned_fd": 1.0025516463163389,
+            "C_exact_grape": 0.0609714509126388
+          },
+          "raw_exponents": {
+            "one_value": 0.8838726536680435,
+            "A_shadow_ad": 0.9967219792405506,
+            "B_tuned_fd": 1.886424299984383,
+            "C_exact_grape": 0.9448441045806827
+          }
+        }
+      ]
+    }
+  ],
+  "normalised_exponent_spread": {
+    "L5_A_shadow_ad": {
+      "values": [
+        0.1875998671120569,
+        0.03660761317143273,
+        0.09893442754230185
+      ],
+      "min": 0.03660761317143273,
+      "max": 0.1875998671120569,
+      "spread": 0.15099225394062415
+    },
+    "L5_B_tuned_fd": {
+      "values": [
+        1.0623649882309367,
+        0.9261961732359119,
+        1.0135319072878701
+      ],
+      "min": 0.9261961732359119,
+      "max": 1.0623649882309367,
+      "spread": 0.13616881499502487
+    },
+    "L5_C_exact_grape": {
+      "values": [
+        0.1328477489646324,
+        -0.011721393342205233,
+        0.05299606424730985
+      ],
+      "min": -0.011721393342205233,
+      "max": 0.1328477489646324,
+      "spread": 0.14456914230683762
+    },
+    "L6_A_shadow_ad": {
+      "values": [
+        0.08812545819254647,
+        0.12671661884055724,
+        0.11284932557250722
+      ],
+      "min": 0.08812545819254647,
+      "max": 0.12671661884055724,
+      "spread": 0.03859116064801077
+    },
+    "L6_B_tuned_fd": {
+      "values": [
+        0.9876874330025931,
+        0.9944911378318342,
+        1.0025516463163389
+      ],
+      "min": 0.9876874330025931,
+      "max": 1.0025516463163389,
+      "spread": 0.014864213313745767
+    },
+    "L6_C_exact_grape": {
+      "values": [
+        0.027774676552010144,
+        0.05912416443090791,
+        0.0609714509126388
+      ],
+      "min": 0.027774676552010144,
+      "max": 0.0609714509126388,
+      "spread": 0.03319677436062866
+    }
+  },
+  "non_claims": [
+    "no claim that this spread bounds the exponent on other hardware or other P ranges",
+    "no claim that three runs characterise the tail of the distribution"
+  ]
+}

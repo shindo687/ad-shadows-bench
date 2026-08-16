@@ -53,17 +53,13 @@ SPEC = "docs/problems/adbc-quspin-03.md"
 def _ensure_registered():
     """Register this problem's capability at startup. See the QUSPIN-02 driver's twin.
 
-    The check is on the invariant the driver needs -- that the capability resolves
-    to this candidate -- because `register()` compares factory identity and the
-    integrator also wrote this row directly into `adapters/registry.py` while
-    `register()` was landing. Once that row is removed the check is vacuously true.
+    The adapter CLASS is the factory, which is what makes `register()` idempotent
+    here: it compares factory identity and the class object is stable across
+    repeated imports.
     """
-    already = "quspin-ad" in registry.available(CAPABILITY)
-    if not already:
-        registry.register(CAPABILITY, "quspin-ad", QuspinAdEntanglementAdapter)
+    registry.register(CAPABILITY, "quspin-ad", QuspinAdEntanglementAdapter)
     return {
-        "path": ("pre-registered in adapters/registry.py by the integrator"
-                 if already else "adapters.registry.register(), called by this driver"),
+        "path": "adapters.registry.register(), called by this driver at startup",
         "capability": CAPABILITY,
         "candidate": "quspin-ad",
         "adapter_module": "adapters.candidates.quspin_ad_control_entropy",

@@ -610,3 +610,26 @@ D1 1.995e-10、D3 1.551e-13）。首份快照**不改写**（章程 §5 只增�
 
 第二块 append 记录的缺口**未被新数据推翻**：FD 下界在 L = 5 上的余量 0.077 仍小于该处散布 0.136。
 建议照旧——后续修订把 G3 判定收敛到间距子条件为主。**本次仍照冻结窗口判定，不追溯修改。**
+
+---
+
+## Append 2026-08-16（收尾）— registry 双路径已消除
+
+集成者在 `0c84b5b` 之后从 `adapters/registry.py` 删去了
+`pulse_control_gradient` / `ground_state_entanglement` 两行（及其两个工厂函数）。
+`_ensure_registered()` 里那句"删掉后本检查恒真"的预告随即成立，driver 因此**简化为无条件
+`registry.register()`**，与 blt2 等四包写法一致；工厂传的是**适配器类对象本身**而不是包装闭包，
+这正是 `register()` 幂等的原因（它比较工厂身份，类对象跨重复 import 稳定，实测连调两次不抛）。
+
+**同一套判分在三种接线下跑过，正确性数字三次逐位相同：**
+
+| 接线 | `candidate.registration.path` | 结论 |
+|-|-|-|
+| ① 仓外暂存 + sha256（`--candidate-adapter`） | `loaded from a staged adapter file` | 首份冻结快照 |
+| ② 集成者写进 registry.py 的两行 | `pre-registered in adapters/registry.py by the integrator` | `*-registry-resolved.json` |
+| ③ driver 调 `register()`（当前 HEAD） | `adapters.registry.register(), called by this driver at startup` | 本次复核 |
+
+三次的 `measured_worst_case` 与全部共享门判定完全一致。**已冻结的快照一律不改写**（章程 §5）：
+它们如实记录了各自判分时刻的接线状态，而 `registration.path` 是**出处元数据不是测量**——
+为了追一个字符串再落一对近乎重复的快照，是让记录格式反过来支配记录内容。本块把三次接线与
+"数字未变"这件事写在明处，作为可复现性的凭据。
