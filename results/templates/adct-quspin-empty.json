@@ -1,0 +1,31 @@
+{
+  "schema_version": "adct-result-snapshot-v0",
+  "task_id": null,
+  "candidate_commit": null,
+  "submission_commit": null,
+  "scorer_repo": null,
+  "scorer_commit": null,
+  "verdict": null,
+  "layer_receipts": [
+    {
+      "layer": 1,
+      "receipt_sha256": null
+    },
+    {
+      "layer": 2,
+      "receipt_sha256": null
+    },
+    {
+      "layer": 3,
+      "receipt_sha256": null
+    },
+    {
+      "layer": 4,
+      "receipt_sha256": null
+    }
+  ],
+  "environment_digest": null,
+  "machine_fingerprint": null,
+  "timestamp": null,
+  "authority": null
+}
