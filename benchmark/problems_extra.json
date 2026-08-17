@@ -262,6 +262,145 @@
     "groundstate_projector"
    ],
    "provenance_note": "classification derived from companion-matrix rows of entries_used; per-problem re-judgments live in spec append blocks and snapshots, review-owned"
+  },
+  {
+   "problem_id": "ADBC-FIPY-05",
+   "title": "Minmod face-map Jacobian and flux gradient inside a fixed limiter branch",
+   "spec": "docs/problems/adbc-fipy-05.md",
+   "host": "FiPy",
+   "capability": "fipy.minmod_face_map_and_flux_objective_wrt_cell_field",
+   "signature_ids": [
+    "jacobian_vector_to_vector",
+    "grad_vector_to_scalar"
+   ],
+   "scenario_class": "edge_regime",
+   "size_ladder": null,
+   "companion_classification": "conditional",
+   "use_case_category": "sensitivity_analysis",
+   "role": "wave2a_mechanical_scaffold_unrun",
+   "gate_policy_tier": "Exact branch trace and independent active-branch matrix; every numeric acceptance window remains NO_MEASURED_BASIS",
+   "environment": "fipy-ad-env",
+   "runner": null,
+   "runner_status": "pending_frozen_fixture_measurement_authority_and_numeric_windows",
+   "mechanical_check": "tools/check_adbc_fipy_05_10.py",
+   "mechanical_check_status": "non_timing_non_grading",
+   "fixture_status": "proposed_requires_owner_review",
+   "dtype_status": "proposed_float64_requires_owner_review",
+   "snapshot_glob": "results/verified/*-adbc-fipy-05.json",
+   "entries_used": [
+    "minmod_face_value"
+   ],
+   "definition_authority": "MatrixHarness:master@7de2376907f55182d8ae8b062b30d6d1de529532:analysis/adbench-wave2a-specs/fipy/adbc-fipy-05.md",
+   "provenance_note": "reviewed definition materialized without measurements; no execution, L2, scientific-acceptance, or release claim"
+  },
+  {
+   "problem_id": "ADBC-FIPY-10",
+   "title": "Arithmetic face interpolation and conservative assembly negative control",
+   "spec": "docs/problems/adbc-fipy-10.md",
+   "host": "FiPy",
+   "capability": "fipy.arithmetic_face_map_and_linear_flux_wrt_cell_field",
+   "signature_ids": [
+    "jacobian_vector_to_vector",
+    "grad_vector_to_scalar"
+   ],
+   "scenario_class": "synthetic_calibration",
+   "size_ladder": null,
+   "companion_classification": "not_central",
+   "use_case_category": "sensitivity_analysis",
+   "role": "wave2a_mechanical_scaffold_unrun",
+   "gate_policy_tier": "Exact affine operators and transpose identity; tuned FD is the effective frozen benchmark no-AD arm and all windows remain NO_MEASURED_BASIS",
+   "environment": "fipy-ad-env",
+   "runner": null,
+   "runner_status": "pending_frozen_fixture_measurement_authority_and_numeric_windows",
+   "mechanical_check": "tools/check_adbc_fipy_05_10.py",
+   "mechanical_check_status": "non_timing_non_grading",
+   "fixture_status": "proposed_requires_owner_review",
+   "dtype_status": "proposed_float64_requires_owner_review",
+   "snapshot_glob": "results/verified/*-adbc-fipy-10.json",
+   "entries_used": [
+    "arithmetic_face_value",
+    "add_over_faces"
+   ],
+   "definition_authority": "MatrixHarness:master@7de2376907f55182d8ae8b062b30d6d1de529532:analysis/adbench-wave2a-specs/fipy/adbc-fipy-10.md",
+   "effective_arm_roles": {
+    "A": "shadow-AD",
+    "B": "tuned-FD frozen benchmark no-AD; not run in this implementation lane",
+    "C": "exact sparse/manual-transpose analytic oracle and companion"
+   },
+   "provenance_note": "reviewed definition materialized without measurements; no execution, L2, scientific-acceptance, or release claim"
+  },
+  {
+   "problem_id": "ADBC-BLT2-04",
+   "title": "Electronic heat-capacity sensitivity to density-of-states shape",
+   "spec": "docs/problems/adbc-blt2-04.md",
+   "host": "BoltzTraP2",
+   "capability": "blt2.heat_capacity_wrt_density_of_states",
+   "signature_ids": [
+    "grad_vector_to_scalar"
+   ],
+   "scenario_class": "typical_workload",
+   "size_ladder": null,
+   "companion_classification": "helpful",
+   "use_case_category": "sensitivity_analysis",
+   "role": "wave2a_mechanical_scaffold_unrun",
+   "gate_policy_tier": "Independent linear integration weights and exact linear identities; every numeric acceptance window remains NO_MEASURED_BASIS",
+   "environment": "MatrixHarness:envs/blt2",
+   "runner": null,
+   "runner_status": "pending_frozen_fixture_measurement_authority_and_numeric_windows",
+   "mechanical_check": "tools/check_adbc_blt2_04_05.py",
+   "mechanical_check_status": "non_timing_non_grading",
+   "fixture_status": "proposed_requires_owner_review",
+   "dtype_status": "proposed_float64_requires_owner_review",
+   "snapshot_glob": "results/verified/*-adbc-blt2-04.json",
+   "entries_used": [
+    "calc_cv"
+   ],
+   "definition_authority": "MatrixHarness:master@7de2376907f55182d8ae8b062b30d6d1de529532:analysis/adbench-wave2a-specs/blt2/adbc-blt2-04.md",
+   "provenance_note": "reviewed definition materialized without measurements; no execution, L2, scientific-acceptance, or release claim"
+  },
+  {
+   "problem_id": "ADBC-BLT2-05",
+   "title": "Composed heat-capacity gradient from weighted DOS samples",
+   "spec": "docs/problems/adbc-blt2-05.md",
+   "host": "BoltzTraP2",
+   "capability": "blt2.heat_capacity_wrt_dos_sample_weights",
+   "method_capabilities": [
+    "blt2.dos_histogram_wrt_sample_weights",
+    "blt2.heat_capacity_wrt_dos_sample_weights"
+   ],
+   "signature_ids": [
+    "jacobian_vector_to_vector",
+    "grad_vector_to_scalar"
+   ],
+   "scenario_class": "synthetic_calibration",
+   "size_ladder": null,
+   "companion_classification": "helpful",
+   "use_case_category": "sensitivity_analysis",
+   "method_use_case_categories": {
+    "blt2.dos_histogram_wrt_sample_weights": "ml_coupling",
+    "blt2.heat_capacity_wrt_dos_sample_weights": "sensitivity_analysis"
+   },
+   "role": "wave2a_mechanical_scaffold_unrun",
+   "gate_policy_tier": "Exact histogram incidence and closed-form chain oracle; tuned FD is the effective frozen benchmark no-AD arm and all windows remain NO_MEASURED_BASIS",
+   "environment": "MatrixHarness:envs/blt2",
+   "runner": null,
+   "runner_status": "pending_frozen_fixture_measurement_authority_and_numeric_windows",
+   "mechanical_check": "tools/check_adbc_blt2_04_05.py",
+   "mechanical_check_status": "non_timing_non_grading",
+   "fixture_status": "proposed_requires_owner_review",
+   "dtype_status": "proposed_float64_requires_owner_review",
+   "snapshot_glob": "results/verified/*-adbc-blt2-05.json",
+   "entries_used": [
+    "dos_weights",
+    "calc_cv"
+   ],
+   "definition_authority": "MatrixHarness:master@7de2376907f55182d8ae8b062b30d6d1de529532:analysis/adbench-wave2a-specs/blt2/adbc-blt2-05.md",
+   "effective_arm_roles": {
+    "A": "shadow-AD",
+    "B": "tuned-FD frozen benchmark no-AD; not run in this implementation lane",
+    "C": "closed-form incidence/heat-capacity analytic oracle and companion"
+   },
+   "provenance_note": "reviewed definition materialized without measurements; no execution, L2, scientific-acceptance, or release claim"
   }
  ]
 }

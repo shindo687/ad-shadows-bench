@@ -30,8 +30,50 @@ def _quspin_ad():
     return QuspinAdAdapter()
 
 
+def _fipy_ad_minmod_face_map():
+    from adapters.candidates.fipy_ad_face_maps import FipyAdMinmodFaceMapAdapter
+    return FipyAdMinmodFaceMapAdapter()
+
+
+def _fipy_ad_arithmetic_face_flux():
+    from adapters.candidates.fipy_ad_face_maps import FipyAdArithmeticFaceFluxAdapter
+    return FipyAdArithmeticFaceFluxAdapter()
+
+
+def _blt2_ad_heat_capacity_dos():
+    from adapters.candidates.blt2_ad_heat_capacity import Blt2AdHeatCapacityDosAdapter
+    return Blt2AdHeatCapacityDosAdapter()
+
+
+def _blt2_ad_dos_histogram_weights():
+    from adapters.candidates.blt2_ad_heat_capacity import (
+        Blt2AdDosHistogramSampleWeightsAdapter)
+    return Blt2AdDosHistogramSampleWeightsAdapter()
+
+
+def _blt2_ad_heat_capacity_weights():
+    from adapters.candidates.blt2_ad_heat_capacity import (
+        Blt2AdHeatCapacitySampleWeightsAdapter)
+    return Blt2AdHeatCapacitySampleWeightsAdapter()
+
+
 _REGISTRY["band_derivative"] = {"blt2-ad": _blt2_ad}
 _REGISTRY["scalar_coupling_spectrum"] = {"quspin-ad": _quspin_ad}
+_REGISTRY["fipy.minmod_face_map_and_flux_objective_wrt_cell_field"] = {
+    "fipy-ad": _fipy_ad_minmod_face_map,
+}
+_REGISTRY["fipy.arithmetic_face_map_and_linear_flux_wrt_cell_field"] = {
+    "fipy-ad": _fipy_ad_arithmetic_face_flux,
+}
+_REGISTRY["blt2.heat_capacity_wrt_density_of_states"] = {
+    "blt2-ad": _blt2_ad_heat_capacity_dos,
+}
+_REGISTRY["blt2.dos_histogram_wrt_sample_weights"] = {
+    "blt2-ad": _blt2_ad_dos_histogram_weights,
+}
+_REGISTRY["blt2.heat_capacity_wrt_dos_sample_weights"] = {
+    "blt2-ad": _blt2_ad_heat_capacity_weights,
+}
 
 
 def register(capability: str, candidate: str, factory: Callable[[], object]) -> None:
