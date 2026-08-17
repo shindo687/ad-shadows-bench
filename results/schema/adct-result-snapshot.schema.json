@@ -23,9 +23,15 @@
       "const": "adct-result-snapshot-v0"
     },
     "task_id": {
-      "description": "Public task identifier. Null in the empty template.",
-      "type": ["string", "null"],
-      "minLength": 1
+      "description": "Opaque public task token. Paths, URLs, whitespace, and payload text are not accepted. Null in the empty template.",
+      "anyOf": [
+        {"type": "null"},
+        {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        }
+      ]
     },
     "candidate_commit": {
       "description": "Git commit of the evaluated candidate source or artifact; never a person or submitter identity.",
@@ -42,9 +48,15 @@
       ]
     },
     "scorer_repo": {
-      "description": "Repository identity of the scorer. Null in the empty template.",
-      "type": ["string", "null"],
-      "minLength": 1
+      "description": "Opaque logical repository token for the scorer, not a URL or filesystem path. Null in the empty template.",
+      "anyOf": [
+        {"type": "null"},
+        {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        }
+      ]
     },
     "scorer_commit": {
       "description": "Git commit of the scorer implementation.",
@@ -54,9 +66,15 @@
       ]
     },
     "verdict": {
-      "description": "Custody-authored verdict. Its vocabulary is intentionally not invented here.",
-      "type": ["string", "null"],
-      "minLength": 1
+      "description": "Opaque custody-authored verdict token. Its vocabulary is intentionally not invented here; paths, URLs, whitespace, and payload text are rejected.",
+      "anyOf": [
+        {"type": "null"},
+        {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[A-Za-z][A-Za-z0-9._:-]{0,63}$"
+        }
+      ]
     },
     "layer_receipts": {
       "description": "Exactly four ordered custody receipt hash references. No layer result values are copied.",
@@ -138,9 +156,10 @@
       ]
     },
     "timestamp": {
-      "description": "Timezone-aware custody signing timestamp. Null in the empty template.",
+      "description": "UTC custody signing timestamp. Null in the empty template.",
       "type": ["string", "null"],
-      "format": "date-time"
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]+)?(?:Z|\\+00:00)$"
     },
     "authority": {
       "description": "Acceptance-record identifier authorizing the signed result.",

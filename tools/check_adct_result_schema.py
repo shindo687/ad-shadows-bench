@@ -35,9 +35,21 @@ TOP_LEVEL_KEYS = {
     "authority",
 }
 NULL_TEMPLATE_FIELDS = TOP_LEVEL_KEYS - {"schema_version", "layer_receipts"}
-GIT_COMMIT = re.compile(r"(?:[0-9a-f]{40}|[0-9a-f]{64})\Z")
-SHA256 = re.compile(r"[0-9a-f]{64}\Z")
-AUTHORITY = re.compile(r"A-[0-9]{4}\Z")
+GIT_PATTERN = r"^(?:[0-9a-f]{40}|[0-9a-f]{64})$"
+SHA256_PATTERN = r"^[0-9a-f]{64}$"
+AUTHORITY_PATTERN = r"^A-[0-9]{4}$"
+OPAQUE_TOKEN_PATTERN = r"^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+VERDICT_TOKEN_PATTERN = r"^[A-Za-z][A-Za-z0-9._:-]{0,63}$"
+UTC_TIMESTAMP_PATTERN = (
+    r"^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}"
+    r"(?:\.[0-9]+)?(?:Z|\+00:00)$"
+)
+GIT_COMMIT = re.compile(GIT_PATTERN)
+SHA256 = re.compile(SHA256_PATTERN)
+AUTHORITY = re.compile(AUTHORITY_PATTERN)
+OPAQUE_TOKEN = re.compile(OPAQUE_TOKEN_PATTERN)
+VERDICT_TOKEN = re.compile(VERDICT_TOKEN_PATTERN)
+UTC_TIMESTAMP = re.compile(UTC_TIMESTAMP_PATTERN)
 
 
 class ContractError(ValueError):
@@ -52,11 +64,6 @@ def _load(path: Path) -> dict:
     return value
 
 
-def _nullable_nonempty_string(value: object, field: str) -> None:
-    if value is not None and (not isinstance(value, str) or not value):
-        raise ContractError(f"{field}: expected null or non-empty string")
-
-
 def _nullable_pattern(value: object, field: str, pattern: re.Pattern[str]) -> None:
     if value is not None and (
         not isinstance(value, str) or pattern.fullmatch(value) is None
@@ -67,8 +74,8 @@ def _nullable_pattern(value: object, field: str, pattern: re.Pattern[str]) -> No
 def _nullable_timestamp(value: object) -> None:
     if value is None:
         return
-    if not isinstance(value, str) or not value:
-        raise ContractError("timestamp: expected null or timezone-aware string")
+    if not isinstance(value, str) or UTC_TIMESTAMP.fullmatch(value) is None:
+        raise ContractError("timestamp: expected null or an explicit UTC timestamp")
     try:
         parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
     except ValueError as exc:
@@ -85,12 +92,12 @@ def validate_record(record: dict) -> None:
     if record["schema_version"] != SCHEMA_VERSION:
         raise ContractError("schema_version: unsupported value")
 
-    _nullable_nonempty_string(record["task_id"], "task_id")
+    _nullable_pattern(record["task_id"], "task_id", OPAQUE_TOKEN)
     _nullable_pattern(record["candidate_commit"], "candidate_commit", GIT_COMMIT)
     _nullable_pattern(record["submission_commit"], "submission_commit", GIT_COMMIT)
-    _nullable_nonempty_string(record["scorer_repo"], "scorer_repo")
+    _nullable_pattern(record["scorer_repo"], "scorer_repo", OPAQUE_TOKEN)
     _nullable_pattern(record["scorer_commit"], "scorer_commit", GIT_COMMIT)
-    _nullable_nonempty_string(record["verdict"], "verdict")
+    _nullable_pattern(record["verdict"], "verdict", VERDICT_TOKEN)
     _nullable_pattern(
         record["environment_digest"], "environment_digest", SHA256
     )
@@ -134,6 +141,17 @@ def validate_empty_template(record: dict) -> None:
         )
 
 
+def _nullable_string_schema(property_schema: dict, field: str) -> dict:
+    alternatives = property_schema.get("anyOf")
+    if not isinstance(alternatives, list) or len(alternatives) != 2:
+        raise ContractError(f"schema: {field} must have null/string alternatives")
+    null_branches = [item for item in alternatives if item == {"type": "null"}]
+    string_branches = [item for item in alternatives if item.get("type") == "string"]
+    if len(null_branches) != 1 or len(string_branches) != 1:
+        raise ContractError(f"schema: {field} null/string alternatives drifted")
+    return string_branches[0]
+
+
 def validate_schema_shape(schema: dict) -> None:
     if schema.get("$schema") != "https://json-schema.org/draft/2020-12/schema":
         raise ContractError("schema: unexpected dialect")
@@ -143,15 +161,60 @@ def validate_schema_shape(schema: dict) -> None:
         raise ContractError("schema: required fields drifted")
     if set(schema.get("properties", {})) != TOP_LEVEL_KEYS:
         raise ContractError("schema: property fields drifted")
-    layers = schema["properties"]["layer_receipts"]
+    properties = schema["properties"]
+    if properties["schema_version"].get("const") != SCHEMA_VERSION:
+        raise ContractError("schema: version constant drifted")
+
+    for field in ("candidate_commit", "submission_commit", "scorer_commit"):
+        branch = _nullable_string_schema(properties[field], field)
+        if branch.get("pattern") != GIT_PATTERN:
+            raise ContractError(f"schema: {field} pattern drifted")
+    for field in ("environment_digest", "machine_fingerprint"):
+        branch = _nullable_string_schema(properties[field], field)
+        if branch.get("pattern") != SHA256_PATTERN:
+            raise ContractError(f"schema: {field} pattern drifted")
+    authority = _nullable_string_schema(properties["authority"], "authority")
+    if authority.get("pattern") != AUTHORITY_PATTERN:
+        raise ContractError("schema: authority pattern drifted")
+
+    for field in ("task_id", "scorer_repo"):
+        branch = _nullable_string_schema(properties[field], field)
+        if branch.get("pattern") != OPAQUE_TOKEN_PATTERN or branch.get("maxLength") != 128:
+            raise ContractError(f"schema: {field} opaque-token contract drifted")
+    verdict = _nullable_string_schema(properties["verdict"], "verdict")
+    if verdict.get("pattern") != VERDICT_TOKEN_PATTERN or verdict.get("maxLength") != 64:
+        raise ContractError("schema: verdict opaque-token contract drifted")
+
+    timestamp = properties["timestamp"]
+    if (
+        set(timestamp.get("type", [])) != {"string", "null"}
+        or timestamp.get("format") != "date-time"
+        or timestamp.get("pattern") != UTC_TIMESTAMP_PATTERN
+    ):
+        raise ContractError("schema: UTC timestamp contract drifted")
+
+    layers = properties["layer_receipts"]
     if layers.get("minItems") != 4 or layers.get("maxItems") != 4:
         raise ContractError("schema: layer count is not fixed at four")
     prefix = layers.get("prefixItems")
     if not isinstance(prefix, list) or len(prefix) != 4 or layers.get("items") is not False:
         raise ContractError("schema: ordered four-layer contract missing")
     for expected_layer, item in enumerate(prefix, start=1):
+        if (
+            item.get("type") != "object"
+            or item.get("additionalProperties") is not False
+            or set(item.get("required", [])) != {"layer", "receipt_sha256"}
+            or set(item.get("properties", {})) != {"layer", "receipt_sha256"}
+        ):
+            raise ContractError("schema: closed layer receipt shape drifted")
         if item["properties"]["layer"].get("const") != expected_layer:
             raise ContractError("schema: ordered layer index drifted")
+        receipt = _nullable_string_schema(
+            item["properties"]["receipt_sha256"],
+            f"layer_receipts[{expected_layer}].receipt_sha256",
+        )
+        if receipt.get("pattern") != SHA256_PATTERN:
+            raise ContractError("schema: layer receipt digest pattern drifted")
 
 
 def _expect_rejected(name: str, record: dict, *, empty: bool = False) -> str:
@@ -165,11 +228,38 @@ def _expect_rejected(name: str, record: dict, *, empty: bool = False) -> str:
     raise AssertionError(f"negative control was not rejected: {name}")
 
 
+def _expect_schema_rejected(name: str, schema: dict) -> str:
+    try:
+        validate_schema_shape(schema)
+    except ContractError:
+        return name
+    raise AssertionError(f"schema drift control was not rejected: {name}")
+
+
 def main() -> None:
     schema = _load(SCHEMA_PATH)
     template = _load(TEMPLATE_PATH)
     validate_schema_shape(schema)
     validate_empty_template(template)
+
+    populated = copy.deepcopy(template)
+    populated.update(
+        {
+            "task_id": "ADCT-QUSPIN-RECONSTRUCTED",
+            "candidate_commit": "a" * 40,
+            "submission_commit": "b" * 40,
+            "scorer_repo": "ad-shadows-bench",
+            "scorer_commit": "c" * 40,
+            "verdict": "RECONSTRUCTED",
+            "environment_digest": "e" * 64,
+            "machine_fingerprint": "f" * 64,
+            "timestamp": "2026-08-17T00:00:00Z",
+            "authority": "A-9999",
+        }
+    )
+    for item, fill in zip(populated["layer_receipts"], "1234", strict=True):
+        item["receipt_sha256"] = fill * 64
+    validate_record(populated)
 
     controls: list[str] = []
 
@@ -193,10 +283,56 @@ def main() -> None:
     malformed_receipt["layer_receipts"][0]["receipt_sha256"] = "not-a-sha256"
     controls.append(_expect_rejected("malformed_receipt_hash", malformed_receipt))
 
+    private_task_path = copy.deepcopy(template)
+    private_task_path["task_id"] = "../private/result"
+    controls.append(_expect_rejected("private_task_path", private_task_path))
+
+    scorer_url = copy.deepcopy(template)
+    scorer_url["scorer_repo"] = "https://private.invalid/scorer"
+    controls.append(_expect_rejected("scorer_url", scorer_url))
+
+    raw_verdict_payload = copy.deepcopy(template)
+    raw_verdict_payload["verdict"] = '{"raw_result":1}'
+    controls.append(_expect_rejected("raw_verdict_payload", raw_verdict_payload))
+
+    layer_path = copy.deepcopy(template)
+    layer_path["layer_receipts"][0]["path"] = "../private/result"
+    controls.append(_expect_rejected("layer_path_extra_field", layer_path))
+
+    non_utc_timestamp = copy.deepcopy(template)
+    non_utc_timestamp["timestamp"] = "2026-08-17T08:00:00+08:00"
+    controls.append(_expect_rejected("non_utc_timestamp", non_utc_timestamp))
+
     non_empty_template = copy.deepcopy(template)
     non_empty_template["task_id"] = "RECONSTRUCTED-STRUCTURAL-TEST"
     controls.append(
         _expect_rejected("non_empty_template", non_empty_template, empty=True)
+    )
+
+    schema_drift_controls: list[str] = []
+
+    candidate_pattern_removed = copy.deepcopy(schema)
+    candidate_branch = _nullable_string_schema(
+        candidate_pattern_removed["properties"]["candidate_commit"],
+        "candidate_commit",
+    )
+    candidate_branch.pop("pattern")
+    schema_drift_controls.append(
+        _expect_schema_rejected("candidate_pattern_removed", candidate_pattern_removed)
+    )
+
+    layer_opened = copy.deepcopy(schema)
+    layer_opened["properties"]["layer_receipts"]["prefixItems"][0][
+        "additionalProperties"
+    ] = True
+    schema_drift_controls.append(
+        _expect_schema_rejected("layer_additional_properties_enabled", layer_opened)
+    )
+
+    timestamp_format_removed = copy.deepcopy(schema)
+    timestamp_format_removed["properties"]["timestamp"].pop("format")
+    schema_drift_controls.append(
+        _expect_schema_rejected("timestamp_format_removed", timestamp_format_removed)
     )
 
     print(
@@ -206,8 +342,11 @@ def main() -> None:
                 "template": str(TEMPLATE_PATH.relative_to(ROOT)),
                 "schema_shape": "pass",
                 "empty_template": "pass",
+                "populated_positive_control": "pass_reconstructed_in_memory",
                 "negative_controls_rejected": controls,
                 "negative_control_count": len(controls),
+                "schema_drift_controls_rejected": schema_drift_controls,
+                "schema_drift_control_count": len(schema_drift_controls),
                 "custody_material_read": False,
                 "grading_performed": False,
                 "snapshot_written": False,

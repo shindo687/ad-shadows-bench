@@ -77,3 +77,31 @@ Checks on the author bytes:
 - `results/verified/` has no new or modified path.
 
 Author verdict: `ready_for_independent_structure_and_boundary_review`.
+
+## Post-review author repair
+
+The independent reviewer found two author-contract inconsistencies before
+writing a final receipt:
+
+1. The schema accepted any RFC 3339 offset while the checker and author log
+   required UTC. The schema now carries an explicit UTC pattern, and the checker
+   applies the same shape before standard-library calendar parsing.
+2. `task_id`, `scorer_repo`, and `verdict` were arbitrary non-empty strings, so
+   they could carry a URL, private path, whitespace, or raw JSON despite the
+   closed-object policy. They are now bounded opaque tokens; no verdict enum was
+   invented.
+
+Three reconstructed negative controls were added for a private task path, a
+scorer URL, and a raw verdict payload. Machine and environment fields remain
+SHA-256 references only. Their canonicalization and producers are deliberately
+not defined by this non-custody schema and remain a future custody integration
+contract. The QuSpin template is shape-only by filename; `task_id` remains null,
+so the file is not a machine-bound task result.
+
+The reviewer also showed that the first checker proved only its hard-coded
+record rules, not the load-bearing JSON Schema nodes. The checker now asserts
+the schema's exact commit/digest/token/timestamp patterns, closed layer objects,
+ordered layer constants, and receipt digest definitions. Three in-memory schema
+drift controls remove a candidate pattern, open a layer object, and remove the
+timestamp format; all must be rejected. A populated reconstructed record is
+also checked in memory and is never written as a result or fixture.
