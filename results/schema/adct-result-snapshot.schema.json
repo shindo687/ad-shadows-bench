@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ADCT result snapshot v0",
+  "description": "Non-custody structure for a future custody-signed ADCT result. It carries hashes and provenance identities only; raw layer results, windows, and oracle payloads are not fields in this contract.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "task_id",
+    "candidate_commit",
+    "submission_commit",
+    "scorer_repo",
+    "scorer_commit",
+    "verdict",
+    "layer_receipts",
+    "environment_digest",
+    "machine_fingerprint",
+    "timestamp",
+    "authority"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "adct-result-snapshot-v0"
+    },
+    "task_id": {
+      "description": "Public task identifier. Null in the empty template.",
+      "type": ["string", "null"],
+      "minLength": 1
+    },
+    "candidate_commit": {
+      "description": "Git commit of the evaluated candidate source or artifact; never a person or submitter identity.",
+      "anyOf": [
+        {"type": "null"},
+        {"type": "string", "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"}
+      ]
+    },
+    "submission_commit": {
+      "description": "Git commit of the submitted envelope or harness revision.",
+      "anyOf": [
+        {"type": "null"},
+        {"type": "string", "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"}
+      ]
+    },
+    "scorer_repo": {
+      "description": "Repository identity of the scorer. Null in the empty template.",
+      "type": ["string", "null"],
+      "minLength": 1
+    },
+    "scorer_commit": {
+      "description": "Git commit of the scorer implementation.",
+      "anyOf": [
+        {"type": "null"},
+        {"type": "string", "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"}
+      ]
+    },
+    "verdict": {
+      "description": "Custody-authored verdict. Its vocabulary is intentionally not invented here.",
+      "type": ["string", "null"],
+      "minLength": 1
+    },
+    "layer_receipts": {
+      "description": "Exactly four ordered custody receipt hash references. No layer result values are copied.",
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "prefixItems": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["layer", "receipt_sha256"],
+          "properties": {
+            "layer": {"const": 1},
+            "receipt_sha256": {
+              "anyOf": [
+                {"type": "null"},
+                {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["layer", "receipt_sha256"],
+          "properties": {
+            "layer": {"const": 2},
+            "receipt_sha256": {
+              "anyOf": [
+                {"type": "null"},
+                {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["layer", "receipt_sha256"],
+          "properties": {
+            "layer": {"const": 3},
+            "receipt_sha256": {
+              "anyOf": [
+                {"type": "null"},
+                {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["layer", "receipt_sha256"],
+          "properties": {
+            "layer": {"const": 4},
+            "receipt_sha256": {
+              "anyOf": [
+                {"type": "null"},
+                {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+              ]
+            }
+          }
+        }
+      ],
+      "items": false
+    },
+    "environment_digest": {
+      "description": "SHA-256 of the canonical environment record, not the package list itself.",
+      "anyOf": [
+        {"type": "null"},
+        {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      ]
+    },
+    "machine_fingerprint": {
+      "description": "SHA-256 of the canonical machine fingerprint record, not a raw host name or personal identity.",
+      "anyOf": [
+        {"type": "null"},
+        {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      ]
+    },
+    "timestamp": {
+      "description": "Timezone-aware custody signing timestamp. Null in the empty template.",
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "authority": {
+      "description": "Acceptance-record identifier authorizing the signed result.",
+      "anyOf": [
+        {"type": "null"},
+        {"type": "string", "pattern": "^A-[0-9]{4}$"}
+      ]
+    }
+  }
+}
