@@ -1,6 +1,6 @@
 # ADCT result snapshot schema — author log
 
-Date: 2026-08-17  
+Date: 2026-08-17
 Status: `authoring_non_custody_structure_only`
 
 ## Authority and base
