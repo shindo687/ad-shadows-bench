@@ -29,7 +29,7 @@
         {
           "type": "string",
           "maxLength": 128,
-          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
         }
       ]
     },
@@ -37,14 +37,14 @@
       "description": "Git commit of the evaluated candidate source or artifact; never a person or submitter identity.",
       "anyOf": [
         {"type": "null"},
-        {"type": "string", "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"}
+        {"type": "string", "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})(?![\\s\\S])"}
       ]
     },
     "submission_commit": {
       "description": "Git commit of the submitted envelope or harness revision.",
       "anyOf": [
         {"type": "null"},
-        {"type": "string", "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"}
+        {"type": "string", "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})(?![\\s\\S])"}
       ]
     },
     "scorer_repo": {
@@ -54,7 +54,7 @@
         {
           "type": "string",
           "maxLength": 128,
-          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
         }
       ]
     },
@@ -62,7 +62,7 @@
       "description": "Git commit of the scorer implementation.",
       "anyOf": [
         {"type": "null"},
-        {"type": "string", "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"}
+        {"type": "string", "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})(?![\\s\\S])"}
       ]
     },
     "verdict": {
@@ -72,7 +72,7 @@
         {
           "type": "string",
           "maxLength": 64,
-          "pattern": "^[A-Za-z][A-Za-z0-9._:-]{0,63}$"
+          "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,63}(?![\\s\\S])"
         }
       ]
     },
@@ -91,7 +91,7 @@
             "receipt_sha256": {
               "anyOf": [
                 {"type": "null"},
-                {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+                {"type": "string", "pattern": "^[0-9a-f]{64}(?![\\s\\S])"}
               ]
             }
           }
@@ -105,7 +105,7 @@
             "receipt_sha256": {
               "anyOf": [
                 {"type": "null"},
-                {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+                {"type": "string", "pattern": "^[0-9a-f]{64}(?![\\s\\S])"}
               ]
             }
           }
@@ -119,7 +119,7 @@
             "receipt_sha256": {
               "anyOf": [
                 {"type": "null"},
-                {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+                {"type": "string", "pattern": "^[0-9a-f]{64}(?![\\s\\S])"}
               ]
             }
           }
@@ -133,7 +133,7 @@
             "receipt_sha256": {
               "anyOf": [
                 {"type": "null"},
-                {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+                {"type": "string", "pattern": "^[0-9a-f]{64}(?![\\s\\S])"}
               ]
             }
           }
@@ -145,27 +145,27 @@
       "description": "SHA-256 of the canonical environment record, not the package list itself.",
       "anyOf": [
         {"type": "null"},
-        {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+        {"type": "string", "pattern": "^[0-9a-f]{64}(?![\\s\\S])"}
       ]
     },
     "machine_fingerprint": {
       "description": "SHA-256 of the canonical machine fingerprint record, not a raw host name or personal identity.",
       "anyOf": [
         {"type": "null"},
-        {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+        {"type": "string", "pattern": "^[0-9a-f]{64}(?![\\s\\S])"}
       ]
     },
     "timestamp": {
       "description": "UTC custody signing timestamp. Null in the empty template.",
       "type": ["string", "null"],
       "format": "date-time",
-      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]+)?(?:Z|\\+00:00)$"
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]+)?(?:Z|\\+00:00)(?![\\s\\S])"
     },
     "authority": {
       "description": "Acceptance-record identifier authorizing the signed result.",
       "anyOf": [
         {"type": "null"},
-        {"type": "string", "pattern": "^A-[0-9]{4}$"}
+        {"type": "string", "pattern": "^A-[0-9]{4}(?![\\s\\S])"}
       ]
     }
   }

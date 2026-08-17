@@ -105,3 +105,18 @@ ordered layer constants, and receipt digest definitions. Three in-memory schema
 drift controls remove a candidate pattern, open a layer object, and remove the
 timestamp format; all must be rejected. A populated reconstructed record is
 also checked in memory and is never written as a result or fixture.
+
+## Post-review boundary repair, round 2
+
+The reviewer then exercised the schema with a Draft 2020-12 validator and
+found that dollar-sign regex endings can match immediately before a terminal
+newline. The schema and checker now share an explicit true-end assertion for
+every commit, digest, token, authority, and timestamp pattern. The opaque token
+alphabet also excludes the colon, closing URI schemes and Windows drive-relative
+path syntax without inventing a verdict vocabulary.
+
+The record suite now includes terminal-newline cases for every pattern family,
+plus reconstructed URI, drive-relative path, and data-payload cases. The schema
+drift suite also removes the array type from the four-layer collection. These
+controls directly cover the three reviewer findings; they do not add a scorer,
+custody producer, or result field.

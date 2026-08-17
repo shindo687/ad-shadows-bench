@@ -35,14 +35,14 @@ TOP_LEVEL_KEYS = {
     "authority",
 }
 NULL_TEMPLATE_FIELDS = TOP_LEVEL_KEYS - {"schema_version", "layer_receipts"}
-GIT_PATTERN = r"^(?:[0-9a-f]{40}|[0-9a-f]{64})$"
-SHA256_PATTERN = r"^[0-9a-f]{64}$"
-AUTHORITY_PATTERN = r"^A-[0-9]{4}$"
-OPAQUE_TOKEN_PATTERN = r"^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
-VERDICT_TOKEN_PATTERN = r"^[A-Za-z][A-Za-z0-9._:-]{0,63}$"
+GIT_PATTERN = r"^(?:[0-9a-f]{40}|[0-9a-f]{64})(?![\s\S])"
+SHA256_PATTERN = r"^[0-9a-f]{64}(?![\s\S])"
+AUTHORITY_PATTERN = r"^A-[0-9]{4}(?![\s\S])"
+OPAQUE_TOKEN_PATTERN = r"^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\s\S])"
+VERDICT_TOKEN_PATTERN = r"^[A-Za-z][A-Za-z0-9._-]{0,63}(?![\s\S])"
 UTC_TIMESTAMP_PATTERN = (
     r"^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}"
-    r"(?:\.[0-9]+)?(?:Z|\+00:00)$"
+    r"(?:\.[0-9]+)?(?:Z|\+00:00)(?![\s\S])"
 )
 GIT_COMMIT = re.compile(GIT_PATTERN)
 SHA256 = re.compile(SHA256_PATTERN)
@@ -194,7 +194,11 @@ def validate_schema_shape(schema: dict) -> None:
         raise ContractError("schema: UTC timestamp contract drifted")
 
     layers = properties["layer_receipts"]
-    if layers.get("minItems") != 4 or layers.get("maxItems") != 4:
+    if (
+        layers.get("type") != "array"
+        or layers.get("minItems") != 4
+        or layers.get("maxItems") != 4
+    ):
         raise ContractError("schema: layer count is not fixed at four")
     prefix = layers.get("prefixItems")
     if not isinstance(prefix, list) or len(prefix) != 4 or layers.get("items") is not False:
@@ -279,21 +283,68 @@ def main() -> None:
     malformed_commit["candidate_commit"] = "not-a-git-commit"
     controls.append(_expect_rejected("malformed_candidate_commit", malformed_commit))
 
+    commit_with_trailing_newline = copy.deepcopy(template)
+    commit_with_trailing_newline["candidate_commit"] = "a" * 40 + "\n"
+    controls.append(
+        _expect_rejected(
+            "candidate_commit_trailing_newline", commit_with_trailing_newline
+        )
+    )
+
     malformed_receipt = copy.deepcopy(template)
     malformed_receipt["layer_receipts"][0]["receipt_sha256"] = "not-a-sha256"
     controls.append(_expect_rejected("malformed_receipt_hash", malformed_receipt))
+
+    receipt_with_trailing_newline = copy.deepcopy(template)
+    receipt_with_trailing_newline["layer_receipts"][0]["receipt_sha256"] = (
+        "a" * 64 + "\n"
+    )
+    controls.append(
+        _expect_rejected(
+            "receipt_hash_trailing_newline", receipt_with_trailing_newline
+        )
+    )
 
     private_task_path = copy.deepcopy(template)
     private_task_path["task_id"] = "../private/result"
     controls.append(_expect_rejected("private_task_path", private_task_path))
 
+    drive_relative_task_path = copy.deepcopy(template)
+    drive_relative_task_path["task_id"] = "C:private"
+    controls.append(
+        _expect_rejected("drive_relative_task_path", drive_relative_task_path)
+    )
+
     scorer_url = copy.deepcopy(template)
     scorer_url["scorer_repo"] = "https://private.invalid/scorer"
     controls.append(_expect_rejected("scorer_url", scorer_url))
 
+    opaque_scorer_uri = copy.deepcopy(template)
+    opaque_scorer_uri["scorer_repo"] = "https:private.invalid"
+    controls.append(_expect_rejected("opaque_scorer_uri", opaque_scorer_uri))
+
     raw_verdict_payload = copy.deepcopy(template)
     raw_verdict_payload["verdict"] = '{"raw_result":1}'
     controls.append(_expect_rejected("raw_verdict_payload", raw_verdict_payload))
+
+    data_verdict_payload = copy.deepcopy(template)
+    data_verdict_payload["verdict"] = "data:payload"
+    controls.append(_expect_rejected("data_verdict_payload", data_verdict_payload))
+
+    for name, field, value in (
+        ("task_id_trailing_newline", "task_id", "ADCT-QUSPIN\n"),
+        ("scorer_repo_trailing_newline", "scorer_repo", "ad-shadows-bench\n"),
+        ("verdict_trailing_newline", "verdict", "RECONSTRUCTED\n"),
+        ("authority_trailing_newline", "authority", "A-9999\n"),
+        (
+            "timestamp_trailing_newline",
+            "timestamp",
+            "2026-08-17T00:00:00Z\n",
+        ),
+    ):
+        with_trailing_newline = copy.deepcopy(template)
+        with_trailing_newline[field] = value
+        controls.append(_expect_rejected(name, with_trailing_newline))
 
     layer_path = copy.deepcopy(template)
     layer_path["layer_receipts"][0]["path"] = "../private/result"
@@ -327,6 +378,14 @@ def main() -> None:
     ] = True
     schema_drift_controls.append(
         _expect_schema_rejected("layer_additional_properties_enabled", layer_opened)
+    )
+
+    layer_array_type_removed = copy.deepcopy(schema)
+    layer_array_type_removed["properties"]["layer_receipts"].pop("type")
+    schema_drift_controls.append(
+        _expect_schema_rejected(
+            "layer_array_type_removed", layer_array_type_removed
+        )
     )
 
     timestamp_format_removed = copy.deepcopy(schema)
