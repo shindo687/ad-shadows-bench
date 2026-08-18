@@ -1,36 +1,41 @@
-# {{TASK_ID}} — public milestone contract
+# {{TASK_ID}} — public final-delivery contract
 
 Template status: `UNINSTANTIATED_REPLACE_ALL_PLACEHOLDERS`
 
-## 1. Contract principle
+## 1. Single official checkpoint
 
-Milestones inspect delivery states, not the candidate's process or chosen
-implementation method. This file defines only candidate-visible delivery-state
-expectations and disclosures. Public prose is explanatory and is not itself
-evidence of a pass.
+This task has exactly one official checkpoint: `final`. No other official
+checkpoint is defined. The contract inspects the final delivery state, not the
+candidate's process or chosen implementation method.
 
-## 2. Authorized milestone sequence
-
-Replace every row with the owner-authorized sequence. Do not inherit milestone
-names, check classes, or disclosures from another task.
-
-| Milestone ID | Required delivery state | Public check class | Explicit non-check | Candidate-visible disclosed fields |
+| Checkpoint | Required delivery state | Public check class | Explicit non-check | Candidate-visible disclosed fields |
 |-|-|-|-|-|
-| `{{MILESTONE_ID}}` | `{{DELIVERY_STATE}}` | `{{PUBLIC_CHECK_CLASS}}` | `{{EXPLICIT_NON_CHECK}}` | `{{PUBLIC_DISCLOSED_FIELDS}}` |
+| `final` | `{{FINAL_DELIVERY_STATE}}` | `{{FINAL_PUBLIC_CHECK_CLASSES}}` | `{{FINAL_EXPLICIT_NON_CHECKS}}` | `{{FINAL_PUBLIC_DISCLOSED_FIELDS}}` |
 
-## 3. Public submission policy
+## 2. Submission prerequisites
 
-- attempt policy: `{{PUBLIC_ATTEMPT_POLICY}}`
-- evaluator-defect/non-consuming rule: `{{EVALUATOR_DEFECT_NON_CONSUMING_RULE}}`
-- delivery freeze: `{{DELIVERY_FREEZE_RULE}}`
-- disclosure rule: `{{CANDIDATE_VISIBLE_DISCLOSURE_RULE}}`
+- `sanity_check.py` must exit zero. For every entry whose public fixture sets
+  `native_path_required` to true, that check includes execution of the
+  task-instantiated native differentiability probe.
+- `{{PUBLIC_VALIDATOR_COMMAND}}` must exit zero before a final submission is
+  accepted for evaluation.
+- Neither successful prerequisite is another official checkpoint or a
+  correctness result.
 
-## 4. Milestone-specific non-claims
+## 3. Final-attempt policy
 
-For `{{MILESTONE_ID}}`, the delivered state does not establish:
-`{{MILESTONE_SPECIFIC_NONCLAIMS}}`.
+- The final-submission limit is exactly **3 attempts**.
+- A failure attributed to a task-statement or evaluator-side defect does not
+  consume an attempt, under `{{PUBLIC_DEFECT_ATTRIBUTION_RULE}}`.
+- Delivery freeze: `{{FINAL_DELIVERY_FREEZE_RULE}}`.
+- Candidate-visible disclosure rule: `{{FINAL_DISCLOSURE_RULE}}`.
+
+## 4. Final-specific non-claims
+
+Reaching the final delivery state does not establish:
+`{{FINAL_SPECIFIC_NONCLAIMS}}`.
 
 ## 5. External evaluator/custody ownership
 
-Any receipt is owned by the external evaluator/custody contract. This public
-file defines no receipt structure or internal governance.
+Any final receipt is owned by the external evaluator/custody contract. This
+public file defines no receipt structure or internal governance.

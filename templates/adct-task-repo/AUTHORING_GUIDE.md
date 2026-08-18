@@ -15,17 +15,24 @@ tree.
 2. Keep the repository-wide public boundary fixed to NumPy `ndarray`, NumPy
    scalar, or Python `int`, `float`, `complex`, or `bool`. Freeze the factory,
    entry naming, packing, Jacobian axes, error behavior, and each entry's
-   `native_path_required` boolean. Do not widen the boundary to arbitrary
+   `native_path_required` boolean plus its exact
+   `native_differentiable_inputs`. Do not widen the boundary to arbitrary
    array-like objects.
 3. Create `smoke_fixture.json` from independently chosen public legal values.
    Record why each value is legal, plus the independently frozen expected value
    and Jacobian shapes/dtypes. The Jacobian shape must encode the axis order
    chosen in `STATEMENT.md`; do not derive values from a grading fixture.
-4. Keep `sanity_check.py` structural. It may test calls, types, shapes, and
-   dtypes, but must never compare a scientific value or emit grading signal.
-5. Write only delivery states and candidate-visible disclosed fields in
-   `MILESTONE_CONTRACT.md`. Receipt schema and governance remain owned by the
-   external evaluator/custody contract.
+4. Instantiate `_native_derivative_probe` in `sanity_check.py` with the public
+   differentiation API for the allowed framework(s). It must run and
+   materialize a derivative for every target requested by the fixture, while
+   never comparing a scientific value or emitting grading signal. Then set
+   `NATIVE_DERIVATIVE_PROBE_INSTANTIATED = True`; the checker rejects every
+   task while this authoring gate is not literal `True`.
+5. Write one `final` checkpoint in `MILESTONE_CONTRACT.md`; do not introduce
+   another official checkpoint. Keep the fixed three-attempt limit,
+   task-statement/evaluator-defect non-consuming rule, validator exit-zero
+   prerequisite, final freeze, disclosures, and nonclaims. Receipt structure
+   and governance remain externally owned.
 6. Generate `env-lock.txt` from the intended public environment. State its
    format, scope, platform, exclusions, and every integrity limitation.
 7. Update `README.md`, provenance fields, and all non-claims last so they match
@@ -48,7 +55,25 @@ applicable:
 Do not turn "host return value is the definition" into an excuse to omit the
 callable, its settings, or executable behavior needed for independent use.
 
-## 4. Provenance checklist
+## 4. Native differentiability probe
+
+The template's `_native_derivative_probe` is deliberately a failing
+instantiation slot. Replace it with a small direct branch over the task's
+allowed framework names. For each `x` or `constants.<name>` target, the hook
+must:
+
+- construct framework-native inputs from the public smoke fixture;
+- invoke that framework's public differentiation transform on `native_fn`;
+- materialize the requested derivative without disconnecting the target; and
+- return a mapping whose exact target keys all have literal value `True`.
+
+Do not accept `callable(native_fn)` as proof of differentiability. Do not add a
+plugin loader, registry, configuration language, numerical reference, or hidden
+input. If no entry requires a native path, replace the failing slot with a
+clear not-applicable implementation, leave every target list empty, and only
+then set the authoring gate to literal `True`.
+
+## 5. Provenance checklist
 
 The domain-first specification should carry the authorized public form of:
 
@@ -61,7 +86,7 @@ If an identifier is not available or is not public, say `pending` or
 `not_publicly_released` under the applicable authority. Never fabricate a value
 and never copy a private mapping into the public task.
 
-## 5. Placeholder and leakage gate
+## 6. Placeholder and leakage gate
 
 Before handoff, reviewers should run equivalent checks for:
 
@@ -81,7 +106,7 @@ unrelated worktree changes and do not write result or verified-output paths.
 The shipped sanity checker enforces the same four unresolved-sentinel classes;
 documentation review must not use a weaker rule.
 
-## 6. Required handoff record
+## 7. Required handoff record
 
 Report the instantiated file list, source authority, public-source commit and
 byte hashes, placeholder scan, syntax/JSON checks, leakage scan, restricted diff

@@ -1,6 +1,6 @@
 # Public-template source boundary and extraction ledger
 
-Status: `public_face_extraction_complete`
+Status: `public_face_extraction_complete_with_v3_authority_overlay`
 
 This ledger records the public example bytes used to derive this template. It is
 not a grading record and contains no result, window, score, oracle, timing, or
@@ -11,6 +11,10 @@ signed-receipt content.
 - repository class: standalone public task repository outside MatrixHarness
 - repository locator SHA-256: `24b7678791042003d6fe2fc36f082e8988fcf0d1c75c75f88428d99e687c950d`
 - source commit: `925be2b300fb670f811e59f44625800c22bae9e9`
+- last read-only public-master refresh: `2026-08-18`; commit and all seven
+  public-surface hashes remained unchanged
+- v3 coordination authority commit:
+  `2355d266b7620794179d5ccddbcd127967b74bbf`
 - checkout policy: read-only extraction from the seven public surfaces below
 - repository-specific locator: intentionally kept in the author handoff rather
   than the reusable template, so instantiated repositories do not inherit a
@@ -35,9 +39,9 @@ signed-receipt content.
 |-|-|
 | Task statement separates deliverables, public evaluation categories, interface, declaration, environment, milestones, and non-claims | Retained as section skeletons and author checklists |
 | Adapter exposes a candidate-neutral package/entry protocol with value, Jacobian, and framework-native paths | Retained without any host entry name, host API, shape, packing choice, or solver convention |
-| Sanity check is explicitly a zero-scoring interface check | Retained as a short structural checker; it never compares scientific values or invents a Jacobian axis order |
+| Sanity check is explicitly a zero-scoring interface check | Retained as a structural checker that never compares scientific values; v3 adds an author-instantiated mechanical probe for required native differentiability targets |
 | Smoke fixture is public and distinct from graded configurations | Retained as valid JSON containing only unmistakable replacement tokens, including separately frozen value and Jacobian shapes/dtypes |
-| Milestones describe delivery states rather than solver process | Retained as candidate-visible delivery-state, check/non-check, submission-policy, non-claim, and disclosure placeholders; any receipt remains owned by the external evaluator/custody contract |
+| Milestones describe delivery states rather than solver process | v3 freezes one `final` checkpoint, validator/sanity prerequisites, three final attempts, the defect non-consuming rule, and candidate-visible final disclosures; any receipt remains externally owned |
 | README routes authors and solvers through the public files | Retained as a generic repository map |
 | Environment lock states its format, scope, and known integrity gaps | Retained with placeholder lock metadata and package lines |
 
@@ -74,3 +78,24 @@ has been scientifically accepted.
 - Restored author-fillable public check classes, explicit non-checks, public
   attempt/defect/freeze/disclosure policies, and milestone-specific non-claims.
 - Kept receipt ownership external and added no receipt structure or governance.
+
+## V3 authority refresh and archive boundary
+
+The refreshed standalone public master still contains the earlier two-stage
+contract and its retained historical milestone sections. Its public sanity
+script checks native callability but does not execute a derivative transform.
+Those bytes and their hashes remain provenance for the original extraction,
+but they are pre-v3 archive evidence rather than the live v3 contract.
+
+The coordination authority at the commit recorded above supersedes those two
+mechanics for this template: one `final` checkpoint and no other official
+checkpoint; public sanity and validator must exit zero before final; exactly
+three final attempts with task-statement/evaluator defects not consuming an
+attempt; and a public sanity hook that actually executes the declared
+framework's derivative path. No host-specific API, fixture value, environment
+version, grading window, or result was imported by this overlay.
+
+The v3 sanity template also carries an explicit probe-instantiation gate. It is
+false by default for every task, including tasks with no native targets; only a
+real derivative probe or an explicit not-applicable implementation permits the
+author to set it to literal true.

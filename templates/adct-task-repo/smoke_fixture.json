@@ -32,7 +32,10 @@
         ],
         "dtype": "{{JACOBIAN_BOUNDARY_DTYPE}}"
       },
-      "native_path_required": "{{BOOLEAN_TRUE_OR_FALSE}}"
+      "native_path_required": "{{BOOLEAN_TRUE_OR_FALSE}}",
+      "native_differentiable_inputs": [
+        "{{EMPTY_WHEN_FALSE_OTHERWISE_X_OR_CONSTANTS_DOT_NAME}}"
+      ]
     }
   },
   "constants": {
