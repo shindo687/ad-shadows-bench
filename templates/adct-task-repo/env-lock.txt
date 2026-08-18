@@ -1,0 +1,23 @@
+# {{TASK_ID}} public environment lock
+#
+# Template status: UNINSTANTIATED_REPLACE_ALL_PLACEHOLDERS
+#
+# Scope:
+#   {{HOST_AND_NUMERICAL_STACK_SCOPE}}
+#
+# Excluded candidate-selected layers:
+#   {{CANDIDATE_FRAMEWORK_AND_TRANSITIVE_DEPENDENCY_POLICY}}
+#
+# Lock format:
+#   {{CONDA_EXPLICIT_WITH_URL_AND_SHA256_OR_OTHER_EXACT_FORMAT}}
+#
+# Integrity limitations:
+#   {{KNOWN_MISSING_HASH_URL_PLATFORM_OR_BUILD_ID_LIMITATIONS}}
+#
+# Interpreter/platform:
+#   {{INTERPRETER_AND_PLATFORM_IDENTITY}}
+#
+# Replace the line below with exact lock records. Do not copy versions, URLs,
+# local build paths, or hashes from the example task.
+
+{{HOST_DISTRIBUTION_LOCK_RECORDS}}
