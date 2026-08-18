@@ -1,0 +1,84 @@
+# ADCT public task-template authoring guide
+
+## 1. Scope
+
+Instantiate only the candidate-visible repository. Grader code, references,
+windows, measurement traces, workflow instances, results, signed receipts, and
+custody material belong elsewhere and must not be consulted or copied into this
+tree.
+
+## 2. Fill order
+
+1. Freeze the domain-first quantity registry in `STATEMENT.md`: public host
+   callable/behavior, differentiated variables, ordered other inputs, valid
+   domain, output space, units/dtype, and every non-obvious convention.
+2. Freeze the candidate-neutral boundary in `adapter_spec.py`: factory, entry
+   naming, containers, packing, Jacobian axes, error behavior, and which native
+   inputs must stay differentiable.
+3. Create `smoke_fixture.json` from independently chosen public legal values.
+   Record why each value is legal, plus the independently frozen expected value
+   and Jacobian shapes/dtypes. The Jacobian shape must encode the axis order
+   chosen in `STATEMENT.md`; do not derive values from a grading fixture.
+4. Keep `sanity_check.py` structural. It may test calls, types, shapes, and
+   dtypes, but must never compare a scientific value or emit grading signal.
+5. Write delivery-state milestones in `MILESTONE_CONTRACT.md`; obtain owner
+   authority for sequence, attempts, freeze, amendment, and disclosure rules.
+6. Generate `env-lock.txt` from the intended public environment. State its
+   format, scope, platform, exclusions, and every integrity limitation.
+7. Update `README.md`, provenance fields, and all non-claims last so they match
+   the actual frozen public bytes.
+
+## 3. Quantity checklist
+
+For every entry, confirm all of the following or mark it explicitly not
+applicable:
+
+- stable entry ID and public host callable/behavior;
+- differentiated input and every other input, with stable order and names;
+- legal domain, shapes, axes, dtypes, units, and ordering;
+- structured/complex packing and Jacobian axis convention;
+- normalization, defaults, option consumption, solver behavior, branch choices,
+  singular/degenerate regions, and invalid-input behavior;
+- value/Jacobian identity and native composed-path differentiability;
+- public evidence for every non-obvious convention.
+
+Do not turn "host return value is the definition" into an excuse to omit the
+callable, its settings, or executable behavior needed for independent use.
+
+## 4. Provenance checklist
+
+The domain-first specification should carry the authorized public form of:
+
+- paper DOI/arXiv ID and adaptation wording;
+- LKM question/claim/reasoning node IDs;
+- LCM software entity identity;
+- WTN edge/subgraph ID when a software pair or chain is instantiated.
+
+If an identifier is not available or is not public, say `pending` or
+`not_publicly_released` under the applicable authority. Never fabricate a value
+and never copy a private mapping into the public task.
+
+## 5. Placeholder and leakage gate
+
+Before handoff, reviewers should run equivalent checks for:
+
+- unresolved `{{...}}`, `REPLACE_ME`, `TBD`, and `UNINSTANTIATED` tokens;
+- example-host/product names and API names;
+- numeric tolerances, step sizes, acceptance windows, timing or memory budgets;
+- grading-fixture values, seeds, dimensions, workflow parameters, or reference
+  outputs;
+- candidate/submission commits, environment details, machine identities,
+  internal paths/URLs, receipt payloads, or signatures;
+- claims that smoke success, syntax success, or a finite sample establishes
+  scientific correctness or release acceptance.
+
+Perform a restricted diff review scoped to the new task repository. Preserve
+unrelated worktree changes and do not write result or verified-output paths.
+
+## 6. Required handoff record
+
+Report the instantiated file list, source authority, public-source commit and
+byte hashes, placeholder scan, syntax/JSON checks, leakage scan, restricted diff
+check, known blockers, and explicit non-claims. A reviewer should be able to
+reconstruct which public source structure informed each output file without
+seeing any protected material.

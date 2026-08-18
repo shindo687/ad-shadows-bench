@@ -1,0 +1,50 @@
+{
+  "template_status": "UNINSTANTIATED_REPLACE_ALL_PLACEHOLDERS",
+  "task_id": "{{TASK_ID}}",
+  "factory_name": "{{FACTORY_NAME}}",
+  "purpose": "Public legal smoke inputs for interface checks only; never a grading configuration.",
+  "symbols": {
+    "{{DIMENSION_SYMBOL}}": "{{POSITIVE_INTEGER_SMOKE_VALUE}}"
+  },
+  "entries": {
+    "{{ENTRY_ID}}": {
+      "constant_names": [
+        "{{CONSTANT_NAME}}"
+      ],
+      "diff_var": {
+        "value": "{{JSON_VALUE_OR_ARRAY}}",
+        "shape": [
+          "{{DIMENSION_SYMBOL}}"
+        ],
+        "dtype": "{{BOUNDARY_DTYPE}}"
+      },
+      "expected_value": {
+        "shape": [
+          "{{OUTPUT_DIMENSION_SYMBOL}}"
+        ],
+        "dtype": "{{BOUNDARY_DTYPE}}"
+      },
+      "expected_jacobian": {
+        "shape": [
+          "{{FROZEN_JACOBIAN_AXIS_SYMBOLS_IN_ORDER}}"
+        ],
+        "dtype": "{{JACOBIAN_BOUNDARY_DTYPE}}"
+      }
+    }
+  },
+  "constants": {
+    "{{CONSTANT_NAME}}": {
+      "value": "{{JSON_VALUE_OR_ARRAY}}",
+      "shape": [
+        "{{CONSTANT_DIMENSION_SYMBOL}}"
+      ],
+      "dtype": "{{BOUNDARY_DTYPE}}",
+      "legality_basis": "{{WHY_THIS_IS_A_LEGAL_PUBLIC_SMOKE_VALUE}}"
+    }
+  },
+  "non_claims": [
+    "Smoke dimensions and values are unrelated to grading configurations.",
+    "A legal smoke value is not a grading hint or acceptance window.",
+    "Passing the smoke fixture says nothing about numerical correctness."
+  ]
+}
