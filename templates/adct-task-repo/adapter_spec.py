@@ -4,16 +4,22 @@ Instantiation checklist:
 * replace the task/factory/boundary tokens in public documentation;
 * freeze entry names and ordered constant names in STATEMENT.md and the smoke
   fixture;
+* keep the public boundary fixed to NumPy arrays/scalars and the listed Python
+  scalar types;
 * keep host imports and candidate-framework imports out of this file;
 * do not add grading windows, reference values, or private configurations.
 """
 
 from __future__ import annotations
 
-from typing import Any, Callable, Mapping, Protocol, Sequence
+from typing import Any, Callable, Mapping, Protocol, Sequence, TypeAlias
+
+import numpy as np
 
 
-BoundaryValue = Any
+# This exact union is the repository-wide public boundary. Do not widen it to
+# arbitrary array-like or convertible objects during task instantiation.
+BoundaryValue: TypeAlias = np.ndarray | np.generic | int | float | complex | bool
 NativeValue = Any
 
 
@@ -39,7 +45,7 @@ class ShadowEntry(Protocol):
 
 
 class ShadowPackage(Protocol):
-    """The evaluator's sole candidate-package object."""
+    """Required base package protocol."""
 
     name: str
     version: str
@@ -56,14 +62,20 @@ class ShadowPackage(Protocol):
     def describe(self) -> Mapping[str, Any]:
         """Return candidate provenance and environment metadata."""
 
+
+class NativeShadowPackage(ShadowPackage, Protocol):
+    """Optional extension for entries whose fixture requires a native path."""
+
     def framework(self) -> str:
         """Return the candidate's declared differentiation framework."""
 
     def native(self, name: str) -> Callable[[NativeValue, Mapping[str, NativeValue]], NativeValue]:
         """Return ``f(x, constants)`` in that framework's native containers.
 
-        The instantiated statement determines which arguments must remain
-        differentiable. The evaluator does not import candidate internals.
+        This extension is required only for entries whose public fixture sets
+        ``native_path_required`` to true. The instantiated statement determines
+        which arguments must remain differentiable. The evaluator does not
+        import candidate internals.
         """
 
 

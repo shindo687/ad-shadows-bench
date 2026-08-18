@@ -63,24 +63,29 @@ For each entry, confirm:
 The evaluator calls the candidate only through `adapter_spec.py`. The boundary
 must be candidate-implementation-neutral:
 
-- boundary containers: `{{BOUNDARY_CONTAINER_CONTRACT}}`;
-- scalar/array dtype policy: `{{BOUNDARY_DTYPE_POLICY}}`;
+- boundary objects are exactly NumPy `ndarray`, NumPy scalar, or Python `int`,
+  `float`, `complex`, or `bool`; Python lists/tuples, framework arrays/tracers,
+  and custom array objects are not public-boundary values;
+- each entry's exact scalar/array dtype is frozen in `smoke_fixture.json` and
+  the quantity registry;
 - complex or structured-value packing: `{{PACKING_CONVENTION_OR_NOT_APPLICABLE}}`;
 - Jacobian axis order: `{{JACOBIAN_AXIS_ORDER}}`;
 - factory name: `{{FACTORY_NAME}}`.
 
 The value and Jacobian must describe the same function. Unknown entry names
-must fail explicitly; silent fallback is prohibited. If composed workflows need
-framework-native differentiation, every publicly designated differentiable
-input must remain connected to that path.
+must fail explicitly; silent fallback is prohibited. Each smoke-fixture entry
+freezes a boolean `native_path_required`. A false value requires only the base
+`ShadowPackage`; a true value also requires `NativeShadowPackage.framework()`
+and `.native()`, with every publicly designated differentiable input connected
+to that path.
 
 ## 5. Public evaluation disclosure
 
 List evaluation categories only at the granularity authorized for candidates:
 
-| Category | Public purpose | Candidate-visible receipt fields |
+| Category | Public purpose | Candidate-visible disclosed fields |
 |-|-|-|
-| `{{EVALUATION_CATEGORY}}` | `{{WHAT_IS_CHECKED_WITHOUT_PRIVATE_CONFIGURATION}}` | `{{PUBLIC_RECEIPT_FIELDS}}` |
+| `{{EVALUATION_CATEGORY}}` | `{{WHAT_IS_CHECKED_WITHOUT_PRIVATE_CONFIGURATION}}` | `{{PUBLIC_DISCLOSED_FIELDS}}` |
 
 Rules:
 
@@ -101,9 +106,7 @@ the following categories without supplying measured numbers:
   "package": {
     "name": "{{CANDIDATE_PACKAGE_NAME}}",
     "version": "{{CANDIDATE_PACKAGE_VERSION}}",
-    "framework": "{{FRAMEWORK_NAME}}",
-    "framework_version": "{{FRAMEWORK_VERSION}}",
-    "precision_settings": "{{MACHINE_CHECKABLE_SETTINGS}}"
+    "native_extension": "{{FRAMEWORK_METADATA_IF_REQUIRED_OR_NOT_APPLICABLE}}"
   },
   "environment": "{{CANDIDATE_ENVIRONMENT_IMPRINT}}",
   "boundary_convention": "{{DECLARED_PACKING_AND_DERIVATIVE_CONVENTION}}",
@@ -143,9 +146,9 @@ mathematically wrong.
 ## 9. Milestones
 
 Milestones are delivery-state contracts defined in
-`MILESTONE_CONTRACT.md`. They do not prescribe a solution method. Any attempt
-limits, amendment rules, and candidate-visible receipt fields must be explicit
-there and must not be inferred from an earlier task.
+`MILESTONE_CONTRACT.md`. They do not prescribe a solution method. That file
+names only delivery states and candidate-visible disclosed fields; the external
+evaluator/custody contract owns receipt structure and governance.
 
 ## 10. Provenance and non-claims
 

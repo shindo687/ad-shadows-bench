@@ -12,17 +12,20 @@ tree.
 1. Freeze the domain-first quantity registry in `STATEMENT.md`: public host
    callable/behavior, differentiated variables, ordered other inputs, valid
    domain, output space, units/dtype, and every non-obvious convention.
-2. Freeze the candidate-neutral boundary in `adapter_spec.py`: factory, entry
-   naming, containers, packing, Jacobian axes, error behavior, and which native
-   inputs must stay differentiable.
+2. Keep the repository-wide public boundary fixed to NumPy `ndarray`, NumPy
+   scalar, or Python `int`, `float`, `complex`, or `bool`. Freeze the factory,
+   entry naming, packing, Jacobian axes, error behavior, and each entry's
+   `native_path_required` boolean. Do not widen the boundary to arbitrary
+   array-like objects.
 3. Create `smoke_fixture.json` from independently chosen public legal values.
    Record why each value is legal, plus the independently frozen expected value
    and Jacobian shapes/dtypes. The Jacobian shape must encode the axis order
    chosen in `STATEMENT.md`; do not derive values from a grading fixture.
 4. Keep `sanity_check.py` structural. It may test calls, types, shapes, and
    dtypes, but must never compare a scientific value or emit grading signal.
-5. Write delivery-state milestones in `MILESTONE_CONTRACT.md`; obtain owner
-   authority for sequence, attempts, freeze, amendment, and disclosure rules.
+5. Write only delivery states and candidate-visible disclosed fields in
+   `MILESTONE_CONTRACT.md`. Receipt schema and governance remain owned by the
+   external evaluator/custody contract.
 6. Generate `env-lock.txt` from the intended public environment. State its
    format, scope, platform, exclusions, and every integrity limitation.
 7. Update `README.md`, provenance fields, and all non-claims last so they match
@@ -62,7 +65,8 @@ and never copy a private mapping into the public task.
 
 Before handoff, reviewers should run equivalent checks for:
 
-- unresolved `{{...}}`, `REPLACE_ME`, `TBD`, and `UNINSTANTIATED` tokens;
+- unresolved `{{...}}`, `REPLACE_ME`, `TBD`, and `UNINSTANTIATED` sentinels;
+  reject even a template rebuilt with only an unresolved `template_status`;
 - example-host/product names and API names;
 - numeric tolerances, step sizes, acceptance windows, timing or memory budgets;
 - grading-fixture values, seeds, dimensions, workflow parameters, or reference
@@ -74,6 +78,8 @@ Before handoff, reviewers should run equivalent checks for:
 
 Perform a restricted diff review scoped to the new task repository. Preserve
 unrelated worktree changes and do not write result or verified-output paths.
+The shipped sanity checker enforces the same four unresolved-sentinel classes;
+documentation review must not use a weaker rule.
 
 ## 6. Required handoff record
 

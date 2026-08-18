@@ -9,6 +9,7 @@ values and must not be treated as a grading signal.
 from __future__ import annotations
 
 import argparse
+from collections.abc import Mapping
 import importlib
 import importlib.util
 import json
@@ -20,14 +21,14 @@ from typing import Any
 import numpy as np
 
 
-PLACEHOLDER = re.compile(r"\{\{[^{}]+\}\}")
-PACKAGE_METHODS = (
+UNRESOLVED = re.compile(
+    r"\{\{[^{}]+\}\}|REPLACE_ME|TBD|UNINSTANTIATED", re.IGNORECASE
+)
+BASE_PACKAGE_METHODS = (
     "entries",
     "entry",
     "declaration",
     "describe",
-    "framework",
-    "native",
 )
 
 
@@ -49,8 +50,8 @@ def _load_module(target: str, from_path: bool):
 
 def _load_fixture(path: pathlib.Path) -> dict[str, Any]:
     fixture = json.loads(path.read_text(encoding="utf-8"))
-    if PLACEHOLDER.search(json.dumps(fixture, sort_keys=True)):
-        raise ValueError("fixture still contains authoring placeholders")
+    if UNRESOLVED.search(json.dumps(fixture, sort_keys=True)):
+        raise ValueError("fixture still contains unresolved authoring sentinels")
     return fixture
 
 
@@ -59,6 +60,9 @@ def _shape(raw: list[Any], symbols: dict[str, Any]) -> tuple[int, ...]:
 
 
 def _array(record: dict[str, Any], symbols: dict[str, Any]) -> np.ndarray:
+    legality_basis = record.get("legality_basis")
+    if not isinstance(legality_basis, str) or not legality_basis.strip():
+        raise ValueError("fixture value needs a non-empty legality_basis")
     value = np.asarray(record["value"], dtype=record["dtype"])
     if value.shape != _shape(record["shape"], symbols):
         raise ValueError("fixture value does not match its public shape")
@@ -77,21 +81,54 @@ def run(target: str, from_path: bool, fixture_path: pathlib.Path) -> int:
         raise TypeError("candidate exposes no callable public factory")
     package = factory()
 
-    if not all(callable(getattr(package, name, None)) for name in PACKAGE_METHODS):
+    if not all(callable(getattr(package, name, None)) for name in BASE_PACKAGE_METHODS):
         raise TypeError("candidate package protocol is incomplete")
-    if not isinstance(getattr(package, "name", None), str):
+    if not isinstance(getattr(package, "name", None), str) or not package.name:
         raise TypeError("candidate package name is missing")
-    if not isinstance(getattr(package, "version", None), str):
+    if not isinstance(getattr(package, "version", None), str) or not package.version:
         raise TypeError("candidate package version is missing")
 
-    declared = tuple(package.entries())
+    declared_raw = package.entries()
+    if isinstance(declared_raw, (str, bytes)):
+        raise TypeError("package.entries() must return entry names, not text")
+    declared = tuple(declared_raw)
+    if not all(isinstance(name, str) and name for name in declared):
+        raise TypeError("every declared entry name must be a non-empty string")
+    if len(set(declared)) != len(declared):
+        raise ValueError("declared entry names must be unique")
+    declared_entries = {}
+    for name in declared:
+        entry = package.entry(name)
+        if getattr(entry, "name", None) != name:
+            raise ValueError("entry.name differs from requested name: " + name)
+        declared_entries[name] = entry
+    if not isinstance(package.declaration(), Mapping):
+        raise TypeError("package.declaration() must return a Mapping")
+    if not isinstance(package.describe(), Mapping):
+        raise TypeError("package.describe() must return a Mapping")
+
+    unknown = fixture.get("unknown_entry_sentinel")
+    if not isinstance(unknown, str) or not unknown or unknown in declared:
+        raise ValueError("fixture needs an undeclared unknown-entry sentinel")
+    try:
+        package.entry(unknown)
+    except Exception:  # required rejection path
+        pass
+    else:
+        raise ValueError("package.entry() must raise for an unknown entry")
+
     symbols = fixture["symbols"]
     for name, record in fixture["entries"].items():
         if name not in declared:
             raise ValueError("fixture entry is not declared: " + name)
-        entry = package.entry(name)
+        entry = declared_entries[name]
         expected_constants = tuple(record["constant_names"])
-        if tuple(entry.constant_names) != expected_constants:
+        if not all(isinstance(key, str) and key for key in expected_constants):
+            raise TypeError("fixture constant names must be non-empty strings")
+        actual_constants = getattr(entry, "constant_names", None)
+        if isinstance(actual_constants, (str, bytes)):
+            raise TypeError("entry.constant_names must be a sequence of names")
+        if tuple(actual_constants) != expected_constants:
             raise ValueError("constant-name contract differs: " + name)
         constants = {
             key: _array(fixture["constants"][key], symbols)
@@ -115,8 +152,19 @@ def run(target: str, from_path: bool, fixture_path: pathlib.Path) -> int:
             raise ValueError("Jacobian shape differs: " + name)
         if jacobian_array.dtype != np.dtype(expected_jacobian["dtype"]):
             raise TypeError("Jacobian dtype differs: " + name)
-        if not callable(package.native(name)):
-            raise TypeError("native path is not callable: " + name)
+        native_required = record.get("native_path_required")
+        if not isinstance(native_required, bool):
+            raise TypeError("native_path_required must be a JSON boolean: " + name)
+        if native_required:
+            framework = getattr(package, "framework", None)
+            native = getattr(package, "native", None)
+            if not callable(framework) or not callable(native):
+                raise TypeError("required native extension is incomplete: " + name)
+            framework_name = framework()
+            if not isinstance(framework_name, str) or not framework_name:
+                raise TypeError("framework() must return a non-empty string")
+            if not callable(native(name)):
+                raise TypeError("native path is not callable: " + name)
 
     print("sanity: PASS")
     return 0

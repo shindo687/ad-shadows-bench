@@ -56,3 +56,15 @@ signed-receipt content.
 The template therefore records reusable public mechanics only. It does not
 claim that any future task definition, fixture, environment, or scoring policy
 has been scientifically accepted.
+
+## Post-review public-template repairs
+
+- Receipt object shape and governance were removed from the milestone template;
+  the external evaluator/custody contract owns them.
+- The sanity checker now validates entry-name identity, unknown-entry rejection,
+  mapping metadata, non-empty fixture legality bases, and all unresolved
+  authoring sentinel classes without testing scientific truth.
+- The public boundary is consistently NumPy arrays/scalars plus Python
+  `int`/`float`/`complex`/`bool`.
+- Framework-native methods are an optional protocol extension, selected per
+  entry by the public `native_path_required` boolean.

@@ -2,6 +2,7 @@
   "template_status": "UNINSTANTIATED_REPLACE_ALL_PLACEHOLDERS",
   "task_id": "{{TASK_ID}}",
   "factory_name": "{{FACTORY_NAME}}",
+  "unknown_entry_sentinel": "{{UNKNOWN_ENTRY_SENTINEL_NOT_A_DECLARED_ENTRY}}",
   "purpose": "Public legal smoke inputs for interface checks only; never a grading configuration.",
   "symbols": {
     "{{DIMENSION_SYMBOL}}": "{{POSITIVE_INTEGER_SMOKE_VALUE}}"
@@ -16,7 +17,8 @@
         "shape": [
           "{{DIMENSION_SYMBOL}}"
         ],
-        "dtype": "{{BOUNDARY_DTYPE}}"
+        "dtype": "{{BOUNDARY_DTYPE}}",
+        "legality_basis": "{{WHY_THIS_IS_A_LEGAL_PUBLIC_SMOKE_VALUE}}"
       },
       "expected_value": {
         "shape": [
@@ -29,7 +31,8 @@
           "{{FROZEN_JACOBIAN_AXIS_SYMBOLS_IN_ORDER}}"
         ],
         "dtype": "{{JACOBIAN_BOUNDARY_DTYPE}}"
-      }
+      },
+      "native_path_required": "{{BOOLEAN_TRUE_OR_FALSE}}"
     }
   },
   "constants": {
