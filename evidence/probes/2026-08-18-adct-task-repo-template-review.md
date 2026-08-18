@@ -174,3 +174,111 @@ must agree.
   contract or quantity definition will be correct.
 - Clean syntax, JSON, leakage scans, and smoke mechanics do not establish
   internal acceptance or public release readiness.
+
+---
+
+## Immutable post-fix regression receipt — exact commit `7e5ef45ce6c145600c6cd085799080b6079f1016`
+
+Receipt status: `complete`
+
+Package verdict: `changes_required`
+
+Acceptance field:
+`independent_public_template_acceptance = changes_required`
+
+This section is an append-only regression receipt. The 176-line review above was
+not rewritten; its pre-append SHA-256 was
+`9b0031678e65286d87ca84fd12a578dccaf8f50e7914f823f90a7b041958da9e`.
+
+### Regression authority and scope
+
+- exact post-fix author commit:
+  `7e5ef45ce6c145600c6cd085799080b6079f1016`
+- commit subject: `fix: close public ADCT template review gaps`
+- initial post-fix worktree/index: clean
+- read scope: the same nine files under `templates/adct-task-repo/` plus this
+  existing review; no protected evaluation or reference surface was consulted
+- write scope: append to this review only; no author template byte was modified
+- comparison base: original reviewed author commit
+  `bc39df329287214b69c9ba432837054ff832e7ef`
+
+### Prior finding closure matrix
+
+| Prior item | Post-fix verdict | Evidence |
+|-|-|-|
+| MUST-1 — custody separation | `partially_closed` | Receipt schema, binding, canonicalization, machine identity, and amendment mechanics are gone, and external ownership is explicit (`MILESTONE_CONTRACT.md:21-26`; `AUTHORING_GUIDE.md:26-28`; `STATEMENT.md:146-151`). However the milestone skeleton also removed the public task-owned check/non-check classes, attempt/freeze rules, and milestone-specific non-claims that the prior remedy explicitly required retaining. `SOURCE_BOUNDARY.md:40` still says retry policy and receipt fields were retained, contradicting both the current 26-line milestone file and its own repair note at `:60-70`. |
+| MUST-2 — structural protocol enforcement | `closed` | The checker now validates non-empty unique entry names, `entry.name`, mapping metadata, unknown-name rejection, constant-name structure, and the optional native extension (`sanity_check.py:84-118`, `:120-167`). All reconstructed violations were rejected. |
+| MUST-3 — smoke input legality | `closed` | Differentiated inputs and constants both carry `legality_basis` (`smoke_fixture.json:15-21`, `:38-45`), and `_array` rejects missing/empty bases without adjudicating scientific truth (`sanity_check.py:62-69`). |
+| MUST-4 — unresolved sentinels | `closed` | One case-insensitive rule covers `{{...}}`, `REPLACE_ME`, `TBD`, and `UNINSTANTIATED` (`sanity_check.py:24-26`, `:51-55`), synchronized with `README.md:23-29` and `AUTHORING_GUIDE.md:64-82`. The shipped template and four reconstructed sentinel variants all clean-failed. |
+| SHOULD-1 — boundary-container mismatch | `closed` | The public boundary is now deliberately frozen, not author-variable, across guide, statement, protocol, README, and checker (`AUTHORING_GUIDE.md:15-19`; `STATEMENT.md:61-73`; `adapter_spec.py:20-23`; `README.md:13-15`; `sanity_check.py:72-73`). |
+| SHOULD-2 — native-path optionality | `closed` | Base and optional-native protocols are separated (`adapter_spec.py:47-79`); each fixture entry selects the extension with a JSON boolean (`smoke_fixture.json:29-35`); the checker requires native methods only for true entries (`sanity_check.py:155-167`). Reconstructed base-without-native and native-extension positives both passed. |
+
+### Remaining must-fix
+
+`PF-MUST-1 — restore a complete public milestone skeleton and correct its source
+mapping.`
+
+The custody half of prior MUST-1 is fixed, but the current milestone file is now
+too narrow: its only fillable row contains milestone ID, delivery state, and
+candidate-visible disclosed fields (`MILESTONE_CONTRACT.md:12-19`). It no longer
+provides the public check class, explicit non-check, attempt policy,
+evaluator-defect/non-consuming rule, delivery freeze, disclosure rule, or
+milestone-specific non-claims. Those are public task authority, not receipt
+schema/custody governance. Their removal also makes
+`SOURCE_BOUNDARY.md:40` factually stale: no retry policy or receipt field is
+retained, while `:62-63` says receipt governance was removed.
+
+Before package acceptance, restore author-fillable public check/non-check,
+attempt/freeze/disclosure, and non-claim slots without reintroducing a receipt
+object, byte/digest binding, machine/environment identity, signatures,
+canonicalization, or append/amendment mechanics. Update the extraction mapping
+to describe candidate-visible disclosed fields and external receipt ownership
+accurately.
+
+### Dynamic regression probes — RECONSTRUCTED outside repositories
+
+- base positive, with no `framework()` or `native()` methods and
+  `native_path_required=false`: exit 0, `sanity: PASS`
+- native-extension positive with `native_path_required=true`: exit 0,
+  `sanity: PASS`
+- both positives returned deliberately meaningless zero-valued scientific
+  outputs, confirming that the checker remains zero-scoring
+- value negatives: wrong shape -> exit 1/`ValueError`; wrong dtype -> exit
+  1/`TypeError`; non-boundary list -> exit 1/`TypeError`
+- Jacobian negatives: wrong shape -> exit 1/`ValueError`; wrong dtype -> exit
+  1/`TypeError`; non-boundary nested list -> exit 1/`TypeError`
+- protocol negatives: unknown fallback, mismatched `entry.name`, text/duplicate
+  entry lists, text/wrong constant names, non-mapping declaration, and
+  non-mapping description all exited 1 with the expected structural exception
+  class
+- legality negatives: missing differentiated-input basis and missing constant
+  basis both exited 1/`ValueError`
+- native negatives: required extension absent, non-string framework name, and
+  non-callable native path all exited 1/`TypeError`; string-valued rather than
+  Boolean `native_path_required` exited 1/`TypeError`
+- sentinel negatives: exact shipped template plus reconstructed
+  status-only/`TBD`/`REPLACE_ME`/`{{...}}` fixtures all exited 1/`ValueError`
+
+### Mechanical checks
+
+- `py_compile` for `adapter_spec.py` and `sanity_check.py`: exit 0, with cache
+  redirected outside the author repository
+- `smoke_fixture.json` parse: exit 0
+- diff whitespace check from `bc39df3...` to `7e5ef45...`, restricted to the
+  nine author template files: exit 0
+- pre-receipt cached diff and author-template worktree diff: clean
+- task-specific leakage scan: zero matches for the requested host/product/API
+  set, real semantic versions, literal URLs/local paths, and floating literals
+- smoke-fixture numeric-leaf scan: zero numeric leaves
+- long hexadecimal values remain confined to the authorized source identity and
+  hash ledger in `SOURCE_BOUNDARY.md:12-30`
+
+### Post-fix non-claims
+
+- This receipt validates only public-template mechanics at the exact post-fix
+  commit; it is not grader, custody, benchmark, scientific, internal-acceptance,
+  or release evidence.
+- RECONSTRUCTED probes contain no scientific oracle and prove no numerical
+  correctness.
+- Closure of MUST-2 through MUST-4 and both should-fixes does not override the
+  remaining milestone/source-mapping inconsistency.
