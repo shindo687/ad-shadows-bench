@@ -76,8 +76,10 @@ The value and Jacobian must describe the same function. Unknown entry names
 must fail explicitly; silent fallback is prohibited. Each smoke-fixture entry
 freezes a boolean `native_path_required`. A false value requires only the base
 `ShadowPackage`; a true value also requires `NativeShadowPackage.framework()`
-and `.native()`, with every publicly designated differentiable input connected
-to that path.
+and `.native()`. The same fixture freezes `native_differentiable_inputs` using
+`x` and/or `constants.<name>` targets. The public sanity checker must drive the
+declared framework's differentiation transform for every listed target;
+callability alone does not pass.
 
 ## 5. Public evaluation disclosure
 
@@ -138,17 +140,25 @@ follow `{{EXTRA_DEPENDENCY_POLICY}}`.
 ## 8. Sanity check
 
 `sanity_check.py` is a zero-scoring interface check. It may check importability,
-protocol members, public fixture legality, boundary types, shapes, and dtypes.
-It must not compare scientific values, expose grading signals, or produce a
-different verdict merely because an interface-correct implementation is
-mathematically wrong.
+protocol members, public fixture legality, boundary types, shapes, dtypes, and
+whether each required framework-native path can actually be differentiated for
+the public target list. Task authors instantiate the single
+`_native_derivative_probe` hook with direct calls to the declared framework's
+public differentiation API. The hook checks connectivity only: it must not
+compare scientific values, expose grading signals, or turn sanity success into
+a correctness claim. The checker fails every task until the author also sets
+`NATIVE_DERIVATIVE_PROBE_INSTANTIATED = True`; a task with no native targets
+still requires an explicit not-applicable hook before that flag may change.
 
-## 9. Milestones
+## 9. Final delivery
 
-Milestones are delivery-state contracts defined in
-`MILESTONE_CONTRACT.md`. They do not prescribe a solution method. That file
-names only delivery states and candidate-visible disclosed fields; the external
-evaluator/custody contract owns receipt structure and governance.
+`MILESTONE_CONTRACT.md` defines one official checkpoint, `final`, and no
+other official checkpoint. A final submission requires zero exit from the
+public sanity check and `{{PUBLIC_VALIDATOR_COMMAND}}`. The
+final-submission limit is exactly three attempts; a failure attributed under
+the public task-statement/evaluator-defect rule does not consume an attempt.
+The contract does not prescribe a solution method. External evaluator/custody
+authority owns receipt structure and governance.
 
 ## 10. Provenance and non-claims
 

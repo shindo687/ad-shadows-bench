@@ -1,23 +1,23 @@
 # Public-template source boundary and extraction ledger
 
-Status: `public_face_extraction_complete`
+Status: `public_face_extraction_complete_v3_public_corroborated`
 
 This ledger records the public example bytes used to derive this template. It is
 not a grading record and contains no result, window, score, oracle, timing, or
 signed-receipt content.
 
-## Source identity
+## Original extraction provenance (historical)
 
 - repository class: standalone public task repository outside MatrixHarness
 - repository locator SHA-256: `24b7678791042003d6fe2fc36f082e8988fcf0d1c75c75f88428d99e687c950d`
-- source commit: `925be2b300fb670f811e59f44625800c22bae9e9`
+- original extraction commit: `925be2b300fb670f811e59f44625800c22bae9e9`
 - checkout policy: read-only extraction from the seven public surfaces below
 - repository-specific locator: intentionally kept in the author handoff rather
   than the reusable template, so instantiated repositories do not inherit a
   different host's name
 - repository instructions: no `AGENTS.md` was present in the public checkout
 
-## Byte-bound public surfaces
+## Original extraction byte-bound public surfaces (historical)
 
 | Source path | Source SHA-256 | Template destination |
 |-|-|-|
@@ -29,15 +29,34 @@ signed-receipt content.
 | `README.md` | `6bc80d0a51f2b5e79e0adb9fd7cf713ca4bdf6c2f5cd724a21e6ca9f5a62647e` | `README.md` |
 | `env-lock.txt` | `c5fd43884c99d61662800af5128a9f8feb47254bcf1a6120161b3ec4b6df7bc4` | `env-lock.txt` |
 
+## Current observed public HEAD (time-bound)
+
+- observed public HEAD on `2026-08-18`:
+  `82b658133ba4ed6934531208d540749aac1cbe18`
+- v3 coordination authority commit:
+  `2355d266b7620794179d5ccddbcd127967b74bbf`
+- observation boundary: only the seven public surfaces listed below were read;
+  the remote may advance after this observation
+
+| Public surface | SHA-256 at observed HEAD | Versus original extraction |
+|-|-|-|
+| `STATEMENT.md` | `3920cc748673dead1d09f1f7dc9b517d4b28d44441e7a980395c8b328d89380f` | changed |
+| `adapter_spec.py` | `0fb4e8f31628da6a7764f91044697bf0fc00b81a2de2aa25b5e529ec01bed1a3` | unchanged |
+| `sanity_check.py` | `72ddace74e87959966e9ad1ba50268cdb00bec2c39766dadaf2b8d8752648bf7` | changed |
+| `smoke_fixture.json` | `516676ac830ebf4fb8104488a40aff94bae0348625437f92dac4dfdb1597b38d` | unchanged |
+| `MILESTONE_CONTRACT.md` | `e332f813c89b564dd97e14a5553daa098d73beb7a2706d6a31b0e74cabbc44d6` | changed |
+| `README.md` | `a0a99c0cd38a9036e6c5b1bc6fe6f3e7c9ae3f11ec764a2ef80cfcd5d7f09b19` | changed |
+| `env-lock.txt` | `c5fd43884c99d61662800af5128a9f8feb47254bcf1a6120161b3ec4b6df7bc4` | unchanged |
+
 ## Extraction mapping
 
 | Public-source structure retained | Template treatment |
 |-|-|
 | Task statement separates deliverables, public evaluation categories, interface, declaration, environment, milestones, and non-claims | Retained as section skeletons and author checklists |
 | Adapter exposes a candidate-neutral package/entry protocol with value, Jacobian, and framework-native paths | Retained without any host entry name, host API, shape, packing choice, or solver convention |
-| Sanity check is explicitly a zero-scoring interface check | Retained as a short structural checker; it never compares scientific values or invents a Jacobian axis order |
+| Sanity check is explicitly a zero-scoring interface check | Current public v3 executes native derivative-link checks; the template retains a framework-neutral author-instantiated mechanical probe without comparing scientific values |
 | Smoke fixture is public and distinct from graded configurations | Retained as valid JSON containing only unmistakable replacement tokens, including separately frozen value and Jacobian shapes/dtypes |
-| Milestones describe delivery states rather than solver process | Retained as candidate-visible delivery-state, check/non-check, submission-policy, non-claim, and disclosure placeholders; any receipt remains owned by the external evaluator/custody contract |
+| Milestones describe delivery states rather than solver process | Current public v3 and coordination authority agree on one `final` checkpoint, public validation prerequisites, three final attempts, and the defect non-consuming rule; any receipt remains externally owned |
 | README routes authors and solvers through the public files | Retained as a generic repository map |
 | Environment lock states its format, scope, and known integrity gaps | Retained with placeholder lock metadata and package lines |
 
@@ -74,3 +93,27 @@ has been scientifically accepted.
 - Restored author-fillable public check classes, explicit non-checks, public
   attempt/defect/freeze/disclosure policies, and milestone-specific non-claims.
 - Kept receipt ownership external and added no receipt structure or governance.
+
+## V3 public corroboration and archive boundary
+
+The original extraction commit remains historical provenance: at that commit,
+the public contract still led with the earlier two-stage policy and the public
+sanity script checked native callability without executing a derivative
+transform.
+
+At the time-bound current observation recorded above, public master now leads
+with the single-final v3 amendment: public validator exit zero is a submission
+prerequisite, final is limited to three attempts, and task-statement/evaluator
+defects do not consume an attempt. Its public sanity script now executes a
+framework derivative-link check. Superseded milestone sections remain below the
+leading amendment as explicit archive, so they are not the live contract.
+
+The current public source therefore corroborates the template's v3 authority at
+the coordination commit recorded above; both sources now agree on the v3
+mechanics. No host-specific API, fixture value, environment version, grading
+window, or result was imported from the refreshed bytes.
+
+The v3 sanity template also carries an explicit probe-instantiation gate. It is
+false by default for every task, including tasks with no native targets; only a
+real derivative probe or an explicit not-applicable implementation permits the
+author to set it to literal true.

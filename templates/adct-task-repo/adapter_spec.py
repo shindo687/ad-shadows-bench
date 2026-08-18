@@ -64,7 +64,12 @@ class ShadowPackage(Protocol):
 
 
 class NativeShadowPackage(ShadowPackage, Protocol):
-    """Optional extension for entries whose fixture requires a native path."""
+    """Optional extension for entries whose fixture requires a native path.
+
+    The public sanity checker does not accept callability alone: its
+    task-instantiated probe must drive the declared framework's differentiation
+    transform for every target frozen in ``native_differentiable_inputs``.
+    """
 
     def framework(self) -> str:
         """Return the candidate's declared differentiation framework."""

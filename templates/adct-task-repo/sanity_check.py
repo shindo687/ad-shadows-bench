@@ -2,8 +2,8 @@
 """Zero-scoring structural check for an instantiated public task repository.
 
 This script checks importability, public protocol members, fixture-backed
-boundary shapes/dtypes, and callable paths. It never compares scientific
-values and must not be treated as a grading signal.
+boundary shapes/dtypes, and required native differentiability paths. It never
+compares scientific values and must not be treated as a grading signal.
 """
 
 from __future__ import annotations
@@ -30,6 +30,11 @@ BASE_PACKAGE_METHODS = (
     "declaration",
     "describe",
 )
+
+# Authoring gate: set to literal True only after replacing
+# ``_native_derivative_probe`` with either a real framework derivative probe or
+# an explicit not-applicable implementation for a task with no native targets.
+NATIVE_DERIVATIVE_PROBE_INSTANTIATED = False
 
 
 def _load_module(target: str, from_path: bool):
@@ -73,7 +78,27 @@ def _boundary_value(value: Any) -> bool:
     return isinstance(value, (np.ndarray, np.generic, int, float, complex, bool))
 
 
+def _native_derivative_probe(
+    framework_name: str,
+    native_fn: Any,
+    x: np.ndarray,
+    constants: Mapping[str, np.ndarray],
+    targets: tuple[str, ...],
+) -> Mapping[str, bool]:
+    """Run the instantiated framework's real differentiation transform.
+
+    Task authors must replace this single hook with direct calls to the public
+    differentiation API named by ``framework_name``. For every target, the hook
+    must construct framework-native inputs, request a derivative, and
+    materialize that derivative successfully before returning literal ``True``.
+    It must not compare against reference values or grading windows.
+    """
+    raise NotImplementedError("native derivative probe is not instantiated")
+
+
 def run(target: str, from_path: bool, fixture_path: pathlib.Path) -> int:
+    if NATIVE_DERIVATIVE_PROBE_INSTANTIATED is not True:
+        raise RuntimeError("native derivative probe authoring gate is not complete")
     fixture = _load_fixture(fixture_path)
     module = _load_module(target, from_path)
     factory = getattr(module, fixture["factory_name"], None)
@@ -155,6 +180,19 @@ def run(target: str, from_path: bool, fixture_path: pathlib.Path) -> int:
         native_required = record.get("native_path_required")
         if not isinstance(native_required, bool):
             raise TypeError("native_path_required must be a JSON boolean: " + name)
+        raw_targets = record.get("native_differentiable_inputs")
+        if isinstance(raw_targets, (str, bytes)):
+            raise TypeError("native differentiable inputs must be a list: " + name)
+        targets = tuple(raw_targets or ())
+        if not all(isinstance(target, str) and target for target in targets):
+            raise TypeError("native differentiable targets must be non-empty strings")
+        if len(set(targets)) != len(targets):
+            raise ValueError("native differentiable targets must be unique: " + name)
+        allowed_targets = {"x", *("constants." + key for key in expected_constants)}
+        if any(target not in allowed_targets for target in targets):
+            raise ValueError("unknown native differentiable target: " + name)
+        if native_required != bool(targets):
+            raise ValueError("native requirement and differentiable targets disagree: " + name)
         if native_required:
             framework = getattr(package, "framework", None)
             native = getattr(package, "native", None)
@@ -163,8 +201,16 @@ def run(target: str, from_path: bool, fixture_path: pathlib.Path) -> int:
             framework_name = framework()
             if not isinstance(framework_name, str) or not framework_name:
                 raise TypeError("framework() must return a non-empty string")
-            if not callable(native(name)):
+            native_fn = native(name)
+            if not callable(native_fn):
                 raise TypeError("native path is not callable: " + name)
+            probe = _native_derivative_probe(
+                framework_name, native_fn, x, constants, targets
+            )
+            if not isinstance(probe, Mapping) or set(probe) != set(targets):
+                raise TypeError("native derivative probe must cover exact targets: " + name)
+            if any(probe[target] is not True for target in targets):
+                raise ValueError("native derivative probe failed: " + name)
 
     print("sanity: PASS")
     return 0
