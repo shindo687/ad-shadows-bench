@@ -34,13 +34,15 @@ from jsonschema.exceptions import SchemaError
 REPO = Path(__file__).resolve().parents[1]
 REPORT_PATH = REPO / "evidence/inputs/2026-08-19-lcm-capability-report.md"
 DRAFT_PATH = REPO / "evidence/inputs/2026-08-19-lcm-capability-matrix-draft.md"
+REGISTRY_DRAFT_PATH = REPO / "evidence/inputs/2026-08-19-registry-schema-draft.md"
 SCHEMA_PATH = REPO / "benchmark/lcm-capability-matrix.schema.json"
 JSON_PATH = REPO / "benchmark/lcm-capability-matrix.json"
 MARKDOWN_PATH = REPO / "benchmark/lcm-capability-matrix.md"
 
 REPORT_SHA256 = "bf92554341fde30a644534a3123b7bd45535c7fb7105f97533984d283c478f5f"
 DRAFT_SHA256 = "33a3b6373daaf674913f0bac8d62035635a859560a935826aba1cd08fb1fe303"
-AUTHORITY_COMMIT = "0e96512ffced830df83fc0a89ad84e40cfee32ee"
+REGISTRY_DRAFT_SHA256 = "351d1bd2c95fe68b532e77c889a2b7cd56f6a7684d4a342548c2b15743765f5c"
+AUTHORITY_COMMIT = "999e70241c48a17fe11e40b9299d47cf1c7c1000"
 
 HOST_POLICY = {
     "QuSpin": {"slug": "quspin", "level": "direct", "count": 10},
@@ -120,8 +122,16 @@ def _sha256(path: Path) -> str:
 
 
 def _assert_source_hashes() -> None:
-    observed = {REPORT_PATH: _sha256(REPORT_PATH), DRAFT_PATH: _sha256(DRAFT_PATH)}
-    expected = {REPORT_PATH: REPORT_SHA256, DRAFT_PATH: DRAFT_SHA256}
+    observed = {
+        REPORT_PATH: _sha256(REPORT_PATH),
+        DRAFT_PATH: _sha256(DRAFT_PATH),
+        REGISTRY_DRAFT_PATH: _sha256(REGISTRY_DRAFT_PATH),
+    }
+    expected = {
+        REPORT_PATH: REPORT_SHA256,
+        DRAFT_PATH: DRAFT_SHA256,
+        REGISTRY_DRAFT_PATH: REGISTRY_DRAFT_SHA256,
+    }
     if observed != expected:
         raise MatrixError(f"frozen source hash mismatch: {observed!r}")
 
@@ -377,6 +387,11 @@ def build_matrix() -> dict:
                 "snapshot_path": str(DRAFT_PATH.relative_to(REPO)),
                 "sha256": DRAFT_SHA256,
             },
+            "registry_draft": {
+                "matrixharness_path": "analysis/orchestration-queue/REGISTRY_SCHEMA_DRAFT.md",
+                "snapshot_path": str(REGISTRY_DRAFT_PATH.relative_to(REPO)),
+                "sha256": REGISTRY_DRAFT_SHA256,
+            },
         },
         "source_epoch": _parse_source_epoch(report),
         "coverage_model": {
@@ -433,6 +448,7 @@ def _markdown(matrix: dict) -> str:
     summary = matrix["summary"]
     report = matrix["sources"]["report"]
     draft = matrix["sources"]["draft"]
+    registry_draft = matrix["sources"]["registry_draft"]
     lines = [
         "# LCM capability candidate matrix",
         "",
@@ -442,6 +458,7 @@ def _markdown(matrix: dict) -> str:
         "",
         f"- report `{report['matrixharness_path']}` / `{report['sha256']}`",
         f"- draft `{draft['matrixharness_path']}` / `{draft['sha256']}`",
+        f"- registry draft `{registry_draft['matrixharness_path']}` / `{registry_draft['sha256']}`",
         f"- MatrixHarness authority `{matrix['sources']['authority_commit']}`",
         "",
         "## Evidence summary",
@@ -597,6 +614,8 @@ def _validate_matrix(matrix: dict) -> None:
         raise MatrixError("report hash drift in matrix")
     if matrix["sources"]["draft"]["sha256"] != DRAFT_SHA256:
         raise MatrixError("draft hash drift in matrix")
+    if matrix["sources"]["registry_draft"]["sha256"] != REGISTRY_DRAFT_SHA256:
+        raise MatrixError("registry draft hash drift in matrix")
 
     capabilities = matrix["capabilities"]
     if not isinstance(capabilities, list) or len(capabilities) != 54:
@@ -751,6 +770,15 @@ def _negative_controls(
         _expect_rejected(
             "capability_priority_required",
             missing_priority,
+            lambda value: _validate_json_schema(schema, value),
+        )
+    )
+    missing_registry_source = copy.deepcopy(matrix)
+    del missing_registry_source["sources"]["registry_draft"]
+    json_schema_controls.append(
+        _expect_rejected(
+            "registry_draft_source_required",
+            missing_registry_source,
             lambda value: _validate_json_schema(schema, value),
         )
     )

@@ -27,9 +27,12 @@ Status: author implementation complete; independent review pending
   offline check modes (schema validation and derived-file diff) without inventing a new CI
   platform configuration.
 - MatrixHarness authority bytes were committed as
-  `0e96512ffced830df83fc0a89ad84e40cfee32ee`. The vendored snapshots are byte-identical:
+  `0e96512ffced830df83fc0a89ad84e40cfee32ee`. A live authority append later added
+  `REGISTRY_SCHEMA_DRAFT.md`; it was frozen in follow-up MatrixHarness commit
+  `999e70241c48a17fe11e40b9299d47cf1c7c1000`. The vendored snapshots are byte-identical:
   report SHA-256 `bf92554341fde30a644534a3123b7bd45535c7fb7105f97533984d283c478f5f`;
-  draft SHA-256 `33a3b6373daaf674913f0bac8d62035635a859560a935826aba1cd08fb1fe303`.
+  matrix draft SHA-256 `33a3b6373daaf674913f0bac8d62035635a859560a935826aba1cd08fb1fe303`;
+  registry draft SHA-256 `351d1bd2c95fe68b532e77c889a2b7cd56f6a7684d4a342548c2b15743765f5c`.
 - `evidence_level` is the C-4 host tier: QuSpin/FiPy are direct (20 rows); BoltzTraP2,
   MDAnalysis, and pymatgen are inferred (34 rows). `evidence_kind` remains row-local:
   12 workflow, 10 relation, and 32 analogical rows.
@@ -43,6 +46,9 @@ Status: author implementation complete; independent review pending
   `20 × 1.0 + 34 × 0.5 = 37`. Matrix presence alone does not mark a capability covered.
 - Cluster coverage is omitted because the frozen input has no candidate-to-cluster mapping and
   contains inconsistent cluster counts.
+- The registry draft repeats the same ten minimum row fields and classifies the registry as a
+  generated consumer view. Its prose mentions recording consumers but defines no consumer field or
+  value universe, so C-4 does not invent one; consumer attribution remains a future schema decision.
 
 ## Delivered mechanics
 
@@ -51,7 +57,7 @@ Status: author implementation complete; independent review pending
   and emits deterministic JSON/Markdown without a current timestamp.
 - `benchmark/lcm-capability-matrix.schema.json` is a closed Draft 2020-12 contract.
 - `--check-schema` uses `jsonschema.Draft202012Validator` for real meta-schema and instance
-  validation, then runs five semantic, four schema-drift, and two JSON-Schema negative
+  validation, then runs five semantic, four schema-drift, and three JSON-Schema negative
   controls. The isolated CI dependency is pinned in
   `tools/requirements-capability-matrix.txt`; Context7 `/python-jsonschema/jsonschema/v4.25.1`
   confirmed the `check_schema` then reusable-validator pattern.
@@ -64,7 +70,7 @@ Status: author implementation complete; independent review pending
 ## Check receipt
 
 - `python3 -B tools/build_capability_matrix.py --check-schema`: pass; 54 rows, 20 direct,
-  34 inferred; five semantic, four schema-drift, and two actual JSON-Schema negatives rejected.
+  34 inferred; five semantic, four schema-drift, and three actual JSON-Schema negatives rejected.
 - `python3 -B tools/build_capability_matrix.py --check`: pass; canonical JSON and Markdown
   are byte-current.
 - Independent Draft 2020-12 meta-schema and record validation: pass. Terminal-newline ID,
