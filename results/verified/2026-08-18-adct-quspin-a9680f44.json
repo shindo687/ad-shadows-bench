@@ -1,0 +1,31 @@
+{
+  "schema_version": "adct-result-snapshot-v0",
+  "task_id": "ADCT-QUSPIN-pilot",
+  "candidate_commit": "a9680f441d4283c9343f86259edbddace7eaaf4c",
+  "submission_commit": "d51d0aa7a1779a2318cc78d76caf4c4b9adb108e",
+  "scorer_repo": "MatrixHarness",
+  "scorer_commit": "aee7d656288f43befb818c3f77248c77a52f4acb",
+  "verdict": "pass",
+  "layer_receipts": [
+    {
+      "layer": 1,
+      "receipt_sha256": "51e673196fc65c9d9640533123140ccdd207bce7b1875b4d1e6e95ebab944309"
+    },
+    {
+      "layer": 2,
+      "receipt_sha256": "66030270961beef2eee8f8f157510a468ae7807eff3e21665f8bc99ad3f9eb51"
+    },
+    {
+      "layer": 3,
+      "receipt_sha256": "af731b96d687258155f80f24523e87c8cb3bf5836d433d94f89fb1a748e4e25d"
+    },
+    {
+      "layer": 4,
+      "receipt_sha256": "d38118979b60056d9fab177419bf6d0929d37d75c8e9b6ab368f2cc1631efc35"
+    }
+  ],
+  "environment_digest": "13e22ac515a4389d49bdd80dbda75920eadb08d103b250dd4b1b15c824b6ab11",
+  "machine_fingerprint": "a92d597007c5e0714ce3b406bb4d3cecba5925eee5c8e9be8e3710005a9d6526",
+  "timestamp": "2026-08-18T05:09:36Z",
+  "authority": "A-0032"
+}
