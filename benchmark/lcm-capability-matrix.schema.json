@@ -29,14 +29,15 @@
     "sources": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["authority_commit", "report", "draft"],
+      "required": ["authority_commit", "report", "draft", "registry_draft"],
       "properties": {
         "authority_commit": {
           "type": "string",
           "pattern": "^[0-9a-f]{40}(?![\\s\\S])"
         },
         "report": {"$ref": "#/$defs/source"},
-        "draft": {"$ref": "#/$defs/source"}
+        "draft": {"$ref": "#/$defs/source"},
+        "registry_draft": {"$ref": "#/$defs/source"}
       }
     },
     "source_epoch": {

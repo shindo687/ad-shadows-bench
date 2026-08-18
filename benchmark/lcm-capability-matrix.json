@@ -1294,11 +1294,16 @@
     "wtn_source_epoch": "wtn-1edd5457-20260818-v1"
   },
   "sources": {
-    "authority_commit": "0e96512ffced830df83fc0a89ad84e40cfee32ee",
+    "authority_commit": "999e70241c48a17fe11e40b9299d47cf1c7c1000",
     "draft": {
       "matrixharness_path": "analysis/orchestration-queue/LCM_CAPABILITY_MATRIX_DRAFT.md",
       "sha256": "33a3b6373daaf674913f0bac8d62035635a859560a935826aba1cd08fb1fe303",
       "snapshot_path": "evidence/inputs/2026-08-19-lcm-capability-matrix-draft.md"
+    },
+    "registry_draft": {
+      "matrixharness_path": "analysis/orchestration-queue/REGISTRY_SCHEMA_DRAFT.md",
+      "sha256": "351d1bd2c95fe68b532e77c889a2b7cd56f6a7684d4a342548c2b15743765f5c",
+      "snapshot_path": "evidence/inputs/2026-08-19-registry-schema-draft.md"
     },
     "report": {
       "matrixharness_path": "analysis/lcm-integration-mining-20260819/REPORT.md",
