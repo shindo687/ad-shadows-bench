@@ -1,0 +1,284 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ad-shadows-bench/lcm-capability-matrix/v0",
+  "title": "LCM capability candidate matrix",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "status",
+    "generated_by",
+    "sources",
+    "source_epoch",
+    "coverage_model",
+    "summary",
+    "cross_host_chains",
+    "capabilities",
+    "non_claims"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "lcm-capability-matrix-v0"
+    },
+    "status": {
+      "const": "candidate_unaccepted"
+    },
+    "generated_by": {
+      "const": "tools/build_capability_matrix.py"
+    },
+    "sources": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["authority_commit", "report", "draft"],
+      "properties": {
+        "authority_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}(?![\\s\\S])"
+        },
+        "report": {"$ref": "#/$defs/source"},
+        "draft": {"$ref": "#/$defs/source"}
+      }
+    },
+    "source_epoch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "snapshot",
+        "wtn_source_epoch",
+        "wtn_commit",
+        "base_sha256",
+        "candidate_sha256",
+        "manifest_sha256"
+      ],
+      "properties": {
+        "snapshot": {"type": "string", "minLength": 1},
+        "wtn_source_epoch": {"type": "string", "minLength": 1},
+        "wtn_commit": {"type": "string", "pattern": "^[0-9a-f]{40}(?![\\s\\S])"},
+        "base_sha256": {"$ref": "#/$defs/sha256"},
+        "candidate_sha256": {"$ref": "#/$defs/sha256"},
+        "manifest_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "coverage_model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "unit",
+        "weights",
+        "candidate_denominator",
+        "weighted_denominator",
+        "raw_formula",
+        "weighted_formula",
+        "covered_set_contract"
+      ],
+      "properties": {
+        "unit": {"const": "capability_id"},
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["direct", "inferred"],
+          "properties": {
+            "direct": {"const": 1.0},
+            "inferred": {"const": 0.5}
+          }
+        },
+        "candidate_denominator": {"const": 54},
+        "weighted_denominator": {"const": 37.0},
+        "raw_formula": {"type": "string", "minLength": 1},
+        "weighted_formula": {"type": "string", "minLength": 1},
+        "covered_set_contract": {"type": "string", "minLength": 1}
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "host_count",
+        "capability_count",
+        "cross_host_chain_count",
+        "cross_host_edge_count",
+        "cross_host_capability_count",
+        "evidence_level_counts",
+        "evidence_kind_counts",
+        "priority_counts",
+        "new_entry_counts",
+        "weighted_candidate_mass",
+        "by_host"
+      ],
+      "properties": {
+        "host_count": {"const": 5},
+        "capability_count": {"const": 54},
+        "cross_host_chain_count": {"const": 12},
+        "cross_host_edge_count": {"const": 14},
+        "cross_host_capability_count": {"const": 15},
+        "evidence_level_counts": {"$ref": "#/$defs/direct_inferred_counts"},
+        "evidence_kind_counts": {"$ref": "#/$defs/evidence_kind_counts"},
+        "priority_counts": {"$ref": "#/$defs/priority_counts"},
+        "new_entry_counts": {"$ref": "#/$defs/new_entry_counts"},
+        "weighted_candidate_mass": {"const": 37.0},
+        "by_host": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "items": {"$ref": "#/$defs/host_summary"}
+        }
+      }
+    },
+    "cross_host_chains": {
+      "type": "array",
+      "minItems": 12,
+      "maxItems": 12,
+      "items": {"$ref": "#/$defs/cross_host_chain"}
+    },
+    "capabilities": {
+      "type": "array",
+      "minItems": 54,
+      "maxItems": 54,
+      "items": {"$ref": "#/$defs/capability"}
+    },
+    "non_claims": {
+      "type": "array",
+      "minItems": 4,
+      "items": {"type": "string", "minLength": 1}
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["matrixharness_path", "snapshot_path", "sha256"],
+      "properties": {
+        "matrixharness_path": {"type": "string", "minLength": 1},
+        "snapshot_path": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "direct_inferred_counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["direct", "inferred"],
+      "properties": {
+        "direct": {"type": "integer", "minimum": 0},
+        "inferred": {"type": "integer", "minimum": 0}
+      }
+    },
+    "evidence_kind_counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["workflow", "relation", "analogical"],
+      "properties": {
+        "workflow": {"type": "integer", "minimum": 0},
+        "relation": {"type": "integer", "minimum": 0},
+        "analogical": {"type": "integer", "minimum": 0}
+      }
+    },
+    "priority_counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["high", "medium", "low"],
+      "properties": {
+        "high": {"type": "integer", "minimum": 0},
+        "medium": {"type": "integer", "minimum": 0},
+        "low": {"type": "integer", "minimum": 0}
+      }
+    },
+    "new_entry_counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required", "not_required"],
+      "properties": {
+        "required": {"type": "integer", "minimum": 0},
+        "not_required": {"type": "integer", "minimum": 0}
+      }
+    },
+    "host_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "host",
+        "evidence_level",
+        "capability_count",
+        "evidence_kind_counts",
+        "priority_counts",
+        "new_entry_counts",
+        "weighted_candidate_mass"
+      ],
+      "properties": {
+        "host": {"type": "string", "enum": ["QuSpin", "FiPy", "BoltzTraP2", "MDAnalysis", "pymatgen"]},
+        "evidence_level": {"type": "string", "enum": ["direct", "inferred"]},
+        "capability_count": {"type": "integer", "minimum": 1},
+        "evidence_kind_counts": {"$ref": "#/$defs/evidence_kind_counts"},
+        "priority_counts": {"$ref": "#/$defs/priority_counts"},
+        "new_entry_counts": {"$ref": "#/$defs/new_entry_counts"},
+        "weighted_candidate_mass": {"type": "number", "minimum": 0}
+      }
+    },
+    "cross_host_chain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["chain_id", "edge_ids", "capability_ids"],
+      "properties": {
+        "chain_id": {"type": "string", "pattern": "^[a-z0-9]+(?:_[a-z0-9]+)*(?![\\s\\S])"},
+        "edge_ids": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "pattern": "^edge:[0-9]{6}(?![\\s\\S])"}
+        },
+        "capability_ids": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "pattern": "^[a-z0-9]+(?:_[a-z0-9]+)*\\.[a-z0-9]+(?:_[a-z0-9]+)*(?![\\s\\S])"}
+        }
+      }
+    },
+    "capability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "host",
+        "capability_id",
+        "capability_name",
+        "description",
+        "evidence_level",
+        "evidence_kind",
+        "evidence_text",
+        "evidence_refs",
+        "workflow_ids",
+        "edge_ids",
+        "cross_host_chains",
+        "entry_composition",
+        "new_entry",
+        "source_new_entry_text",
+        "priority",
+        "source_line"
+      ],
+      "properties": {
+        "host": {"type": "string", "enum": ["QuSpin", "FiPy", "BoltzTraP2", "MDAnalysis", "pymatgen"]},
+        "capability_id": {"type": "string", "pattern": "^[a-z0-9]+(?:_[a-z0-9]+)*\\.[a-z0-9]+(?:_[a-z0-9]+)*(?![\\s\\S])"},
+        "capability_name": {"type": "string", "pattern": "^[a-z0-9]+(?:_[a-z0-9]+)*(?![\\s\\S])"},
+        "description": {"type": "string", "minLength": 1},
+        "evidence_level": {"type": "string", "enum": ["direct", "inferred"]},
+        "evidence_kind": {"type": "string", "enum": ["workflow", "relation", "analogical"]},
+        "evidence_text": {"type": "string", "minLength": 1},
+        "evidence_refs": {"type": "array", "items": {"type": "string", "pattern": "^(?:WF-[0-9]+|edge:[0-9]{6})(?![\\s\\S])"}},
+        "workflow_ids": {"type": "array", "items": {"type": "string", "pattern": "^WF-[0-9]+(?![\\s\\S])"}},
+        "edge_ids": {"type": "array", "items": {"type": "string", "pattern": "^edge:[0-9]{6}(?![\\s\\S])"}},
+        "cross_host_chains": {"type": "array", "items": {"type": "string", "pattern": "^[a-z0-9]+(?:_[a-z0-9]+)*(?![\\s\\S])"}},
+        "entry_composition": {"type": "string", "minLength": 1},
+        "new_entry": {
+          "anyOf": [
+            {"type": "null"},
+            {"type": "string", "pattern": "^[A-Za-z0-9_.*-]+(?![\\s\\S])"}
+          ]
+        },
+        "source_new_entry_text": {"type": "string", "minLength": 1},
+        "priority": {"type": "string", "enum": ["high", "medium", "low"]},
+        "source_line": {"type": "integer", "minimum": 1}
+      }
+    }
+  }
+}
