@@ -175,3 +175,82 @@ rtk git diff --check 78926bc5... 998aef253...
 
 No commit, merge, push, benchmark measurement, LCM/WTN read, or author-file edit was performed by
 this reviewer.
+
+## Post-authority review — registry draft input
+
+This section supersedes the authority and exact-tip verdict above after the live C-4 dispatch added
+a third frozen input. Historical findings and the 54-row audit remain unchanged.
+
+**ACCEPT at exact follow-up tip `754817b38250de52a6c6572ddcbcb80cfcecfa9f`.**
+
+- Parent: `34c4934382c134fb2c902fb4fea0f3779bdee23a`.
+- Live MatrixHarness authority: `999e70241c48a17fe11e40b9299d47cf1c7c1000`.
+- Open must-fix: **none**.
+- Open should-fix: **none**.
+
+### Live dispatch and third-source identity
+
+The live C-4 dispatch now names three inputs: the report, matrix draft, and
+`REGISTRY_SCHEMA_DRAFT.md` (MatrixHarness `FOR_CODEX.md:269-284` at `999e70241...`). The registry
+draft was read in full. Its vendored copy is byte-identical to the MatrixHarness blob and has
+SHA-256 `351d1bd2c95fe68b532e77c889a2b7cd56f6a7684d4a342548c2b15743765f5c`.
+
+The generator binds the third path, hash, and new authority at
+`tools/build_capability_matrix.py:34-45`; `_assert_source_hashes` checks all three frozen inputs at
+`tools/build_capability_matrix.py:120-136`. An independent wrong-registry-bytes control was rejected
+as a frozen-source hash mismatch. The canonical JSON records the same path/hash/authority at
+`benchmark/lcm-capability-matrix.json:1296-1312`, and the generated Markdown exposes them at
+`benchmark/lcm-capability-matrix.md:5-10`.
+
+### Schema closure and derived-byte check
+
+`sources` remains a closed object and now requires and defines `registry_draft`
+(`benchmark/lcm-capability-matrix.schema.json:29-41`). The generator emits the third source at
+`tools/build_capability_matrix.py:378-395`, validates its pinned hash at
+`tools/build_capability_matrix.py:611-618`, and includes an actual JSON-Schema negative that deletes
+the source (`tools/build_capability_matrix.py:776-784`). Independent Draft 2020-12 validation under
+`jsonschema==4.25.1` also rejected the deletion with validator `required` at path `sources`.
+
+Both exact-version commands pass at this tip:
+
+```text
+rtk /tmp/ad-shadows-c4-jsonschema-venv/bin/python -B tools/build_capability_matrix.py --check-schema
+  -> schema_valid; 54 rows; 20 direct; 34 inferred; all 5 + 4 + 3 negatives rejected
+rtk /tmp/ad-shadows-c4-jsonschema-venv/bin/python -B tools/build_capability_matrix.py --check
+  -> derived_files_current for canonical JSON and Markdown
+```
+
+Thus the new authority/source metadata is present in both derived artifacts and protected by both
+source-hash and schema-required controls; canonical UTF-8 byte comparison remains active.
+
+### Consumer-field non-invention
+
+The registry draft's purpose sentence mentions recording “由谁消费”, but its normative “最小字段”
+section defines exactly the same ten fields already required by C-4: `host`, `capability_id`,
+`capability_name`, `evidence_level`, `evidence_kind`, `workflow_ids`, `cross_host_chains`,
+`entry_composition`, `new_entry`, and `priority` (vendored draft lines 9-20). It defines neither a
+consumer field name nor a type, cardinality, identifier namespace, or value universe; it also says
+the draft defines what the consumer side sees, not implementation details (lines 30-34).
+
+An independent extraction confirmed all ten minimum fields are present in each matrix record and no
+record/schema key contains `consumer`. Not inventing a consumer field is therefore the correct
+minimal interpretation: adding one now would fabricate a contract that the authority has not
+specified. Consumer attribution remains a future schema decision, not a C-4 omission.
+
+### Payload and repository invariants
+
+- The canonical subtrees `capabilities`, `summary`, `cross_host_chains`, `coverage_model`,
+  `source_epoch`, and `non_claims` have the identical normalized SHA-256 before and after the
+  follow-up: `ad2b71d12eac2af2f3779a76b3c7f370df13894d9e197ac88620079ce2053fa5`.
+  Therefore all prior 54-row, host/evidence/priority/new-entry, coverage, and chain verdicts remain
+  bound without reinterpreting the frozen candidate tables.
+- The follow-up changes exactly six paths: adds the registry draft snapshot and updates only the
+  schema, canonical JSON, canonical Markdown, generator, and author build log.
+- `results/verified/` has the identical tree ID on parent and tip:
+  `2b0d2c8ca3c44fe2d2c534038c92db535891ff7d`; no verified result changed.
+- `tools/check_adct_result_schema.py` and `tools/check_frozen4_registry_discovery.py` pass without
+  writing a snapshot, grading, timing, or eager host/candidate imports.
+- `git diff --check 34c4934382... 754817b382...` passes.
+
+No author file was changed by this post-authority reviewer; only this append-only review section was
+added. No commit, merge, push, measurement, or LCM/WTN read was performed.
