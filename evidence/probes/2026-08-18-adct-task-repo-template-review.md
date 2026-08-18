@@ -498,3 +498,59 @@ pre-v3/callability-only.
   validation.
 - This remains public-template review, not grader/custody acceptance, benchmark
   execution, scientific validation, task instantiation, or release approval.
+
+## Immutable final V3-MUST-1 receipt — exact author commit `971e0fcbe7b978acc1836c252067d3afdead6225`
+
+Review date: 2026-08-18
+
+Scope was deliberately limited to `templates/adct-task-repo/SOURCE_BOUNDARY.md`
+and the resulting package verdict. No author template byte was modified, and no
+commit or push was made.
+
+### V3-MUST-1 verdict: closed
+
+Independent `ls-remote` resolution again returned standalone public HEAD
+`82b658133ba4ed6934531208d540749aac1cbe18`. This is a time-bound observation,
+not a claim that the remote can never advance. At that exact commit, the seven
+authorized public-surface hashes independently recomputed as:
+
+| Public surface | SHA-256 at `82b658133ba4ed6934531208d540749aac1cbe18` |
+|-|-|
+| `STATEMENT.md` | `3920cc748673dead1d09f1f7dc9b517d4b28d44441e7a980395c8b328d89380f` |
+| `adapter_spec.py` | `0fb4e8f31628da6a7764f91044697bf0fc00b81a2de2aa25b5e529ec01bed1a3` |
+| `sanity_check.py` | `72ddace74e87959966e9ad1ba50268cdb00bec2c39766dadaf2b8d8752648bf7` |
+| `smoke_fixture.json` | `516676ac830ebf4fb8104488a40aff94bae0348625437f92dac4dfdb1597b38d` |
+| `MILESTONE_CONTRACT.md` | `e332f813c89b564dd97e14a5553daa098d73beb7a2706d6a31b0e74cabbc44d6` |
+| `README.md` | `a0a99c0cd38a9036e6c5b1bc6fe6f3e7c9ae3f11ec764a2ef80cfcd5d7f09b19` |
+| `env-lock.txt` | `c5fd43884c99d61662800af5128a9f8feb47254bcf1a6120161b3ec4b6df7bc4` |
+
+All seven equal the current-source table in `SOURCE_BOUNDARY.md`. The separate
+historical ledger for original extraction commit
+`925be2b300fb670f811e59f44625800c22bae9e9` is preserved byte-for-byte and all
+seven historical hashes independently recomputed to the listed values.
+
+The current-v3 mapping is also accurate: the inspected current statement and
+milestone contract corroborate the single official `final`, the prerequisite
+public sanity/validator exits, exactly three consuming candidate attempts, and
+non-consuming task-statement/evaluator defects; current `sanity_check.py`
+executes its native derivative-link hook. The archive mapping correctly labels
+the original `925be2...` surface as pre-v3/callability-only and the later v3
+material below the live amendment as retained archive rather than authority.
+
+### Integrity and package verdict
+
+- From reviewed predecessor `4ba9321db16f02d0fffa2599da7ff97992076637`,
+  only `SOURCE_BOUNDARY.md` and this review record changed; the other eight
+  author template files did not change.
+- Before this append, this review was exactly 500 lines with SHA-256
+  `af6f0c91de5571f2bb53b3273959be6a3b4061e8e9211b2573be6fd428fed87c`;
+  that complete prefix was retained unchanged.
+- Source-table structure, restricted diff whitespace, author-file worktree
+  cleanliness, and cached-tree cleanliness passed.
+
+Package verdict: `independent_public_template_acceptance/pass` for exact author
+commit `971e0fcbe7b978acc1836c252067d3afdead6225`.
+
+This verdict closes the prior public-source provenance blocker only. It remains
+a public-template acceptance verdict, not grader/custody acceptance, benchmark
+execution, scientific validation, task instantiation, or release approval.
