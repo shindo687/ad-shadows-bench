@@ -282,3 +282,77 @@ accurately.
   correctness.
 - Closure of MUST-2 through MUST-4 and both should-fixes does not override the
   remaining milestone/source-mapping inconsistency.
+
+---
+
+## Immutable final receipt — exact commit `a0e7ea88d9ee7e22d2db5b373c81b06f8a47090e`
+
+Receipt status: `complete`
+
+PF-MUST-1 verdict: `closed`
+
+Package verdict: `independent_public_template_acceptance/pass`
+
+This final section is append-only. The preceding 284 lines were not rewritten;
+their pre-append SHA-256 was
+`4ce8ff3aba51f4325f4b5c77304c6ac831e33c38bcf850dbf6bb6e05c38329f7`.
+
+### Final narrow scope
+
+- exact author commit:
+  `a0e7ea88d9ee7e22d2db5b373c81b06f8a47090e`
+- comparison commit:
+  `7e5ef45ce6c145600c6cd085799080b6079f1016`
+- files inspected: `MILESTONE_CONTRACT.md`, `SOURCE_BOUNDARY.md`, and this
+  existing review only
+- initial author worktree and index: clean
+- no author file was edited; this EOF receipt is the only review-side change
+
+### PF-MUST-1 closure evidence
+
+- The milestone row again freezes an owner-authorized delivery state, public
+  check class, explicit non-check, and candidate-visible disclosed fields
+  (`MILESTONE_CONTRACT.md:12-19`).
+- Public attempt policy, evaluator-defect/non-consuming treatment, delivery
+  freeze, and disclosure rule have author-fillable slots (`:21-26`).
+- Milestone-specific non-claims have an explicit author-fillable slot
+  (`:28-31`).
+- Receipt ownership remains external; the public file expressly defines no
+  receipt structure or internal governance (`:33-36`).
+- The extraction mapping now names exactly the retained delivery-state,
+  check/non-check, submission-policy, non-claim, and disclosure placeholders,
+  and keeps receipt ownership external (`SOURCE_BOUNDARY.md:32-42`).
+- The second-review repair note accurately describes the current bytes
+  (`SOURCE_BOUNDARY.md:72-76`). No stale retry-policy/receipt-field claim remains.
+
+### Custody-mechanism non-reintroduction check
+
+The additions-only scan found the word `receipt` only in four negative-boundary
+statements: external ownership, no structure, and no internal governance. No
+receipt object, schema, digest/binding field, custody identity field,
+environment or machine record, timestamp, signature, fingerprint,
+canonicalization rule, or append/amendment mechanism was added.
+
+Current-file keyword hits outside those negative boundaries are pre-existing
+source-provenance headings or explicit exclusions (for example, source identity,
+environment-lock mapping, and excluded machine details); none defines receipt
+mechanics.
+
+### Mechanical receipt
+
+- restricted diff whitespace check: exit 0
+- milestone Markdown table shape: valid
+- no milestone code fence or embedded object/schema
+- pre-receipt worktree diff for both author files: clean
+- pre-receipt cached diff: clean
+- exact change from the comparison commit is confined to the two repaired
+  author files plus incorporation of the preceding review receipt
+
+### Final non-claims
+
+- Package acceptance here is public-template acceptance at the exact commit, not
+  task instantiation, grader/custody acceptance, scientific validation,
+  benchmark execution, or release approval.
+- This final narrow receipt relies on the preceding immutable regression for
+  MUST-2 through MUST-4 and both should-fixes; those unrelated files were not
+  re-read or re-tested in this final scope.
