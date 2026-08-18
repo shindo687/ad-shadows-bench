@@ -20,7 +20,7 @@ SCHEMA_PATH = ROOT / "results/schema/adct-result-snapshot.schema.json"
 TEMPLATE_PATH = ROOT / "results/templates/adct-quspin-empty.json"
 
 SCHEMA_VERSION = "adct-result-snapshot-v0"
-TOP_LEVEL_KEYS = {
+REQUIRED_TOP_LEVEL_KEYS = {
     "schema_version",
     "task_id",
     "candidate_commit",
@@ -34,7 +34,12 @@ TOP_LEVEL_KEYS = {
     "timestamp",
     "authority",
 }
-NULL_TEMPLATE_FIELDS = TOP_LEVEL_KEYS - {"schema_version", "layer_receipts"}
+OPTIONAL_TOP_LEVEL_KEYS = {"score_profile_sha256"}
+ALLOWED_TOP_LEVEL_KEYS = REQUIRED_TOP_LEVEL_KEYS | OPTIONAL_TOP_LEVEL_KEYS
+EMPTY_TEMPLATE_FACT_FIELDS = ALLOWED_TOP_LEVEL_KEYS - {
+    "schema_version",
+    "layer_receipts",
+}
 GIT_PATTERN = r"^(?:[0-9a-f]{40}|[0-9a-f]{64})(?![\s\S])"
 SHA256_PATTERN = r"^[0-9a-f]{64}(?![\s\S])"
 AUTHORITY_PATTERN = r"^A-[0-9]{4}(?![\s\S])"
@@ -85,9 +90,9 @@ def _nullable_timestamp(value: object) -> None:
 
 
 def validate_record(record: dict) -> None:
-    if set(record) != TOP_LEVEL_KEYS:
-        missing = sorted(TOP_LEVEL_KEYS - set(record))
-        extra = sorted(set(record) - TOP_LEVEL_KEYS)
+    if not REQUIRED_TOP_LEVEL_KEYS <= set(record) or not set(record) <= ALLOWED_TOP_LEVEL_KEYS:
+        missing = sorted(REQUIRED_TOP_LEVEL_KEYS - set(record))
+        extra = sorted(set(record) - ALLOWED_TOP_LEVEL_KEYS)
         raise ContractError(f"top-level keys: missing={missing}, extra={extra}")
     if record["schema_version"] != SCHEMA_VERSION:
         raise ContractError("schema_version: unsupported value")
@@ -104,6 +109,8 @@ def validate_record(record: dict) -> None:
     _nullable_pattern(
         record["machine_fingerprint"], "machine_fingerprint", SHA256
     )
+    if "score_profile_sha256" in record:
+        _nullable_pattern(record["score_profile_sha256"], "score_profile_sha256", SHA256)
     _nullable_timestamp(record["timestamp"])
     _nullable_pattern(record["authority"], "authority", AUTHORITY)
 
@@ -128,7 +135,9 @@ def validate_record(record: dict) -> None:
 
 def validate_empty_template(record: dict) -> None:
     validate_record(record)
-    non_null = sorted(field for field in NULL_TEMPLATE_FIELDS if record[field] is not None)
+    non_null = sorted(
+        field for field in EMPTY_TEMPLATE_FACT_FIELDS if record.get(field) is not None
+    )
     layer_non_null = [
         item["layer"]
         for item in record["layer_receipts"]
@@ -157,10 +166,10 @@ def validate_schema_shape(schema: dict) -> None:
         raise ContractError("schema: unexpected dialect")
     if schema.get("type") != "object" or schema.get("additionalProperties") is not False:
         raise ContractError("schema: top-level closed-object policy missing")
-    if set(schema.get("required", [])) != TOP_LEVEL_KEYS:
+    if set(schema.get("required", [])) != REQUIRED_TOP_LEVEL_KEYS:
         raise ContractError("schema: required fields drifted")
-    if set(schema.get("properties", {})) != TOP_LEVEL_KEYS:
-        raise ContractError("schema: property fields drifted")
+    if set(schema.get("properties", {})) != ALLOWED_TOP_LEVEL_KEYS:
+        raise ContractError("schema: allowed property fields drifted")
     properties = schema["properties"]
     if properties["schema_version"].get("const") != SCHEMA_VERSION:
         raise ContractError("schema: version constant drifted")
@@ -169,10 +178,12 @@ def validate_schema_shape(schema: dict) -> None:
         branch = _nullable_string_schema(properties[field], field)
         if branch.get("pattern") != GIT_PATTERN:
             raise ContractError(f"schema: {field} pattern drifted")
-    for field in ("environment_digest", "machine_fingerprint"):
+    for field in ("environment_digest", "machine_fingerprint", "score_profile_sha256"):
         branch = _nullable_string_schema(properties[field], field)
         if branch.get("pattern") != SHA256_PATTERN:
             raise ContractError(f"schema: {field} pattern drifted")
+    if "score_profile_sha256" in schema.get("required", []):
+        raise ContractError("schema: score_profile_sha256 must remain optional")
     authority = _nullable_string_schema(properties["authority"], "authority")
     if authority.get("pattern") != AUTHORITY_PATTERN:
         raise ContractError("schema: authority pattern drifted")
@@ -257,6 +268,7 @@ def main() -> None:
             "verdict": "RECONSTRUCTED",
             "environment_digest": "e" * 64,
             "machine_fingerprint": "f" * 64,
+            "score_profile_sha256": "a" * 64,
             "timestamp": "2026-08-17T00:00:00Z",
             "authority": "A-9999",
         }
@@ -302,6 +314,36 @@ def main() -> None:
     controls.append(
         _expect_rejected(
             "receipt_hash_trailing_newline", receipt_with_trailing_newline
+        )
+    )
+
+    malformed_score_profile = copy.deepcopy(template)
+    malformed_score_profile["score_profile_sha256"] = "not-a-sha256"
+    controls.append(
+        _expect_rejected("malformed_score_profile_hash", malformed_score_profile)
+    )
+
+    score_profile_with_trailing_newline = copy.deepcopy(template)
+    score_profile_with_trailing_newline["score_profile_sha256"] = "a" * 64 + "\n"
+    controls.append(
+        _expect_rejected(
+            "score_profile_hash_trailing_newline", score_profile_with_trailing_newline
+        )
+    )
+
+    score_profile_object = copy.deepcopy(template)
+    score_profile_object["score_profile_sha256"] = {"sha256": "a" * 64}
+    controls.append(_expect_rejected("score_profile_hash_object", score_profile_object))
+
+    score_profile_object_with_extra_field = copy.deepcopy(template)
+    score_profile_object_with_extra_field["score_profile_sha256"] = {
+        "sha256": "a" * 64,
+        "source": "RECONSTRUCTED_SHOULD_NOT_BE_ACCEPTED",
+    }
+    controls.append(
+        _expect_rejected(
+            "score_profile_hash_object_extra_field",
+            score_profile_object_with_extra_field,
         )
     )
 
@@ -360,6 +402,16 @@ def main() -> None:
         _expect_rejected("non_empty_template", non_empty_template, empty=True)
     )
 
+    non_empty_template_score_profile = copy.deepcopy(template)
+    non_empty_template_score_profile["score_profile_sha256"] = "a" * 64
+    controls.append(
+        _expect_rejected(
+            "non_empty_template_score_profile",
+            non_empty_template_score_profile,
+            empty=True,
+        )
+    )
+
     schema_drift_controls: list[str] = []
 
     candidate_pattern_removed = copy.deepcopy(schema)
@@ -392,6 +444,14 @@ def main() -> None:
     timestamp_format_removed["properties"]["timestamp"].pop("format")
     schema_drift_controls.append(
         _expect_schema_rejected("timestamp_format_removed", timestamp_format_removed)
+    )
+
+    score_profile_property_removed = copy.deepcopy(schema)
+    score_profile_property_removed["properties"].pop("score_profile_sha256")
+    schema_drift_controls.append(
+        _expect_schema_rejected(
+            "score_profile_property_removed", score_profile_property_removed
+        )
     )
 
     print(
