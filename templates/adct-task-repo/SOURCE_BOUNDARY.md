@@ -37,7 +37,7 @@ signed-receipt content.
 | Adapter exposes a candidate-neutral package/entry protocol with value, Jacobian, and framework-native paths | Retained without any host entry name, host API, shape, packing choice, or solver convention |
 | Sanity check is explicitly a zero-scoring interface check | Retained as a short structural checker; it never compares scientific values or invents a Jacobian axis order |
 | Smoke fixture is public and distinct from graded configurations | Retained as valid JSON containing only unmistakable replacement tokens, including separately frozen value and Jacobian shapes/dtypes |
-| Milestones describe delivery states rather than solver process | Retained with placeholder milestone identifiers, retry policy, and receipt fields |
+| Milestones describe delivery states rather than solver process | Retained as candidate-visible delivery-state, check/non-check, submission-policy, non-claim, and disclosure placeholders; any receipt remains owned by the external evaluator/custody contract |
 | README routes authors and solvers through the public files | Retained as a generic repository map |
 | Environment lock states its format, scope, and known integrity gaps | Retained with placeholder lock metadata and package lines |
 
@@ -68,3 +68,9 @@ has been scientifically accepted.
   `int`/`float`/`complex`/`bool`.
 - Framework-native methods are an optional protocol extension, selected per
   entry by the public `native_path_required` boolean.
+
+## Second-review milestone repair
+
+- Restored author-fillable public check classes, explicit non-checks, public
+  attempt/defect/freeze/disclosure policies, and milestone-specific non-claims.
+- Kept receipt ownership external and added no receipt structure or governance.

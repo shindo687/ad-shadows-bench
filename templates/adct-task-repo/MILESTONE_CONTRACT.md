@@ -12,15 +12,25 @@ evidence of a pass.
 ## 2. Authorized milestone sequence
 
 Replace every row with the owner-authorized sequence. Do not inherit milestone
-names or evaluation categories from another task.
+names, check classes, or disclosures from another task.
 
-| Milestone ID | Required delivery state | Candidate-visible disclosed fields |
-|-|-|-|
-| `{{MILESTONE_ID}}` | `{{DELIVERY_STATE}}` | `{{PUBLIC_DISCLOSED_FIELDS}}` |
+| Milestone ID | Required delivery state | Public check class | Explicit non-check | Candidate-visible disclosed fields |
+|-|-|-|-|-|
+| `{{MILESTONE_ID}}` | `{{DELIVERY_STATE}}` | `{{PUBLIC_CHECK_CLASS}}` | `{{EXPLICIT_NON_CHECK}}` | `{{PUBLIC_DISCLOSED_FIELDS}}` |
 
-## 3. External evaluator/custody ownership
+## 3. Public submission policy
 
-The external evaluator/custody contract—not this public template—owns the
-receipt schema and all receipt governance. Do not add those structures here.
-The table above may name only the fields or failure categories that candidates
-are authorized to see.
+- attempt policy: `{{PUBLIC_ATTEMPT_POLICY}}`
+- evaluator-defect/non-consuming rule: `{{EVALUATOR_DEFECT_NON_CONSUMING_RULE}}`
+- delivery freeze: `{{DELIVERY_FREEZE_RULE}}`
+- disclosure rule: `{{CANDIDATE_VISIBLE_DISCLOSURE_RULE}}`
+
+## 4. Milestone-specific non-claims
+
+For `{{MILESTONE_ID}}`, the delivered state does not establish:
+`{{MILESTONE_SPECIFIC_NONCLAIMS}}`.
+
+## 5. External evaluator/custody ownership
+
+Any receipt is owned by the external evaluator/custody contract. This public
+file defines no receipt structure or internal governance.
