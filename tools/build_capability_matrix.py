@@ -789,10 +789,13 @@ def check_schema() -> None:
 
 def check_derived() -> None:
     matrix = build_matrix()
-    expected = {JSON_PATH: _canonical_json(matrix), MARKDOWN_PATH: _markdown(matrix)}
+    expected = {
+        JSON_PATH: _canonical_json(matrix).encode("utf-8"),
+        MARKDOWN_PATH: _markdown(matrix).encode("utf-8"),
+    }
     stale = []
     for path, content in expected.items():
-        if not path.exists() or path.read_text(encoding="utf-8") != content:
+        if not path.exists() or path.read_bytes() != content:
             stale.append(str(path.relative_to(REPO)))
     if stale:
         raise MatrixError(f"derived artifacts are stale: {stale}")
@@ -816,8 +819,8 @@ def write_derived() -> None:
     _validate_schema_shape(schema)
     _validate_matrix(matrix)
     _validate_json_schema(schema, matrix)
-    JSON_PATH.write_text(_canonical_json(matrix), encoding="utf-8")
-    MARKDOWN_PATH.write_text(_markdown(matrix), encoding="utf-8")
+    JSON_PATH.write_bytes(_canonical_json(matrix).encode("utf-8"))
+    MARKDOWN_PATH.write_bytes(_markdown(matrix).encode("utf-8"))
     print(f"wrote {JSON_PATH.relative_to(REPO)}")
     print(f"wrote {MARKDOWN_PATH.relative_to(REPO)}")
 

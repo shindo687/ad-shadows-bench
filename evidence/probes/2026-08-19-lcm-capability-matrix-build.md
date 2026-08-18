@@ -57,6 +57,9 @@ Status: author implementation complete; independent review pending
   confirmed the `check_schema` then reusable-validator pattern.
 - `--check` rebuilds both derived artifacts in memory and requires exact bytes. Existing
   result-schema and fresh-process registry baselines remain available as non-C-4 regressions.
+- Reviewer preflight found that the first implementation compared `Path.read_text()` values,
+  which could normalize CRLF to LF. The check/write paths now encode canonical UTF-8 once and
+  use `read_bytes()` / `write_bytes()`; a CRLF-only mutation is an explicit rejected control.
 
 ## Check receipt
 
