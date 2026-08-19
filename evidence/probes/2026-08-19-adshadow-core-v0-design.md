@@ -116,9 +116,12 @@ seam proposed by C-2.
 1. **Thin dependency direction.** Public task/candidate packages may depend on the
    core. Bench adapters may consume core objects. The core must not import the bench,
    a host library, a candidate framework, a task repository, or a registry.
-2. **Data cannot name executable behavior.** Schemas may carry opaque identifiers,
-   shapes and provenance; they may not carry Python expressions, import paths for
-   callbacks, grader hooks, or host objects.
+2. **Serialized candidate data cannot name executable behavior.** Entry specs,
+   declarations, environment records, registry rows and result summaries may carry
+   opaque identifiers, shapes and provenance; they may not carry Python expressions,
+   import paths for callbacks, grader hooks, or host objects. The loader's locator is
+   separate trusted evaluator/CLI control input, never a field read from those
+   records.
 3. **Closed and versioned.** Each serialized record has a literal v0 schema ID,
    rejects unknown fields and uses canonical JSON when a digest is required.
 4. **Facts before verdicts.** Core numerical utilities return raw observations.
@@ -143,7 +146,7 @@ BoundaryValue = numpy.ndarray | numpy.generic |
 
 class ShadowEntryV0(Protocol):
     name: str
-    constant_names: tuple[str, ...]
+    constant_names: Sequence[str]
     prepare(constants: Mapping[str, BoundaryValue]) -> object
     value(state: object, x: BoundaryValue) -> BoundaryValue
     jacobian(state: object, x: BoundaryValue) -> BoundaryValue
@@ -151,7 +154,7 @@ class ShadowEntryV0(Protocol):
 class ShadowPackageV0(Protocol):
     name: str
     version: str
-    entries() -> tuple[str, ...]
+    entries() -> Sequence[str]
     entry(name: str) -> ShadowEntryV0
     declaration() -> Mapping[str, object]
     describe() -> Mapping[str, object]
@@ -165,9 +168,11 @@ The prepared state is deliberately `object`: it is candidate-private, never
 serialized by the core and never inspected by a generic caller. `native()` is an
 optional extension and callable presence alone is not proof of differentiability.
 
-Prohibited here: host scientific methods, framework array types, timings, gates,
-fixtures, scores, registry calls, import/discovery behavior, or protocol IDs for
-specific quantities.
+Prohibited on the base boundary: host scientific methods, named framework array
+types or framework objects, timings, gates, fixtures, scores, registry calls,
+import/discovery behavior, or protocol IDs for specific quantities. Framework-native
+containers may exist only behind `NativeShadowPackageV0.native()` and never become a
+base `BoundaryValue`.
 
 ### 4.2 `schema.py`
 
@@ -193,18 +198,27 @@ ValueSpecV0:
 ValidationIssueV0:
   check_id: opaque stable token
   location: JSON Pointer
-  observed: JSON scalar/object
-  message: short public text
+  actual_structure: StructuralDescriptorV0 | null
+  message_code: opaque stable token
+
+StructuralDescriptorV0:             # closed; raw values are impossible
+  type_name: string | null
+  shape: tuple[int, ...] | null
+  dtype: canonical NumPy dtype string | null
+  identifiers: tuple[string, ...] | null
+  native_targets: tuple[string, ...] | null
 ```
 
 `packing_id`, solver references and invalid-domain references are opaque links to a
 public task specification. v0 must not invent a universal complex-packing enum or
 encode a host backend in the core.
 
-`StructuralResultSummaryV0` contains no score, pass/fail verdict, benchmark arm,
-window, fixture value, timing, attempt, receipt, signature, custody locator or
-verified-snapshot governance. It is not the `adct-result-snapshot-v0` schema and does
-not replace it.
+`ValidationIssueV0` can report only the closed structural descriptor above: it has no
+field for an observed scalar, array element, scientific output, declaration payload
+or arbitrary JSON object. `StructuralResultSummaryV0` contains no score, pass/fail
+verdict, benchmark arm, window, fixture value, timing, attempt, receipt, signature,
+custody locator or verified-snapshot governance. It is not the
+`adct-result-snapshot-v0` schema and does not replace it.
 
 ### 4.3 `validation.py`
 
@@ -266,10 +280,14 @@ CandidateLocatorV0:
 load_candidate(locator) -> ShadowPackageV0
 ```
 
-The loader imports exactly the named, already installed module, resolves exactly one
+`CandidateLocatorV0` is trusted evaluator/CLI runtime input. It is never populated
+from a candidate declaration, task manifest, registry row or result record. The
+loader imports exactly the named, already installed module, resolves exactly one
 factory, invokes it once, checks expected identity when supplied, and delegates
-surface validation to `validation.py`. It fails closed; there is no default or
-fallback candidate.
+surface validation to `validation.py`. Import and factory invocation execute
+untrusted candidate code; the caller must place that call inside its separately
+provided isolation boundary. The core neither creates nor claims a sandbox. It fails
+closed; there is no default or fallback candidate.
 
 It does not install dependencies, mutate `sys.path`, load an arbitrary filesystem
 path, evaluate an expression, discover entry points, choose a candidate from the
@@ -362,19 +380,35 @@ generated_by
 generated_from[] {kind, locator, revision, sha256}
 
 benchmark_targets[] {
-  host, target_id, protocol_id, status, spec_ref,
+  host, target_id, protocol_id, state_facts[], spec_ref,
   task_repo?, package_repo?, verified_projection_refs[]
 }
 
 capability_candidates[] {
-  host, capability_id, evidence_level, status, benchmark_refs[]
+  host, capability_id, evidence_level, state_facts[], benchmark_refs[]
+}
+
+StateFactV0 {
+  source_ref, source_pointer, value       # string | boolean | null only
 }
 ```
 
 Every optional reference is absent unless an explicit authority supplies it.
-`benchmark_refs` is empty rather than guessed by host/name similarity. `status` is
-copied with its source locator and never upgraded by the generator. No `consumer`
-field is invented until a consumer contract exists.
+`benchmark_refs` is empty rather than guessed by host/name similarity. There is no
+synthetic or bare `status`. Each `state_facts` item copies one allowlisted scalar and
+retains the exact source plus JSON Pointer.
+
+The v0 input-field allowlist is intentionally narrow:
+
+| input | allowed state pointers |
+|---|---|
+| `benchmark/problems.json` problem row | `/role`, `/graded`, `/runner_status`, `/fixture_status`, `/dtype_status`, `/mechanical_check_status` when the field exists |
+| `benchmark/lcm-capability-matrix.json` | root `#/status`, attached to every candidate row with that same source pointer |
+
+The generator ignores all other co-located fields for registry state, including
+`all_gates_pass`, `gate_verdicts`, snapshot fields and speed fields. It never infers,
+combines or promotes state. An allowlist change requires a registry schema/version
+change and review. No `consumer` field is invented until a consumer contract exists.
 
 The operational runtime registry in `adapters/registry.py:20-116` remains separate:
 it lazily constructs a named candidate for a concrete protocol and refuses fallback
