@@ -566,7 +566,7 @@
       "uniqueItems": true
     },
     "ordering_policy": {
-      "const": "C-4 source order; QuSpin and FiPy first; source order within every other collection"
+      "const": "C-4 source order for capability candidates; problem-manifest order for targets; lexical order for public protocols and tasks"
     },
     "public_tasks": {
       "items": {

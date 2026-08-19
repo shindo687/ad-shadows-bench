@@ -224,3 +224,26 @@ Using the existing pinned `jsonschema==4.25.1` environment:
   grader, or scorer was run.
 - The historical preflight section above remains an immutable record of the earlier
   authority state; this section records the later, explicit C-6b-based unblock.
+
+## Author repair after first independent review
+
+The first independent review found one must-fix: the ledger pinned revision
+`518036b0c6c5dec4b894170117a3e69b82aac8fc` for `benchmark/problems.json`, the
+public adapter index, and the verified snapshot index, but the generator originally
+recomputed their digests without rejecting drift. A changed input could therefore
+have been regenerated as a new digest paired with the old revision.
+
+The repair is deliberately narrow:
+
+- freeze the problem-manifest SHA-256, adapter-index SHA-256, and snapshot-index
+  SHA-256 already recorded by the accepted author view;
+- make the same `_require_digest` guard load-bearing in normal generation and in
+  three synthetic byte/index drift controls;
+- report all three rejected controls in `--check-schema` output;
+- clarify the ordering declaration to match the actual collections: C-4 order for
+  capabilities, problem-manifest order for targets, and lexical order for public
+  protocols/tasks.
+
+No field, relation, count, source file, or hard boundary changed. Post-repair schema
+and byte checks pass, with all three input-drift controls rejected. Final acceptance
+remains pending the same independent reviewer's narrow post-fix regression.

@@ -2294,7 +2294,7 @@
     "no online LCM or WTN query, host or candidate import, benchmark, grader, measurement, or timing is performed",
     "the operational lazy registry in adapters/registry.py remains a separate execution seam"
   ],
-  "ordering_policy": "C-4 source order; QuSpin and FiPy first; source order within every other collection",
+  "ordering_policy": "C-4 source order for capability candidates; problem-manifest order for targets; lexical order for public protocols and tasks",
   "public_protocols": [
     {
       "adapter_ref": "adapters/candidates/blt2_ad.py::Blt2AdAdapter",

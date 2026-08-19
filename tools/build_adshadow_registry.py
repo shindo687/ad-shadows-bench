@@ -48,6 +48,9 @@ RELATION_REVIEW_REVISION = "d9b051eb3973f297263e3543dac503288e38c6ee"
 MATRIX_SHA256 = "74e2195c65d77e7c16ab661616b7666d1eaef4c0e407d97ddbf0e6afb3e43d1d"
 RELATION_SHA256 = "1fbbde562bf4aaa0eec6691ef4c2e5e0a2d7d124f8e158d83f2a0a91fe6d41d4"
 RELATION_REVIEW_SHA256 = "ba9584201d4ecf7403e42df576be166fe820b256849e76c5d213825af60f7768"
+PROBLEMS_SHA256 = "0e1b295bae2f050146cd601aaf96bc523a9f559f2602b48d07aa6413ab053579"
+ADAPTER_INDEX_SHA256 = "1dccf411f2ea77acef6327211aaa5c8b656ed6b1322f54da707ff1d77623d391"
+SNAPSHOT_INDEX_SHA256 = "2d8129661ce6fd7bbeabc15d1cb29bc6dc3671472e1dfb5ed41be80a165d125c"
 
 HOSTS = ("QuSpin", "FiPy", "BoltzTraP2", "MDAnalysis", "pymatgen")
 FIRST_WAVE_HOSTS = ("QuSpin", "FiPy")
@@ -85,6 +88,11 @@ def _sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def _require_digest(label: str, observed: str, expected: str) -> None:
+    if observed != expected:
+        raise RegistryError(f"{label} digest drift: {observed}")
+
+
 def _repo_path(path: Path) -> str:
     return path.relative_to(REPO).as_posix()
 
@@ -111,8 +119,12 @@ def _file_index(paths: list[Path]) -> list[dict[str, str]]:
 
 
 def _index_sha256(paths: list[Path]) -> str:
+    return _index_records_sha256(_file_index(paths))
+
+
+def _index_records_sha256(records: list[dict[str, str]]) -> str:
     compact = json.dumps(
-        _file_index(paths), sort_keys=True, separators=(",", ":"), ensure_ascii=False
+        records, sort_keys=True, separators=(",", ":"), ensure_ascii=False
     ).encode()
     return hashlib.sha256(compact).hexdigest()
 
@@ -132,11 +144,23 @@ def _assert_reviewed_inputs() -> None:
         MATRIX_PATH: MATRIX_SHA256,
         RELATION_PATH: RELATION_SHA256,
         RELATION_REVIEW_PATH: RELATION_REVIEW_SHA256,
+        PROBLEMS_PATH: PROBLEMS_SHA256,
     }
-    observed = {path: _sha256(path) for path in expected}
-    if observed != expected:
-        rendered = {_repo_path(path): digest for path, digest in observed.items()}
-        raise RegistryError(f"reviewed input hash mismatch: {rendered!r}")
+    for path, expected_digest in expected.items():
+        _require_digest(_repo_path(path), _sha256(path), expected_digest)
+
+    indexes = {
+        "public adapter metadata": (
+            _index_sha256(_adapter_input_paths()),
+            ADAPTER_INDEX_SHA256,
+        ),
+        "verified snapshot": (
+            _index_sha256(_snapshot_paths()),
+            SNAPSHOT_INDEX_SHA256,
+        ),
+    }
+    for label, (observed_digest, expected_digest) in indexes.items():
+        _require_digest(label, observed_digest, expected_digest)
 
     review = RELATION_REVIEW_PATH.read_text(encoding="utf-8")
     required_receipts = (
@@ -596,7 +620,8 @@ def build_registry() -> dict:
         "view_status": "generated_non_authoritative",
         "generated_by": "tools/build_adshadow_registry.py",
         "ordering_policy": (
-            "C-4 source order; QuSpin and FiPy first; source order within every other collection"
+            "C-4 source order for capability candidates; problem-manifest order for targets; "
+            "lexical order for public protocols and tasks"
         ),
         "generated_from": _generated_sources(),
         "summary": {
@@ -730,12 +755,44 @@ def _validate_json_schema(schema: dict, registry: dict) -> None:
         raise RegistryError(f"JSON Schema violation at {error.json_path}: {error.message}")
 
 
-def _expect_rejected(label: str, value: dict, validator) -> str:
+def _expect_rejected(label: str, value: object, validator) -> str:
     try:
         validator(value)
     except RegistryError:
         return label
     raise RegistryError(f"negative control was accepted: {label}")
+
+
+def _input_drift_controls() -> list[str]:
+    rejected = []
+    problem_digest = hashlib.sha256(PROBLEMS_PATH.read_bytes() + b"\n").hexdigest()
+    rejected.append(
+        _expect_rejected(
+            "problem_manifest_byte_drift",
+            problem_digest,
+            lambda observed: _require_digest(
+                "problem manifest", observed, PROBLEMS_SHA256
+            ),
+        )
+    )
+    for label, paths, expected in (
+        ("adapter_metadata_index_drift", _adapter_input_paths(), ADAPTER_INDEX_SHA256),
+        ("verified_snapshot_index_drift", _snapshot_paths(), SNAPSHOT_INDEX_SHA256),
+    ):
+        records = _file_index(paths)
+        first_path = REPO / records[0]["path"]
+        records[0]["sha256"] = hashlib.sha256(first_path.read_bytes() + b"\n").hexdigest()
+        drifted_digest = _index_records_sha256(records)
+        rejected.append(
+            _expect_rejected(
+                label,
+                drifted_digest,
+                lambda observed, expected=expected, label=label: _require_digest(
+                    label, observed, expected
+                ),
+            )
+        )
+    return rejected
 
 
 def _negative_controls(registry: dict, schema: dict) -> tuple[list[str], list[str], list[str]]:
@@ -967,6 +1024,7 @@ def _check_schema() -> dict:
     _validate_json_schema(schema, registry)
     _validate_registry(registry)
     semantic, schema_shape, json_schema = _negative_controls(registry, schema)
+    input_drift = _input_drift_controls()
     return {
         "status": "schema_valid",
         "schema": _repo_path(SCHEMA_PATH),
@@ -975,6 +1033,7 @@ def _check_schema() -> dict:
         "semantic_negative_controls_rejected": semantic,
         "schema_drift_controls_rejected": schema_shape,
         "json_schema_negative_controls_rejected": json_schema,
+        "input_drift_controls_rejected": input_drift,
         "measurement_performed": False,
         "grader_run": False,
         "verified_snapshot_written": False,
