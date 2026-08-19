@@ -1,0 +1,2476 @@
+{
+  "benchmark_targets": [
+    {
+      "adapter_refs": [
+        "adapters/candidates/blt2_ad.py::Blt2AdAdapter"
+      ],
+      "host": "BoltzTraP2",
+      "package_repo": null,
+      "protocol_id": "band_derivative",
+      "source_ref": "benchmark/problems.json#/problems/0",
+      "spec_ref": "docs/problems/adbc-blt2-01.md",
+      "state_facts": [
+        {
+          "source_pointer": "/problems/0/role",
+          "source_ref": "benchmark/problems.json",
+          "value": "calibration"
+        },
+        {
+          "source_pointer": "/problems/0/graded",
+          "source_ref": "benchmark/problems.json",
+          "value": true
+        }
+      ],
+      "target_id": "ADBC-BLT2-01",
+      "task_repo": null,
+      "verified_snapshot_refs": [
+        {
+          "path": "results/verified/2026-08-16-adbc-blt2-01.json",
+          "sha256": "1e2422b66bcc0513edbe8b4545ef3ae75ce0515d4ded48c12ae08c340322c941"
+        }
+      ]
+    },
+    {
+      "adapter_refs": [
+        "adapters/candidates/quspin_ad.py::QuspinAdAdapter"
+      ],
+      "host": "QuSpin",
+      "package_repo": null,
+      "protocol_id": "scalar_coupling_spectrum",
+      "source_ref": "benchmark/problems.json#/problems/1",
+      "spec_ref": "docs/problems/adbc-quspin-01.md",
+      "state_facts": [
+        {
+          "source_pointer": "/problems/1/role",
+          "source_ref": "benchmark/problems.json",
+          "value": "calibration"
+        },
+        {
+          "source_pointer": "/problems/1/graded",
+          "source_ref": "benchmark/problems.json",
+          "value": true
+        }
+      ],
+      "target_id": "ADBC-QUSPIN-01",
+      "task_repo": null,
+      "verified_snapshot_refs": [
+        {
+          "path": "results/verified/2026-08-16-adbc-quspin-01.json",
+          "sha256": "1a9a66660e59a1c6e21d2105d37aedd5826b63aca5e4eca9a680257d3924da4a"
+        }
+      ]
+    },
+    {
+      "adapter_refs": [
+        "adapters/candidates/blt2_ad_transport.py::Blt2AdTransportAdapter"
+      ],
+      "host": "BoltzTraP2",
+      "package_repo": null,
+      "protocol_id": "transport_chemical_potential",
+      "source_ref": "benchmark/problems.json#/problems/2",
+      "spec_ref": "docs/problems/adbc-blt2-02.md",
+      "state_facts": [
+        {
+          "source_pointer": "/problems/2/role",
+          "source_ref": "benchmark/problems.json",
+          "value": "first_batch"
+        },
+        {
+          "source_pointer": "/problems/2/graded",
+          "source_ref": "benchmark/problems.json",
+          "value": true
+        }
+      ],
+      "target_id": "ADBC-BLT2-02",
+      "task_repo": null,
+      "verified_snapshot_refs": [
+        {
+          "path": "results/verified/2026-08-16-adbc-blt2-02.json",
+          "sha256": "b1614069acf1e17c8fe56c10e71b46d006d2c29ef00a1923861306f6355e4463"
+        }
+      ]
+    },
+    {
+      "adapter_refs": [
+        "adapters/candidates/blt2_ad_transport.py::Blt2AdScatteringFitAdapter"
+      ],
+      "host": "BoltzTraP2",
+      "package_repo": null,
+      "protocol_id": "scattering_model_fit",
+      "source_ref": "benchmark/problems.json#/problems/3",
+      "spec_ref": "docs/problems/adbc-blt2-03.md",
+      "state_facts": [
+        {
+          "source_pointer": "/problems/3/role",
+          "source_ref": "benchmark/problems.json",
+          "value": "first_batch"
+        },
+        {
+          "source_pointer": "/problems/3/graded",
+          "source_ref": "benchmark/problems.json",
+          "value": true
+        }
+      ],
+      "target_id": "ADBC-BLT2-03",
+      "task_repo": null,
+      "verified_snapshot_refs": [
+        {
+          "path": "results/verified/2026-08-16-adbc-blt2-03.json",
+          "sha256": "1917ffb10e8892e6727f5ac48195c687a4cb660cbc89f392e72f6a078852cf93"
+        }
+      ]
+    },
+    {
+      "adapter_refs": [
+        "adapters/candidates/fipy_ad_block_diffusivity.py::FipyAdBlockDiffusivityAdapter"
+      ],
+      "host": "FiPy",
+      "package_repo": null,
+      "protocol_id": "block_diffusivity_solve",
+      "source_ref": "benchmark/problems.json#/problems/4",
+      "spec_ref": "docs/problems/adbc-fipy-01.md",
+      "state_facts": [
+        {
+          "source_pointer": "/problems/4/role",
+          "source_ref": "benchmark/problems.json",
+          "value": "first_batch"
+        },
+        {
+          "source_pointer": "/problems/4/graded",
+          "source_ref": "benchmark/problems.json",
+          "value": true
+        }
+      ],
+      "target_id": "ADBC-FIPY-01",
+      "task_repo": null,
+      "verified_snapshot_refs": [
+        {
+          "path": "results/verified/2026-08-16-adbc-fipy-01-contended-timing.json",
+          "sha256": "4a0ee6e17310bbb76c3c315f999db400e756ee19fd6d2e9af453e3e791ea7542"
+        },
+        {
+          "path": "results/verified/2026-08-16-adbc-fipy-01-lowload-timing.json",
+          "sha256": "8759f675cb11ec8c59ad615baba39d1fa2fcaea21df7297ff0ddbde52e809f25"
+        },
+        {
+          "path": "results/verified/2026-08-16-adbc-fipy-01.json",
+          "sha256": "16c620f67a00321d7d6301ca68613e3bdaa43e501f06377221c49af07cc9cf52"
+        }
+      ]
+    },
+    {
+      "adapter_refs": [
+        "adapters/candidates/fipy_ad_fixed_point.py::FipyAdFixedPointAdapter"
+      ],
+      "host": "FiPy",
+      "package_repo": null,
+      "protocol_id": "fixed_point_derivative",
+      "source_ref": "benchmark/problems.json#/problems/5",
+      "spec_ref": "docs/problems/adbc-fipy-02.md",
+      "state_facts": [
+        {
+          "source_pointer": "/problems/5/role",
+          "source_ref": "benchmark/problems.json",
+          "value": "first_batch"
+        },
+        {
+          "source_pointer": "/problems/5/graded",
+          "source_ref": "benchmark/problems.json",
+          "value": true
+        }
+      ],
+      "target_id": "ADBC-FIPY-02",
+      "task_repo": null,
+      "verified_snapshot_refs": [
+        {
+          "path": "results/verified/2026-08-16-adbc-fipy-02-registry-regrade.json",
+          "sha256": "b84a90f3347081c7a39e179339e5d2b0ac41dca9048b56d47e69573a6961cd4f"
+        },
+        {
+          "path": "results/verified/2026-08-16-adbc-fipy-02.json",
+          "sha256": "84b5723ecf26138a0ada8311d602a49a719c99c44b7dfe11b8a0fa0c9e5f0239"
+        }
+      ]
+    },
+    {
+      "adapter_refs": [
+        "adapters/candidates/fipy_ad_vertex_shape.py::FipyAdVertexShapeAdapter"
+      ],
+      "host": "FiPy",
+      "package_repo": null,
+      "protocol_id": "vertex_shape_sensitivity",
+      "source_ref": "benchmark/problems.json#/problems/6",
+      "spec_ref": "docs/problems/adbc-fipy-03.md",
+      "state_facts": [
+        {
+          "source_pointer": "/problems/6/role",
+          "source_ref": "benchmark/problems.json",
+          "value": "first_batch"
+        },
+        {
+          "source_pointer": "/problems/6/graded",
+          "source_ref": "benchmark/problems.json",
+          "value": true
+        }
+      ],
+      "target_id": "ADBC-FIPY-03",
+      "task_repo": null,
+      "verified_snapshot_refs": [
+        {
+          "path": "results/verified/2026-08-16-adbc-fipy-03-registry-regrade.json",
+          "sha256": "1d77c004feb71daf7a5e85b6f51e71616a87a6a5db7e0ecbbe6b645502cf0ca1"
+        },
+        {
+          "path": "results/verified/2026-08-16-adbc-fipy-03.json",
+          "sha256": "c5ee0d7429ca26fd068582ab1a544a2bc9c1e27252d3c8ee87193c7649c84485"
+        }
+      ]
+    },
+    {
+      "adapter_refs": [
+        "adapters/candidates/mda_ad_coordinate_gradient.py::MdaAdCoordinateGradientAdapter"
+      ],
+      "host": "MDAnalysis",
+      "package_repo": null,
+      "protocol_id": "coordinate_gradient",
+      "source_ref": "benchmark/problems.json#/problems/7",
+      "spec_ref": "docs/problems/adbc-mda-01.md",
+      "state_facts": [
+        {
+          "source_pointer": "/problems/7/role",
+          "source_ref": "benchmark/problems.json",
+          "value": "first_batch"
+        },
+        {
+          "source_pointer": "/problems/7/graded",
+          "source_ref": "benchmark/problems.json",
+          "value": true
+        }
+      ],
+      "target_id": "ADBC-MDA-01",
+      "task_repo": null,
+      "verified_snapshot_refs": [
+        {
+          "path": "results/verified/2026-08-16-adbc-mda-01.json",
+          "sha256": "bf87c5a8adc85c57e6ce31483d486ba3df3dbbe0cec2374c2a5581739c57d49b"
+        }
+      ]
+    },
+    {
+      "adapter_refs": [
+        "adapters/candidates/mda_ad_superposition.py::MdaAdSuperpositionGradientAdapter"
+      ],
+      "host": "MDAnalysis",
+      "package_repo": null,
+      "protocol_id": "superposition_gradient",
+      "source_ref": "benchmark/problems.json#/problems/8",
+      "spec_ref": "docs/problems/adbc-mda-02.md",
+      "state_facts": [
+        {
+          "source_pointer": "/problems/8/role",
+          "source_ref": "benchmark/problems.json",
+          "value": "first_batch"
+        },
+        {
+          "source_pointer": "/problems/8/graded",
+          "source_ref": "benchmark/problems.json",
+          "value": true
+        }
+      ],
+      "target_id": "ADBC-MDA-02",
+      "task_repo": null,
+      "verified_snapshot_refs": [
+        {
+          "path": "results/verified/2026-08-16-adbc-mda-02.json",
+          "sha256": "c2b4b1bffef51fc7e0e7cae4a7428977fe56d98cd3d85553f5c35ee7a7e0a47f"
+        }
+      ]
+    },
+    {
+      "adapter_refs": [
+        "adapters/candidates/pmg_ad_electrostatics.py::PmgAdEwaldAdapter"
+      ],
+      "host": "pymatgen",
+      "package_repo": null,
+      "protocol_id": "periodic_electrostatic_force",
+      "source_ref": "benchmark/problems.json#/problems/9",
+      "spec_ref": "docs/problems/adbc-pmg-01.md",
+      "state_facts": [
+        {
+          "source_pointer": "/problems/9/role",
+          "source_ref": "benchmark/problems.json",
+          "value": "first_batch"
+        },
+        {
+          "source_pointer": "/problems/9/graded",
+          "source_ref": "benchmark/problems.json",
+          "value": true
+        }
+      ],
+      "target_id": "ADBC-PMG-01",
+      "task_repo": null,
+      "verified_snapshot_refs": [
+        {
+          "path": "results/verified/2026-08-16-adbc-pmg-01.json",
+          "sha256": "ec3a848643936bbcb0bddd027a06b1261ddebb79d319f88457da61d465cdecb6"
+        }
+      ]
+    },
+    {
+      "adapter_refs": [
+        "adapters/candidates/pmg_ad_elasticity.py::PmgAdElasticAdapter"
+      ],
+      "host": "pymatgen",
+      "package_repo": null,
+      "protocol_id": "elastic_moduli_jacobian",
+      "source_ref": "benchmark/problems.json#/problems/10",
+      "spec_ref": "docs/problems/adbc-pmg-02.md",
+      "state_facts": [
+        {
+          "source_pointer": "/problems/10/role",
+          "source_ref": "benchmark/problems.json",
+          "value": "first_batch"
+        },
+        {
+          "source_pointer": "/problems/10/graded",
+          "source_ref": "benchmark/problems.json",
+          "value": true
+        }
+      ],
+      "target_id": "ADBC-PMG-02",
+      "task_repo": null,
+      "verified_snapshot_refs": [
+        {
+          "path": "results/verified/2026-08-16-adbc-pmg-02.json",
+          "sha256": "bcdf1640539f15c4e3c294b6416db741d1d6319fe6198772452588de247053b3"
+        }
+      ]
+    },
+    {
+      "adapter_refs": [
+        "adapters/candidates/pmg_ad_diffraction.py::PmgAdSpacingAdapter"
+      ],
+      "host": "pymatgen",
+      "package_repo": null,
+      "protocol_id": "interplanar_spacing_jacobian",
+      "source_ref": "benchmark/problems.json#/problems/11",
+      "spec_ref": "docs/problems/adbc-pmg-03.md",
+      "state_facts": [
+        {
+          "source_pointer": "/problems/11/role",
+          "source_ref": "benchmark/problems.json",
+          "value": "first_batch"
+        },
+        {
+          "source_pointer": "/problems/11/graded",
+          "source_ref": "benchmark/problems.json",
+          "value": true
+        }
+      ],
+      "target_id": "ADBC-PMG-03",
+      "task_repo": null,
+      "verified_snapshot_refs": [
+        {
+          "path": "results/verified/2026-08-16-adbc-pmg-03.json",
+          "sha256": "0b8377167f317e93e820fc0d4fe1158ae209aba31709ddbc84ebc056e45d9fbe"
+        }
+      ]
+    },
+    {
+      "adapter_refs": [
+        "adapters/candidates/quspin_ad_control_entropy.py::QuspinAdPulseControlAdapter"
+      ],
+      "host": "QuSpin",
+      "package_repo": null,
+      "protocol_id": "pulse_control_gradient",
+      "source_ref": "benchmark/problems.json#/problems/12",
+      "spec_ref": "docs/problems/adbc-quspin-02.md",
+      "state_facts": [
+        {
+          "source_pointer": "/problems/12/role",
+          "source_ref": "benchmark/problems.json",
+          "value": "first_batch"
+        },
+        {
+          "source_pointer": "/problems/12/graded",
+          "source_ref": "benchmark/problems.json",
+          "value": true
+        }
+      ],
+      "target_id": "ADBC-QUSPIN-02",
+      "task_repo": null,
+      "verified_snapshot_refs": [
+        {
+          "path": "results/verified/2026-08-16-adbc-quspin-02-g3-repeatability.json",
+          "sha256": "73ebd7046d6f1c593303587e19ffbe6325d0e8509f3cbe6ddf7c72c09eb95279"
+        },
+        {
+          "path": "results/verified/2026-08-16-adbc-quspin-02-registry-resolved.json",
+          "sha256": "b81c5ced5cd918e2565381a73ecc3b54e68fbd85824e9d1d854570bf8bf612fc"
+        },
+        {
+          "path": "results/verified/2026-08-16-adbc-quspin-02.json",
+          "sha256": "7751076e6021ba543cb562640a8cad7cc62d36459edf0ae485a7488647e785b7"
+        }
+      ]
+    },
+    {
+      "adapter_refs": [
+        "adapters/candidates/quspin_ad_control_entropy.py::QuspinAdEntanglementAdapter"
+      ],
+      "host": "QuSpin",
+      "package_repo": null,
+      "protocol_id": "ground_state_entanglement",
+      "source_ref": "benchmark/problems.json#/problems/13",
+      "spec_ref": "docs/problems/adbc-quspin-03.md",
+      "state_facts": [
+        {
+          "source_pointer": "/problems/13/role",
+          "source_ref": "benchmark/problems.json",
+          "value": "first_batch"
+        },
+        {
+          "source_pointer": "/problems/13/graded",
+          "source_ref": "benchmark/problems.json",
+          "value": true
+        }
+      ],
+      "target_id": "ADBC-QUSPIN-03",
+      "task_repo": null,
+      "verified_snapshot_refs": [
+        {
+          "path": "results/verified/2026-08-16-adbc-quspin-03-registry-resolved.json",
+          "sha256": "a238ab9e8f307e7a59c010baaa3581a54f45f5c51ed783d401166270d460ab08"
+        },
+        {
+          "path": "results/verified/2026-08-16-adbc-quspin-03.json",
+          "sha256": "03360805d3e741c8a1983d23aec3e5640e758d0f19565c00de2a9733d2ca0361"
+        }
+      ]
+    },
+    {
+      "adapter_refs": [
+        "adapters/candidates/fipy_ad_face_maps.py::FipyAdMinmodFaceMapAdapter"
+      ],
+      "host": "FiPy",
+      "package_repo": null,
+      "protocol_id": "fipy.minmod_face_map_and_flux_objective_wrt_cell_field",
+      "source_ref": "benchmark/problems.json#/problems/14",
+      "spec_ref": "docs/problems/adbc-fipy-05.md",
+      "state_facts": [
+        {
+          "source_pointer": "/problems/14/role",
+          "source_ref": "benchmark/problems.json",
+          "value": "wave2a_mechanical_scaffold_unrun"
+        },
+        {
+          "source_pointer": "/problems/14/graded",
+          "source_ref": "benchmark/problems.json",
+          "value": false
+        },
+        {
+          "source_pointer": "/problems/14/runner_status",
+          "source_ref": "benchmark/problems.json",
+          "value": "pending_frozen_fixture_measurement_authority_and_numeric_windows"
+        },
+        {
+          "source_pointer": "/problems/14/fixture_status",
+          "source_ref": "benchmark/problems.json",
+          "value": "proposed_requires_owner_review"
+        },
+        {
+          "source_pointer": "/problems/14/dtype_status",
+          "source_ref": "benchmark/problems.json",
+          "value": "proposed_float64_requires_owner_review"
+        },
+        {
+          "source_pointer": "/problems/14/mechanical_check_status",
+          "source_ref": "benchmark/problems.json",
+          "value": "non_timing_non_grading"
+        }
+      ],
+      "target_id": "ADBC-FIPY-05",
+      "task_repo": null,
+      "verified_snapshot_refs": []
+    },
+    {
+      "adapter_refs": [
+        "adapters/candidates/fipy_ad_face_maps.py::FipyAdArithmeticFaceFluxAdapter"
+      ],
+      "host": "FiPy",
+      "package_repo": null,
+      "protocol_id": "fipy.arithmetic_face_map_and_linear_flux_wrt_cell_field",
+      "source_ref": "benchmark/problems.json#/problems/15",
+      "spec_ref": "docs/problems/adbc-fipy-10.md",
+      "state_facts": [
+        {
+          "source_pointer": "/problems/15/role",
+          "source_ref": "benchmark/problems.json",
+          "value": "wave2a_mechanical_scaffold_unrun"
+        },
+        {
+          "source_pointer": "/problems/15/graded",
+          "source_ref": "benchmark/problems.json",
+          "value": false
+        },
+        {
+          "source_pointer": "/problems/15/runner_status",
+          "source_ref": "benchmark/problems.json",
+          "value": "pending_frozen_fixture_measurement_authority_and_numeric_windows"
+        },
+        {
+          "source_pointer": "/problems/15/fixture_status",
+          "source_ref": "benchmark/problems.json",
+          "value": "proposed_requires_owner_review"
+        },
+        {
+          "source_pointer": "/problems/15/dtype_status",
+          "source_ref": "benchmark/problems.json",
+          "value": "proposed_float64_requires_owner_review"
+        },
+        {
+          "source_pointer": "/problems/15/mechanical_check_status",
+          "source_ref": "benchmark/problems.json",
+          "value": "non_timing_non_grading"
+        }
+      ],
+      "target_id": "ADBC-FIPY-10",
+      "task_repo": null,
+      "verified_snapshot_refs": []
+    },
+    {
+      "adapter_refs": [
+        "adapters/candidates/blt2_ad_heat_capacity.py::Blt2AdHeatCapacityDosAdapter"
+      ],
+      "host": "BoltzTraP2",
+      "package_repo": null,
+      "protocol_id": "blt2.heat_capacity_wrt_density_of_states",
+      "source_ref": "benchmark/problems.json#/problems/16",
+      "spec_ref": "docs/problems/adbc-blt2-04.md",
+      "state_facts": [
+        {
+          "source_pointer": "/problems/16/role",
+          "source_ref": "benchmark/problems.json",
+          "value": "wave2a_mechanical_scaffold_unrun"
+        },
+        {
+          "source_pointer": "/problems/16/graded",
+          "source_ref": "benchmark/problems.json",
+          "value": false
+        },
+        {
+          "source_pointer": "/problems/16/runner_status",
+          "source_ref": "benchmark/problems.json",
+          "value": "pending_frozen_fixture_measurement_authority_and_numeric_windows"
+        },
+        {
+          "source_pointer": "/problems/16/fixture_status",
+          "source_ref": "benchmark/problems.json",
+          "value": "proposed_requires_owner_review"
+        },
+        {
+          "source_pointer": "/problems/16/dtype_status",
+          "source_ref": "benchmark/problems.json",
+          "value": "proposed_float64_requires_owner_review"
+        },
+        {
+          "source_pointer": "/problems/16/mechanical_check_status",
+          "source_ref": "benchmark/problems.json",
+          "value": "non_timing_non_grading"
+        }
+      ],
+      "target_id": "ADBC-BLT2-04",
+      "task_repo": null,
+      "verified_snapshot_refs": []
+    },
+    {
+      "adapter_refs": [
+        "adapters/candidates/blt2_ad_heat_capacity.py::Blt2AdHeatCapacitySampleWeightsAdapter"
+      ],
+      "host": "BoltzTraP2",
+      "package_repo": null,
+      "protocol_id": "blt2.heat_capacity_wrt_dos_sample_weights",
+      "source_ref": "benchmark/problems.json#/problems/17",
+      "spec_ref": "docs/problems/adbc-blt2-05.md",
+      "state_facts": [
+        {
+          "source_pointer": "/problems/17/role",
+          "source_ref": "benchmark/problems.json",
+          "value": "wave2a_mechanical_scaffold_unrun"
+        },
+        {
+          "source_pointer": "/problems/17/graded",
+          "source_ref": "benchmark/problems.json",
+          "value": false
+        },
+        {
+          "source_pointer": "/problems/17/runner_status",
+          "source_ref": "benchmark/problems.json",
+          "value": "pending_frozen_fixture_measurement_authority_and_numeric_windows"
+        },
+        {
+          "source_pointer": "/problems/17/fixture_status",
+          "source_ref": "benchmark/problems.json",
+          "value": "proposed_requires_owner_review"
+        },
+        {
+          "source_pointer": "/problems/17/dtype_status",
+          "source_ref": "benchmark/problems.json",
+          "value": "proposed_float64_requires_owner_review"
+        },
+        {
+          "source_pointer": "/problems/17/mechanical_check_status",
+          "source_ref": "benchmark/problems.json",
+          "value": "non_timing_non_grading"
+        }
+      ],
+      "target_id": "ADBC-BLT2-05",
+      "task_repo": null,
+      "verified_snapshot_refs": []
+    }
+  ],
+  "capability_candidates": [
+    {
+      "benchmark_refs": [
+        "ADBC-QUSPIN-01"
+      ],
+      "capability_id": "quspin.dft_to_dynamical_sf",
+      "entry_slugs": [
+        "eigvalsh_spectrum"
+      ],
+      "evidence_level": "direct",
+      "host": "QuSpin",
+      "new_entry": false,
+      "priority": "high",
+      "proposed_entry_id": null,
+      "public_matches": [
+        {
+          "adapter_ref": "adapters/candidates/quspin_ad.py::QuspinAdAdapter",
+          "protocol_id": "scalar_coupling_spectrum",
+          "source_ref": "benchmark/problems.json#/problems/1",
+          "target_id": "ADBC-QUSPIN-01"
+        }
+      ],
+      "rationale": "The C-4 chain explicitly has an exact-diagonalization step; the public spectrum adapter supplies only that spectral component, not eigenvectors or DSF.",
+      "relation_evidence_refs": [
+        "C4#/capabilities/0",
+        "QINV#/admitted_entries/2",
+        "AD:adapters/candidates/quspin_ad.py::QuspinAdAdapter"
+      ],
+      "relation_status": "component",
+      "source_ref": "evidence/probes/2026-08-19-reviewed-relation-manifest.md#capability_id=quspin.dft_to_dynamical_sf",
+      "state_facts": [
+        {
+          "source_pointer": "/status",
+          "source_ref": "benchmark/lcm-capability-matrix.json",
+          "value": "candidate_unaccepted"
+        }
+      ]
+    },
+    {
+      "benchmark_refs": [],
+      "capability_id": "quspin.spin_stm_simulation",
+      "entry_slugs": [],
+      "evidence_level": "direct",
+      "host": "QuSpin",
+      "new_entry": true,
+      "priority": "high",
+      "proposed_entry_id": "site_resolved_transition_weights",
+      "public_matches": [],
+      "rationale": "C-4 explicitly proposes `site_resolved_transition_weights`; no existing C-6a public-route slug is reviewed as its implementation.",
+      "relation_evidence_refs": [
+        "C4#/capabilities/1/new_entry",
+        "C6A#5"
+      ],
+      "relation_status": "proposed_new_entry",
+      "source_ref": "evidence/probes/2026-08-19-reviewed-relation-manifest.md#capability_id=quspin.spin_stm_simulation",
+      "state_facts": [
+        {
+          "source_pointer": "/status",
+          "source_ref": "benchmark/lcm-capability-matrix.json",
+          "value": "candidate_unaccepted"
+        }
+      ]
+    },
+    {
+      "benchmark_refs": [
+        "ADBC-QUSPIN-03"
+      ],
+      "capability_id": "quspin.exact_benchmark_observables",
+      "entry_slugs": [
+        "groundstate_projector"
+      ],
+      "evidence_level": "direct",
+      "host": "QuSpin",
+      "new_entry": false,
+      "priority": "high",
+      "proposed_entry_id": null,
+      "public_matches": [
+        {
+          "adapter_ref": "adapters/candidates/quspin_ad_control_entropy.py::QuspinAdEntanglementAdapter",
+          "protocol_id": "ground_state_entanglement",
+          "source_ref": "benchmark/problems.json#/problems/13",
+          "target_id": "ADBC-QUSPIN-03"
+        }
+      ],
+      "rationale": "C-4 explicitly asks for ground-state observables after eigh; the public entanglement adapter supplies the ground-state projector component, not mag/corr.",
+      "relation_evidence_refs": [
+        "C4#/capabilities/2",
+        "QINV#/admitted_entries/8",
+        "AD:adapters/candidates/quspin_ad_control_entropy.py::QuspinAdEntanglementAdapter"
+      ],
+      "relation_status": "component",
+      "source_ref": "evidence/probes/2026-08-19-reviewed-relation-manifest.md#capability_id=quspin.exact_benchmark_observables",
+      "state_facts": [
+        {
+          "source_pointer": "/status",
+          "source_ref": "benchmark/lcm-capability-matrix.json",
+          "value": "candidate_unaccepted"
+        }
+      ]
+    },
+    {
+      "benchmark_refs": [
+        "ADBC-QUSPIN-02"
+      ],
+      "capability_id": "quspin.floquet_time_evolution",
+      "entry_slugs": [
+        "evolve_schrodinger"
+      ],
+      "evidence_level": "direct",
+      "host": "QuSpin",
+      "new_entry": true,
+      "priority": "medium",
+      "proposed_entry_id": "floquet_hamiltonian",
+      "public_matches": [
+        {
+          "adapter_ref": "adapters/candidates/quspin_ad_control_entropy.py::QuspinAdPulseControlAdapter",
+          "protocol_id": "pulse_control_gradient",
+          "source_ref": "benchmark/problems.json#/problems/12",
+          "target_id": "ADBC-QUSPIN-02"
+        }
+      ],
+      "rationale": "C-4 explicitly proposes `floquet_hamiltonian`; listed slugs are only existing public components and do not close that composite entry.",
+      "relation_evidence_refs": [
+        "C4#/capabilities/3/new_entry",
+        "QINV#/admitted_entries/4",
+        "AD:adapters/candidates/quspin_ad_control_entropy.py::QuspinAdPulseControlAdapter"
+      ],
+      "relation_status": "proposed_new_entry",
+      "source_ref": "evidence/probes/2026-08-19-reviewed-relation-manifest.md#capability_id=quspin.floquet_time_evolution",
+      "state_facts": [
+        {
+          "source_pointer": "/status",
+          "source_ref": "benchmark/lcm-capability-matrix.json",
+          "value": "candidate_unaccepted"
+        }
+      ]
+    },
+    {
+      "benchmark_refs": [
+        "ADBC-QUSPIN-01"
+      ],
+      "capability_id": "quspin.semiclassical_spin_benchmark",
+      "entry_slugs": [
+        "eigvalsh_spectrum"
+      ],
+      "evidence_level": "direct",
+      "host": "QuSpin",
+      "new_entry": false,
+      "priority": "medium",
+      "proposed_entry_id": null,
+      "public_matches": [
+        {
+          "adapter_ref": "adapters/candidates/quspin_ad.py::QuspinAdAdapter",
+          "protocol_id": "scalar_coupling_spectrum",
+          "source_ref": "benchmark/problems.json#/problems/1",
+          "target_id": "ADBC-QUSPIN-01"
+        }
+      ],
+      "rationale": "The exact QuSpin side of the stated exact-vs-classical comparison needs a spectrum component; no DSF entry is exposed.",
+      "relation_evidence_refs": [
+        "C4#/capabilities/4",
+        "QINV#/admitted_entries/2",
+        "AD:adapters/candidates/quspin_ad.py::QuspinAdAdapter"
+      ],
+      "relation_status": "component",
+      "source_ref": "evidence/probes/2026-08-19-reviewed-relation-manifest.md#capability_id=quspin.semiclassical_spin_benchmark",
+      "state_facts": [
+        {
+          "source_pointer": "/status",
+          "source_ref": "benchmark/lcm-capability-matrix.json",
+          "value": "candidate_unaccepted"
+        }
+      ]
+    },
+    {
+      "benchmark_refs": [
+        "ADBC-QUSPIN-01"
+      ],
+      "capability_id": "quspin.symmetry_resolved_diagonalization",
+      "entry_slugs": [
+        "eigvalsh_spectrum"
+      ],
+      "evidence_level": "direct",
+      "host": "QuSpin",
+      "new_entry": false,
+      "priority": "medium",
+      "proposed_entry_id": null,
+      "public_matches": [
+        {
+          "adapter_ref": "adapters/candidates/quspin_ad.py::QuspinAdAdapter",
+          "protocol_id": "scalar_coupling_spectrum",
+          "source_ref": "benchmark/problems.json#/problems/1",
+          "target_id": "ADBC-QUSPIN-01"
+        }
+      ],
+      "rationale": "The public spectrum entry covers diagonal eigenvalues only; symmetry-basis construction and per-sector eigenstates remain absent.",
+      "relation_evidence_refs": [
+        "C4#/capabilities/5",
+        "QINV#/admitted_entries/2",
+        "AD:adapters/candidates/quspin_ad.py::QuspinAdAdapter"
+      ],
+      "relation_status": "component",
+      "source_ref": "evidence/probes/2026-08-19-reviewed-relation-manifest.md#capability_id=quspin.symmetry_resolved_diagonalization",
+      "state_facts": [
+        {
+          "source_pointer": "/status",
+          "source_ref": "benchmark/lcm-capability-matrix.json",
+          "value": "candidate_unaccepted"
+        }
+      ]
+    },
+    {
+      "benchmark_refs": [
+        "ADBC-QUSPIN-03"
+      ],
+      "capability_id": "quspin.entanglement_spectrum",
+      "entry_slugs": [
+        "groundstate_projector",
+        "partial_trace_rdm",
+        "ent_entropy"
+      ],
+      "evidence_level": "direct",
+      "host": "QuSpin",
+      "new_entry": true,
+      "priority": "low",
+      "proposed_entry_id": "entanglement_entropy",
+      "public_matches": [
+        {
+          "adapter_ref": "adapters/candidates/quspin_ad_control_entropy.py::QuspinAdEntanglementAdapter",
+          "protocol_id": "ground_state_entanglement",
+          "source_ref": "benchmark/problems.json#/problems/13",
+          "target_id": "ADBC-QUSPIN-03"
+        }
+      ],
+      "rationale": "C-4 explicitly proposes `entanglement_entropy`; listed slugs are only existing public components and do not close that composite entry.",
+      "relation_evidence_refs": [
+        "C4#/capabilities/6/new_entry",
+        "QINV#/admitted_entries/8",
+        "QINV#/admitted_entries/11",
+        "QINV#/admitted_entries/3",
+        "AD:adapters/candidates/quspin_ad_control_entropy.py::QuspinAdEntanglementAdapter"
+      ],
+      "relation_status": "proposed_new_entry",
+      "source_ref": "evidence/probes/2026-08-19-reviewed-relation-manifest.md#capability_id=quspin.entanglement_spectrum",
+      "state_facts": [
+        {
+          "source_pointer": "/status",
+          "source_ref": "benchmark/lcm-capability-matrix.json",
+          "value": "candidate_unaccepted"
+        }
+      ]
+    },
+    {
+      "benchmark_refs": [
+        "ADBC-QUSPIN-02"
+      ],
+      "capability_id": "quspin.quench_dynamics",
+      "entry_slugs": [
+        "evolve_schrodinger"
+      ],
+      "evidence_level": "direct",
+      "host": "QuSpin",
+      "new_entry": false,
+      "priority": "medium",
+      "proposed_entry_id": null,
+      "public_matches": [
+        {
+          "adapter_ref": "adapters/candidates/quspin_ad_control_entropy.py::QuspinAdPulseControlAdapter",
+          "protocol_id": "pulse_control_gradient",
+          "source_ref": "benchmark/problems.json#/problems/12",
+          "target_id": "ADBC-QUSPIN-02"
+        }
+      ],
+      "rationale": "C-4 explicitly includes time evolution and the public pulse adapter literally loads the Schrödinger-evolution entry; quench setup and observables remain outside it.",
+      "relation_evidence_refs": [
+        "C4#/capabilities/7",
+        "QINV#/admitted_entries/4",
+        "AD:adapters/candidates/quspin_ad_control_entropy.py::QuspinAdPulseControlAdapter"
+      ],
+      "relation_status": "component",
+      "source_ref": "evidence/probes/2026-08-19-reviewed-relation-manifest.md#capability_id=quspin.quench_dynamics",
+      "state_facts": [
+        {
+          "source_pointer": "/status",
+          "source_ref": "benchmark/lcm-capability-matrix.json",
+          "value": "candidate_unaccepted"
+        }
+      ]
+    },
+    {
+      "benchmark_refs": [
+        "ADBC-QUSPIN-01"
+      ],
+      "capability_id": "quspin.thermal_observables",
+      "entry_slugs": [
+        "eigvalsh_spectrum"
+      ],
+      "evidence_level": "direct",
+      "host": "QuSpin",
+      "new_entry": true,
+      "priority": "low",
+      "proposed_entry_id": "thermal_average",
+      "public_matches": [
+        {
+          "adapter_ref": "adapters/candidates/quspin_ad.py::QuspinAdAdapter",
+          "protocol_id": "scalar_coupling_spectrum",
+          "source_ref": "benchmark/problems.json#/problems/1",
+          "target_id": "ADBC-QUSPIN-01"
+        }
+      ],
+      "rationale": "C-4 explicitly proposes `thermal_average`; listed slugs are only existing public components and do not close that composite entry.",
+      "relation_evidence_refs": [
+        "C4#/capabilities/8/new_entry",
+        "QINV#/admitted_entries/2",
+        "AD:adapters/candidates/quspin_ad.py::QuspinAdAdapter"
+      ],
+      "relation_status": "proposed_new_entry",
+      "source_ref": "evidence/probes/2026-08-19-reviewed-relation-manifest.md#capability_id=quspin.thermal_observables",
+      "state_facts": [
+        {
+          "source_pointer": "/status",
+          "source_ref": "benchmark/lcm-capability-matrix.json",
+          "value": "candidate_unaccepted"
+        }
+      ]
+    },
+    {
+      "benchmark_refs": [
+        "ADBC-QUSPIN-01"
+      ],
+      "capability_id": "quspin.disorder_averaged_observables",
+      "entry_slugs": [
+        "eigvalsh_spectrum"
+      ],
+      "evidence_level": "direct",
+      "host": "QuSpin",
+      "new_entry": true,
+      "priority": "medium",
+      "proposed_entry_id": "disorder_ensemble",
+      "public_matches": [
+        {
+          "adapter_ref": "adapters/candidates/quspin_ad.py::QuspinAdAdapter",
+          "protocol_id": "scalar_coupling_spectrum",
+          "source_ref": "benchmark/problems.json#/problems/1",
+          "target_id": "ADBC-QUSPIN-01"
+        }
+      ],
+      "rationale": "C-4 explicitly proposes `disorder_ensemble`; listed slugs are only existing public components and do not close that composite entry.",
+      "relation_evidence_refs": [
+        "C4#/capabilities/9/new_entry",
+        "QINV#/admitted_entries/2",
+        "AD:adapters/candidates/quspin_ad.py::QuspinAdAdapter"
+      ],
+      "relation_status": "proposed_new_entry",
+      "source_ref": "evidence/probes/2026-08-19-reviewed-relation-manifest.md#capability_id=quspin.disorder_averaged_observables",
+      "state_facts": [
+        {
+          "source_pointer": "/status",
+          "source_ref": "benchmark/lcm-capability-matrix.json",
+          "value": "candidate_unaccepted"
+        }
+      ]
+    },
+    {
+      "benchmark_refs": [],
+      "capability_id": "fipy.pinn_reference_pipeline",
+      "entry_slugs": [],
+      "evidence_level": "direct",
+      "host": "FiPy",
+      "new_entry": true,
+      "priority": "high",
+      "proposed_entry_id": "export_to_numpy_grid",
+      "public_matches": [],
+      "rationale": "C-4 explicitly proposes `export_to_numpy_grid`; no existing C-6a public-route slug is reviewed as its implementation.",
+      "relation_evidence_refs": [
+        "C4#/capabilities/10/new_entry",
+        "C6A#5"
+      ],
+      "relation_status": "proposed_new_entry",
+      "source_ref": "evidence/probes/2026-08-19-reviewed-relation-manifest.md#capability_id=fipy.pinn_reference_pipeline",
+      "state_facts": [
+        {
+          "source_pointer": "/status",
+          "source_ref": "benchmark/lcm-capability-matrix.json",
+          "value": "candidate_unaccepted"
+        }
+      ]
+    },
+    {
+      "benchmark_refs": [],
+      "capability_id": "fipy.inverse_parameter_estimation",
+      "entry_slugs": [],
+      "evidence_level": "direct",
+      "host": "FiPy",
+      "new_entry": false,
+      "priority": "high",
+      "proposed_entry_id": null,
+      "public_matches": [],
+      "rationale": "C-4 names only a generic solve; FINV supplies no host callable or locator that freezes it as solve_linear_diffusion.",
+      "relation_evidence_refs": [
+        "C4#/capabilities/11",
+        "C6A#5"
+      ],
+      "relation_status": "unmatched",
+      "source_ref": "evidence/probes/2026-08-19-reviewed-relation-manifest.md#capability_id=fipy.inverse_parameter_estimation",
+      "state_facts": [
+        {
+          "source_pointer": "/status",
+          "source_ref": "benchmark/lcm-capability-matrix.json",
+          "value": "candidate_unaccepted"
+        }
+      ]
+    },
+    {
+      "benchmark_refs": [],
+      "capability_id": "fipy.hybrid_unet_timestepping",
+      "entry_slugs": [],
+      "evidence_level": "direct",
+      "host": "FiPy",
+      "new_entry": true,
+      "priority": "medium",
+      "proposed_entry_id": "set_field_from_external",
+      "public_matches": [],
+      "rationale": "C-4 explicitly proposes `set_field_from_external`; no existing C-6a public-route slug is reviewed as its implementation.",
+      "relation_evidence_refs": [
+        "C4#/capabilities/12/new_entry",
+        "C6A#5"
+      ],
+      "relation_status": "proposed_new_entry",
+      "source_ref": "evidence/probes/2026-08-19-reviewed-relation-manifest.md#capability_id=fipy.hybrid_unet_timestepping",
+      "state_facts": [
+        {
+          "source_pointer": "/status",
+          "source_ref": "benchmark/lcm-capability-matrix.json",
+          "value": "candidate_unaccepted"
+        }
+      ]
+    },
+    {
+      "benchmark_refs": [],
+      "capability_id": "fipy.surrogate_model_training_data",
+      "entry_slugs": [],
+      "evidence_level": "direct",
+      "host": "FiPy",
+      "new_entry": true,
+      "priority": "high",
+      "proposed_entry_id": "parametric_sweep_runner",
+      "public_matches": [],
+      "rationale": "C-4 explicitly proposes `parametric_sweep_runner`; no existing C-6a public-route slug is reviewed as its implementation.",
+      "relation_evidence_refs": [
+        "C4#/capabilities/13/new_entry",
+        "C6A#5"
+      ],
+      "relation_status": "proposed_new_entry",
+      "source_ref": "evidence/probes/2026-08-19-reviewed-relation-manifest.md#capability_id=fipy.surrogate_model_training_data",
+      "state_facts": [
+        {
+          "source_pointer": "/status",
+          "source_ref": "benchmark/lcm-capability-matrix.json",
+          "value": "candidate_unaccepted"
+        }
+      ]
+    },
+    {
+      "benchmark_refs": [],
+      "capability_id": "fipy.multigrid_convergence_study",
+      "entry_slugs": [],
+      "evidence_level": "direct",
+      "host": "FiPy",
+      "new_entry": false,
+      "priority": "medium",
+      "proposed_entry_id": null,
+      "public_matches": [],
+      "rationale": "The public linear-solve entry exposes no PyAMG selector; a generic solve is not enough to freeze the requested multigrid relation.",
+      "relation_evidence_refs": [
+        "C4#/capabilities/14",
+        "C6A#5"
+      ],
+      "relation_status": "unmatched",
+      "source_ref": "evidence/probes/2026-08-19-reviewed-relation-manifest.md#capability_id=fipy.multigrid_convergence_study",
+      "state_facts": [
+        {
+          "source_pointer": "/status",
+          "source_ref": "benchmark/lcm-capability-matrix.json",
+          "value": "candidate_unaccepted"
+        }
+      ]
+    },
+    {
+      "benchmark_refs": [],
+      "capability_id": "fipy.reaction_diffusion_advection",
+      "entry_slugs": [],
+      "evidence_level": "direct",
+      "host": "FiPy",
+      "new_entry": false,
+      "priority": "medium",
+      "proposed_entry_id": null,
+      "public_matches": [],
+      "rationale": "C-4 names generic DiffusionTerm/solve steps; FINV supplies no host callable or locator that freezes them as solve_linear_diffusion.",
+      "relation_evidence_refs": [
+        "C4#/capabilities/15",
+        "C6A#5"
+      ],
+      "relation_status": "unmatched",
+      "source_ref": "evidence/probes/2026-08-19-reviewed-relation-manifest.md#capability_id=fipy.reaction_diffusion_advection",
+      "state_facts": [
+        {
+          "source_pointer": "/status",
+          "source_ref": "benchmark/lcm-capability-matrix.json",
+          "value": "candidate_unaccepted"
+        }
+      ]
+    },
+    {
+      "benchmark_refs": [],
+      "capability_id": "fipy.bc_hard_constraint_validation",
+      "entry_slugs": [],
+      "evidence_level": "direct",
+      "host": "FiPy",
+      "new_entry": false,
+      "priority": "low",
+      "proposed_entry_id": null,
+      "public_matches": [],
+      "rationale": "C-4 names only a generic solve; FINV supplies no host callable or locator that freezes it as solve_linear_diffusion.",
+      "relation_evidence_refs": [
+        "C4#/capabilities/16",
+        "C6A#5"
+      ],
+      "relation_status": "unmatched",
+      "source_ref": "evidence/probes/2026-08-19-reviewed-relation-manifest.md#capability_id=fipy.bc_hard_constraint_validation",
+      "state_facts": [
+        {
+          "source_pointer": "/status",
+          "source_ref": "benchmark/lcm-capability-matrix.json",
+          "value": "candidate_unaccepted"
+        }
+      ]
+    },
+    {
+      "benchmark_refs": [],
+      "capability_id": "fipy.phase_field_solidification",
+      "entry_slugs": [],
+      "evidence_level": "direct",
+      "host": "FiPy",
+      "new_entry": false,
+      "priority": "medium",
+      "proposed_entry_id": null,
+      "public_matches": [],
+      "rationale": "C-4 names a coupled solve; FINV supplies no host callable or locator that freezes it as sweep_nonlinear_diffusion.",
+      "relation_evidence_refs": [
+        "C4#/capabilities/17",
+        "C6A#5"
+      ],
+      "relation_status": "unmatched",
+      "source_ref": "evidence/probes/2026-08-19-reviewed-relation-manifest.md#capability_id=fipy.phase_field_solidification",
+      "state_facts": [
+        {
+          "source_pointer": "/status",
+          "source_ref": "benchmark/lcm-capability-matrix.json",
+          "value": "candidate_unaccepted"
+        }
+      ]
+    },
+    {
+      "benchmark_refs": [],
+      "capability_id": "fipy.electrochemical_transport",
+      "entry_slugs": [],
+      "evidence_level": "direct",
+      "host": "FiPy",
+      "new_entry": false,
+      "priority": "low",
+      "proposed_entry_id": null,
+      "public_matches": [],
+      "rationale": "C-4 names generic diffusion/convection/coupled-solve steps; FINV supplies no host callable or locator that freezes them as solve_linear_diffusion.",
+      "relation_evidence_refs": [
+        "C4#/capabilities/18",
+        "C6A#5"
+      ],
+      "relation_status": "unmatched",
+      "source_ref": "evidence/probes/2026-08-19-reviewed-relation-manifest.md#capability_id=fipy.electrochemical_transport",
+      "state_facts": [
+        {
+          "source_pointer": "/status",
+          "source_ref": "benchmark/lcm-capability-matrix.json",
+          "value": "candidate_unaccepted"
+        }
+      ]
+    },
+    {
+      "benchmark_refs": [],
+      "capability_id": "fipy.sensitivity_analysis_pde",
+      "entry_slugs": [],
+      "evidence_level": "direct",
+      "host": "FiPy",
+      "new_entry": true,
+      "priority": "low",
+      "proposed_entry_id": "sensitivity_runner",
+      "public_matches": [],
+      "rationale": "C-4 explicitly proposes `sensitivity_runner`; no existing C-6a public-route slug is reviewed as its implementation.",
+      "relation_evidence_refs": [
+        "C4#/capabilities/19/new_entry",
+        "C6A#5"
+      ],
+      "relation_status": "proposed_new_entry",
+      "source_ref": "evidence/probes/2026-08-19-reviewed-relation-manifest.md#capability_id=fipy.sensitivity_analysis_pde",
+      "state_facts": [
+        {
+          "source_pointer": "/status",
+          "source_ref": "benchmark/lcm-capability-matrix.json",
+          "value": "candidate_unaccepted"
+        }
+      ]
+    },
+    {
+      "benchmark_refs": [
+        "ADBC-BLT2-01",
+        "ADBC-BLT2-03"
+      ],
+      "capability_id": "boltztrap2.dft_to_thermoelectric_fom",
+      "entry_slugs": [
+        "getbands_energy",
+        "getbands_velocity",
+        "onsager_seebeck"
+      ],
+      "evidence_level": "inferred",
+      "host": "BoltzTraP2",
+      "new_entry": false,
+      "priority": "high",
+      "proposed_entry_id": null,
+      "public_matches": [
+        {
+          "adapter_ref": "adapters/candidates/blt2_ad.py::Blt2AdAdapter",
+          "protocol_id": "band_derivative",
+          "source_ref": "benchmark/problems.json#/problems/0",
+          "target_id": "ADBC-BLT2-01"
+        },
+        {
+          "adapter_ref": "adapters/candidates/blt2_ad_transport.py::Blt2AdScatteringFitAdapter",
+          "protocol_id": "scattering_model_fit",
+          "source_ref": "benchmark/problems.json#/problems/3",
+          "target_id": "ADBC-BLT2-03"
+        }
+      ],
+      "rationale": "Listed package entries cover getBands-derived band quantities and Seebeck; conductivity is adapter-side quadrature/glue rather than a listed package entry, while parsing, kappa_e, and assembled ZT remain absent.",
+      "relation_evidence_refs": [
+        "C4#/capabilities/20",
+        "BINV#/batch1_entries/0",
+        "BINV#/batch1_entries/1",
+        "BINV#/batch1_entries/7",
+        "AD:adapters/candidates/blt2_ad.py::Blt2AdAdapter",
+        "AD:adapters/candidates/blt2_ad_transport.py::Blt2AdScatteringFitAdapter"
+      ],
+      "relation_status": "component",
+      "source_ref": "evidence/probes/2026-08-19-reviewed-relation-manifest.md#capability_id=boltztrap2.dft_to_thermoelectric_fom",
+      "state_facts": [
+        {
+          "source_pointer": "/status",
+          "source_ref": "benchmark/lcm-capability-matrix.json",
+          "value": "candidate_unaccepted"
+        }
+      ]
+    },
+    {
+      "benchmark_refs": [
+        "ADBC-BLT2-03"
+      ],
+      "capability_id": "boltztrap2.doping_scan_zt",
+      "entry_slugs": [
+        "onsager_seebeck"
+      ],
+      "evidence_level": "inferred",
+      "host": "BoltzTraP2",
+      "new_entry": true,
+      "priority": "high",
+      "proposed_entry_id": "chemical_potential_sweep",
+      "public_matches": [
+        {
+          "adapter_ref": "adapters/candidates/blt2_ad_transport.py::Blt2AdScatteringFitAdapter",
+          "protocol_id": "scattering_model_fit",
+          "source_ref": "benchmark/problems.json#/problems/3",
+          "target_id": "ADBC-BLT2-03"
+        }
+      ],
+      "rationale": "C-4 explicitly proposes `chemical_potential_sweep`; listed slugs are only existing public components and do not close that composite entry.",
+      "relation_evidence_refs": [
+        "C4#/capabilities/21/new_entry",
+        "BINV#/batch1_entries/7",
+        "AD:adapters/candidates/blt2_ad_transport.py::Blt2AdScatteringFitAdapter"
+      ],
+      "relation_status": "proposed_new_entry",
+      "source_ref": "evidence/probes/2026-08-19-reviewed-relation-manifest.md#capability_id=boltztrap2.doping_scan_zt",
+      "state_facts": [
+        {
+          "source_pointer": "/status",
+          "source_ref": "benchmark/lcm-capability-matrix.json",
+          "value": "candidate_unaccepted"
+        }
+      ]
+    },
+    {
+      "benchmark_refs": [
+        "ADBC-BLT2-01"
+      ],
+      "capability_id": "boltztrap2.effective_mass_tensor",
+      "entry_slugs": [
+        "getbands_energy",
+        "getbands_velocity"
+      ],
+      "evidence_level": "inferred",
+      "host": "BoltzTraP2",
+      "new_entry": true,
+      "priority": "high",
+      "proposed_entry_id": "effective_mass_from_bands",
+      "public_matches": [
+        {
+          "adapter_ref": "adapters/candidates/blt2_ad.py::Blt2AdAdapter",
+          "protocol_id": "band_derivative",
+          "source_ref": "benchmark/problems.json#/problems/0",
+          "target_id": "ADBC-BLT2-01"
+        }
+      ],
+      "rationale": "C-4 explicitly proposes `effective_mass_from_bands`; listed slugs are only existing public components and do not close that composite entry.",
+      "relation_evidence_refs": [
+        "C4#/capabilities/22/new_entry",
+        "BINV#/batch1_entries/0",
+        "BINV#/batch1_entries/1",
+        "AD:adapters/candidates/blt2_ad.py::Blt2AdAdapter"
+      ],
+      "relation_status": "proposed_new_entry",
+      "source_ref": "evidence/probes/2026-08-19-reviewed-relation-manifest.md#capability_id=boltztrap2.effective_mass_tensor",
+      "state_facts": [
+        {
+          "source_pointer": "/status",
+          "source_ref": "benchmark/lcm-capability-matrix.json",
+          "value": "candidate_unaccepted"
+        }
+      ]
+    },
+    {
+      "benchmark_refs": [
+        "ADBC-BLT2-03"
+      ],
+      "capability_id": "boltztrap2.temperature_sweep_transport",
+      "entry_slugs": [
+        "fd_dfdde",
+        "onsager_seebeck"
+      ],
+      "evidence_level": "inferred",
+      "host": "BoltzTraP2",
+      "new_entry": false,
+      "priority": "medium",
+      "proposed_entry_id": null,
+      "public_matches": [
+        {
+          "adapter_ref": "adapters/candidates/blt2_ad_transport.py::Blt2AdScatteringFitAdapter",
+          "protocol_id": "scattering_model_fit",
+          "source_ref": "benchmark/problems.json#/problems/3",
+          "target_id": "ADBC-BLT2-03"
+        }
+      ],
+      "rationale": "The public route covers Fermi/Seebeck/log-conductivity components on a supplied temperature grid; BT2 interpolation, kappa(T), and the complete capability remain outside it.",
+      "relation_evidence_refs": [
+        "C4#/capabilities/23",
+        "BINV#/batch1_entries/3",
+        "BINV#/batch1_entries/7",
+        "AD:adapters/candidates/blt2_ad_transport.py::Blt2AdScatteringFitAdapter"
+      ],
+      "relation_status": "component",
+      "source_ref": "evidence/probes/2026-08-19-reviewed-relation-manifest.md#capability_id=boltztrap2.temperature_sweep_transport",
+      "state_facts": [
+        {
+          "source_pointer": "/status",
+          "source_ref": "benchmark/lcm-capability-matrix.json",
+          "value": "candidate_unaccepted"
+        }
+      ]
+    },
+    {
+      "benchmark_refs": [
+        "ADBC-BLT2-01",
+        "ADBC-BLT2-03"
+      ],
+      "capability_id": "boltztrap2.band_convergence_zt",
+      "entry_slugs": [
+        "getbands_energy",
+        "onsager_seebeck"
+      ],
+      "evidence_level": "inferred",
+      "host": "BoltzTraP2",
+      "new_entry": false,
+      "priority": "medium",
+      "proposed_entry_id": null,
+      "public_matches": [
+        {
+          "adapter_ref": "adapters/candidates/blt2_ad.py::Blt2AdAdapter",
+          "protocol_id": "band_derivative",
+          "source_ref": "benchmark/problems.json#/problems/0",
+          "target_id": "ADBC-BLT2-01"
+        },
+        {
+          "adapter_ref": "adapters/candidates/blt2_ad_transport.py::Blt2AdScatteringFitAdapter",
+          "protocol_id": "scattering_model_fit",
+          "source_ref": "benchmark/problems.json#/problems/3",
+          "target_id": "ADBC-BLT2-03"
+        }
+      ],
+      "rationale": "Public band/transport entries cover band and Seebeck components; multi-band convergence and full zT composition remain absent.",
+      "relation_evidence_refs": [
+        "C4#/capabilities/24",
+        "BINV#/batch1_entries/0",
+        "BINV#/batch1_entries/7",
+        "AD:adapters/candidates/blt2_ad.py::Blt2AdAdapter",
+        "AD:adapters/candidates/blt2_ad_transport.py::Blt2AdScatteringFitAdapter"
+      ],
+      "relation_status": "component",
+      "source_ref": "evidence/probes/2026-08-19-reviewed-relation-manifest.md#capability_id=boltztrap2.band_convergence_zt",
+      "state_facts": [
+        {
+          "source_pointer": "/status",
+          "source_ref": "benchmark/lcm-capability-matrix.json",
+          "value": "candidate_unaccepted"
+        }
+      ]
+    },
+    {
+      "benchmark_refs": [],
+      "capability_id": "boltztrap2.lattice_thermal_conductivity_integration",
+      "entry_slugs": [],
+      "evidence_level": "inferred",
+      "host": "BoltzTraP2",
+      "new_entry": true,
+      "priority": "medium",
+      "proposed_entry_id": "kappa_lattice_combiner",
+      "public_matches": [],
+      "rationale": "C-4 explicitly proposes `kappa_lattice_combiner`; no existing C-6a public-route slug is reviewed as its implementation.",
+      "relation_evidence_refs": [
+        "C4#/capabilities/25/new_entry",
+        "C6A#5"
+      ],
+      "relation_status": "proposed_new_entry",
+      "source_ref": "evidence/probes/2026-08-19-reviewed-relation-manifest.md#capability_id=boltztrap2.lattice_thermal_conductivity_integration",
+      "state_facts": [
+        {
+          "source_pointer": "/status",
+          "source_ref": "benchmark/lcm-capability-matrix.json",
+          "value": "candidate_unaccepted"
+        }
+      ]
+    },
+    {
+      "benchmark_refs": [
+        "ADBC-BLT2-01"
+      ],
+      "capability_id": "boltztrap2.deformation_potential_mobility",
+      "entry_slugs": [
+        "getbands_energy",
+        "getbands_velocity"
+      ],
+      "evidence_level": "inferred",
+      "host": "BoltzTraP2",
+      "new_entry": true,
+      "priority": "low",
+      "proposed_entry_id": "deformation_potential_pipeline",
+      "public_matches": [
+        {
+          "adapter_ref": "adapters/candidates/blt2_ad.py::Blt2AdAdapter",
+          "protocol_id": "band_derivative",
+          "source_ref": "benchmark/problems.json#/problems/0",
+          "target_id": "ADBC-BLT2-01"
+        }
+      ],
+      "rationale": "C-4 explicitly proposes `deformation_potential_pipeline`; listed slugs are only existing public components and do not close that composite entry.",
+      "relation_evidence_refs": [
+        "C4#/capabilities/26/new_entry",
+        "BINV#/batch1_entries/0",
+        "BINV#/batch1_entries/1",
+        "AD:adapters/candidates/blt2_ad.py::Blt2AdAdapter"
+      ],
+      "relation_status": "proposed_new_entry",
+      "source_ref": "evidence/probes/2026-08-19-reviewed-relation-manifest.md#capability_id=boltztrap2.deformation_potential_mobility",
+      "state_facts": [
+        {
+          "source_pointer": "/status",
+          "source_ref": "benchmark/lcm-capability-matrix.json",
+          "value": "candidate_unaccepted"
+        }
+      ]
+    },
+    {
+      "benchmark_refs": [],
+      "capability_id": "boltztrap2.constant_relaxation_time_validation",
+      "entry_slugs": [],
+      "evidence_level": "inferred",
+      "host": "BoltzTraP2",
+      "new_entry": true,
+      "priority": "low",
+      "proposed_entry_id": "crta_vs_epw_comparison",
+      "public_matches": [],
+      "rationale": "C-4 explicitly proposes `crta_vs_epw_comparison`; no existing C-6a public-route slug is reviewed as its implementation.",
+      "relation_evidence_refs": [
+        "C4#/capabilities/27/new_entry",
+        "C6A#5"
+      ],
+      "relation_status": "proposed_new_entry",
+      "source_ref": "evidence/probes/2026-08-19-reviewed-relation-manifest.md#capability_id=boltztrap2.constant_relaxation_time_validation",
+      "state_facts": [
+        {
+          "source_pointer": "/status",
+          "source_ref": "benchmark/lcm-capability-matrix.json",
+          "value": "candidate_unaccepted"
+        }
+      ]
+    },
+    {
+      "benchmark_refs": [],
+      "capability_id": "boltztrap2.spin_resolved_transport",
+      "entry_slugs": [],
+      "evidence_level": "inferred",
+      "host": "BoltzTraP2",
+      "new_entry": false,
+      "priority": "low",
+      "proposed_entry_id": null,
+      "public_matches": [],
+      "rationale": "No allowed source proves that the public band/transport entries preserve the C-4 spin-channel structure; generic transport similarity is insufficient.",
+      "relation_evidence_refs": [
+        "C4#/capabilities/28",
+        "C6A#5"
+      ],
+      "relation_status": "unmatched",
+      "source_ref": "evidence/probes/2026-08-19-reviewed-relation-manifest.md#capability_id=boltztrap2.spin_resolved_transport",
+      "state_facts": [
+        {
+          "source_pointer": "/status",
+          "source_ref": "benchmark/lcm-capability-matrix.json",
+          "value": "candidate_unaccepted"
+        }
+      ]
+    },
+    {
+      "benchmark_refs": [],
+      "capability_id": "boltztrap2.hall_coefficient",
+      "entry_slugs": [],
+      "evidence_level": "inferred",
+      "host": "BoltzTraP2",
+      "new_entry": false,
+      "priority": "medium",
+      "proposed_entry_id": null,
+      "public_matches": [],
+      "rationale": "No selected public-route entry implements calc_hall; conductivity-family similarity is not a reviewed Hall relation.",
+      "relation_evidence_refs": [
+        "C4#/capabilities/29",
+        "C6A#5"
+      ],
+      "relation_status": "unmatched",
+      "source_ref": "evidence/probes/2026-08-19-reviewed-relation-manifest.md#capability_id=boltztrap2.hall_coefficient",
+      "state_facts": [
+        {
+          "source_pointer": "/status",
+          "source_ref": "benchmark/lcm-capability-matrix.json",
+          "value": "candidate_unaccepted"
+        }
+      ]
+    },
+    {
+      "benchmark_refs": [],
+      "capability_id": "mdanalysis.trajectory_to_rdf",
+      "entry_slugs": [],
+      "evidence_level": "inferred",
+      "host": "MDAnalysis",
+      "new_entry": false,
+      "priority": "high",
+      "proposed_entry_id": null,
+      "public_matches": [],
+      "rationale": "No first-batch inventory slug on the C-6a public route surface implements InterRDF.",
+      "relation_evidence_refs": [
+        "C4#/capabilities/30",
+        "C6A#5"
+      ],
+      "relation_status": "unmatched",
+      "source_ref": "evidence/probes/2026-08-19-reviewed-relation-manifest.md#capability_id=mdanalysis.trajectory_to_rdf",
+      "state_facts": [
+        {
+          "source_pointer": "/status",
+          "source_ref": "benchmark/lcm-capability-matrix.json",
+          "value": "candidate_unaccepted"
+        }
+      ]
+    },
+    {
+      "benchmark_refs": [],
+      "capability_id": "mdanalysis.membrane_analysis_suite",
+      "entry_slugs": [],
+      "evidence_level": "inferred",
+      "host": "MDAnalysis",
+      "new_entry": false,
+      "priority": "high",
+      "proposed_entry_id": null,
+      "public_matches": [],
+      "rationale": "No first-batch inventory slug on the C-6a public route surface implements the membrane analysis module.",
+      "relation_evidence_refs": [
+        "C4#/capabilities/31",
+        "C6A#5"
+      ],
+      "relation_status": "unmatched",
+      "source_ref": "evidence/probes/2026-08-19-reviewed-relation-manifest.md#capability_id=mdanalysis.membrane_analysis_suite",
+      "state_facts": [
+        {
+          "source_pointer": "/status",
+          "source_ref": "benchmark/lcm-capability-matrix.json",
+          "value": "candidate_unaccepted"
+        }
+      ]
+    },
+    {
+      "benchmark_refs": [],
+      "capability_id": "mdanalysis.ion_distribution_analysis",
+      "entry_slugs": [],
+      "evidence_level": "inferred",
+      "host": "MDAnalysis",
+      "new_entry": false,
+      "priority": "high",
+      "proposed_entry_id": null,
+      "public_matches": [],
+      "rationale": "No first-batch inventory slug on the C-6a public route surface implements InterRDF or a density-profile workflow.",
+      "relation_evidence_refs": [
+        "C4#/capabilities/32",
+        "C6A#5"
+      ],
+      "relation_status": "unmatched",
+      "source_ref": "evidence/probes/2026-08-19-reviewed-relation-manifest.md#capability_id=mdanalysis.ion_distribution_analysis",
+      "state_facts": [
+        {
+          "source_pointer": "/status",
+          "source_ref": "benchmark/lcm-capability-matrix.json",
+          "value": "candidate_unaccepted"
+        }
+      ]
+    },
+    {
+      "benchmark_refs": [],
+      "capability_id": "mdanalysis.protein_rmsd_rmsf",
+      "entry_slugs": [],
+      "evidence_level": "inferred",
+      "host": "MDAnalysis",
+      "new_entry": false,
+      "priority": "high",
+      "proposed_entry_id": null,
+      "public_matches": [],
+      "rationale": "Inventory names such as rmsd are not frozen aliases of the public namespaced adapter slugs or of the C-4 RMSD/RMSF workflow.",
+      "relation_evidence_refs": [
+        "C4#/capabilities/33",
+        "C6A#5"
+      ],
+      "relation_status": "unmatched",
+      "source_ref": "evidence/probes/2026-08-19-reviewed-relation-manifest.md#capability_id=mdanalysis.protein_rmsd_rmsf",
+      "state_facts": [
+        {
+          "source_pointer": "/status",
+          "source_ref": "benchmark/lcm-capability-matrix.json",
+          "value": "candidate_unaccepted"
+        }
+      ]
+    },
+    {
+      "benchmark_refs": [],
+      "capability_id": "mdanalysis.hydrogen_bond_analysis",
+      "entry_slugs": [],
+      "evidence_level": "inferred",
+      "host": "MDAnalysis",
+      "new_entry": false,
+      "priority": "medium",
+      "proposed_entry_id": null,
+      "public_matches": [],
+      "rationale": "get_hbond_map and HydrogenBondAnalysis are different named APIs; no allowed source freezes a decomposition edge.",
+      "relation_evidence_refs": [
+        "C4#/capabilities/34",
+        "C6A#5"
+      ],
+      "relation_status": "unmatched",
+      "source_ref": "evidence/probes/2026-08-19-reviewed-relation-manifest.md#capability_id=mdanalysis.hydrogen_bond_analysis",
+      "state_facts": [
+        {
+          "source_pointer": "/status",
+          "source_ref": "benchmark/lcm-capability-matrix.json",
+          "value": "candidate_unaccepted"
+        }
+      ]
+    },
+    {
+      "benchmark_refs": [],
+      "capability_id": "mdanalysis.pca_essential_dynamics",
+      "entry_slugs": [],
+      "evidence_level": "inferred",
+      "host": "MDAnalysis",
+      "new_entry": false,
+      "priority": "medium",
+      "proposed_entry_id": null,
+      "public_matches": [],
+      "rationale": "rmsip is a PCA comparison metric, not a frozen alias or decomposition edge for the PCA workflow.",
+      "relation_evidence_refs": [
+        "C4#/capabilities/35",
+        "C6A#5"
+      ],
+      "relation_status": "unmatched",
+      "source_ref": "evidence/probes/2026-08-19-reviewed-relation-manifest.md#capability_id=mdanalysis.pca_essential_dynamics",
+      "state_facts": [
+        {
+          "source_pointer": "/status",
+          "source_ref": "benchmark/lcm-capability-matrix.json",
+          "value": "candidate_unaccepted"
+        }
+      ]
+    },
+    {
+      "benchmark_refs": [],
+      "capability_id": "mdanalysis.solvent_accessible_surface",
+      "entry_slugs": [],
+      "evidence_level": "inferred",
+      "host": "MDAnalysis",
+      "new_entry": false,
+      "priority": "medium",
+      "proposed_entry_id": null,
+      "public_matches": [],
+      "rationale": "No first-batch inventory/public-adapter entry implements SASA.",
+      "relation_evidence_refs": [
+        "C4#/capabilities/36",
+        "C6A#5"
+      ],
+      "relation_status": "unmatched",
+      "source_ref": "evidence/probes/2026-08-19-reviewed-relation-manifest.md#capability_id=mdanalysis.solvent_accessible_surface",
+      "state_facts": [
+        {
+          "source_pointer": "/status",
+          "source_ref": "benchmark/lcm-capability-matrix.json",
+          "value": "candidate_unaccepted"
+        }
+      ]
+    },
+    {
+      "benchmark_refs": [],
+      "capability_id": "mdanalysis.contact_analysis",
+      "entry_slugs": [],
+      "evidence_level": "inferred",
+      "host": "MDAnalysis",
+      "new_entry": false,
+      "priority": "medium",
+      "proposed_entry_id": null,
+      "public_matches": [],
+      "rationale": "No first-batch inventory/public-adapter entry implements Contacts; same-domain geometry entries are insufficient.",
+      "relation_evidence_refs": [
+        "C4#/capabilities/37",
+        "C6A#5"
+      ],
+      "relation_status": "unmatched",
+      "source_ref": "evidence/probes/2026-08-19-reviewed-relation-manifest.md#capability_id=mdanalysis.contact_analysis",
+      "state_facts": [
+        {
+          "source_pointer": "/status",
+          "source_ref": "benchmark/lcm-capability-matrix.json",
+          "value": "candidate_unaccepted"
+        }
+      ]
+    },
+    {
+      "benchmark_refs": [],
+      "capability_id": "mdanalysis.gmx_to_mdanalysis_pipeline",
+      "entry_slugs": [],
+      "evidence_level": "inferred",
+      "host": "MDAnalysis",
+      "new_entry": false,
+      "priority": "high",
+      "proposed_entry_id": null,
+      "public_matches": [],
+      "rationale": "The pipeline names only broad analysis modules; no exact reviewed entry decomposition is present.",
+      "relation_evidence_refs": [
+        "C4#/capabilities/38",
+        "C6A#5"
+      ],
+      "relation_status": "unmatched",
+      "source_ref": "evidence/probes/2026-08-19-reviewed-relation-manifest.md#capability_id=mdanalysis.gmx_to_mdanalysis_pipeline",
+      "state_facts": [
+        {
+          "source_pointer": "/status",
+          "source_ref": "benchmark/lcm-capability-matrix.json",
+          "value": "candidate_unaccepted"
+        }
+      ]
+    },
+    {
+      "benchmark_refs": [],
+      "capability_id": "mdanalysis.amber_to_mdanalysis_pipeline",
+      "entry_slugs": [],
+      "evidence_level": "inferred",
+      "host": "MDAnalysis",
+      "new_entry": false,
+      "priority": "high",
+      "proposed_entry_id": null,
+      "public_matches": [],
+      "rationale": "The pipeline names only broad membrane analysis; no exact reviewed entry decomposition is present.",
+      "relation_evidence_refs": [
+        "C4#/capabilities/39",
+        "C6A#5"
+      ],
+      "relation_status": "unmatched",
+      "source_ref": "evidence/probes/2026-08-19-reviewed-relation-manifest.md#capability_id=mdanalysis.amber_to_mdanalysis_pipeline",
+      "state_facts": [
+        {
+          "source_pointer": "/status",
+          "source_ref": "benchmark/lcm-capability-matrix.json",
+          "value": "candidate_unaccepted"
+        }
+      ]
+    },
+    {
+      "benchmark_refs": [],
+      "capability_id": "mdanalysis.free_energy_landscape",
+      "entry_slugs": [],
+      "evidence_level": "inferred",
+      "host": "MDAnalysis",
+      "new_entry": true,
+      "priority": "medium",
+      "proposed_entry_id": "free_energy_surface",
+      "public_matches": [],
+      "rationale": "C-4 explicitly proposes `free_energy_surface`; no existing C-6a public-route slug is reviewed as its implementation.",
+      "relation_evidence_refs": [
+        "C4#/capabilities/40/new_entry",
+        "C6A#5"
+      ],
+      "relation_status": "proposed_new_entry",
+      "source_ref": "evidence/probes/2026-08-19-reviewed-relation-manifest.md#capability_id=mdanalysis.free_energy_landscape",
+      "state_facts": [
+        {
+          "source_pointer": "/status",
+          "source_ref": "benchmark/lcm-capability-matrix.json",
+          "value": "candidate_unaccepted"
+        }
+      ]
+    },
+    {
+      "benchmark_refs": [],
+      "capability_id": "mdanalysis.clustering_conformational_states",
+      "entry_slugs": [],
+      "evidence_level": "inferred",
+      "host": "MDAnalysis",
+      "new_entry": false,
+      "priority": "low",
+      "proposed_entry_id": null,
+      "public_matches": [],
+      "rationale": "No reviewed edge connects the public RMSD/superposition entries to the unspecified clustering operation.",
+      "relation_evidence_refs": [
+        "C4#/capabilities/41",
+        "C6A#5"
+      ],
+      "relation_status": "unmatched",
+      "source_ref": "evidence/probes/2026-08-19-reviewed-relation-manifest.md#capability_id=mdanalysis.clustering_conformational_states",
+      "state_facts": [
+        {
+          "source_pointer": "/status",
+          "source_ref": "benchmark/lcm-capability-matrix.json",
+          "value": "candidate_unaccepted"
+        }
+      ]
+    },
+    {
+      "benchmark_refs": [],
+      "capability_id": "pymatgen.structure_to_vasp_input",
+      "entry_slugs": [],
+      "evidence_level": "inferred",
+      "host": "pymatgen",
+      "new_entry": false,
+      "priority": "high",
+      "proposed_entry_id": null,
+      "public_matches": [],
+      "rationale": "Lattice/coordinate entries are not frozen components of InputSet/write_input by the allowed sources.",
+      "relation_evidence_refs": [
+        "C4#/capabilities/42",
+        "C6A#5"
+      ],
+      "relation_status": "unmatched",
+      "source_ref": "evidence/probes/2026-08-19-reviewed-relation-manifest.md#capability_id=pymatgen.structure_to_vasp_input",
+      "state_facts": [
+        {
+          "source_pointer": "/status",
+          "source_ref": "benchmark/lcm-capability-matrix.json",
+          "value": "candidate_unaccepted"
+        }
+      ]
+    },
+    {
+      "benchmark_refs": [],
+      "capability_id": "pymatgen.structure_to_qe_input",
+      "entry_slugs": [],
+      "evidence_level": "inferred",
+      "host": "pymatgen",
+      "new_entry": false,
+      "priority": "high",
+      "proposed_entry_id": null,
+      "public_matches": [],
+      "rationale": "Lattice/coordinate entries are not frozen components of QEInput/write_input by the allowed sources.",
+      "relation_evidence_refs": [
+        "C4#/capabilities/43",
+        "C6A#5"
+      ],
+      "relation_status": "unmatched",
+      "source_ref": "evidence/probes/2026-08-19-reviewed-relation-manifest.md#capability_id=pymatgen.structure_to_qe_input",
+      "state_facts": [
+        {
+          "source_pointer": "/status",
+          "source_ref": "benchmark/lcm-capability-matrix.json",
+          "value": "candidate_unaccepted"
+        }
+      ]
+    },
+    {
+      "benchmark_refs": [],
+      "capability_id": "pymatgen.phase_diagram_construction",
+      "entry_slugs": [],
+      "evidence_level": "inferred",
+      "host": "pymatgen",
+      "new_entry": false,
+      "priority": "high",
+      "proposed_entry_id": null,
+      "public_matches": [],
+      "rationale": "No first-batch inventory/public-adapter entry implements ComputedEntry, PhaseDiagram, or PDPlotter.",
+      "relation_evidence_refs": [
+        "C4#/capabilities/44",
+        "C6A#5"
+      ],
+      "relation_status": "unmatched",
+      "source_ref": "evidence/probes/2026-08-19-reviewed-relation-manifest.md#capability_id=pymatgen.phase_diagram_construction",
+      "state_facts": [
+        {
+          "source_pointer": "/status",
+          "source_ref": "benchmark/lcm-capability-matrix.json",
+          "value": "candidate_unaccepted"
+        }
+      ]
+    },
+    {
+      "benchmark_refs": [],
+      "capability_id": "pymatgen.pourbaix_diagram",
+      "entry_slugs": [],
+      "evidence_level": "inferred",
+      "host": "pymatgen",
+      "new_entry": false,
+      "priority": "medium",
+      "proposed_entry_id": null,
+      "public_matches": [],
+      "rationale": "No first-batch inventory/public-adapter entry implements PourbaixDiagram or PourbaixPlotter.",
+      "relation_evidence_refs": [
+        "C4#/capabilities/45",
+        "C6A#5"
+      ],
+      "relation_status": "unmatched",
+      "source_ref": "evidence/probes/2026-08-19-reviewed-relation-manifest.md#capability_id=pymatgen.pourbaix_diagram",
+      "state_facts": [
+        {
+          "source_pointer": "/status",
+          "source_ref": "benchmark/lcm-capability-matrix.json",
+          "value": "candidate_unaccepted"
+        }
+      ]
+    },
+    {
+      "benchmark_refs": [],
+      "capability_id": "pymatgen.high_throughput_structure_generation",
+      "entry_slugs": [],
+      "evidence_level": "inferred",
+      "host": "pymatgen",
+      "new_entry": false,
+      "priority": "high",
+      "proposed_entry_id": null,
+      "public_matches": [],
+      "rationale": "Structure-level similarity does not establish an entry edge to Substitutor or ordered/disordered generation.",
+      "relation_evidence_refs": [
+        "C4#/capabilities/46",
+        "C6A#5"
+      ],
+      "relation_status": "unmatched",
+      "source_ref": "evidence/probes/2026-08-19-reviewed-relation-manifest.md#capability_id=pymatgen.high_throughput_structure_generation",
+      "state_facts": [
+        {
+          "source_pointer": "/status",
+          "source_ref": "benchmark/lcm-capability-matrix.json",
+          "value": "candidate_unaccepted"
+        }
+      ]
+    },
+    {
+      "benchmark_refs": [],
+      "capability_id": "pymatgen.cif_to_structure_analysis",
+      "entry_slugs": [],
+      "evidence_level": "inferred",
+      "host": "pymatgen",
+      "new_entry": false,
+      "priority": "medium",
+      "proposed_entry_id": null,
+      "public_matches": [],
+      "rationale": "No reviewed edge connects the available lattice entries to from_file, SpacegroupAnalyzer, or CrystalNN.",
+      "relation_evidence_refs": [
+        "C4#/capabilities/47",
+        "C6A#5"
+      ],
+      "relation_status": "unmatched",
+      "source_ref": "evidence/probes/2026-08-19-reviewed-relation-manifest.md#capability_id=pymatgen.cif_to_structure_analysis",
+      "state_facts": [
+        {
+          "source_pointer": "/status",
+          "source_ref": "benchmark/lcm-capability-matrix.json",
+          "value": "candidate_unaccepted"
+        }
+      ]
+    },
+    {
+      "benchmark_refs": [
+        "ADBC-PMG-02"
+      ],
+      "capability_id": "pymatgen.elastic_tensor_workflow",
+      "entry_slugs": [
+        "elastic_compliance_tensor",
+        "elastic_g_vrh",
+        "elastic_k_reuss",
+        "elastic_k_voigt",
+        "elastic_k_vrh",
+        "elastic_universal_anisotropy",
+        "elastic_y_mod"
+      ],
+      "evidence_level": "inferred",
+      "host": "pymatgen",
+      "new_entry": false,
+      "priority": "medium",
+      "proposed_entry_id": null,
+      "public_matches": [
+        {
+          "adapter_ref": "adapters/candidates/pmg_ad_elasticity.py::PmgAdElasticAdapter",
+          "protocol_id": "elastic_moduli_jacobian",
+          "source_ref": "benchmark/problems.json#/problems/10",
+          "target_id": "ADBC-PMG-02"
+        }
+      ],
+      "rationale": "C-4 explicitly names ElasticTensor and every listed inventory locator is an ElasticTensor member loaded by the public elasticity adapter; Stress workflow steps remain absent.",
+      "relation_evidence_refs": [
+        "C4#/capabilities/48",
+        "PINV#/entries/2",
+        "PINV#/entries/3",
+        "PINV#/entries/4",
+        "PINV#/entries/5",
+        "PINV#/entries/6",
+        "PINV#/entries/7",
+        "PINV#/entries/8",
+        "AD:adapters/candidates/pmg_ad_elasticity.py::PmgAdElasticAdapter"
+      ],
+      "relation_status": "component",
+      "source_ref": "evidence/probes/2026-08-19-reviewed-relation-manifest.md#capability_id=pymatgen.elastic_tensor_workflow",
+      "state_facts": [
+        {
+          "source_pointer": "/status",
+          "source_ref": "benchmark/lcm-capability-matrix.json",
+          "value": "candidate_unaccepted"
+        }
+      ]
+    },
+    {
+      "benchmark_refs": [],
+      "capability_id": "pymatgen.diffusion_analysis",
+      "entry_slugs": [],
+      "evidence_level": "inferred",
+      "host": "pymatgen",
+      "new_entry": false,
+      "priority": "medium",
+      "proposed_entry_id": null,
+      "public_matches": [],
+      "rationale": "No first-batch inventory/public-adapter entry implements DiffusionAnalyzer or MigrationHop.",
+      "relation_evidence_refs": [
+        "C4#/capabilities/49",
+        "C6A#5"
+      ],
+      "relation_status": "unmatched",
+      "source_ref": "evidence/probes/2026-08-19-reviewed-relation-manifest.md#capability_id=pymatgen.diffusion_analysis",
+      "state_facts": [
+        {
+          "source_pointer": "/status",
+          "source_ref": "benchmark/lcm-capability-matrix.json",
+          "value": "candidate_unaccepted"
+        }
+      ]
+    },
+    {
+      "benchmark_refs": [],
+      "capability_id": "pymatgen.xrd_pattern_simulation",
+      "entry_slugs": [],
+      "evidence_level": "inferred",
+      "host": "pymatgen",
+      "new_entry": false,
+      "priority": "medium",
+      "proposed_entry_id": null,
+      "public_matches": [],
+      "rationale": "lattice_d_hkl is physically related to diffraction, but C-4 names XRDCalculator/DiffractionPattern and no allowed source freezes the decomposition edge.",
+      "relation_evidence_refs": [
+        "C4#/capabilities/50",
+        "C6A#5"
+      ],
+      "relation_status": "unmatched",
+      "source_ref": "evidence/probes/2026-08-19-reviewed-relation-manifest.md#capability_id=pymatgen.xrd_pattern_simulation",
+      "state_facts": [
+        {
+          "source_pointer": "/status",
+          "source_ref": "benchmark/lcm-capability-matrix.json",
+          "value": "candidate_unaccepted"
+        }
+      ]
+    },
+    {
+      "benchmark_refs": [],
+      "capability_id": "pymatgen.electronic_structure_analysis",
+      "entry_slugs": [],
+      "evidence_level": "inferred",
+      "host": "pymatgen",
+      "new_entry": false,
+      "priority": "medium",
+      "proposed_entry_id": null,
+      "public_matches": [],
+      "rationale": "The selected public-route surface has no Dos, BandStructure, or BSPlotter entry.",
+      "relation_evidence_refs": [
+        "C4#/capabilities/51",
+        "C6A#5"
+      ],
+      "relation_status": "unmatched",
+      "source_ref": "evidence/probes/2026-08-19-reviewed-relation-manifest.md#capability_id=pymatgen.electronic_structure_analysis",
+      "state_facts": [
+        {
+          "source_pointer": "/status",
+          "source_ref": "benchmark/lcm-capability-matrix.json",
+          "value": "candidate_unaccepted"
+        }
+      ]
+    },
+    {
+      "benchmark_refs": [],
+      "capability_id": "pymatgen.surface_slab_generation",
+      "entry_slugs": [],
+      "evidence_level": "inferred",
+      "host": "pymatgen",
+      "new_entry": false,
+      "priority": "medium",
+      "proposed_entry_id": null,
+      "public_matches": [],
+      "rationale": "No first-batch inventory/public-adapter entry implements SlabGenerator.",
+      "relation_evidence_refs": [
+        "C4#/capabilities/52",
+        "C6A#5"
+      ],
+      "relation_status": "unmatched",
+      "source_ref": "evidence/probes/2026-08-19-reviewed-relation-manifest.md#capability_id=pymatgen.surface_slab_generation",
+      "state_facts": [
+        {
+          "source_pointer": "/status",
+          "source_ref": "benchmark/lcm-capability-matrix.json",
+          "value": "candidate_unaccepted"
+        }
+      ]
+    },
+    {
+      "benchmark_refs": [],
+      "capability_id": "pymatgen.defect_formation_energy",
+      "entry_slugs": [],
+      "evidence_level": "inferred",
+      "host": "pymatgen",
+      "new_entry": false,
+      "priority": "low",
+      "proposed_entry_id": null,
+      "public_matches": [],
+      "rationale": "No first-batch inventory/public-adapter entry implements Defect or DefectFormationEnergy.",
+      "relation_evidence_refs": [
+        "C4#/capabilities/53",
+        "C6A#5"
+      ],
+      "relation_status": "unmatched",
+      "source_ref": "evidence/probes/2026-08-19-reviewed-relation-manifest.md#capability_id=pymatgen.defect_formation_energy",
+      "state_facts": [
+        {
+          "source_pointer": "/status",
+          "source_ref": "benchmark/lcm-capability-matrix.json",
+          "value": "candidate_unaccepted"
+        }
+      ]
+    }
+  ],
+  "generated_by": "tools/build_adshadow_registry.py",
+  "generated_from": [
+    {
+      "kind": "capability_matrix",
+      "locator": "benchmark/lcm-capability-matrix.json",
+      "revision": "518036b0c6c5dec4b894170117a3e69b82aac8fc",
+      "sha256": "74e2195c65d77e7c16ab661616b7666d1eaef4c0e407d97ddbf0e6afb3e43d1d"
+    },
+    {
+      "kind": "reviewed_relation_manifest",
+      "locator": "evidence/probes/2026-08-19-reviewed-relation-manifest.md",
+      "revision": "d33ac49df71e25ef7b834cf81bb3ee9664eed7d7",
+      "sha256": "1fbbde562bf4aaa0eec6691ef4c2e5e0a2d7d124f8e158d83f2a0a91fe6d41d4"
+    },
+    {
+      "kind": "relation_review",
+      "locator": "evidence/probes/2026-08-19-reviewed-relation-manifest-review.md",
+      "revision": "d9b051eb3973f297263e3543dac503288e38c6ee",
+      "sha256": "ba9584201d4ecf7403e42df576be166fe820b256849e76c5d213825af60f7768"
+    },
+    {
+      "kind": "problem_manifest",
+      "locator": "benchmark/problems.json",
+      "revision": "518036b0c6c5dec4b894170117a3e69b82aac8fc",
+      "sha256": "0e1b295bae2f050146cd601aaf96bc523a9f559f2602b48d07aa6413ab053579"
+    },
+    {
+      "kind": "public_adapter_metadata",
+      "locator": "adapters/",
+      "revision": "518036b0c6c5dec4b894170117a3e69b82aac8fc",
+      "sha256": "1dccf411f2ea77acef6327211aaa5c8b656ed6b1322f54da707ff1d77623d391"
+    },
+    {
+      "kind": "verified_snapshot_index",
+      "locator": "results/verified/",
+      "revision": "518036b0c6c5dec4b894170117a3e69b82aac8fc",
+      "sha256": "2d8129661ce6fd7bbeabc15d1cb29bc6dc3671472e1dfb5ed41be80a165d125c"
+    }
+  ],
+  "input_gaps": [
+    {
+      "applies_to": [
+        "benchmark_targets",
+        "capability_candidates",
+        "public_tasks"
+      ],
+      "gap_id": "repository_bindings",
+      "reason": "The authorized v0 inputs provide no exact public task_repo or package_repo binding; nullable repository fields remain null rather than inferred from names.",
+      "source_refs": [
+        "benchmark/problems.json",
+        "results/verified/"
+      ],
+      "status": "input_gap"
+    },
+    {
+      "applies_to": [
+        "ADCT-QUSPIN-pilot"
+      ],
+      "gap_id": "matrixharness_receipt_projection",
+      "reason": "MatrixHarness custody receipts are outside this non-custody v0 input set; verified snapshot references do not substitute for receipt records.",
+      "source_refs": [
+        "evidence/probes/2026-08-19-adshadow-core-v0-design.md#7.1",
+        "results/verified/"
+      ],
+      "status": "deferred_by_scope"
+    }
+  ],
+  "non_claims": [
+    "this deterministic registry view is not an independent registry authority or hand-written fact source",
+    "C-6b relation_status is preserved exactly and component, proposed_new_entry, or unmatched is never promoted to exact",
+    "a public adapter match identifies an existing component route, not a complete capability implementation",
+    "verified snapshot references expose only path and SHA-256 identity and do not copy or promote measurements, windows, gates, or verdicts",
+    "task_repo and package_repo remain null without an explicit authorized binding",
+    "candidate_unaccepted capability rows are not benchmark verdicts or scientific acceptance",
+    "no online LCM or WTN query, host or candidate import, benchmark, grader, measurement, or timing is performed",
+    "the operational lazy registry in adapters/registry.py remains a separate execution seam"
+  ],
+  "ordering_policy": "C-4 source order for capability candidates; problem-manifest order for targets; lexical order for public protocols and tasks",
+  "public_protocols": [
+    {
+      "adapter_ref": "adapters/candidates/blt2_ad.py::Blt2AdAdapter",
+      "protocol_id": "band_derivative",
+      "target_refs": [
+        "ADBC-BLT2-01"
+      ]
+    },
+    {
+      "adapter_ref": "adapters/candidates/blt2_ad_heat_capacity.py::Blt2AdDosHistogramSampleWeightsAdapter",
+      "protocol_id": "blt2.dos_histogram_wrt_sample_weights",
+      "target_refs": []
+    },
+    {
+      "adapter_ref": "adapters/candidates/blt2_ad_heat_capacity.py::Blt2AdHeatCapacityDosAdapter",
+      "protocol_id": "blt2.heat_capacity_wrt_density_of_states",
+      "target_refs": [
+        "ADBC-BLT2-04"
+      ]
+    },
+    {
+      "adapter_ref": "adapters/candidates/blt2_ad_heat_capacity.py::Blt2AdHeatCapacitySampleWeightsAdapter",
+      "protocol_id": "blt2.heat_capacity_wrt_dos_sample_weights",
+      "target_refs": [
+        "ADBC-BLT2-05"
+      ]
+    },
+    {
+      "adapter_ref": "adapters/candidates/blt2_ad_transport.py::Blt2AdScatteringFitAdapter",
+      "protocol_id": "scattering_model_fit",
+      "target_refs": [
+        "ADBC-BLT2-03"
+      ]
+    },
+    {
+      "adapter_ref": "adapters/candidates/blt2_ad_transport.py::Blt2AdTransportAdapter",
+      "protocol_id": "transport_chemical_potential",
+      "target_refs": [
+        "ADBC-BLT2-02"
+      ]
+    },
+    {
+      "adapter_ref": "adapters/candidates/fipy_ad_block_diffusivity.py::FipyAdBlockDiffusivityAdapter",
+      "protocol_id": "block_diffusivity_solve",
+      "target_refs": [
+        "ADBC-FIPY-01"
+      ]
+    },
+    {
+      "adapter_ref": "adapters/candidates/fipy_ad_face_maps.py::FipyAdArithmeticFaceFluxAdapter",
+      "protocol_id": "fipy.arithmetic_face_map_and_linear_flux_wrt_cell_field",
+      "target_refs": [
+        "ADBC-FIPY-10"
+      ]
+    },
+    {
+      "adapter_ref": "adapters/candidates/fipy_ad_face_maps.py::FipyAdMinmodFaceMapAdapter",
+      "protocol_id": "fipy.minmod_face_map_and_flux_objective_wrt_cell_field",
+      "target_refs": [
+        "ADBC-FIPY-05"
+      ]
+    },
+    {
+      "adapter_ref": "adapters/candidates/fipy_ad_fixed_point.py::FipyAdFixedPointAdapter",
+      "protocol_id": "fixed_point_derivative",
+      "target_refs": [
+        "ADBC-FIPY-02"
+      ]
+    },
+    {
+      "adapter_ref": "adapters/candidates/fipy_ad_vertex_shape.py::FipyAdVertexShapeAdapter",
+      "protocol_id": "vertex_shape_sensitivity",
+      "target_refs": [
+        "ADBC-FIPY-03"
+      ]
+    },
+    {
+      "adapter_ref": "adapters/candidates/mda_ad_coordinate_gradient.py::MdaAdCoordinateGradientAdapter",
+      "protocol_id": "coordinate_gradient",
+      "target_refs": [
+        "ADBC-MDA-01"
+      ]
+    },
+    {
+      "adapter_ref": "adapters/candidates/mda_ad_superposition.py::MdaAdSuperpositionGradientAdapter",
+      "protocol_id": "superposition_gradient",
+      "target_refs": [
+        "ADBC-MDA-02"
+      ]
+    },
+    {
+      "adapter_ref": "adapters/candidates/pmg_ad_diffraction.py::PmgAdSpacingAdapter",
+      "protocol_id": "interplanar_spacing_jacobian",
+      "target_refs": [
+        "ADBC-PMG-03"
+      ]
+    },
+    {
+      "adapter_ref": "adapters/candidates/pmg_ad_elasticity.py::PmgAdElasticAdapter",
+      "protocol_id": "elastic_moduli_jacobian",
+      "target_refs": [
+        "ADBC-PMG-02"
+      ]
+    },
+    {
+      "adapter_ref": "adapters/candidates/pmg_ad_electrostatics.py::PmgAdEwaldAdapter",
+      "protocol_id": "periodic_electrostatic_force",
+      "target_refs": [
+        "ADBC-PMG-01"
+      ]
+    },
+    {
+      "adapter_ref": "adapters/candidates/quspin_ad.py::QuspinAdAdapter",
+      "protocol_id": "scalar_coupling_spectrum",
+      "target_refs": [
+        "ADBC-QUSPIN-01"
+      ]
+    },
+    {
+      "adapter_ref": "adapters/candidates/quspin_ad_control_entropy.py::QuspinAdEntanglementAdapter",
+      "protocol_id": "ground_state_entanglement",
+      "target_refs": [
+        "ADBC-QUSPIN-03"
+      ]
+    },
+    {
+      "adapter_ref": "adapters/candidates/quspin_ad_control_entropy.py::QuspinAdPulseControlAdapter",
+      "protocol_id": "pulse_control_gradient",
+      "target_refs": [
+        "ADBC-QUSPIN-02"
+      ]
+    }
+  ],
+  "public_tasks": [
+    {
+      "host": null,
+      "package_repo": null,
+      "source_refs": [
+        "results/verified/2026-08-18-adct-quspin-45f25b90.json",
+        "results/verified/2026-08-18-adct-quspin-6cf5bc7b.json",
+        "results/verified/2026-08-18-adct-quspin-a9680f44.json"
+      ],
+      "task_id": "ADCT-QUSPIN-pilot",
+      "task_repo": null,
+      "verified_snapshot_refs": [
+        {
+          "path": "results/verified/2026-08-18-adct-quspin-45f25b90.json",
+          "sha256": "c276cfc32b6ece44a6f90e88b2b2459aa33bc2b3410f7370ea814ad0561fcb77"
+        },
+        {
+          "path": "results/verified/2026-08-18-adct-quspin-6cf5bc7b.json",
+          "sha256": "3f53a3246150dc999b5759918ab2e0241e24744380fe8b1f0b34075d3f5514ce"
+        },
+        {
+          "path": "results/verified/2026-08-18-adct-quspin-a9680f44.json",
+          "sha256": "2a449c987b58c195676ac56c627478040557f394d719825e405a059a91fd2df3"
+        }
+      ]
+    }
+  ],
+  "schema_version": "adshadow-registry-view-v0",
+  "summary": {
+    "benchmark_target_count": 18,
+    "capability_count": 54,
+    "first_wave_capability_count": 20,
+    "public_match_capability_count": 16,
+    "public_protocol_count": 19,
+    "public_task_count": 1,
+    "relation_counts": {
+      "component": 9,
+      "exact": 0,
+      "proposed_new_entry": 15,
+      "unmatched": 30
+    },
+    "unbound_public_protocol_count": 1,
+    "verified_snapshot_ref_count": 24
+  },
+  "view_status": "generated_non_authoritative"
+}
