@@ -1,0 +1,609 @@
+{
+  "$defs": {
+    "adapter_ref": {
+      "pattern": "^(?![\\s\\S]*[\\r\\n])adapters/candidates/[a-z0-9_]+\\.py::[A-Za-z][A-Za-z0-9_]*$",
+      "type": "string"
+    },
+    "benchmark_target": {
+      "additionalProperties": false,
+      "properties": {
+        "adapter_refs": {
+          "items": {
+            "$ref": "#/$defs/adapter_ref"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "host": {
+          "$ref": "#/$defs/host"
+        },
+        "package_repo": {
+          "type": "null"
+        },
+        "protocol_id": {
+          "$ref": "#/$defs/protocol_id"
+        },
+        "source_ref": {
+          "pattern": "^(?![\\s\\S]*[\\r\\n])benchmark/problems\\.json#/problems/[0-9]+$",
+          "type": "string"
+        },
+        "spec_ref": {
+          "pattern": "^(?![\\s\\S]*[\\r\\n])docs/problems/adbc-[a-z0-9-]+\\.md$",
+          "type": "string"
+        },
+        "state_facts": {
+          "items": {
+            "$ref": "#/$defs/state_fact"
+          },
+          "minItems": 2,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "target_id": {
+          "$ref": "#/$defs/target_id"
+        },
+        "task_repo": {
+          "type": "null"
+        },
+        "verified_snapshot_refs": {
+          "items": {
+            "$ref": "#/$defs/snapshot_ref"
+          },
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "host",
+        "target_id",
+        "protocol_id",
+        "adapter_refs",
+        "state_facts",
+        "spec_ref",
+        "task_repo",
+        "package_repo",
+        "verified_snapshot_refs",
+        "source_ref"
+      ],
+      "type": "object"
+    },
+    "capability_candidate": {
+      "additionalProperties": false,
+      "properties": {
+        "benchmark_refs": {
+          "items": {
+            "$ref": "#/$defs/target_id"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "capability_id": {
+          "pattern": "^(?![\\s\\S]*[\\r\\n])[a-z0-9]+(?:[._][a-z0-9]+)*$",
+          "type": "string"
+        },
+        "entry_slugs": {
+          "items": {
+            "pattern": "^(?![\\s\\S]*[\\r\\n])[a-z0-9]+(?:_[a-z0-9]+)*$",
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "evidence_level": {
+          "enum": [
+            "direct",
+            "inferred"
+          ]
+        },
+        "host": {
+          "$ref": "#/$defs/host"
+        },
+        "new_entry": {
+          "type": "boolean"
+        },
+        "priority": {
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "proposed_entry_id": {
+          "anyOf": [
+            {
+              "pattern": "^(?![\\s\\S]*[\\r\\n])[a-z0-9]+(?:_[a-z0-9]+)*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "public_matches": {
+          "items": {
+            "$ref": "#/$defs/public_match"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "rationale": {
+          "maxLength": 1200,
+          "minLength": 1,
+          "pattern": "^(?![\\s\\S]*[\\r\\n])",
+          "type": "string"
+        },
+        "relation_evidence_refs": {
+          "items": {
+            "$ref": "#/$defs/opaque_ref"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "relation_status": {
+          "enum": [
+            "exact",
+            "component",
+            "proposed_new_entry",
+            "unmatched"
+          ]
+        },
+        "source_ref": {
+          "pattern": "^(?![\\s\\S]*[\\r\\n])evidence/probes/2026-08-19-reviewed-relation-manifest\\.md#capability_id=[a-z0-9._]+$",
+          "type": "string"
+        },
+        "state_facts": {
+          "items": {
+            "$ref": "#/$defs/state_fact"
+          },
+          "maxItems": 1,
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "host",
+        "capability_id",
+        "evidence_level",
+        "priority",
+        "relation_status",
+        "new_entry",
+        "proposed_entry_id",
+        "entry_slugs",
+        "public_matches",
+        "benchmark_refs",
+        "state_facts",
+        "relation_evidence_refs",
+        "rationale",
+        "source_ref"
+      ],
+      "type": "object"
+    },
+    "generated_source": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "capability_matrix",
+            "reviewed_relation_manifest",
+            "relation_review",
+            "problem_manifest",
+            "public_adapter_metadata",
+            "verified_snapshot_index"
+          ]
+        },
+        "locator": {
+          "$ref": "#/$defs/repo_path"
+        },
+        "revision": {
+          "anyOf": [
+            {
+              "pattern": "^(?![\\s\\S]*[\\r\\n])[0-9a-f]{40}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "required": [
+        "kind",
+        "locator",
+        "revision",
+        "sha256"
+      ],
+      "type": "object"
+    },
+    "host": {
+      "enum": [
+        "QuSpin",
+        "FiPy",
+        "BoltzTraP2",
+        "MDAnalysis",
+        "pymatgen"
+      ]
+    },
+    "input_gap": {
+      "additionalProperties": false,
+      "properties": {
+        "applies_to": {
+          "items": {
+            "maxLength": 160,
+            "minLength": 1,
+            "pattern": "^(?![\\s\\S]*[\\r\\n])",
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "gap_id": {
+          "pattern": "^(?![\\s\\S]*[\\r\\n])[a-z0-9]+(?:_[a-z0-9]+)*$",
+          "type": "string"
+        },
+        "reason": {
+          "maxLength": 800,
+          "minLength": 1,
+          "pattern": "^(?![\\s\\S]*[\\r\\n])",
+          "type": "string"
+        },
+        "source_refs": {
+          "items": {
+            "$ref": "#/$defs/opaque_ref"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "status": {
+          "enum": [
+            "input_gap",
+            "deferred_by_scope"
+          ]
+        }
+      },
+      "required": [
+        "gap_id",
+        "status",
+        "applies_to",
+        "reason",
+        "source_refs"
+      ],
+      "type": "object"
+    },
+    "opaque_ref": {
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\r\\n])\\S+$",
+      "type": "string"
+    },
+    "protocol_id": {
+      "pattern": "^(?![\\s\\S]*[\\r\\n])[a-z0-9]+(?:[._][a-z0-9]+)*$",
+      "type": "string"
+    },
+    "public_match": {
+      "additionalProperties": false,
+      "properties": {
+        "adapter_ref": {
+          "$ref": "#/$defs/adapter_ref"
+        },
+        "protocol_id": {
+          "$ref": "#/$defs/protocol_id"
+        },
+        "source_ref": {
+          "pattern": "^(?![\\s\\S]*[\\r\\n])benchmark/problems\\.json#/problems/[0-9]+$",
+          "type": "string"
+        },
+        "target_id": {
+          "$ref": "#/$defs/target_id"
+        }
+      },
+      "required": [
+        "target_id",
+        "protocol_id",
+        "adapter_ref",
+        "source_ref"
+      ],
+      "type": "object"
+    },
+    "public_protocol": {
+      "additionalProperties": false,
+      "properties": {
+        "adapter_ref": {
+          "$ref": "#/$defs/adapter_ref"
+        },
+        "protocol_id": {
+          "$ref": "#/$defs/protocol_id"
+        },
+        "target_refs": {
+          "items": {
+            "$ref": "#/$defs/target_id"
+          },
+          "maxItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "protocol_id",
+        "adapter_ref",
+        "target_refs"
+      ],
+      "type": "object"
+    },
+    "public_task": {
+      "additionalProperties": false,
+      "properties": {
+        "host": {
+          "type": "null"
+        },
+        "package_repo": {
+          "type": "null"
+        },
+        "source_refs": {
+          "items": {
+            "$ref": "#/$defs/repo_path"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "task_id": {
+          "pattern": "^(?![\\s\\S]*[\\r\\n])[A-Z0-9]+(?:-[A-Za-z0-9]+)+$",
+          "type": "string"
+        },
+        "task_repo": {
+          "type": "null"
+        },
+        "verified_snapshot_refs": {
+          "items": {
+            "$ref": "#/$defs/snapshot_ref"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "task_id",
+        "host",
+        "task_repo",
+        "package_repo",
+        "verified_snapshot_refs",
+        "source_refs"
+      ],
+      "type": "object"
+    },
+    "repo_path": {
+      "pattern": "^(?![\\s\\S]*[\\r\\n])(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*/?$",
+      "type": "string"
+    },
+    "sha256": {
+      "pattern": "^(?![\\s\\S]*[\\r\\n])[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "snapshot_ref": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "pattern": "^(?![\\s\\S]*[\\r\\n])results/verified/[0-9A-Za-z._-]+\\.json$",
+          "type": "string"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "type": "object"
+    },
+    "state_fact": {
+      "additionalProperties": false,
+      "properties": {
+        "source_pointer": {
+          "anyOf": [
+            {
+              "const": "/status"
+            },
+            {
+              "pattern": "^(?![\\s\\S]*[\\r\\n])/problems/[0-9]+/(role|graded|runner_status|fixture_status|dtype_status|mechanical_check_status)$",
+              "type": "string"
+            }
+          ]
+        },
+        "source_ref": {
+          "enum": [
+            "benchmark/lcm-capability-matrix.json",
+            "benchmark/problems.json"
+          ]
+        },
+        "value": {
+          "type": [
+            "string",
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "source_ref",
+        "source_pointer",
+        "value"
+      ],
+      "type": "object"
+    },
+    "summary": {
+      "additionalProperties": false,
+      "properties": {
+        "benchmark_target_count": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "capability_count": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "first_wave_capability_count": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "public_match_capability_count": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "public_protocol_count": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "public_task_count": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "relation_counts": {
+          "additionalProperties": false,
+          "properties": {
+            "component": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "exact": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "proposed_new_entry": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "unmatched": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "exact",
+            "component",
+            "proposed_new_entry",
+            "unmatched"
+          ],
+          "type": "object"
+        },
+        "verified_snapshot_ref_count": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "unbound_public_protocol_count": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "benchmark_target_count",
+        "capability_count",
+        "public_task_count",
+        "verified_snapshot_ref_count",
+        "first_wave_capability_count",
+        "public_match_capability_count",
+        "public_protocol_count",
+        "unbound_public_protocol_count",
+        "relation_counts"
+      ],
+      "type": "object"
+    },
+    "target_id": {
+      "pattern": "^(?![\\s\\S]*[\\r\\n])ADBC-[A-Z0-9]+-[0-9]{2}$",
+      "type": "string"
+    }
+  },
+  "$id": "ad-shadows-bench/adshadow-registry-view/v0",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "benchmark_targets": {
+      "items": {
+        "$ref": "#/$defs/benchmark_target"
+      },
+      "type": "array"
+    },
+    "capability_candidates": {
+      "items": {
+        "$ref": "#/$defs/capability_candidate"
+      },
+      "type": "array"
+    },
+    "generated_by": {
+      "const": "tools/build_adshadow_registry.py"
+    },
+    "generated_from": {
+      "items": {
+        "$ref": "#/$defs/generated_source"
+      },
+      "maxItems": 6,
+      "minItems": 6,
+      "type": "array"
+    },
+    "input_gaps": {
+      "items": {
+        "$ref": "#/$defs/input_gap"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "non_claims": {
+      "items": {
+        "maxLength": 800,
+        "minLength": 1,
+        "pattern": "^(?![\\s\\S]*[\\r\\n])",
+        "type": "string"
+      },
+      "minItems": 6,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "ordering_policy": {
+      "const": "C-4 source order; QuSpin and FiPy first; source order within every other collection"
+    },
+    "public_tasks": {
+      "items": {
+        "$ref": "#/$defs/public_task"
+      },
+      "type": "array"
+    },
+    "public_protocols": {
+      "items": {
+        "$ref": "#/$defs/public_protocol"
+      },
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "adshadow-registry-view-v0"
+    },
+    "summary": {
+      "$ref": "#/$defs/summary"
+    },
+    "view_status": {
+      "const": "generated_non_authoritative"
+    }
+  },
+  "required": [
+    "schema_version",
+    "view_status",
+    "generated_by",
+    "ordering_policy",
+    "generated_from",
+    "summary",
+    "benchmark_targets",
+    "capability_candidates",
+    "public_protocols",
+    "public_tasks",
+    "input_gaps",
+    "non_claims"
+  ],
+  "title": "AD shadow deterministic registry view v0",
+  "type": "object"
+}
