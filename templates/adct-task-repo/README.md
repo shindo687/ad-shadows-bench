@@ -11,11 +11,13 @@ material, result snapshots, and signed receipts.
 - `STATEMENT.md` — public objective, deliverables, frozen quantity registry,
   declaration contract, environment policy, provenance, and non-claims.
 - `adapter_spec.py` — required base protocol plus the optional native-path
-  extension; the public boundary is NumPy arrays/scalars and Python
-  `int`/`float`/`complex`/`bool` only.
+  extension. Every P0 task preserves its
+  `ADSHADOW_TASK_INTERFACE_PROFILE = "adshadow-v0"` marker, base signatures,
+  and NumPy/Python-scalar public boundary; host science remains task-owned.
 - `sanity_check.py` — zero-scoring structural and required native-path
-  differentiability check; task authors must instantiate its single framework
-  probe hook and set `NATIVE_DERIVATIVE_PROBE_INSTANTIATED = True`.
+  differentiability check, including finite public value/Jacobian outputs; task
+  authors must instantiate its single framework probe hook and set
+  `NATIVE_DERIVATIVE_PROBE_INSTANTIATED = True`.
 - `smoke_fixture.json` — public legal smoke inputs, unrelated to grading.
 - `MILESTONE_CONTRACT.md` — the single `final` checkpoint, prerequisites,
   three-attempt policy, and candidate-visible disclosures.
@@ -34,6 +36,28 @@ validity, grading readiness, internal acceptance, or release approval.
 The sanity command also fails until the probe authoring gate is literal `True`.
 For a task with no native targets, authors must still install the explicit
 not-applicable hook described in the guide before changing that flag.
+
+The `adshadow-v0` task-interface marker is required for every P0 task. It is a
+common public seam, not a runtime core-conformance claim. A task may be created,
+reach `task_ready`, and start an agent without any compatibility projection.
+
+Only a task or candidate that claims consistency with a particular published
+core artifact/export must carry an unmodified canonical
+`adshadow-compatibility-projection.json` released by custody/owner and run the
+bench-owned checker from the `ad-shadows-bench` root:
+
+```bash
+python3 tools/check_adshadow_task_compatibility.py \
+  --projection /absolute/path/to/task/adshadow-compatibility-projection.json
+```
+
+For such a conformance claim, missing projection, non-canonical bytes, or a
+failing projection check is fail-closed. Without a projection, implementation
+conformance is `not_assessed` and the task/candidate must not make that claim;
+this is not a task-creation, `task_ready`, or agent-start failure. The checker
+is intentionally not copied into task repositories. It only validates the
+published projection's structure; it does not prove a runtime core import,
+candidate implementation, or numerical correctness.
 
 ## Candidate workflow
 

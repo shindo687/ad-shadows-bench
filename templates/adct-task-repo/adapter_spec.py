@@ -17,6 +17,12 @@ from typing import Any, Callable, Mapping, Protocol, Sequence, TypeAlias
 import numpy as np
 
 
+# This marker freezes the common P0 task seam. It identifies only the public
+# task interface defined in this file; it is not evidence of an installed core
+# artifact or runtime conformance to one.
+ADSHADOW_TASK_INTERFACE_PROFILE = "adshadow-v0"
+
+
 # This exact union is the repository-wide public boundary. Do not widen it to
 # arbitrary array-like or convertible objects during task instantiation.
 BoundaryValue: TypeAlias = np.ndarray | np.generic | int | float | complex | bool

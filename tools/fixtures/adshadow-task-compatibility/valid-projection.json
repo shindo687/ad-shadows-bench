@@ -1,0 +1,66 @@
+{
+  "core_publication": {
+    "api_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+    "artifact_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+    "package_name": "synthetic-not-adshadow",
+    "package_version": "0.0.0-test-only",
+    "public_ref": "https://example.invalid/not-a-public-export"
+  },
+  "implementation_projection_required": true,
+  "projection_kind": "adshadow_task_compatibility_projection",
+  "protocol_contracts": {
+    "base_entry": {
+      "kind": "protocol",
+      "module": "synthetic.protocol",
+      "symbol": "Entry"
+    },
+    "base_package": {
+      "kind": "protocol",
+      "module": "synthetic.protocol",
+      "symbol": "Package"
+    },
+    "native_package": null
+  },
+  "record_contracts": {
+    "candidate_declaration": {
+      "export": {
+        "kind": "record",
+        "module": "synthetic.schema",
+        "symbol": "CandidateDeclaration"
+      },
+      "schema_id": "synthetic-candidate-declaration-v0",
+      "schema_sha256": "3333333333333333333333333333333333333333333333333333333333333333"
+    },
+    "entry_spec": {
+      "export": {
+        "kind": "record",
+        "module": "synthetic.schema",
+        "symbol": "EntrySpec"
+      },
+      "schema_id": "synthetic-entry-spec-v0",
+      "schema_sha256": "4444444444444444444444444444444444444444444444444444444444444444"
+    },
+    "environment_imprint": {
+      "export": {
+        "kind": "record",
+        "module": "synthetic.schema",
+        "symbol": "EnvironmentImprint"
+      },
+      "schema_id": "synthetic-environment-imprint-v0",
+      "schema_sha256": "5555555555555555555555555555555555555555555555555555555555555555"
+    },
+    "result_summary": {
+      "export": {
+        "kind": "record",
+        "module": "synthetic.schema",
+        "symbol": "ResultSummary"
+      },
+      "schema_id": "synthetic-result-summary-v0",
+      "schema_sha256": "6666666666666666666666666666666666666666666666666666666666666666"
+    }
+  },
+  "schema_version": "adshadow-task-compatibility-projection-v0",
+  "second_order": {
+    "status": "not_required"
+  }
+}

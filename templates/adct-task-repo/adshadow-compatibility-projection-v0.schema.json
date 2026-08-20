@@ -1,0 +1,234 @@
+{
+  "$id": "https://matrixlab.invalid/schemas/adshadow-task-compatibility-projection-v0.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "definitions": {
+    "export": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "protocol",
+            "record"
+          ]
+        },
+        "module": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "symbol": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "module",
+        "symbol"
+      ],
+      "type": "object"
+    },
+    "protocol_export": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/export"
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "protocol"
+            }
+          }
+        }
+      ]
+    },
+    "record_contract": {
+      "additionalProperties": false,
+      "properties": {
+        "export": {
+          "$ref": "#/definitions/record_export"
+        },
+        "schema_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "schema_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "export",
+        "schema_id",
+        "schema_sha256"
+      ],
+      "type": "object"
+    },
+    "record_export": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/export"
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "record"
+            }
+          }
+        }
+      ]
+    },
+    "second_order_declared": {
+      "additionalProperties": false,
+      "properties": {
+        "capabilities": {
+          "$ref": "#/definitions/record_contract"
+        },
+        "hessian_provider": {
+          "$ref": "#/definitions/protocol_export"
+        },
+        "hvp_provider": {
+          "$ref": "#/definitions/protocol_export"
+        },
+        "status": {
+          "const": "declared"
+        }
+      },
+      "required": [
+        "capabilities",
+        "hessian_provider",
+        "hvp_provider",
+        "status"
+      ],
+      "type": "object"
+    },
+    "second_order_not_required": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "const": "not_required"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "type": "object"
+    }
+  },
+  "properties": {
+    "core_publication": {
+      "additionalProperties": false,
+      "properties": {
+        "api_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "artifact_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "package_name": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "package_version": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "public_ref": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "api_sha256",
+        "artifact_sha256",
+        "package_name",
+        "package_version",
+        "public_ref"
+      ],
+      "type": "object"
+    },
+    "implementation_projection_required": {
+      "const": true
+    },
+    "projection_kind": {
+      "const": "adshadow_task_compatibility_projection"
+    },
+    "protocol_contracts": {
+      "additionalProperties": false,
+      "properties": {
+        "base_entry": {
+          "$ref": "#/definitions/protocol_export"
+        },
+        "base_package": {
+          "$ref": "#/definitions/protocol_export"
+        },
+        "native_package": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/protocol_export"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "base_entry",
+        "base_package",
+        "native_package"
+      ],
+      "type": "object"
+    },
+    "record_contracts": {
+      "additionalProperties": false,
+      "properties": {
+        "candidate_declaration": {
+          "$ref": "#/definitions/record_contract"
+        },
+        "entry_spec": {
+          "$ref": "#/definitions/record_contract"
+        },
+        "environment_imprint": {
+          "$ref": "#/definitions/record_contract"
+        },
+        "result_summary": {
+          "$ref": "#/definitions/record_contract"
+        }
+      },
+      "required": [
+        "candidate_declaration",
+        "entry_spec",
+        "environment_imprint",
+        "result_summary"
+      ],
+      "type": "object"
+    },
+    "schema_version": {
+      "const": "adshadow-task-compatibility-projection-v0"
+    },
+    "second_order": {
+      "oneOf": [
+        {
+          "$ref": "#/definitions/second_order_not_required"
+        },
+        {
+          "$ref": "#/definitions/second_order_declared"
+        }
+      ]
+    }
+  },
+  "required": [
+    "core_publication",
+    "implementation_projection_required",
+    "projection_kind",
+    "protocol_contracts",
+    "record_contracts",
+    "schema_version",
+    "second_order"
+  ],
+  "title": "ADShadow task-facing compatibility projection v0",
+  "type": "object"
+}
