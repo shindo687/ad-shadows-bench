@@ -136,7 +136,7 @@ or candidate acceptance.
 
 The accepted bench-level authoring skill is separately versioned at
 `skills/adct-package-author/SKILL.md`, SHA-256
-`fb7f4ecec9ce2d812ee7e527c747e862772551ed779aeb15ff3958545479c8c5`.
+`0695e15412e0c85583d96c38f442bf8d87d02d3e9c09ef395611da9c998877da`.
 It is not copied into instantiated task repositories.
 
 This integration adds public scope and category mechanics only. It does not

@@ -111,6 +111,44 @@ It need not be a whole-host drop-in replacement. The common `adshadow-v0`
 adapter is a thin NumPy/Python-boundary route into that API, not a second
 scientific implementation.
 
+### Freeze how AD reaches the scientific operation
+
+Use the existing `execution_route` record to make one explicit strategy decision
+for every required entry:
+
+- `traceable_reimplementation`: the shadow owns a framework-native primal and
+  the pinned host is an independent value-replay authority;
+- `custom_rule`: the pinned host API owns the primal and the companion attaches
+  a framework rule, such as a ChainRulesCore `frule` or `rrule`;
+- `implicit_adjoint`: the pinned host solve owns the converged primal while the
+  companion differentiates the frozen residual/fixed-point system rather than
+  unrolling implementation iterations;
+- `hybrid`: named host-owned and shadow-owned stages are composed across an
+  explicitly frozen conversion boundary.
+
+For the selected strategy record the primal owner and call path, derivative
+owner, installed host/companion dependencies, research-user invocation, parity
+claim, and why the other strategies are not the v0 route. A package may use
+different strategies for different entries. Do not default every host to a
+JAX-style reimplementation, and do not call a replacement API a rule for the
+original host API.
+
+Match validation to the route. Reimplementations need host value replay plus
+framework-native derivative checks. Custom rules must be exercised through the
+actual host-facing call under the target AD system. Implicit adjoints need a
+residual/adjoint identity, convergence-domain and failure policy, and an
+explicit statement that discrete stopping decisions are not differentiated.
+Hybrids need checks across every conversion boundary and evidence that the
+reported derivative is not detached. Every route also needs at least one frozen
+research consumer that calls the declared research API; optimizer termination
+alone is not derivative or scientific validation.
+
+If the host language cannot use the currently approved evaluator adapter,
+complete the scope and route pilot but stop before `task_ready` with
+`adapter_bridge_pending`. Do not replace a native rule-based design with a
+different-language reimplementation merely to fit the existing adapter, and do
+not invent a general cross-language platform in this skill.
+
 ## 3. Build and review `PACKAGE_SCOPE.json`
 
 Create one machine-readable scope containing at least:
@@ -237,8 +275,9 @@ The candidate implementation prompt starts only from the frozen task. It must
 require exact implementation of the frozen ordered entry set and workflow
 bindings. The candidate may choose implementation techniques but must not add,
 drop, merge, split, rename, reprioritize, or otherwise reselect scientific
-entries. A discovered task defect is reported through the task/evaluator-defect
-route; it is not repaired by silently changing scope.
+entries or change a frozen implementation strategy. A discovered task defect is
+reported through the task/evaluator-defect route; it is not repaired by silently
+changing scope or moving the primal between host and shadow.
 
 The reviewer prompt must provide the raw public scope/task artifacts and pinned
 upstream boundary, not the author's intended verdict. Ask the reviewer to test

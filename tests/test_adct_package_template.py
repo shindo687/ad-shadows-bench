@@ -213,7 +213,7 @@ class PackageTemplateSanityControls(unittest.TestCase):
         digest = hashlib.sha256((skill_directory / "SKILL.md").read_bytes()).hexdigest()
         self.assertEqual(
             digest,
-            "fb7f4ecec9ce2d812ee7e527c747e862772551ed779aeb15ff3958545479c8c5",
+            "0695e15412e0c85583d96c38f442bf8d87d02d3e9c09ef395611da9c998877da",
         )
 
 
