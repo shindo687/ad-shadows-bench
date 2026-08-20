@@ -156,6 +156,14 @@ export BLT2_PYTHON=/path/to/pinned-blt2-environment/bin/python
 
 这些检查通过只证明公开结构或机械恒等式成立，不会把相应题目升级为 graded/verified。
 
+## Optimizer interoperability pilot
+
+[`docs/optimizer-interoperability-pilot.md`](docs/optimizer-interoperability-pilot.md)
+定义了一条 consumer-side、SciPy-only 的公开机械链路：分别用一个现有 QuSpin objective 和一个
+现有 FiPy objective 的 value/gradient callback 驱动 `scipy.optimize.minimize`。该 pilot 不使用
+二阶能力选 backend，不写 `results/verified/`，也不构成 benchmark、科学正确性、性能或 acceptance
+结论。
+
 ## 接入一个候选 AD 包
 
 问题规格不应因候选实现而变化。最小接入路径是：
