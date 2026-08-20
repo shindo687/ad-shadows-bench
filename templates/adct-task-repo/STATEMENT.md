@@ -141,7 +141,7 @@ follow `{{EXTRA_DEPENDENCY_POLICY}}`.
 
 `sanity_check.py` is a zero-scoring interface check. It may check importability,
 protocol members, public fixture legality, boundary types, shapes, dtypes, and
-whether each required framework-native path can actually be differentiated for
+finite public outputs, and whether each required framework-native path can actually be differentiated for
 the public target list. Task authors instantiate the single
 `_native_derivative_probe` hook with direct calls to the declared framework's
 public differentiation API. The hook checks connectivity only: it must not

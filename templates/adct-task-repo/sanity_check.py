@@ -78,6 +78,30 @@ def _boundary_value(value: Any) -> bool:
     return isinstance(value, (np.ndarray, np.generic, int, float, complex, bool))
 
 
+def _all_finite(value: Any) -> bool:
+    """Return false, rather than raise, for non-numeric boundary contents."""
+    try:
+        return bool(np.all(np.isfinite(np.asarray(value))))
+    except (TypeError, ValueError):
+        return False
+
+
+def _check_finiteness_helper() -> int:
+    """Exercise finite/non-numeric structural negatives without a candidate."""
+    controls = (
+        (np.asarray([1.0], dtype=np.float64), True),
+        (np.asarray([np.nan], dtype=np.float64), False),
+        (np.asarray([np.inf], dtype=np.float64), False),
+        (np.str_("not-a-number"), False),
+        (np.asarray(["not-a-number"], dtype=object), False),
+    )
+    if all(_all_finite(value) is expected for value, expected in controls):
+        print("finiteness helper: PASS")
+        return 0
+    print("finiteness helper: FAIL")
+    return 1
+
+
 def _native_derivative_probe(
     framework_name: str,
     native_fn: Any,
@@ -170,11 +194,15 @@ def run(target: str, from_path: bool, fixture_path: pathlib.Path) -> int:
         expected = record["expected_value"]
         if value_array.shape != _shape(expected["shape"], symbols):
             raise ValueError("value shape differs: " + name)
+        if not _all_finite(value_array):
+            raise ValueError("value is non-finite or non-numeric: " + name)
         if value_array.dtype != np.dtype(expected["dtype"]):
             raise TypeError("value dtype differs: " + name)
         expected_jacobian = record["expected_jacobian"]
         if jacobian_array.shape != _shape(expected_jacobian["shape"], symbols):
             raise ValueError("Jacobian shape differs: " + name)
+        if not _all_finite(jacobian_array):
+            raise ValueError("Jacobian is non-finite or non-numeric: " + name)
         if jacobian_array.dtype != np.dtype(expected_jacobian["dtype"]):
             raise TypeError("Jacobian dtype differs: " + name)
         native_required = record.get("native_path_required")
@@ -218,14 +246,23 @@ def run(target: str, from_path: bool, fixture_path: pathlib.Path) -> int:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="public interface sanity check")
-    parser.add_argument("target", help="candidate import name or package path")
+    parser.add_argument("target", nargs="?", help="candidate import name or package path")
     parser.add_argument("--path", action="store_true", help="load target from a package path")
+    parser.add_argument(
+        "--check-finiteness-helper",
+        action="store_true",
+        help="run finite/non-numeric helper controls without loading a candidate",
+    )
     parser.add_argument(
         "--fixture",
         type=pathlib.Path,
         default=pathlib.Path(__file__).with_name("smoke_fixture.json"),
     )
     args = parser.parse_args()
+    if args.check_finiteness_helper:
+        return _check_finiteness_helper()
+    if args.target is None:
+        parser.error("target is required unless --check-finiteness-helper is used")
     try:
         return run(args.target, args.path, args.fixture)
     except Exception as exc:  # structural diagnostics only

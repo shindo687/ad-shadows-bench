@@ -17,7 +17,9 @@ tree.
    entry naming, packing, Jacobian axes, error behavior, and each entry's
    `native_path_required` boolean plus its exact
    `native_differentiable_inputs`. Do not widen the boundary to arbitrary
-   array-like objects.
+   array-like objects. Preserve the template's exact base protocol signatures
+   and `ADSHADOW_TASK_INTERFACE_PROFILE = "adshadow-v0"`; do not use that
+   marker to claim runtime/core conformance.
 3. Create `smoke_fixture.json` from independently chosen public legal values.
    Record why each value is legal, plus the independently frozen expected value
    and Jacobian shapes/dtypes. The Jacobian shape must encode the axis order
@@ -109,7 +111,10 @@ documentation review must not use a weaker rule.
 ## 7. Required handoff record
 
 Report the instantiated file list, source authority, public-source commit and
-byte hashes, placeholder scan, syntax/JSON checks, leakage scan, restricted diff
-check, known blockers, and explicit non-claims. A reviewer should be able to
-reconstruct which public source structure informed each output file without
-seeing any protected material.
+byte hashes, profile-marker confirmation, placeholder scan, syntax/JSON checks,
+leakage scan, restricted diff check, known blockers, and explicit non-claims.
+If a core-artifact/export conformance claim is made, additionally report the
+custody/owner projection source reference/digests and exact checker command/exit
+status; otherwise report implementation conformance as `not_assessed`. A reviewer
+should be able to reconstruct which public source structure informed each output
+file without seeing any protected material.
