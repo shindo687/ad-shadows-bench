@@ -1,0 +1,199 @@
+{
+  "schema_version": "adct-package-scope-v0.3",
+  "scope_kind": "full_package",
+  "scope_status": "draft",
+  "task_id": "ADCT-EXAMPLE-PACKAGE",
+  "upstream": {
+    "name": "Example Scientific Package",
+    "distribution": "example-science",
+    "version": "1.2.3",
+    "source_repository": "https://example.invalid/example-science",
+    "source_commit": "0123456789abcdef0123456789abcdef01234567",
+    "public_api_docs_ref": "https://example.invalid/example-science/api/1.2.3",
+    "runtime_version": "CPython >=3.11,<3.15"
+  },
+  "scope_boundary": {
+    "policy": "Inventory every public numerical symbol in the pinned upstream before freezing exactly one semantic-group disposition per symbol.",
+    "included_public_symbol_ledger": [
+      "example_science.objective",
+      "example_science.stochastic_estimate"
+    ],
+    "bounded_v0_constraints": [
+      "Real-valued floating-point inputs",
+      "Single-process execution"
+    ]
+  },
+  "interface_dispositions": [
+    {
+      "group_id": "GROUP-001",
+      "host_interface_refs": [
+        "example_science.objective"
+      ],
+      "disposition": "required_entry",
+      "entry_ids": [
+        "example_objective"
+      ],
+      "rationale": "The deterministic scalar objective is differentiable and directly supports the primary scientific workflow."
+    },
+    {
+      "group_id": "GROUP-002",
+      "host_interface_refs": [
+        "example_science.stochastic_estimate"
+      ],
+      "disposition": "deferred_with_reason",
+      "entry_ids": [],
+      "rationale": "The public estimator requires a separately frozen stochastic-gradient policy before it can become a required entry."
+    }
+  ],
+  "required_entries": [
+    {
+      "entry_id": "example_objective",
+      "protocol_id": "scalar-objective-gradient-v1",
+      "signature_id": "real-vector-to-real",
+      "host_interface_refs": [
+        "example_science.objective"
+      ],
+      "mapping_kind": "one_to_one",
+      "scientific_api": {
+        "qualified_name": "adshadow_example.objective",
+        "signature": "objective(parameters, observations, *, return_gradient=False)",
+        "framework_native": true,
+        "usage_example": "value, gradient = objective(theta, data, return_gradient=True)",
+        "adapter_relation": "thin_relation_only"
+      },
+      "inputs": [
+        {
+          "name": "parameters",
+          "semantics": "The model parameter vector supplied by the scientific caller."
+        },
+        {
+          "name": "observations",
+          "semantics": "Immutable prepared observations shared across objective evaluations."
+        }
+      ],
+      "outputs": [
+        {
+          "name": "value",
+          "semantics": "The scalar scientific objective value."
+        },
+        {
+          "name": "gradient",
+          "semantics": "The framework-native derivative of value with respect to parameters."
+        }
+      ],
+      "wrt": [
+        {
+          "name": "parameters",
+          "semantics": "Differentiate the objective with respect to the model parameter vector."
+        }
+      ],
+      "base_adapter_derivative": "gradient",
+      "native_differentiable_target_refs": [
+        "parameters"
+      ],
+      "additional_required_derivatives": [],
+      "adapter_x_layout": {
+        "blocks": [
+          {
+            "order": 0,
+            "target_ref": "parameters",
+            "shape_or_symbolic_length": "The documented framework-native parameters shape.",
+            "packing": "Flatten in documented row-major order.",
+            "offset_semantics": "Begin at offset zero and occupy the symbolic flattened parameters length."
+          }
+        ]
+      },
+      "derivative_representation": "Dense framework-native array matching the parameters shape.",
+      "execution_route": "Evaluate the host-domain objective through the package's public scientific API.",
+      "domain_policy": "Inputs must satisfy the host model's documented finite real domain.",
+      "nonsmoothness_policy": "Reject inputs at explicitly documented discontinuities; otherwise preserve the host branch semantics.",
+      "units_dtype_axes": {
+        "units": "Parameters and outputs preserve the host model's documented physical units.",
+        "dtype": "Floating dtype follows the framework-native input promotion policy.",
+        "axes": "The gradient axes exactly match the parameters axes."
+      },
+      "l3": {
+        "applicability": "required",
+        "scaling_axis": "parameter_count",
+        "examiner_obligation": "scaling_behavior",
+        "rationale": "The public API admits a meaningful single-axis family over model parameter count."
+      }
+    }
+  ],
+  "required_workflows": [
+    {
+      "workflow_id": "fit-example-model",
+      "scientific_purpose": "Optimize the example model against prepared observations.",
+      "entry_ids": [
+        "example_objective"
+      ],
+      "consumer": "A framework-native gradient optimizer consuming the objective value and parameter gradient.",
+      "input_output_bindings": [
+        {
+          "binding_kind": "terminal_consumer",
+          "producer_entry_id": "example_objective",
+          "producer_output_name": "value",
+          "consumer_ref": "workflow.consumer",
+          "consumer_input_name": "objective_value",
+          "shared_prepared_constants": [
+            "observations"
+          ]
+        },
+        {
+          "binding_kind": "terminal_consumer",
+          "producer_entry_id": "example_objective",
+          "producer_output_name": "gradient",
+          "consumer_ref": "workflow.consumer",
+          "consumer_input_name": "objective_gradient",
+          "shared_prepared_constants": [
+            "observations"
+          ]
+        }
+      ],
+      "differentiation_targets": [
+        {
+          "entry_id": "example_objective",
+          "target_refs": [
+            "parameters"
+          ]
+        }
+      ],
+      "host_revalidation": "Re-evaluate the optimized parameters with the pinned upstream objective and confirm the same scientific interpretation."
+    }
+  ],
+  "explicit_gaps": [
+    {
+      "gap_id": "GAP-001",
+      "disposition": "deferred_with_reason",
+      "interface_group_ids": [
+        "GROUP-002"
+      ],
+      "rationale": "A public stochastic semantics decision is required before gradient correctness can be frozen."
+    }
+  ],
+  "explicit_exclusions": [
+    {
+      "surface_ref": "example_science.plotting",
+      "rationale": "Presentation-only utilities are outside the public numerical symbol ledger."
+    }
+  ],
+  "coverage_summary": {
+    "interface_group_total": 2,
+    "disposition_counts": {
+      "required_entry": 1,
+      "covered_by_entry": 0,
+      "non_differentiable": 0,
+      "redundant_variant": 0,
+      "deferred_with_reason": 1,
+      "research_gap": 0
+    },
+    "required_entry_total": 1
+  },
+  "non_claims": [
+    "scope_freeze_does_not_prove_implementation",
+    "scope_freeze_does_not_establish_task_ready",
+    "scope_freeze_does_not_establish_package_built",
+    "scope_freeze_does_not_establish_research_validated",
+    "public_scope_discloses_no_numeric_examiner_parameters"
+  ]
+}

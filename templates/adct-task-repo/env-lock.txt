@@ -17,6 +17,11 @@
 # Interpreter/platform:
 #   {{INTERPRETER_AND_PLATFORM_IDENTITY}}
 #
+# Required public scope-validator dependency:
+#   jsonschema==4.25.1
+#   The instantiated exact lock must include this version; the public scope
+#   validator and sanity checker fail closed under a different runtime version.
+#
 # Replace the line below with exact lock records. Do not copy versions, URLs,
 # local build paths, or hashes from the example task.
 

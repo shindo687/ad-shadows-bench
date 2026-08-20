@@ -85,8 +85,8 @@ has been scientifically accepted.
   authoring sentinel classes without testing scientific truth.
 - The public boundary is consistently NumPy arrays/scalars plus Python
   `int`/`float`/`complex`/`bool`.
-- Framework-native methods are an optional protocol extension, selected per
-  entry by the public `native_path_required` boolean.
+- The full-package scope requires a framework-native method and at least one
+  native differentiability target for every required entry.
 
 ## Second-review milestone repair
 
@@ -114,6 +114,33 @@ mechanics. No host-specific API, fixture value, environment version, grading
 window, or result was imported from the refreshed bytes.
 
 The v3 sanity template also carries an explicit probe-instantiation gate. It is
-false by default for every task, including tasks with no native targets; only a
-real derivative probe or an explicit not-applicable implementation permits the
-author to set it to literal true.
+false by default and permits the author to set it to literal true only after a
+real derivative probe covers every required entry's non-empty target list.
+
+## Package-scope v0.3 public-template integration
+
+The package-scope integration was authored from public template base
+`c50822963c558310a698249378a939ff45755c9e`. The three canonical scope files and
+the generalized public quality contract were byte-bound as follows:
+
+| Public template surface | Integrated SHA-256 |
+|-|-|
+| `package-scope-v0.schema.json` | `67cc69756e40bdae246d2e420bf91aa6e42b54360be41dc7e8df26c09d6e17b2` |
+| `PACKAGE_SCOPE.example.json` | `af31472196309d2d681472a0d3e4a0525171647877b3e6efe69fa2ddab8ac900` |
+| `verify_scope_schema.py` | `35d88df8f9fa25bb6f070a148b7b7cd32c314167a04579da7a64eef402f27545` |
+| `PACKAGE_QUALITY_CONTRACT_V0.md` | `7c16f622579d49ab7b741be4dca6e2294fc2ce1a5347e4418eb6bf85823141b1` |
+
+The quality contract differs from its package-pilot draft only by the neutral
+status `versioned_public_template_contract`; that status is not package, task,
+or candidate acceptance.
+
+The accepted bench-level authoring skill is separately versioned at
+`skills/adct-package-author/SKILL.md`, SHA-256
+`fb7f4ecec9ce2d812ee7e527c747e862772551ed779aeb15ff3958545479c8c5`.
+It is not copied into instantiated task repositories.
+
+This integration adds public scope and category mechanics only. It does not
+establish inventory completeness or scientific semantics for an instantiated
+task, `task_ready`, candidate correctness, `package_built`, or
+`research_validated`; it contains no examiner implementation or numeric
+acceptance parameter.
