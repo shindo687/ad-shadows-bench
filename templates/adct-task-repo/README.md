@@ -10,6 +10,12 @@ material, result snapshots, and signed receipts.
 
 - `STATEMENT.md` — public objective, deliverables, frozen quantity registry,
   declaration contract, environment policy, provenance, and non-claims.
+- `PACKAGE_SCOPE.json` — instantiated, independently reviewed frozen scope;
+  `PACKAGE_SCOPE.example.json` is a generic authoring example only.
+- `package-scope-v0.schema.json` and `verify_scope_schema.py` — closed public
+  scope schema, duplicate-key rejection, and schema/semantic closure checks.
+- `PACKAGE_QUALITY_CONTRACT_V0.md` — candidate-visible G0/L1-L4 categories and
+  non-compensating package-level aggregation, without examiner internals.
 - `adapter_spec.py` — required base protocol plus the optional native-path
   extension. Every P0 task preserves its
   `ADSHADOW_TASK_INTERFACE_PROFILE = "adshadow-v0"` marker, base signatures,
@@ -34,8 +40,9 @@ smoke check establishes only public mechanics; it does not establish scientific
 validity, grading readiness, internal acceptance, or release approval.
 
 The sanity command also fails until the probe authoring gate is literal `True`.
-For a task with no native targets, authors must still install the explicit
-not-applicable hook described in the guide before changing that flag.
+Every frozen required entry has one or more native differentiability targets,
+so authors must install a real framework derivative probe before changing that
+flag.
 
 The `adshadow-v0` task-interface marker is required for every P0 task. It is a
 common public seam, not a runtime core-conformance claim. A task may be created,
@@ -61,12 +68,16 @@ candidate implementation, or numerical correctness.
 
 ## Candidate workflow
 
-1. Instantiate the declared environment and implement the public adapter.
-2. Run `{{PUBLIC_SANITY_COMMAND}}`; it must exit zero, including every required
-   native differentiability target.
-3. Run `{{PUBLIC_VALIDATOR_COMMAND}}`; exit zero is a prerequisite for final
+1. Instantiate the declared environment and implement both the host-domain
+   scientific API frozen in `PACKAGE_SCOPE.json` and the thin public adapter.
+2. Run `python3 verify_scope_schema.py --scope PACKAGE_SCOPE.json` under the
+   exact `jsonschema==4.25.1` environment.
+3. Run `{{PUBLIC_SANITY_COMMAND}}`; it must exit zero. The checker requires the
+   ordered scope/fixture/`package.entries()` sequence to match exactly, resolves
+   every scientific API export, and probes every required native target.
+4. Run `{{PUBLIC_VALIDATOR_COMMAND}}`; exit zero is a prerequisite for final
    submission.
-4. Submit only to the single official `final` checkpoint. The limit is exactly
+5. Submit only to the single official `final` checkpoint. The limit is exactly
    three attempts; task-statement/evaluator defects follow the non-consuming
    rule in `MILESTONE_CONTRACT.md`.
 

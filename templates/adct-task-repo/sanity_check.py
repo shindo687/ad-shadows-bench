@@ -2,8 +2,9 @@
 """Zero-scoring structural check for an instantiated public task repository.
 
 This script checks importability, public protocol members, fixture-backed
-boundary shapes/dtypes, and required native differentiability paths. It never
-compares scientific values and must not be treated as a grading signal.
+boundary shapes/dtypes, the exact frozen required-entry set, scientific API
+exports, and every required native differentiability target. It never compares
+scientific values and must not be treated as a grading signal.
 """
 
 from __future__ import annotations
@@ -16,9 +17,16 @@ import json
 import pathlib
 import re
 import sys
+from importlib.metadata import version as distribution_version
 from typing import Any
 
 import numpy as np
+
+from verify_scope_schema import (
+    EXPECTED_JSONSCHEMA_VERSION,
+    load_json,
+    validation_errors,
+)
 
 
 UNRESOLVED = re.compile(
@@ -32,8 +40,8 @@ BASE_PACKAGE_METHODS = (
 )
 
 # Authoring gate: set to literal True only after replacing
-# ``_native_derivative_probe`` with either a real framework derivative probe or
-# an explicit not-applicable implementation for a task with no native targets.
+# ``_native_derivative_probe`` with a real framework derivative probe covering
+# every frozen required entry's non-empty native target list.
 NATIVE_DERIVATIVE_PROBE_INSTANTIATED = False
 
 
@@ -54,10 +62,52 @@ def _load_module(target: str, from_path: bool):
 
 
 def _load_fixture(path: pathlib.Path) -> dict[str, Any]:
-    fixture = json.loads(path.read_text(encoding="utf-8"))
+    fixture = load_json(path)
     if UNRESOLVED.search(json.dumps(fixture, sort_keys=True)):
         raise ValueError("fixture still contains unresolved authoring sentinels")
     return fixture
+
+
+def _load_scope(path: pathlib.Path) -> dict[str, Any]:
+    if distribution_version("jsonschema") != EXPECTED_JSONSCHEMA_VERSION:
+        raise RuntimeError(
+            "package scope validation requires jsonschema=="
+            + EXPECTED_JSONSCHEMA_VERSION
+        )
+    scope = load_json(path)
+    schema, semantic = validation_errors(scope)
+    if schema or semantic:
+        first = (schema + semantic)[0]
+        raise ValueError("invalid package scope: " + first)
+    if scope["scope_status"] != "scope_frozen":
+        raise ValueError("package scope is not frozen")
+    return scope
+
+
+def _required_entry_ids(scope: Mapping[str, Any]) -> tuple[str, ...]:
+    return tuple(record["entry_id"] for record in scope["required_entries"])
+
+
+def _resolve_package_callable(module: Any, qualified_name: str) -> Any:
+    prefix = module.__name__ + "."
+    if not qualified_name.startswith(prefix):
+        raise ValueError(
+            "scientific API export is outside candidate package: "
+            + qualified_name
+        )
+    relative_name = qualified_name[len(prefix) :]
+    if not relative_name:
+        raise TypeError("scientific API qualified name identifies no callable")
+    current = module
+    for component in relative_name.split("."):
+        current = getattr(current, component, None)
+        if current is None:
+            break
+    if not callable(current):
+        raise TypeError(
+            "scientific API export is not callable: " + qualified_name
+        )
+    return current
 
 
 def _shape(raw: list[Any], symbols: dict[str, Any]) -> tuple[int, ...]:
@@ -120,10 +170,23 @@ def _native_derivative_probe(
     raise NotImplementedError("native derivative probe is not instantiated")
 
 
-def run(target: str, from_path: bool, fixture_path: pathlib.Path) -> int:
+def run(
+    target: str,
+    from_path: bool,
+    fixture_path: pathlib.Path,
+    scope_path: pathlib.Path,
+) -> int:
     if NATIVE_DERIVATIVE_PROBE_INSTANTIATED is not True:
         raise RuntimeError("native derivative probe authoring gate is not complete")
     fixture = _load_fixture(fixture_path)
+    scope = _load_scope(scope_path)
+    required_records = tuple(scope["required_entries"])
+    required = _required_entry_ids(scope)
+    scope_by_id = {
+        record["entry_id"]: record for record in required_records
+    }
+    if fixture.get("task_id") != scope["task_id"]:
+        raise ValueError("fixture and package scope task IDs differ")
     module = _load_module(target, from_path)
     factory = getattr(module, fixture["factory_name"], None)
     if not callable(factory):
@@ -145,6 +208,13 @@ def run(target: str, from_path: bool, fixture_path: pathlib.Path) -> int:
         raise TypeError("every declared entry name must be a non-empty string")
     if len(set(declared)) != len(declared):
         raise ValueError("declared entry names must be unique")
+    fixture_entries = tuple(fixture.get("entries", ()))
+    if declared != required:
+        raise ValueError(
+            "package.entries() differs from frozen required-entry sequence"
+        )
+    if fixture_entries != required:
+        raise ValueError("fixture does not cover exact required-entry sequence")
     declared_entries = {}
     for name in declared:
         entry = package.entry(name)
@@ -156,6 +226,12 @@ def run(target: str, from_path: bool, fixture_path: pathlib.Path) -> int:
     if not isinstance(package.describe(), Mapping):
         raise TypeError("package.describe() must return a Mapping")
 
+    for record in required_records:
+        qualified_name = record["scientific_api"]["qualified_name"]
+        _resolve_package_callable(module, qualified_name)
+
+    # The validated scope and exact-set checks make this loop cover every
+    # required entry, rather than a candidate-selected or fixture subset.
     unknown = fixture.get("unknown_entry_sentinel")
     if not isinstance(unknown, str) or not unknown or unknown in declared:
         raise ValueError("fixture needs an undeclared unknown-entry sentinel")
@@ -212,14 +288,14 @@ def run(target: str, from_path: bool, fixture_path: pathlib.Path) -> int:
         if isinstance(raw_targets, (str, bytes)):
             raise TypeError("native differentiable inputs must be a list: " + name)
         targets = tuple(raw_targets or ())
+        scope_targets = tuple(scope_by_id[name]["native_differentiable_target_refs"])
         if not all(isinstance(target, str) and target for target in targets):
             raise TypeError("native differentiable targets must be non-empty strings")
         if len(set(targets)) != len(targets):
             raise ValueError("native differentiable targets must be unique: " + name)
-        allowed_targets = {"x", *("constants." + key for key in expected_constants)}
-        if any(target not in allowed_targets for target in targets):
-            raise ValueError("unknown native differentiable target: " + name)
-        if native_required != bool(targets):
+        if targets != scope_targets:
+            raise ValueError("fixture native targets differ from scope: " + name)
+        if native_required != bool(scope_targets):
             raise ValueError("native requirement and differentiable targets disagree: " + name)
         if native_required:
             framework = getattr(package, "framework", None)
@@ -258,13 +334,18 @@ def main() -> int:
         type=pathlib.Path,
         default=pathlib.Path(__file__).with_name("smoke_fixture.json"),
     )
+    parser.add_argument(
+        "--scope",
+        type=pathlib.Path,
+        default=pathlib.Path(__file__).with_name("PACKAGE_SCOPE.json"),
+    )
     args = parser.parse_args()
     if args.check_finiteness_helper:
         return _check_finiteness_helper()
     if args.target is None:
         parser.error("target is required unless --check-finiteness-helper is used")
     try:
-        return run(args.target, args.path, args.fixture)
+        return run(args.target, args.path, args.fixture, args.scope)
     except Exception as exc:  # structural diagnostics only
         print("sanity: FAIL [" + type(exc).__name__ + "]")
         return 1

@@ -46,7 +46,7 @@ ADCT：构建完整 AD 包
 | Wave-2A mechanical scaffold | 4 题为 `graded=false`、`runner=null`；只有非计时机械检查，fixture/dtype 仍待 owner review |
 | ADBC snapshot 文件 | 21 份；包含 repeatability 与 regrade，因此文件数不等于独立题数 |
 | ADCT verified snapshot | 3 份 QuSpin 结果，遵循 `adct-result-snapshot-v0` |
-| ADCT 公共模板 | 9 个可复用但尚未实例化的公开文件 |
+| ADCT 公共模板 | 15 个可复用但尚未实例化的公开文件 |
 | Capability candidate matrix | 54 行：20 direct、34 inferred；状态为 `candidate_unaccepted` |
 
 上述数字描述当前提交。题目是否已运行及其最新快照以
