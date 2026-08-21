@@ -37,6 +37,21 @@ ADCT：构建完整 AD 包
 通过一道 ADBC，只证明候选包在该科学问题的冻结域和验收门上通过；它不等于完整 ADCT
 通过，也不代表覆盖了宿主的全部科学价值。
 
+## ADCT template version lifecycle
+
+任务在实例化时只选择一个精确 scope 版本；v0.3 和 v0.4 不是候选包同时启用的运行模式。
+
+| 版本 | 状态 | 新任务用途 |
+|-|-|-|
+| v0.3 | legacy frozen | 仅用于复现已绑定该模板字节的旧任务、候选与 receipt，不再原地升级 |
+| v0.4 | prospective route-open | 新任务可冻结允许的 `native/bridge/shadow` 集合，由候选逐 entry 声明一条实际路线 |
+| v1.0 | not frozen | 待两个不同类型科学软件完成出题、候选构建和 examiner 前向后收敛 |
+
+v0.4 是迁移期的附加分支，不是永久双轨。它只在精确
+`schema_version: adct-package-scope-v0.4` 时生效；sidecar 的存在不会升级
+v0.3。新任务从 [`route-open-v0.4/TASK.md`](templates/adct-task-repo/route-open-v0.4/TASK.md)
+开始，不继承根模板 `STATEMENT.md` 的 v0.3 native-only 文案。
+
 ## 当前状态
 
 | 资产 | 当前数量与状态 |
@@ -46,7 +61,7 @@ ADCT：构建完整 AD 包
 | Wave-2A mechanical scaffold | 4 题为 `graded=false`、`runner=null`；只有非计时机械检查，fixture/dtype 仍待 owner review |
 | ADBC snapshot 文件 | 21 份；包含 repeatability 与 regrade，因此文件数不等于独立题数 |
 | ADCT verified snapshot | 3 份 QuSpin 结果，遵循 `adct-result-snapshot-v0` |
-| ADCT 公共模板 | 15 个可复用但尚未实例化的公开文件 |
+| ADCT 公共模板 | v0.3 为 15 个冻结文件；prospective v0.4 overlay 为 15 个文件 |
 | Capability candidate matrix | 54 行：20 direct、34 inferred；状态为 `candidate_unaccepted` |
 
 上述数字描述当前提交。题目是否已运行及其最新快照以

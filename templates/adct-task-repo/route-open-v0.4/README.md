@@ -5,11 +5,27 @@ instantiated task selects it only when `PACKAGE_SCOPE.json` has exact
 `schema_version: adct-package-scope-v0.4`. Unknown versions stop; sidecar
 presence never upgrades a v0.3 task.
 
-Task authors instantiate `PACKAGE_SCOPE.json`, `ROUTE_POLICY.json`, the three
-schemas, both validators, `route_open_adapter_spec.py`, and
-`sanity_check_route_open.py`. The task publishes no filled candidate
-declaration. A delivered candidate adds `ROUTE_DECLARATION.json` and one
-canonical Python adapter path.
+Do not copy or treat the root `STATEMENT.md` as v0.4 authority. Its
+framework-native and native-path prose belongs to the immutable v0.3 branch.
+Instantiate this overlay's `TASK.md` and `MILESTONE_CONTRACT.md` instead. The
+root quality contract, source-boundary structure, environment lock, smoke
+fixture structure, and base adapter protocol remain reusable only where their
+instantiated contents are consistent with the frozen v0.4 scope and policy.
+
+Task authors instantiate `TASK.md`, `MILESTONE_CONTRACT.md`,
+`CANDIDATE_README.md` as the task-root `README.md`, the route-open quality
+contract, `PACKAGE_SCOPE.json`, `ROUTE_POLICY.json`, both adapter specs, the
+three schemas, both validators, and `sanity_check_route_open.py`. Keep the
+route-open mechanics in a literal `route-open-v0.4/` subtree; keep task-owned
+scope, policy, fixture, and human contracts at the task root. The task publishes
+no filled candidate declaration. A delivered candidate adds
+`ROUTE_DECLARATION.json` and one canonical Python adapter path.
+
+The v0.4 scope validator currently imports the root v0.3 validator to reuse its
+scientific ledger/workflow closure checks. Retain that validator, its schema,
+and its example only as implementation-only semantic-closure support. They are
+not candidate workflow or live v0.3 authority. The v1.0 convergence pass may
+remove this transitional dependency after two real forward runs.
 
 Leave `FRAMEWORK_NATIVE_DERIVATIVE_PROBE_INSTANTIATED = False` when every
 entry has `scientific_api.framework_native: false`; sanity then requires no

@@ -252,8 +252,13 @@ def run(
         if getattr(entry, "name", None) != name:
             raise ValueError("entry.name differs from requested name: " + name)
         declared_entries[name] = entry
-    if not isinstance(package.declaration(), Mapping):
+    package_declaration = package.declaration()
+    if not isinstance(package_declaration, Mapping):
         raise TypeError("package.declaration() must return a Mapping")
+    if package_declaration != declaration:
+        raise ValueError(
+            "package.declaration() differs from canonical route declaration"
+        )
     if not isinstance(package.describe(), Mapping):
         raise TypeError("package.describe() must return a Mapping")
 

@@ -4,6 +4,35 @@ Read this reference only when the exact scope version is
 `adct-package-scope-v0.4`. It is a prospective branch beside v0.3, not a
 migration. Sidecars never upgrade a legacy scope.
 
+## Candidate contract branch
+
+For every v0.4 task, instantiate `TASK.md` and the route-open
+`MILESTONE_CONTRACT.md` from the overlay. Do not copy or silently reinterpret
+the root v0.3 `STATEMENT.md` or milestone prerequisites.
+
+The root `AUTHORING_GUIDE.md` is v0.3-oriented where it names `STATEMENT.md`,
+the root adapter, native fixture fields, or root sanity. Use this reference and
+the overlay for the v0.4 branch. Instantiate `CANDIDATE_README.md` as the task
+root `README.md`; keep v0.4 executable mechanics in `route-open-v0.4/` so its
+schema paths and the documented commands have one stable layout.
+
+`TASK.md`, `PACKAGE_SCOPE.json`, and `ROUTE_POLICY.json` must be
+cross-consistent. The human contract projects the exact ordered entries,
+products, targets, workflows, public host replay, route allowances, exclusions,
+and nonclaims frozen by the machine records. A prose/record difference is a
+task defect; do not resolve it by choosing the more convenient requirement.
+
+Framework-native composition is conditional on the literal per-entry
+`scientific_api.framework_native` value. Do not state an unconditional
+framework-native objective, native route, `framework()`/`native()` surface, or
+native-path probe for a route-neutral entry.
+
+Use the overlay `adapter_spec.py` and route-open quality contract. The root
+base-adapter comments and G0 native-connectivity wording are v0.3-only.
+The root legacy scope validator/schema/example may remain solely as the current
+v0.4 validator's implementation-only semantic-closure dependency; never expose
+them as active v0.4 candidate instructions.
+
 ## Closed records
 
 `ROUTE_POLICY.json` is task-authored and contains ordered records keyed by

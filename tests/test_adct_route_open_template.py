@@ -43,6 +43,96 @@ ADAPTER = _load_module(
 )
 
 
+class RouteOpenDocumentationControls(unittest.TestCase):
+    def test_v04_has_a_dedicated_candidate_task_contract(self):
+        task_path = ROUTE_OPEN / "TASK.md"
+        self.assertTrue(task_path.is_file())
+        task = task_path.read_text(encoding="utf-8")
+        for required in (
+            "PACKAGE_SCOPE.json",
+            "ROUTE_POLICY.json",
+            "ROUTE_DECLARATION.json",
+            "Framework-native composition is conditional",
+            "The declaration bundle binds the exact task ID",
+        ):
+            with self.subTest(required=required):
+                self.assertIn(required, task)
+        self.assertNotIn(
+            "primary research-user surface is the framework-native", task
+        )
+        self.assertNotIn(
+            "Each candidate declaration record must bind the exact task ID", task
+        )
+
+    def test_v04_overlay_rejects_legacy_statement_as_live_authority(self):
+        overlay = (ROUTE_OPEN / "README.md").read_text(encoding="utf-8")
+        self.assertIn(
+            "Do not copy or treat the root `STATEMENT.md` as v0.4 authority",
+            overlay,
+        )
+
+    def test_v04_has_a_route_specific_milestone_contract(self):
+        milestone_path = ROUTE_OPEN / "MILESTONE_CONTRACT.md"
+        self.assertTrue(milestone_path.is_file())
+        milestone = milestone_path.read_text(encoding="utf-8")
+        self.assertIn("sanity_check_route_open.py", milestone)
+        self.assertIn("verify_scope_v0_4.py", milestone)
+        self.assertIn("verify_route_contract.py", milestone)
+        self.assertNotIn("native_path_required", milestone)
+        self.assertNotIn("verify_scope_schema.py", milestone)
+
+    def test_v04_has_a_dedicated_candidate_readme_and_layout(self):
+        readme_path = ROUTE_OPEN / "CANDIDATE_README.md"
+        self.assertTrue(readme_path.is_file())
+        readme = readme_path.read_text(encoding="utf-8")
+        for required in (
+            "route-open-v0.4/verify_scope_v0_4.py",
+            "route-open-v0.4/verify_route_contract.py",
+            "route-open-v0.4/sanity_check_route_open.py",
+            "implementation-only semantic-closure support",
+        ):
+            with self.subTest(required=required):
+                self.assertIn(required, readme)
+
+    def test_v04_base_adapter_has_no_legacy_native_requirement(self):
+        adapter_path = ROUTE_OPEN / "adapter_spec.py"
+        self.assertTrue(adapter_path.is_file())
+        adapter = adapter_path.read_text(encoding="utf-8")
+        self.assertIn('ADSHADOW_TASK_INTERFACE_PROFILE = "adshadow-v0"', adapter)
+        self.assertIn("class ShadowEntry(Protocol)", adapter)
+        self.assertIn("class NativeShadowPackage(ShadowPackage, Protocol)", adapter)
+        self.assertNotIn("STATEMENT.md", adapter)
+        self.assertNotIn("native_path_required", adapter)
+
+    def test_v04_quality_contract_conditions_framework_connectivity(self):
+        quality_path = ROUTE_OPEN / "PACKAGE_QUALITY_CONTRACT_V0.md"
+        self.assertTrue(quality_path.is_file())
+        quality = quality_path.read_text(encoding="utf-8")
+        self.assertIn("conditional framework-native connectivity", quality)
+        self.assertNotIn("and native derivative connectivity", quality)
+
+    def test_v04_author_reference_binds_task_scope_and_policy(self):
+        reference = (
+            REPOSITORY
+            / "skills/adct-package-author/references/route-open-v0.4.md"
+        ).read_text(encoding="utf-8")
+        self.assertIn("instantiate `TASK.md`", reference)
+        self.assertIn(
+            "`TASK.md`, `PACKAGE_SCOPE.json`, and `ROUTE_POLICY.json`",
+            reference,
+        )
+        self.assertIn("cross-consistent", reference)
+        self.assertIn("root `AUTHORING_GUIDE.md` is v0.3-oriented", reference)
+
+    def test_repository_readme_states_template_version_lifecycle(self):
+        readme = (REPOSITORY / "README.md").read_text(encoding="utf-8")
+        self.assertIn("ADCT template version lifecycle", readme)
+        self.assertIn("v0.3", readme)
+        self.assertIn("legacy frozen", readme)
+        self.assertIn("v0.4", readme)
+        self.assertIn("prospective route-open", readme)
+
+
 def _scope() -> dict:
     result = copy.deepcopy(SCOPE.EXAMPLE)
     result["scope_status"] = "scope_frozen"
@@ -603,10 +693,12 @@ class _Package:
         entry=None,
         entries=("synthetic_scalar_objective",),
         entry_map=None,
+        declaration=None,
     ):
         self._entry = _Entry() if entry is None else entry
         self._entries = entries
         self._entry_map = entry_map
+        self._declaration = declaration
         self.alternate_calls = 0
 
     def entries(self):
@@ -620,7 +712,7 @@ class _Package:
         return self._entry
 
     def declaration(self):
-        return {}
+        return self._declaration
 
     def describe(self):
         return {}
@@ -777,7 +869,9 @@ class RouteOpenSanityControls(unittest.TestCase):
             _declaration(scope) if declaration is None else declaration
         )
         fixture = _fixture(scope) if fixture is None else fixture
-        package = _Package() if package is None else package
+        package = _Package(declaration=declaration) if package is None else package
+        if package._declaration is None:
+            package._declaration = declaration
         if framework_probe is None:
             framework_probe = SANITY._framework_native_derivative_probe
 
@@ -829,6 +923,18 @@ class RouteOpenSanityControls(unittest.TestCase):
                     0,
                 )
 
+    def test_package_declaration_must_equal_canonical_declaration(self):
+        scope = _scope()
+        canonical = _declaration(scope)
+        mismatched = copy.deepcopy(canonical)
+        mismatched["declarations"][0]["selected_route"] = "bridge"
+        with self.assertRaisesRegex(ValueError, "canonical route declaration"):
+            self._run(
+                scope=scope,
+                declaration=canonical,
+                package=_Package(declaration=mismatched),
+            )
+
     def test_file_backed_synthetic_candidate_forward_harness(self):
         scope = _scope()
         documents = {
@@ -848,7 +954,11 @@ class RouteOpenSanityControls(unittest.TestCase):
                 "distribution_version",
                 return_value=SANITY.EXPECTED_JSONSCHEMA_VERSION,
             ), patch.object(
-                SANITY, "_load_module", return_value=_module()
+                SANITY,
+                "_load_module",
+                return_value=_module(
+                    _Package(declaration=documents["ROUTE_DECLARATION.json"])
+                ),
             ):
                 self.assertEqual(
                     SANITY.run(
