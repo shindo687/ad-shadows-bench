@@ -1,0 +1,17 @@
+{
+  "schema_version": "adct-route-policy-bundle-v0.4",
+  "task_id": "ADCT-SYNTHETIC-ROUTE-OPEN",
+  "policies": [
+    {
+      "schema_version": "adshadow-route-v1",
+      "entry": "synthetic_scalar_objective",
+      "entry_spec_version": "synthetic-scalar-objective-v1",
+      "mode": "implementation_open",
+      "allowed_routes": [
+        "native",
+        "bridge",
+        "shadow"
+      ]
+    }
+  ]
+}

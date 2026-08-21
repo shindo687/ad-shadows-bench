@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:matrixharness:adct:route-declaration-bundle:v0.4",
+  "title": "ADCT route-declaration bundle v0.4",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "task_id",
+    "declarations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "adct-route-declaration-bundle-v0.4"
+    },
+    "task_id": {
+      "$ref": "#/$defs/nonempty_string"
+    },
+    "declarations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/route_declaration"
+      }
+    }
+  },
+  "$defs": {
+    "nonempty_string": {
+      "type": "string",
+      "minLength": 1
+    },
+    "safe_identifier": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "route_declaration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "entry",
+        "entry_spec_version",
+        "selected_route",
+        "mechanism",
+        "host_runtime",
+        "derivative_claim",
+        "fallback",
+        "products"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "adshadow-route-v1"
+        },
+        "entry": {
+          "$ref": "#/$defs/safe_identifier"
+        },
+        "entry_spec_version": {
+          "$ref": "#/$defs/safe_identifier"
+        },
+        "selected_route": {
+          "enum": [
+            "native",
+            "bridge",
+            "shadow"
+          ]
+        },
+        "mechanism": {
+          "enum": [
+            "autodiff",
+            "analytic_rule",
+            "adjoint",
+            "implicit",
+            "compiler_ad"
+          ]
+        },
+        "host_runtime": {
+          "enum": [
+            "required",
+            "embedded",
+            "none"
+          ]
+        },
+        "derivative_claim": {
+          "enum": [
+            "direct_program",
+            "fixed_iterations",
+            "converged_solution",
+            "continuous_model"
+          ]
+        },
+        "fallback": {
+          "const": "forbidden"
+        },
+        "products": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "value",
+              "gradient",
+              "jacobian",
+              "jvp",
+              "vjp",
+              "hvp",
+              "hessian"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

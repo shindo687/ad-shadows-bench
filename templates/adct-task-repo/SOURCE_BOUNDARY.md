@@ -144,3 +144,37 @@ establish inventory completeness or scientific semantics for an instantiated
 task, `task_ready`, candidate correctness, `package_built`, or
 `research_validated`; it contains no examiner implementation or numeric
 acceptance parameter.
+
+## Prospective route-open v0.4 overlay
+
+The additive route-open overlay was authored from public bench commit
+`d99840263a4a56b0bacc02741058b3fc660e42f4`, tree
+`0dd49f17a718f1bef33b8901ea2b4f5f2f6e1ddf`, under the independently accepted
+plan SHA-256
+`c0cd99a54627c52646636d9bf8fbd2028f76071da4c86ab3dda8b357348d0402`.
+It preserves the v0.3 template as a separate exact-version branch.
+
+| Prospective public surface | SHA-256 |
+|-|-|
+| `skills/adct-package-author/SKILL.md` | `56c5ed487ecd734450a4b0023887980e801ed2bd91170dc86cc145932c8db347` |
+| `skills/adct-package-author/references/route-open-v0.4.md` | `3f70cac1f5bca2a0a2c1a3000abdc9023fd344655022caba460515febce1a37a` |
+| `README.md` | `f5994be2c60247e3be16f469a0f216153f99106bd5a716ed55500bcdae5b182e` |
+| `AUTHORING_GUIDE.md` | `2f7e41f3bf978568b16eea6c7a5a8d2bc782c921e80958517cfceee7c5bbf4f2` |
+| `route-open-v0.4/README.md` | `b0555bafaad02947d991888bf5a6aec8c6f417ed5807c48dcb553ccc1c31e199` |
+| `route-open-v0.4/PACKAGE_SCOPE.v0.4.example.json` | `553696e809b2be61ce980f00d2ec3621e3a45ea66f50ce1b6a4c9bac78946350` |
+| `route-open-v0.4/ROUTE_POLICY.example.json` | `7a151e1646f4e0ba32f9e1e03cede0b925f2394b462f05f393b02c6fce354d3c` |
+| `route-open-v0.4/package-scope-v0.4.schema.json` | `4743054074a7ef54bf449b8a301df14f2758bfefa83ffc81c6f0fa07d210776c` |
+| `route-open-v0.4/route-policy-bundle-v0.4.schema.json` | `e8d529aa3f7230fa5be0210892b22390beaf691afc45c38a5e06cb9d5a00c1a9` |
+| `route-open-v0.4/route-declaration-bundle-v0.4.schema.json` | `f304462d3b6ae8c4bb12a49eb75debd8533d9a95a18eb1350022e78ebeb2babd` |
+| `route-open-v0.4/route_open_adapter_spec.py` | `2a7928ba56165085493c97122ad7e17b00199672b15160e742c28ef9adddeffc` |
+| `route-open-v0.4/sanity_check_route_open.py` | `db7f6dbd34a5623c2712322fd9272dc106b05bbd003e3c868a0b4abb2b0c0401` |
+| `route-open-v0.4/verify_scope_v0_4.py` | `74dd08dcba91e09c135fbbfb2ba4dbd90f7dcc7d860249acb4ef66f2ad68de58` |
+| `route-open-v0.4/verify_route_contract.py` | `3a07e2dc7a924e93171e1c7bcdc9af6cfdc6bf9f191aba258d491770aa5acee2` |
+| `tests/test_adct_package_template.py` | `ede5b3a957e13d9ddf0d0c3d0ba7e0299cfd7b6f605e7f6e72efa715ba0614aa` |
+| `tests/test_adct_route_open_template.py` | `11656aded36f83a4cd6a8a0746decad622176bc107597cec9e790baaed8ebdb7` |
+
+The examples are synthetic mechanics only. No real-host route, mechanism,
+runtime, candidate declaration, grading value, or examiner material was used or
+prefilled. Structural validation and zero-scoring sanity do not claim route-v1
+core conformance, candidate correctness, package acceptance, or scientific
+validation.

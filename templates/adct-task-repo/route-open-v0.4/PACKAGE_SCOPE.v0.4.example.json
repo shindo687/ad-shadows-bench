@@ -1,0 +1,241 @@
+{
+  "schema_version": "adct-package-scope-v0.4",
+  "scope_kind": "full_package",
+  "scope_status": "draft",
+  "task_id": "ADCT-SYNTHETIC-ROUTE-OPEN",
+  "upstream": {
+    "name": "Synthetic Route-Open Model",
+    "distribution": "synthetic-route-open",
+    "version": "1.0.0",
+    "source_repository": "https://example.invalid/synthetic-route-open",
+    "source_commit": "0123456789abcdef0123456789abcdef01234567",
+    "public_api_docs_ref": "https://example.invalid/synthetic-route-open/1.0.0",
+    "runtime_version": "CPython >=3.11,<3.15"
+  },
+  "scope_boundary": {
+    "policy": "Inventory the complete synthetic numerical surface before assigning one disposition to every public symbol.",
+    "included_public_symbol_ledger": [
+      "synthetic_route_open.objective",
+      "synthetic_route_open.stochastic_estimate"
+    ],
+    "bounded_v0_constraints": [
+      "Finite real-valued packed inputs",
+      "Single-process deterministic execution"
+    ]
+  },
+  "interface_dispositions": [
+    {
+      "group_id": "GROUP-001",
+      "host_interface_refs": [
+        "synthetic_route_open.objective"
+      ],
+      "disposition": "required_entry",
+      "entry_ids": [
+        "synthetic_scalar_objective"
+      ],
+      "rationale": "The deterministic scalar objective supports the synthetic optimization and directional-derivative consumer."
+    },
+    {
+      "group_id": "GROUP-002",
+      "host_interface_refs": [
+        "synthetic_route_open.stochastic_estimate"
+      ],
+      "disposition": "deferred_with_reason",
+      "entry_ids": [],
+      "rationale": "A stochastic-gradient semantics is not frozen for this mechanics-only example."
+    }
+  ],
+  "required_entries": [
+    {
+      "entry_id": "synthetic_scalar_objective",
+      "entry_spec_version": "synthetic-scalar-objective-v1",
+      "protocol_id": "scalar-objective-gradient-v1",
+      "signature_id": "real-vector-to-real",
+      "host_interface_refs": [
+        "synthetic_route_open.objective"
+      ],
+      "mapping_kind": "one_to_one",
+      "scientific_api": {
+        "qualified_name": "synthetic_candidate.objective",
+        "signature": "objective(parameters, observations)",
+        "framework_native": false,
+        "usage_example": "value = objective(parameters, observations)",
+        "adapter_relation": "thin_relation_only"
+      },
+      "inputs": [
+        {
+          "name": "parameters",
+          "semantics": "The packed finite real parameter vector."
+        },
+        {
+          "name": "observations",
+          "semantics": "Immutable prepared finite real observations."
+        }
+      ],
+      "outputs": [
+        {
+          "name": "value",
+          "semantics": "The scalar synthetic objective value."
+        },
+        {
+          "name": "gradient",
+          "semantics": "The packed gradient with respect to parameters."
+        },
+        {
+          "name": "jvp",
+          "semantics": "The scalar directional derivative for a packed tangent."
+        },
+        {
+          "name": "vjp",
+          "semantics": "The packed pullback for a scalar cotangent."
+        }
+      ],
+      "wrt": [
+        {
+          "name": "parameters",
+          "semantics": "Differentiate with respect to the packed parameter vector."
+        }
+      ],
+      "base_adapter_derivative": "gradient",
+      "required_products": [
+        "value",
+        "gradient",
+        "jvp",
+        "vjp"
+      ],
+      "native_differentiable_target_refs": [],
+      "additional_required_derivatives": [
+        {
+          "product": "jvp",
+          "workflow_id": "fit-synthetic-model",
+          "rationale": "The synthetic directional consumer supplies a packed tangent."
+        },
+        {
+          "product": "vjp",
+          "workflow_id": "fit-synthetic-model",
+          "rationale": "The synthetic reverse consumer supplies a scalar cotangent."
+        }
+      ],
+      "adapter_x_layout": {
+        "blocks": [
+          {
+            "order": 0,
+            "target_ref": "parameters",
+            "shape_or_symbolic_length": "The documented one-dimensional parameters length.",
+            "packing": "Flatten in documented row-major order.",
+            "offset_semantics": "Begin at offset zero and occupy the complete packed vector."
+          }
+        ]
+      },
+      "derivative_representation": "Dense float64 boundary values with packed parameter topology.",
+      "route_policy_ref": "ROUTE_POLICY.json",
+      "domain_policy": "All parameters and observations are finite real values with equal nonzero length.",
+      "nonsmoothness_policy": "No nonsmooth branch is admitted in the synthetic domain.",
+      "units_dtype_axes": {
+        "units": "Dimensionless synthetic units.",
+        "dtype": "float64 at the public boundary.",
+        "axes": "The gradient and VJP axes equal the packed parameters axis; JVP and value are scalar."
+      },
+      "l3": {
+        "applicability": "not_applicable",
+        "rationale": "This mechanics-only example freezes no scientific scaling claim."
+      }
+    }
+  ],
+  "required_workflows": [
+    {
+      "workflow_id": "fit-synthetic-model",
+      "scientific_purpose": "Exercise scalar value, gradient, JVP, and VJP consumption without selecting an implementation route.",
+      "entry_ids": [
+        "synthetic_scalar_objective"
+      ],
+      "consumer": "A synthetic optimizer and directional-derivative diagnostic consuming explicit products.",
+      "input_output_bindings": [
+        {
+          "binding_kind": "terminal_consumer",
+          "producer_entry_id": "synthetic_scalar_objective",
+          "producer_output_name": "value",
+          "consumer_ref": "workflow.consumer",
+          "consumer_input_name": "objective_value",
+          "shared_prepared_constants": [
+            "observations"
+          ]
+        },
+        {
+          "binding_kind": "terminal_consumer",
+          "producer_entry_id": "synthetic_scalar_objective",
+          "producer_output_name": "gradient",
+          "consumer_ref": "workflow.consumer",
+          "consumer_input_name": "objective_gradient",
+          "shared_prepared_constants": [
+            "observations"
+          ]
+        },
+        {
+          "binding_kind": "terminal_consumer",
+          "producer_entry_id": "synthetic_scalar_objective",
+          "producer_output_name": "jvp",
+          "consumer_ref": "workflow.consumer",
+          "consumer_input_name": "directional_derivative",
+          "shared_prepared_constants": [
+            "observations"
+          ]
+        },
+        {
+          "binding_kind": "terminal_consumer",
+          "producer_entry_id": "synthetic_scalar_objective",
+          "producer_output_name": "vjp",
+          "consumer_ref": "workflow.consumer",
+          "consumer_input_name": "pullback",
+          "shared_prepared_constants": [
+            "observations"
+          ]
+        }
+      ],
+      "differentiation_targets": [
+        {
+          "entry_id": "synthetic_scalar_objective",
+          "target_refs": [
+            "parameters"
+          ]
+        }
+      ],
+      "host_revalidation": "Recompute the final synthetic objective with the pinned public value implementation."
+    }
+  ],
+  "explicit_gaps": [
+    {
+      "gap_id": "GAP-001",
+      "disposition": "deferred_with_reason",
+      "interface_group_ids": [
+        "GROUP-002"
+      ],
+      "rationale": "Stochastic differentiation needs a separately frozen semantics."
+    }
+  ],
+  "explicit_exclusions": [
+    {
+      "surface_ref": "synthetic_route_open.plotting",
+      "rationale": "Presentation-only behavior is outside the numerical ledger."
+    }
+  ],
+  "coverage_summary": {
+    "interface_group_total": 2,
+    "disposition_counts": {
+      "required_entry": 1,
+      "covered_by_entry": 0,
+      "non_differentiable": 0,
+      "redundant_variant": 0,
+      "deferred_with_reason": 1,
+      "research_gap": 0
+    },
+    "required_entry_total": 1
+  },
+  "non_claims": [
+    "scope_freeze_does_not_prove_implementation",
+    "scope_freeze_does_not_establish_task_ready",
+    "scope_freeze_does_not_establish_package_built",
+    "scope_freeze_does_not_establish_research_validated",
+    "public_scope_discloses_no_numeric_examiner_parameters"
+  ]
+}

@@ -17,8 +17,11 @@ tree.
    `deferred_with_reason`, or `research_gap`; exclusions are disjoint and carry
    rationales. Coverage is judged by this complete disposition ledger, not by
    selecting a few representative APIs or mirroring upstream APIs one-for-one.
-2. Freeze every required entry and workflow using
-   `package-scope-v0.schema.json`. Required entries are task-level host-domain
+2. Select only from the exact scope version: use
+   `package-scope-v0.schema.json` for `adct-package-scope-v0.3`, or the
+   prospective `route-open-v0.4/package-scope-v0.4.schema.json` for
+   `adct-package-scope-v0.4`. Unknown versions stop. Freeze every required entry
+   and workflow using the selected schema. Required entries are task-level host-domain
    user APIs; record their scientific signatures, framework-native behavior,
    examples, thin adapter relation, derivative products/layout, domain policy,
    and L3 applicability. Freeze typed workflow bindings, terminal consumers,
@@ -28,7 +31,7 @@ tree.
 3. Freeze the domain-first quantity registry in `STATEMENT.md`: public host
    callable/behavior, differentiated variables, ordered other inputs, valid
    domain, output space, units/dtype, and every non-obvious convention.
-4. Keep the repository-wide public boundary fixed to NumPy `ndarray`, NumPy
+4. For v0.3, keep the repository-wide public boundary fixed to NumPy `ndarray`, NumPy
    scalar, or Python `int`, `float`, `complex`, or `bool`. Freeze the factory,
    entry naming, packing, Jacobian axes, error behavior, and each entry's
    literal `native_path_required: true` plus its exact non-empty
@@ -36,6 +39,11 @@ tree.
    array-like objects. Preserve the template's exact base protocol signatures
    and `ADSHADOW_TASK_INTERFACE_PROFILE = "adshadow-v0"`; do not use that
    marker to claim runtime/core conformance.
+   For v0.4, preserve the same boundary and base marker, but freeze exact
+   ordered `required_products` and `ROUTE_POLICY.json`; omit the legacy native
+   fixture fields. Require a framework probe only when
+   `scientific_api.framework_native` is true. Never put a candidate-selected
+   route, mechanism, runtime, or filled declaration in the task.
 5. Create `smoke_fixture.json` from independently chosen public legal values.
    Its ordered entry keys must equal the frozen `required_entries` sequence,
    and each ordered `native_differentiable_inputs` list must exactly equal the
@@ -43,15 +51,30 @@ tree.
    Record why each value is legal, plus the independently frozen expected value
    and Jacobian shapes/dtypes. The Jacobian shape must encode the axis order
    chosen in `STATEMENT.md`; do not derive values from a grading fixture.
+   The native-field equality in this step is v0.3-only. A v0.4 fixture instead
+   copies each exact product list and supplies legal packed tangent/cotangent
+   inputs plus expected shapes/dtypes for required JVP/VJP products.
 6. Instantiate `_native_derivative_probe` in `sanity_check.py` with the public
    differentiation API for the allowed framework(s). It must run and
    materialize a derivative for every target requested by the fixture, while
    never comparing a scientific value or emitting grading signal. Then set
    `NATIVE_DERIVATIVE_PROBE_INSTANTIATED = True`; the checker rejects every
    task while this authoring gate is not literal `True`.
-7. Run `python3 verify_scope_schema.py --scope PACKAGE_SCOPE.json` with exact
+   For v0.4, leave
+   `FRAMEWORK_NATIVE_DERIVATIVE_PROBE_INSTANTIATED = False` and require neither
+   `framework()` nor `native()` when every entry's framework-native composition
+   is false. If any entry freezes it true, instantiate the route-open checker's
+   `_framework_native_derivative_probe` against the named real framework, cover
+   each entry's exact ordered `native_differentiable_target_refs`, and only then
+   set its gate to literal `True`. This conditional consumer surface is never
+   evidence for, or inferred from, the candidate's selected route.
+7. For v0.3, run `python3 verify_scope_schema.py --scope PACKAGE_SCOPE.json` with exact
    `jsonschema==4.25.1`, then run sanity. Both are structural prerequisites,
    not scientific or examiner verdicts.
+   For v0.4, run `verify_scope_v0_4.py`, then
+   `verify_route_contract.py --task-only` with the scope and policy. Stop with
+   exact status `second_order_adapter_pending` if any entry requires HVP or
+   Hessian; do not import or fabricate a candidate declaration.
 8. Write one `final` checkpoint in `MILESTONE_CONTRACT.md`; do not introduce
    another official checkpoint. Keep the fixed three-attempt limit,
    task-statement/evaluator-defect non-consuming rule, validator exit-zero
@@ -73,7 +96,9 @@ applicable:
 - structured/complex packing and Jacobian axis convention;
 - normalization, defaults, option consumption, solver behavior, branch choices,
   singular/degenerate regions, and invalid-input behavior;
-- value/Jacobian identity and native composed-path differentiability;
+- value/Jacobian identity; native composed-path differentiability is mandatory
+  for v0.3 and conditional on `framework_native` for v0.4, while every v0.4
+  explicit `required_products` item is mandatory;
 - public evidence for every non-obvious convention.
 
 Do not turn "host return value is the definition" into an excuse to omit the
@@ -84,6 +109,11 @@ the host call. This is an authoring/review rule: the generic checker does not
 infer host-specific preparation semantics.
 
 ## 4. Native differentiability probe
+
+This section is a literal v0.3 requirement. For v0.4 it applies only when the
+scope sets `scientific_api.framework_native` true for a named consumer. A
+route-neutral v0.4 entry uses explicit value/Jacobian/JVP/VJP products and does
+not need `framework()` or `native()` merely to pass sanity.
 
 The template's `_native_derivative_probe` is deliberately a failing
 instantiation slot. Replace it with a small direct branch over the task's
@@ -138,6 +168,9 @@ documentation review must not use a weaker rule.
 Report the instantiated file list, source authority, public-source commit and
 byte hashes, profile-marker confirmation, placeholder scan, syntax/JSON checks,
 leakage scan, restricted diff check, known blockers, and explicit non-claims.
+Also record the exact schema branch used. For v0.4, report the ordered
+scope/policy entry-version-product binding and confirm that task preflight did
+not return `second_order_adapter_pending`.
 If a core-artifact/export conformance claim is made, additionally report the
 custody/owner projection source reference/digests and exact checker command/exit
 status; otherwise report implementation conformance as `not_assessed`. A reviewer

@@ -15,6 +15,12 @@ Before authoring, read the live project authority, repository instructions, and
 the current approved public task template. Record their commits or immutable
 identities. If they conflict, stop at draft status and report the conflict.
 
+Select the authoring branch from the exact scope `schema_version`. For
+`adct-package-scope-v0.3`, continue under the legacy requirements below. For
+`adct-package-scope-v0.4`, also read
+`references/route-open-v0.4.md`. Unknown versions stop; sidecar presence never
+upgrades a legacy scope.
+
 Use only public upstream source/documentation, public fixtures, and explicitly
 approved public project evidence. Do not read or copy task-instance evaluation
 directories, reference shadow packages, core implementation worktrees, or
@@ -95,21 +101,30 @@ For each required entry freeze:
   the exact block order, block names, lengths or shape-derived lengths, flattening
   order, offsets, and real/complex packing needed to reconstruct each target;
 - input/output semantics, shapes, axes, packing, dtype, units, and ordering;
-- the base adapter derivative: a Jacobian, or a gradient for scalar output, with
-  one real framework-native connectivity probe for every differentiated target,
-  including differentiated prepared constants;
+- the base adapter derivative: a Jacobian, or a gradient for scalar output. In
+  v0.3, require one real framework-native connectivity probe for every
+  differentiated target, including differentiated prepared constants. In v0.4,
+  require explicit ordered products and require the framework probe only when
+  `scientific_api.framework_native` is true;
 - JVP, VJP, HVP, or Hessian only when a named public consumer or required
   scientific workflow needs that product; do not add them as completeness
   decoration;
-- primary framework-native route and public host value cross-check route;
+- for v0.3, the primary framework-native route and public host value cross-check
+  route; for v0.4, the route-neutral scientific API and public host value replay;
 - valid domain, singular/degenerate/branch behavior, nonsmoothness policy, and
   invalid-input behavior;
 - pre-frozen L3 state and its unique scientific scaling axis when applicable.
 
-The research API should use host-domain terminology and framework-native values.
-It need not be a whole-host drop-in replacement. The common `adshadow-v0`
-adapter is a thin NumPy/Python-boundary route into that API, not a second
-scientific implementation.
+The research API should use host-domain terminology. V0.3 requires
+framework-native values. V0.4 requires the route-neutral scientific operation
+and exact explicit products; framework-native composition is required only
+when the frozen consumer sets `scientific_api.framework_native` true. It need
+not be a whole-host drop-in replacement. The common `adshadow-v0` adapter is a
+thin NumPy/Python-boundary route into that API, not a second scientific
+implementation.
+
+**V0.3 branch:** the accepted strategy section below remains mandatory and
+keeps its historical `execution_route` meaning.
 
 ### Freeze how AD reaches the scientific operation
 
@@ -148,6 +163,16 @@ complete the scope and route pilot but stop before `task_ready` with
 `adapter_bridge_pending`. Do not replace a native rule-based design with a
 different-language reimplementation merely to fit the existing adapter, and do
 not invent a general cross-language platform in this skill.
+
+### V0.4 route-open branch
+
+Freeze scientific semantics plus task-authored `ROUTE_POLICY.json`; never put a
+selected route, mechanism, runtime, or candidate example in a real task. The
+task publishes an allowed set. The candidate may explore it, then delivers one
+canonical `ROUTE_DECLARATION.json` record per entry/version with exact products
+and `fallback: forbidden`. Finite differences and complex step are development
+or examiner oracles only; surrogates cannot satisfy exact host semantics;
+errors never switch routes; no `auto` or environment-sensitive selector exists.
 
 ## 3. Build and review `PACKAGE_SCOPE.json`
 
@@ -200,6 +225,18 @@ inside this skill. Preserve its exact `adshadow-v0` base protocol, candidate-
 neutral boundary, one official `final`, exactly three attempts, and the public
 task/evaluator-defect non-consuming rule.
 
+For v0.3, instantiate the unchanged schema, fixture native fields, legacy
+sanity, real framework transform, and `execution_route` review. For v0.4,
+instantiate the files under `route-open-v0.4/`, freeze explicit
+`required_products`, and run both scope and task-only policy validators. Its
+fixture omits the legacy native fields. Require `framework()/native()` only
+when framework-native composition is frozen true. In that case the task author
+must replace `_framework_native_derivative_probe`, run the named framework's
+real public transform for the exact ordered native targets, and set
+`FRAMEWORK_NATIVE_DERIVATIVE_PROBE_INSTANTIATED = True`; when all entries are
+false, leave that gate false. The conditional surface never selects or proves a
+candidate route.
+
 Add only package-level material demonstrated necessary by the frozen scope:
 
 - the frozen `PACKAGE_SCOPE.json`;
@@ -218,6 +255,11 @@ Public sanity is zero-scoring. It may check installation/import, exact entries,
 API/adapter structure, shapes, dtypes, finite outputs, rejection paths, and
 native derivative connectivity. It must not compare hidden references or expose
 grading signals.
+
+V0.4 sanity calls value, the explicit base `jacobian()` path, and JVP/VJP
+exactly when required. HVP or Hessian requirements stop task readiness with
+`second_order_adapter_pending` before candidate import; do not infer that the
+existing core second-order contracts supply this missing adapter surface.
 
 ## 5. State public quality categories only
 
@@ -259,6 +301,13 @@ Require all of the following before issuing an author prompt to a candidate:
    the diff only for the files explicitly created or modified by this authoring
    task, without scanning unrelated worktree content.
 
+For v0.3, item 4 includes every nonempty native target and the real native
+probe. For v0.4, it includes task-only scope/policy validation, exact
+entry-version-product binding, the explicit-product fixture, and the real
+task-authored framework probe only for entries whose frozen
+`scientific_api.framework_native` value is true. V0.4 cannot be `task_ready`
+while `second_order_adapter_pending` is present.
+
 Report `task_ready` separately from candidate correctness, `package_built`, and
 `research_validated`. Missing registry/journal completion, complete provenance,
 core projection, or finished examiner implementation is not by itself a
@@ -275,9 +324,12 @@ The candidate implementation prompt starts only from the frozen task. It must
 require exact implementation of the frozen ordered entry set and workflow
 bindings. The candidate may choose implementation techniques but must not add,
 drop, merge, split, rename, reprioritize, or otherwise reselect scientific
-entries or change a frozen implementation strategy. A discovered task defect is
-reported through the task/evaluator-defect route; it is not repaired by silently
-changing scope or moving the primal between host and shadow.
+entries. A v0.3 candidate must not change its frozen implementation strategy. A
+v0.4 candidate may explore any allowed native, bridge, or shadow approach, but
+must deliver exactly one truthful route declaration and one canonical adapter
+path without dispatch or fallback. A discovered task defect is reported through
+the task/evaluator-defect route; it is not repaired by silently changing scope
+or moving the primal between host and shadow.
 
 The reviewer prompt must provide the raw public scope/task artifacts and pinned
 upstream boundary, not the author's intended verdict. Ask the reviewer to test

@@ -30,6 +30,9 @@ material, result snapshots, and signed receipts.
 - `env-lock.txt` — host/numerical-stack lock and integrity limitations.
 - `AUTHORING_GUIDE.md` — instantiation and leakage-review checklist.
 - `SOURCE_BOUNDARY.md` — byte-bound extraction provenance and exclusions.
+- `route-open-v0.4/` — prospective additive schema, route sidecars, explicit-
+  product adapter, validators, and zero-scoring sanity for exact scope version
+  `adct-package-scope-v0.4`; it does not alter the legacy files above.
 
 ## Before publication
 
@@ -42,7 +45,10 @@ validity, grading readiness, internal acceptance, or release approval.
 The sanity command also fails until the probe authoring gate is literal `True`.
 Every frozen required entry has one or more native differentiability targets,
 so authors must install a real framework derivative probe before changing that
-flag.
+flag. These two sentences are v0.3 requirements. A v0.4 task instead follows
+`route-open-v0.4/README.md`: framework composition is conditional, while exact
+explicit products and both route sidecars are mandatory. HVP or Hessian stops
+that first adapter slice with `second_order_adapter_pending`.
 
 The `adshadow-v0` task-interface marker is required for every P0 task. It is a
 common public seam, not a runtime core-conformance claim. A task may be created,
@@ -67,6 +73,12 @@ published projection's structure; it does not prove a runtime core import,
 candidate implementation, or numerical correctness.
 
 ## Candidate workflow
+
+Select the branch only from the exact scope `schema_version`. Unknown versions
+stop. A v0.3 scope uses the unchanged workflow below and rejects v0.4 sidecars
+as an upgrade signal. A v0.4 scope uses the task-only scope/policy preflight and
+candidate-phase command in `route-open-v0.4/README.md`; the task never fills a
+candidate declaration or preselects a route.
 
 1. Instantiate the declared environment and implement both the host-domain
    scientific API frozen in `PACKAGE_SCOPE.json` and the thin public adapter.

@@ -204,17 +204,43 @@ class PackageTemplateSanityControls(unittest.TestCase):
         with self.assertRaisesRegex(TypeError, "scientific API export"):
             self._run(module=_module(include_science=False))
 
-    def test_authoring_skill_is_the_exact_accepted_single_file(self):
+    def test_authoring_skill_has_the_reviewed_route_open_reference(self):
         skill_directory = REPOSITORY / "skills/adct-package-author"
         self.assertEqual(
             [path.name for path in sorted(skill_directory.iterdir())],
-            ["SKILL.md"],
+            ["SKILL.md", "references"],
+        )
+        self.assertEqual(
+            [
+                path.name
+                for path in sorted((skill_directory / "references").iterdir())
+            ],
+            ["route-open-v0.4.md"],
         )
         digest = hashlib.sha256((skill_directory / "SKILL.md").read_bytes()).hexdigest()
         self.assertEqual(
             digest,
-            "0695e15412e0c85583d96c38f442bf8d87d02d3e9c09ef395611da9c998877da",
+            "56c5ed487ecd734450a4b0023887980e801ed2bd91170dc86cc145932c8db347",
         )
+
+    def test_legacy_strategy_and_native_requirements_remain_v03_only(self):
+        skill = (REPOSITORY / "skills/adct-package-author/SKILL.md").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn(
+            "Use the existing `execution_route` record to make one explicit strategy decision",
+            skill,
+        )
+        self.assertIn(
+            "V0.3 branch:** the accepted strategy section below remains mandatory",
+            skill,
+        )
+        self.assertIn(
+            "For v0.3, instantiate the unchanged schema, fixture native fields",
+            skill,
+        )
+        self.assertIn("For v0.4,", skill)
+        self.assertIn("`second_order_adapter_pending`", skill)
 
 
 if __name__ == "__main__":
