@@ -202,3 +202,46 @@ results. The bench-qualified evidence locator is
 `ad-shadows-bench:evidence/probes/2026-08-22-adct-author-skill-workflow-boundary.md`,
 SHA-256 `fd1da03369f9b85489036eb248a62496ee78bd719b77750e67d120f97ab05acb`.
 An instantiated task repository does not contain this bench-development note.
+
+## 2026-08-22 product-first base-derivative repair
+
+The v0.4 overlay now permits a scalable entry to freeze `jvp` or `vjp` as its
+base derivative product. This is a narrow shared-contract repair: it prevents
+task-local schema forks and prevents authors from inventing dense Jacobians for
+scientific products that are natively directional or adjoint. It does not
+change v0.3, select an implementation route, add a second-order surface, or
+modify an instantiated task.
+
+| Current product-first surface | SHA-256 |
+|-|-|
+| `skills/adct-package-author/SKILL.md` | `2863963aaa1131f9f9b2ef7d39d813529b74ef152cc4edfaf011cba4361a3998` |
+| `skills/adct-package-author/references/route-open-v0.4.md` | `7a0fa7b297f530a2909651b18c151c3fed68a9f29ef8e341baa01596086695ac` |
+| `route-open-v0.4/README.md` | `5f644fc55aec9ec2592af33117a8368f21dbe905b999d840c5dc4987bfb1f454` |
+| `route-open-v0.4/TASK.md` | `7d1247cd335f2153661e5b65000b0a51e832efc18b404d80e05585a2a0b49fd0` |
+| `route-open-v0.4/adapter_spec.py` | `c7b35088b908c0c76d2b77b7a0d4a4f1be1d99abce72a67baffa54a4b2906a81` |
+| `route-open-v0.4/package-scope-v0.4.schema.json` | `bf66992ea03ffcce6c531dd6c627335de58916172c1b272c7318759666a41ebd` |
+| `route-open-v0.4/sanity_check_route_open.py` | `73eb2030eeb79139b71658e96745267242d4eb99958892c783d62e7e87965f34` |
+| `tests/test_adct_route_open_template.py` | `cb271d13bdd54532d5a8df2fd96a0ff953a2a088b4e17b9a528c439be9d3a1cd` |
+| `evidence/probes/2026-08-22-adct-product-first-base-derivative.md` | `51719e1121b9c15d33028758a072456a92c2db943b085736f7b694d20a89f61c` |
+
+The RED controls first failed on the old enum, unconditional protocol method,
+unconditional sanity call, and missing skill guidance. The repaired controls
+cover JVP- and VJP-base positives, no-dense-method execution, a raising
+Jacobian spy, and missing-input/method, duplicate-base, wrong-order, and
+declaration-mismatch negatives. They are task-template mechanics, not
+candidate or examiner evidence.
+
+Independent review then found a static typing mismatch for scopes that require
+only one directional product. The following narrow correction supersedes the
+test/evidence hashes immediately above and adds the conditional adapter-protocol
+surface:
+
+| Product-first review correction | SHA-256 |
+|-|-|
+| `route-open-v0.4/route_open_adapter_spec.py` | `668fa8b247e2b7555c714a149139422f6258b14059f3399c9cbab69f2537b641` |
+| `tests/test_adct_route_open_template.py` | `800c8218ef50aae7ba124bd0e2f3ad8ef21b4cb854cfd11a16145ec1e471dbdc` |
+| `evidence/probes/2026-08-22-adct-product-first-base-derivative.md` | `e95ba807592f303a6bb3fd65f93673794eb22944adc99eb296c33a0a21540090` |
+
+`JVPEntry` and `VJPEntry` are now separate conditional protocols;
+`RouteOpenProductEntry` is only their compatibility composition. JVP-only and
+VJP-only tasks therefore expose no unrequested method.

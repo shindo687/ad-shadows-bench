@@ -54,10 +54,11 @@ The candidate package must:
 
 1. expose one canonical factory named `{{FACTORY_NAME}}`;
 2. return the exact ordered entry IDs frozen in `PACKAGE_SCOPE.json`;
-3. implement `prepare()`, `value()`, and the base `jacobian()` path from
-   `adapter_spec.py` for each required entry;
-4. implement `jvp()` and `vjp()` from `route_open_adapter_spec.py` exactly when
-   those products occur in the entry's ordered `required_products`;
+3. implement `prepare()` and `value()` from `adapter_spec.py` for every entry;
+4. implement the exact `base_adapter_derivative`: `jacobian()` for a frozen
+   dense gradient/Jacobian base, or product-first `jvp()`/`vjp()` without a
+   dense derivative path; implement the other explicit product exactly when it
+   occurs in ordered `required_products`;
 5. return only the frozen NumPy/Python-scalar boundary types with exact shapes,
    dtypes, finite-value policy, and packing order;
 6. ship provenance/environment metadata and a declaration identical to the

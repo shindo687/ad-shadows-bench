@@ -311,14 +311,20 @@ def run(
         value = entry.value(state, x)
         _check_result("value", name, value, expected_products["value"], symbols)
         base_product = scope_record["base_adapter_derivative"]
-        jacobian = entry.jacobian(state, x)
-        _check_result(
-            base_product,
-            name,
-            jacobian,
-            expected_products[base_product],
-            symbols,
-        )
+        if base_product in {"gradient", "jacobian"}:
+            jacobian = getattr(entry, "jacobian", None)
+            if not callable(jacobian):
+                raise TypeError("dense base derivative method is missing: " + name)
+            dense_base = jacobian(state, x)
+            _check_result(
+                base_product,
+                name,
+                dense_base,
+                expected_products[base_product],
+                symbols,
+            )
+        elif base_product not in {"jvp", "vjp"}:
+            raise ValueError("unsupported base derivative product: " + name)
 
         product_inputs = record.get("product_inputs", {})
         expected_input_products = tuple(

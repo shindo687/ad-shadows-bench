@@ -214,7 +214,9 @@
           "minItems": 1,
           "items": {"$ref": "#/$defs/named_semantic"}
         },
-        "base_adapter_derivative": {"enum": ["gradient", "jacobian"]},
+        "base_adapter_derivative": {
+          "enum": ["gradient", "jacobian", "jvp", "vjp"]
+        },
         "required_products": {
           "type": "array",
           "minItems": 2,

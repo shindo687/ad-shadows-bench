@@ -115,10 +115,14 @@ native method is required. Neither case reads a candidate route as evidence.
 
 ## Explicit-product sanity
 
-The route-neutral entry inherits `value()` and the common explicit
-`jacobian()` base path and adds explicit `jvp()` and `vjp()` only when scope
-requires them. Tangent topology equals packed `x`; JVP topology equals value;
-cotangent topology equals value; VJP topology equals packed `x`.
+The route-neutral entry always provides `prepare()` and `value()`. The scope's
+`base_adapter_derivative` chooses one base product. `gradient` or `jacobian`
+requires the conditional dense `jacobian()` method. A product-first `jvp` or
+`vjp` base requires only that named explicit-product method; place the other
+needed product in `additional_required_derivatives`. Product-first sanity must
+not call or require a dense Jacobian. Tangent topology equals packed `x`; JVP
+topology equals value; cotangent topology equals value; VJP topology equals
+packed `x`.
 
 Sanity checks exact scope/fixture/package/declaration identity, product order,
 boundary types, shapes, dtypes, finite materialization, packed topology, and

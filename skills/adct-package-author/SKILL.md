@@ -103,8 +103,12 @@ For each required entry freeze:
   the exact block order, block names, lengths or shape-derived lengths, flattening
   order, offsets, and real/complex packing needed to reconstruct each target;
 - input/output semantics, shapes, axes, packing, dtype, units, and ordering;
-- the base adapter derivative: a Jacobian, or a gradient for scalar output. In
-  v0.3, require one real framework-native connectivity probe for every
+- the base adapter derivative. V0.3 uses a Jacobian, or a gradient for scalar
+  output. V0.4 may instead be product-first: freeze `jvp` or `vjp` as
+  `base_adapter_derivative` when a dense derivative is not a scientifically
+  usable product; put the other required product in
+  `additional_required_derivatives`. In v0.3, require one real
+  framework-native connectivity probe for every
   differentiated target, including differentiated prepared constants. In v0.4,
   require explicit ordered products and require the framework probe only when
   `scientific_api.framework_native` is true;
@@ -257,8 +261,9 @@ Add only package-level material demonstrated necessary by the frozen scope:
 - one fixture and public host smoke path for every required entry;
 - package sanity requiring exact ordered equality among scope required entries,
   fixture entries, and `package.entries()`;
-- the base adapter Jacobian or scalar-output gradient plus real native
-  derivative connectivity for every declared differentiated target;
+- the frozen base derivative: a dense Jacobian/scalar gradient or a
+  product-first JVP/VJP, plus real native derivative connectivity when the
+  frozen v0.3 or conditional v0.4 consumer requires it;
 - positive consistency checks and at least one mismatched-but-individually-legal
   case that must be rejected before the host call for every derived or
   co-identifying prepared-input route;
@@ -269,10 +274,13 @@ API/adapter structure, shapes, dtypes, finite outputs, rejection paths, and
 native derivative connectivity. It must not compare hidden references or expose
 grading signals.
 
-V0.4 sanity calls value, the explicit base `jacobian()` path, and JVP/VJP
-exactly when required. HVP or Hessian requirements stop task readiness with
-`second_order_adapter_pending` before candidate import; do not infer that the
-existing core second-order contracts supply this missing adapter surface.
+V0.4 sanity calls value and exactly the ordered first-order products. It calls
+`jacobian()` only when `base_adapter_derivative` is `gradient` or `jacobian`.
+A product-first `jvp` or `vjp` base is validated through its tangent or
+cotangent fixture and does not require a dense derivative method. HVP or
+Hessian requirements stop task readiness with `second_order_adapter_pending`
+before candidate import; do not infer that the existing core second-order
+contracts supply this missing adapter surface.
 
 ## 5. State public quality categories only
 
@@ -307,9 +315,9 @@ Require all of the following before issuing an author prompt to a candidate:
 1. installable pinned host/runtime environment and executable installation path;
 2. independently accepted scope and explicit exclusions;
 3. every required upstream quantity runs on a small, legal public smoke fixture;
-4. public package sanity covers the exact required-entry set, value/Jacobian
-   or scalar-gradient shape/dtype/finite behavior, and every native derivative
-   target;
+4. public package sanity covers the exact required-entry set, value and frozen
+   dense or product-first derivative shape/dtype/finite behavior, and every
+   required native derivative target;
 5. placeholder, syntax/JSON, leakage, and lock-consistency checks pass; review
    the diff only for the files explicitly created or modified by this authoring
    task, without scanning unrelated worktree content.

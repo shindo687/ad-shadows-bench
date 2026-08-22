@@ -12,8 +12,8 @@ from typing import Any, Protocol
 from adapter_spec import BoundaryValue, ShadowEntry
 
 
-class RouteOpenProductEntry(ShadowEntry, Protocol):
-    """First-order explicit products for one route-open entry."""
+class JVPEntry(ShadowEntry, Protocol):
+    """Conditional forward product for an entry whose scope requires JVP."""
 
     def jvp(
         self,
@@ -23,6 +23,10 @@ class RouteOpenProductEntry(ShadowEntry, Protocol):
     ) -> BoundaryValue:
         """Return value-topology output for a packed ``x`` tangent."""
 
+
+class VJPEntry(ShadowEntry, Protocol):
+    """Conditional reverse product for an entry whose scope requires VJP."""
+
     def vjp(
         self,
         state: Any,
@@ -30,3 +34,7 @@ class RouteOpenProductEntry(ShadowEntry, Protocol):
         cotangent: BoundaryValue,
     ) -> BoundaryValue:
         """Return packed-``x`` topology output for a value cotangent."""
+
+
+class RouteOpenProductEntry(JVPEntry, VJPEntry, Protocol):
+    """Compatibility protocol for an entry whose scope requires both products."""

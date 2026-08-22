@@ -2,7 +2,8 @@
 
 The task freezes host science in ``TASK.md`` and ``PACKAGE_SCOPE.json`` and
 route allowances in ``ROUTE_POLICY.json``. This module fixes only the neutral
-NumPy/Python-scalar boundary and base value/Jacobian seam. Framework-native
+NumPy/Python-scalar boundary and value seam. The frozen scope selects a dense
+gradient/Jacobian base or a product-first JVP/VJP base. Framework-native
 composition is an optional consumer extension controlled by the exact scope;
 it neither selects nor proves an implementation route.
 """
@@ -21,7 +22,7 @@ NativeValue = Any
 
 
 class ShadowEntry(Protocol):
-    """One public scientific quantity with value and base derivative paths."""
+    """One public scientific quantity with preparation and value paths."""
 
     name: str
     constant_names: Sequence[str]
@@ -32,8 +33,12 @@ class ShadowEntry(Protocol):
     def value(self, state: Any, x: BoundaryValue) -> BoundaryValue:
         """Return the public quantity in its frozen value topology."""
 
+
+class DenseBaseDerivativeEntry(ShadowEntry, Protocol):
+    """Conditional dense gradient/Jacobian base derivative surface."""
+
     def jacobian(self, state: Any, x: BoundaryValue) -> BoundaryValue:
-        """Return the base derivative in the frozen packing and axis order."""
+        """Return a frozen dense gradient or Jacobian packing."""
 
 
 class ShadowPackage(Protocol):

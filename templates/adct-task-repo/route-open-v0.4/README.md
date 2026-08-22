@@ -59,8 +59,10 @@ python3 sanity_check_route_open.py candidate_package \
 
 If any entry requires HVP or Hessian, both preflight and candidate sanity stop
 with exact status `second_order_adapter_pending` before candidate import or
-execution. This first overlay defines only value, the inherited explicit base
-`jacobian()` path, JVP, and VJP.
+execution. This first overlay defines value and first-order products. A frozen
+`base_adapter_derivative` of `gradient` or `jacobian` uses the conditional
+`jacobian()` protocol. A product-first `jvp` or `vjp` base requires only the
+named product method and does not require or call a dense Jacobian path.
 
 ## Synthetic candidate declaration shape
 

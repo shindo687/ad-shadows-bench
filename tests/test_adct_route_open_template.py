@@ -41,6 +41,9 @@ SANITY = _load_module(
 ADAPTER = _load_module(
     "_adct_route_adapter_v04", ROUTE_OPEN / "route_open_adapter_spec.py"
 )
+BASE_ADAPTER = _load_module(
+    "_adct_base_adapter_v04", ROUTE_OPEN / "adapter_spec.py"
+)
 
 
 class RouteOpenDocumentationControls(unittest.TestCase):
@@ -103,6 +106,30 @@ class RouteOpenDocumentationControls(unittest.TestCase):
         self.assertIn("class NativeShadowPackage(ShadowPackage, Protocol)", adapter)
         self.assertNotIn("STATEMENT.md", adapter)
         self.assertNotIn("native_path_required", adapter)
+
+    def test_v04_base_protocol_separates_product_first_from_dense_derivatives(self):
+        self.assertFalse(hasattr(BASE_ADAPTER.ShadowEntry, "jacobian"))
+        self.assertTrue(
+            hasattr(BASE_ADAPTER.DenseBaseDerivativeEntry, "jacobian")
+        )
+
+    def test_v04_docs_and_author_skill_explain_product_first_entries(self):
+        task = (ROUTE_OPEN / "TASK.md").read_text(encoding="utf-8")
+        overlay = (ROUTE_OPEN / "README.md").read_text(encoding="utf-8")
+        skill = (
+            REPOSITORY / "skills/adct-package-author/SKILL.md"
+        ).read_text(encoding="utf-8")
+        reference = (
+            REPOSITORY
+            / "skills/adct-package-author/references/route-open-v0.4.md"
+        ).read_text(encoding="utf-8")
+        for document in (task, overlay, skill, reference):
+            with self.subTest(document=document[:40]):
+                normalized = " ".join(document.split()).lower()
+                self.assertIn("product-first", normalized)
+                self.assertIn("base_adapter_derivative", normalized)
+                self.assertIn("jvp", normalized)
+                self.assertIn("vjp", normalized)
 
     def test_v04_quality_contract_conditions_framework_connectivity(self):
         quality_path = ROUTE_OPEN / "PACKAGE_QUALITY_CONTRACT_V0.md"
@@ -200,6 +227,22 @@ def _scope() -> dict:
     result["scope_status"] = "scope_frozen"
     entry = result["required_entries"][0]
     entry["scientific_api"]["qualified_name"] = "candidate_pkg.objective"
+    return result
+
+
+def _product_first_scope(base_product: str = "jvp") -> dict:
+    if base_product not in {"jvp", "vjp"}:
+        raise ValueError("product-first base must be jvp or vjp")
+    result = _scope()
+    entry = result["required_entries"][0]
+    other = "vjp" if base_product == "jvp" else "jvp"
+    entry["base_adapter_derivative"] = base_product
+    entry["additional_required_derivatives"] = [
+        record
+        for record in entry["additional_required_derivatives"]
+        if record["product"] == other
+    ]
+    entry["required_products"] = ["value", base_product, other]
     return result
 
 
@@ -342,6 +385,38 @@ class RouteOpenSchemaControls(unittest.TestCase):
         ]
         self.assertEqual(SCOPE.validation_errors(native), ([], []))
 
+    def test_jvp_and_vjp_may_be_the_base_derivative_product(self):
+        for base_product in ("jvp", "vjp"):
+            with self.subTest(base_product=base_product):
+                scope = _product_first_scope(base_product)
+                self.assertEqual(SCOPE.validation_errors(scope), ([], []))
+                self.assertEqual(
+                    ROUTE.task_contract_errors(scope, _policy(scope)), []
+                )
+
+    def test_product_first_scope_rejects_duplicate_base_and_wrong_order(self):
+        duplicate = _product_first_scope("jvp")
+        duplicate["required_entries"][0][
+            "additional_required_derivatives"
+        ].append(
+            {
+                "product": "jvp",
+                "workflow_id": "fit-synthetic-model",
+                "rationale": "A repeated base product must fail closed.",
+            }
+        )
+        schema, semantic = SCOPE.validation_errors(duplicate)
+        self.assertTrue(schema or semantic)
+
+        reordered = _product_first_scope("jvp")
+        reordered["required_entries"][0]["required_products"] = [
+            "value",
+            "vjp",
+            "jvp",
+        ]
+        schema, semantic = SCOPE.validation_errors(reordered)
+        self.assertTrue(schema or semantic)
+
     def test_scope_schema_and_semantic_negatives(self):
         mutations = {
             "wrong version": lambda c: c.__setitem__("schema_version", "v0.3"),
@@ -440,6 +515,10 @@ class RouteOpenSchemaControls(unittest.TestCase):
                 )
 
     def test_adapter_extension_is_explicit_first_order_only(self):
+        self.assertTrue(hasattr(ADAPTER.JVPEntry, "jvp"))
+        self.assertFalse(hasattr(ADAPTER.JVPEntry, "vjp"))
+        self.assertTrue(hasattr(ADAPTER.VJPEntry, "vjp"))
+        self.assertFalse(hasattr(ADAPTER.VJPEntry, "jvp"))
         self.assertTrue(hasattr(ADAPTER.RouteOpenProductEntry, "jvp"))
         self.assertTrue(hasattr(ADAPTER.RouteOpenProductEntry, "vjp"))
         self.assertFalse(hasattr(ADAPTER.RouteOpenProductEntry, "hvp"))
@@ -731,6 +810,60 @@ class _Entry:
         return np.asarray(cotangent * state["observations"], dtype=np.float64)
 
 
+class _ProductFirstEntry:
+    name = "synthetic_scalar_objective"
+    constant_names = ("observations",)
+
+    def prepare(self, constants):
+        return constants
+
+    def value(self, state, x):
+        return np.asarray(np.dot(x, state["observations"]), dtype=np.float64)
+
+    def jvp(self, state, x, tangent):
+        return np.asarray(
+            np.dot(tangent, state["observations"]), dtype=np.float64
+        )
+
+    def vjp(self, state, x, cotangent):
+        return np.asarray(cotangent * state["observations"], dtype=np.float64)
+
+
+class _RaisingJacobianProductFirstEntry(_ProductFirstEntry):
+    def jacobian(self, state, x):
+        raise AssertionError("product-first sanity must not call jacobian")
+
+
+class _JVPOnlyProductFirstEntry:
+    name = "synthetic_scalar_objective"
+    constant_names = ("observations",)
+
+    def prepare(self, constants):
+        return constants
+
+    def value(self, state, x):
+        return np.asarray(np.dot(x, state["observations"]), dtype=np.float64)
+
+    def jvp(self, state, x, tangent):
+        return np.asarray(
+            np.dot(tangent, state["observations"]), dtype=np.float64
+        )
+
+
+class _VJPOnlyProductFirstEntry:
+    name = "synthetic_scalar_objective"
+    constant_names = ("observations",)
+
+    def prepare(self, constants):
+        return constants
+
+    def value(self, state, x):
+        return np.asarray(np.dot(x, state["observations"]), dtype=np.float64)
+
+    def vjp(self, state, x, cotangent):
+        return np.asarray(cotangent * state["observations"], dtype=np.float64)
+
+
 class _NamedEntry(_Entry):
     def __init__(self, name):
         self.name = name
@@ -1009,6 +1142,77 @@ class RouteOpenSanityControls(unittest.TestCase):
                     ),
                     0,
                 )
+
+    def test_product_first_entry_needs_no_dense_jacobian_path(self):
+        for base_product in ("jvp", "vjp"):
+            with self.subTest(base_product=base_product):
+                scope = _product_first_scope(base_product)
+                self.assertEqual(
+                    self._run(
+                        scope=scope,
+                        package=_Package(entry=_ProductFirstEntry()),
+                    ),
+                    0,
+                )
+        scope = _product_first_scope("jvp")
+        self.assertEqual(
+            self._run(
+                scope=scope,
+                package=_Package(entry=_RaisingJacobianProductFirstEntry()),
+            ),
+            0,
+        )
+
+    def test_product_first_scope_may_require_only_jvp_or_only_vjp(self):
+        controls = (
+            ("jvp", _JVPOnlyProductFirstEntry()),
+            ("vjp", _VJPOnlyProductFirstEntry()),
+        )
+        for base_product, candidate in controls:
+            with self.subTest(base_product=base_product):
+                scope = _product_first_scope(base_product)
+                entry = scope["required_entries"][0]
+                entry["additional_required_derivatives"] = []
+                entry["required_products"] = ["value", base_product]
+                self.assertEqual(SCOPE.validation_errors(scope), ([], []))
+                self.assertEqual(
+                    self._run(
+                        scope=scope,
+                        package=_Package(entry=candidate),
+                    ),
+                    0,
+                )
+
+    def test_product_first_jvp_requires_method_and_tangent(self):
+        scope = _product_first_scope("jvp")
+        with self.assertRaisesRegex(TypeError, "jvp method is missing"):
+            self._run(scope=scope, package=_Package(entry=_NoJVPEntry()))
+
+        fixture = _fixture(scope)
+        fixture["entries"]["synthetic_scalar_objective"][
+            "product_inputs"
+        ].pop("jvp")
+        with self.assertRaisesRegex(ValueError, "product-input order"):
+            self._run(
+                scope=scope,
+                fixture=fixture,
+                package=_Package(entry=_ProductFirstEntry()),
+            )
+
+    def test_product_first_declaration_must_match_exact_product_order(self):
+        scope = _product_first_scope("jvp")
+        declaration = _declaration(scope)
+        declaration["declarations"][0]["products"] = [
+            "value",
+            "vjp",
+            "jvp",
+        ]
+        with self.assertRaisesRegex(ValueError, "route contract"):
+            self._run(
+                scope=scope,
+                declaration=declaration,
+                package=_Package(entry=_ProductFirstEntry()),
+            )
 
     def test_package_declaration_must_equal_canonical_declaration(self):
         scope = _scope()
