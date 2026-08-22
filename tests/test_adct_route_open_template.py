@@ -124,6 +124,20 @@ class RouteOpenDocumentationControls(unittest.TestCase):
         self.assertIn("cross-consistent", reference)
         self.assertIn("root `AUTHORING_GUIDE.md` is v0.3-oriented", reference)
 
+    def test_author_skill_has_count_neutral_workflow_boundary(self):
+        skill = (
+            REPOSITORY / "skills/adct-package-author/SKILL.md"
+        ).read_text(encoding="utf-8")
+        normalized = " ".join(skill.split()).lower()
+        for required in (
+            "entry count alone neither qualifies nor disqualifies",
+            "there is no per-entry, per-route, or package-level workflow-count quota",
+            "input roles and shared relations, not concrete values",
+            "candidate implements entries, products, and a composable api; it does not implement the private l2 runner",
+        ):
+            with self.subTest(required=required):
+                self.assertIn(required, normalized)
+
     def test_repository_readme_states_template_version_lifecycle(self):
         readme = (REPOSITORY / "README.md").read_text(encoding="utf-8")
         self.assertIn("ADCT template version lifecycle", readme)
@@ -131,6 +145,54 @@ class RouteOpenDocumentationControls(unittest.TestCase):
         self.assertIn("legacy frozen", readme)
         self.assertIn("v0.4", readme)
         self.assertIn("prospective route-open", readme)
+
+    def test_candidate_task_separates_workflow_contract_from_private_instance(self):
+        task = (ROUTE_OPEN / "TASK.md").read_text(encoding="utf-8")
+        normalized = " ".join(task.split()).lower()
+        self.assertIn(
+            "implement the exact scientific entries and derivative products",
+            normalized,
+        )
+        self.assertIn(
+            "does not implement the private l2 benchmark runner or its instances",
+            normalized,
+        )
+        self.assertIn(
+            "workflow purpose, entry/product bindings, target propagation",
+            normalized,
+        )
+
+    def test_quality_contract_keeps_host20_count_outside_task_verdict(self):
+        quality = (ROUTE_OPEN / "PACKAGE_QUALITY_CONTRACT_V0.md").read_text(
+            encoding="utf-8"
+        )
+        normalized = " ".join(quality.split())
+        self.assertIn(
+            "does not by itself establish Host-20 portfolio eligibility",
+            normalized,
+        )
+        self.assertNotIn(
+            "only state that increments the complete-package count",
+            normalized,
+        )
+
+    def test_source_boundary_distinguishes_public_contract_from_private_instance(self):
+        boundary = (TEMPLATE / "SOURCE_BOUNDARY.md").read_text(encoding="utf-8")
+        self.assertIn("grading workflow instances", boundary)
+        self.assertNotIn(
+            "grading configurations, workflows, references", boundary
+        )
+
+    def test_readme_distinguishes_adbc_from_private_official_l2(self):
+        readme = (REPOSITORY / "README.md").read_text(encoding="utf-8")
+        self.assertIn(
+            "ADBC 可以承载公开 workflow family、科研比较或回归 case",
+            readme,
+        )
+        self.assertIn(
+            "official package acceptance 的 L2 由 private examiner pack",
+            readme,
+        )
 
 
 def _scope() -> dict:
@@ -326,6 +388,15 @@ class RouteOpenSchemaControls(unittest.TestCase):
             "wrong route ref": lambda c: c["required_entries"][0].__setitem__(
                 "route_policy_ref", "other.json"
             ),
+            "private workflow tolerance": lambda c: c["required_workflows"][
+                0
+            ].__setitem__("tolerance", 1e-8),
+            "private workflow initial point": lambda c: c[
+                "required_workflows"
+            ][0].__setitem__("initial_point", [0.0, 1.0]),
+            "private workflow seed": lambda c: c["required_workflows"][
+                0
+            ].__setitem__("seed", 12345),
         }
         for name, mutation in mutations.items():
             with self.subTest(name=name):
@@ -333,6 +404,22 @@ class RouteOpenSchemaControls(unittest.TestCase):
                 mutation(candidate)
                 schema, semantic = SCOPE.validation_errors(candidate)
                 self.assertTrue(schema or semantic, name)
+
+    def test_multiple_public_workflow_contracts_are_valid_without_instances(self):
+        scope = _scope()
+        second = copy.deepcopy(scope["required_workflows"][0])
+        second["workflow_id"] = "validate-synthetic-model"
+        second["scientific_purpose"] = (
+            "Validate the same public quantity in a second scientific consumer."
+        )
+        scope["required_workflows"].append(second)
+
+        schema, semantic = SCOPE.validation_errors(scope)
+        self.assertEqual(schema, [])
+        self.assertEqual(semantic, [])
+        self.assertNotIn("tolerance", second)
+        self.assertNotIn("initial_point", second)
+        self.assertNotIn("seed", second)
 
     def test_second_order_vocabulary_is_structural_but_pending(self):
         for product in ("hvp", "hessian"):

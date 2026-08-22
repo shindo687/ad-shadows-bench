@@ -63,7 +63,10 @@ Diagnostic component scores cannot compensate for a failed hard gate.
 - `task_ready`: frozen public scope, policy, task prose, and mechanics suffice
   for an agent to begin; this is not an examiner or correctness verdict.
 - `package_built`: the submitted package passes the hard aggregation and is the
-  only state that increments the complete-package count.
+  task-relative package verdict. It does not by itself establish Host-20
+  portfolio eligibility; any project-level count may additionally require a
+  reusable family of scientific inputs, closed high-value capability coverage,
+  and a non-toy public consumer contract.
 - `research_validated`: separately evidenced real-scale use establishes value
   within a stated domain; desirable, but not required for `package_built`.
 

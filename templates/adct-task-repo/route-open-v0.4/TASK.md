@@ -11,11 +11,12 @@ boundary.
 ## Objective
 
 Build an installable external differentiation package for
-`{{HOST_PACKAGE_AND_VERSION}}`. It must implement the exact scientific
-operations and workflows frozen in `PACKAGE_SCOPE.json`, expose the public
+`{{HOST_PACKAGE_AND_VERSION}}`. It must implement the exact scientific entries
+and derivative products frozen in `PACKAGE_SCOPE.json`, expose the public
 adapter boundary shipped with this task, and provide runnable research-user
-examples. Do not modify the frozen host installation or silently substitute a
-different scientific model.
+examples that exercise the frozen workflow contracts. The candidate does not
+implement the private L2 benchmark runner or its instances. Do not modify the
+frozen host installation or silently substitute a different scientific model.
 
 The task publishes the allowed implementation routes per entry and version in
 `ROUTE_POLICY.json`; it does not choose a route for the candidate. The delivered
@@ -37,6 +38,15 @@ For every ordered entry in `PACKAGE_SCOPE.json`, document here:
 Replace this section with the human-readable projection of the frozen scope.
 The scope remains controlling if prose and JSON differ; such a difference is a
 task defect and must be repaired before `task_ready`.
+
+The public task freezes workflow purpose, entry/product bindings, target
+propagation, input roles, scientific invariants, and the host replay or
+cross-check boundary. It does not freeze private workflow instances: concrete
+systems or data, initial conditions, optimizer/schedule parameter values,
+seeds, sizes, references, tolerances, windows, or resource limits. Those belong
+to the external examiner. There is no entry or workflow count quota; one
+workflow may compose several required entries, and workflow use never replaces
+direct testing of each required product.
 
 ## Public package surface
 

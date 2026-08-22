@@ -218,10 +218,27 @@ class PackageTemplateSanityControls(unittest.TestCase):
             ["route-open-v0.4.md"],
         )
         digest = hashlib.sha256((skill_directory / "SKILL.md").read_bytes()).hexdigest()
-        self.assertEqual(
-            digest,
-            "56c5ed487ecd734450a4b0023887980e801ed2bd91170dc86cc145932c8db347",
+        boundary = (REPOSITORY / "templates/adct-task-repo/SOURCE_BOUNDARY.md").read_text(
+            encoding="utf-8"
         )
+        current = boundary.split(
+            "## 2026-08-22 workflow-contract boundary repair", maxsplit=1
+        )[-1]
+        self.assertIn(
+            f"| `skills/adct-package-author/SKILL.md` | `{digest}` |",
+            current,
+        )
+        pressure_note = (
+            REPOSITORY
+            / "evidence/probes/2026-08-22-adct-author-skill-workflow-boundary.md"
+        )
+        pressure_digest = hashlib.sha256(pressure_note.read_bytes()).hexdigest()
+        self.assertIn(
+            "ad-shadows-bench:evidence/probes/"
+            "2026-08-22-adct-author-skill-workflow-boundary.md",
+            current,
+        )
+        self.assertIn(pressure_digest, current)
 
     def test_legacy_strategy_and_native_requirements_remain_v03_only(self):
         skill = (REPOSITORY / "skills/adct-package-author/SKILL.md").read_text(

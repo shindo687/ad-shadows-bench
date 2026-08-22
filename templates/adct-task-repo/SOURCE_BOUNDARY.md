@@ -69,8 +69,10 @@ signed-receipt content.
   retry counts;
 - submission commits, candidate facts, environment versions, package paths, or
   machine details;
-- grading configurations, workflows, references, receipts, results, or signed
-  material.
+- grading configurations, grading workflow instances, references, receipts,
+  results, or signed material. Public workflow contracts may still name a
+  scientific purpose, entry/product bindings, target propagation, invariants,
+  and host-replay boundary without importing any grading instance.
 
 The template therefore records reusable public mechanics only. It does not
 claim that any future task definition, fixture, environment, or scoring policy
@@ -178,3 +180,25 @@ runtime, candidate declaration, grading value, or examiner material was used or
 prefilled. Structural validation and zero-scoring sanity do not claim route-v1
 core conformance, candidate correctness, package acceptance, or scientific
 validation.
+
+## 2026-08-22 workflow-contract boundary repair
+
+The prospective overlay table above remains the historical byte record for its
+named commit. A later narrow repair clarified count-neutral scope completeness,
+package-level rather than per-route workflow consumers, and the public workflow
+contract versus private L2 instance boundary. It changed no schema, adapter,
+route enum, frozen task, candidate, examiner, or result.
+
+| Current repaired surface | SHA-256 |
+|-|-|
+| `skills/adct-package-author/SKILL.md` | `93d50e11d5e631140665767053c0ed321687d9eb2cc602dddac8dc585b46cc4c` |
+
+Three fresh-context pressure controls under the prior skill already rejected a
+fixed entry quota, private workflow values in public scope, and a fabricated
+workflow-count quota. They exposed only the ambiguous per-route consumer phrase
+and the missing candidate/private-runner separation repaired here. These are
+authoring-discipline checks, not candidate, benchmark, examiner, or scientific
+results. The bench-qualified evidence locator is
+`ad-shadows-bench:evidence/probes/2026-08-22-adct-author-skill-workflow-boundary.md`,
+SHA-256 `fd1da03369f9b85489036eb248a62496ee78bd719b77750e67d120f97ab05acb`.
+An instantiated task repository does not contain this bench-development note.

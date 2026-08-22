@@ -6,8 +6,10 @@ description: Author or independently review a complete-but-bounded scientific-so
 # ADCT Package Author
 
 Produce one reviewable task for one installable, host-specific AD shadow package.
-Treat existing single-entry tasks and implementations as reusable bootstrap
-evidence, never as package-completion evidence.
+Treat existing narrow tasks and implementations as reusable evidence, never as
+package-completion evidence by existence alone. Entry count alone neither
+qualifies nor disqualifies a scope; completion follows the declared universe,
+dispositions, scientific closure, independent review, and external verdict.
 
 ## Authority and safety boundary
 
@@ -154,9 +156,12 @@ actual host-facing call under the target AD system. Implicit adjoints need a
 residual/adjoint identity, convergence-domain and failure policy, and an
 explicit statement that discrete stopping decisions are not differentiated.
 Hybrids need checks across every conversion boundary and evidence that the
-reported derivative is not detached. Every route also needs at least one frozen
-research consumer that calls the declared research API; optimizer termination
-alone is not derivative or scientific validation.
+reported derivative is not detached. At package level freeze a nonempty set of
+truthful research consumer contracts that call the declared research API. One
+consumer may exercise several entries and routes; each entry still needs a
+scientific-use rationale or standalone consumer. There is no per-entry,
+per-route, or package-level workflow-count quota. Optimizer termination alone
+is not derivative or scientific validation.
 
 If the host language cannot use the currently approved evaluator adapter,
 complete the scope and route pilot but stop before `task_ready` with
@@ -206,12 +211,20 @@ Keep workflows as ordinary typed JSON records, not an execution DSL. Each
 required workflow freezes:
 
 - workflow ID and scientific purpose;
-- shared scientific inputs and prepared constants used across its entries;
+- shared scientific input roles and prepared-constant relations used across its
+  entries: input roles and shared relations, not concrete values;
 - selected outputs from each entry, with entry bindings and any necessary
   conversion or packing convention;
 - the differentiated target propagated through the composition;
 - the public research consumer; and
 - pinned-host recomputation of the final scientific result.
+
+The public workflow contract excludes concrete systems or datasets, initial
+conditions, optimizer/schedule parameter values, seeds, dimensions, references,
+tolerances, windows, and resource limits. Those are private examiner instances.
+The candidate implements entries, products, and a composable API; it does not
+implement the private L2 runner. A runnable public example may exercise the
+contract without becoming a grading instance.
 
 Validate both directions: every workflow binding resolves to a required entry
 and one of its declared outputs/inputs, and every entry/workflow relationship
@@ -321,8 +334,10 @@ may ask the author to make scientific entry decisions, but those decisions stay
 draft until independent scope review.
 
 The candidate implementation prompt starts only from the frozen task. It must
-require exact implementation of the frozen ordered entry set and workflow
-bindings. The candidate may choose implementation techniques but must not add,
+require exact implementation of the frozen ordered entry set, products, and
+composable API consistent with the workflow bindings; it must not ask the
+candidate to implement private L2 instances or the grader. The candidate may
+choose implementation techniques but must not add,
 drop, merge, split, rename, reprioritize, or otherwise reselect scientific
 entries. A v0.3 candidate must not change its frozen implementation strategy. A
 v0.4 candidate may explore any allowed native, bridge, or shadow approach, but

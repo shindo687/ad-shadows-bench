@@ -24,12 +24,15 @@ NumPy/Python 边界上的中立 adapter 调用候选包。
 - **ADCT** 表示一个 **AD construction task**，例如 `ADCT-QUSPIN-pilot`。它要求求解方
   从公开合同出发，交付一个完整的 external-shadow AD 包。
 
-两者不是平级关系。ADBC 是 ADCT 四层验收中的 **L2 集成套件**：
+两者不是平级关系。ADBC 可以承载公开 workflow family、科研比较或回归 case；
+official package acceptance 的 L2 由 private examiner pack 对公开 task 中冻结的
+workflow contract 独立实例化。公开 ADBC 可以成为 L2 设计与科研证据，但不自动等同于
+official-final 的 private L2 instance：
 
 ```text
 ADCT：构建完整 AD 包
  ├─ L1：单量值与梯度检查
- ├─ L2：把候选包放进 ADBC 科学工作流
+ ├─ L2：按公开 workflow contract 检验组合与真实 consumer
  ├─ L3：参数规模增长时的结构标度与可行性
  └─ L4：容差与声明审计
 ```
