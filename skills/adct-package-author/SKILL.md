@@ -196,7 +196,8 @@ Create one machine-readable scope containing at least:
 - explicit deferrals, exclusions, and research gaps;
 - disposition and coverage summaries, quality-gate policy, and nonclaims.
 
-Mechanically check JSON parsing, duplicate IDs, exact equality between the
+Mechanically check JSON parsing, reject duplicate keys and non-finite JSON
+constants (`NaN`, `Infinity`, and `-Infinity`), reject duplicate IDs, and check exact equality between the
 ordered required ID list and entry records, disposition-reference closure,
 workflow-reference closure, allowed dispositions, and L3 state/axis rules. Ship
 either the approved closed JSON Schema for the scope or a small strict validator

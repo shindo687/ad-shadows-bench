@@ -101,7 +101,8 @@ additional_required_derivatives[*].product
 The policy and declaration wrapper task IDs, entry order/set, and entry
 versions equal scope exactly. Declaration products equal scope products
 exactly. All JSON is loaded with duplicate-key rejection at wrapper and nested
-record levels.
+record levels and non-finite JSON constants (`NaN`, `Infinity`, `-Infinity`)
+are rejected before schema or semantic validation.
 
 `scientific_api.framework_native` is Boolean. If true,
 `native_differentiable_target_refs` is nonempty and equals `wrt` in exact

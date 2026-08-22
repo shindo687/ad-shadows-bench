@@ -131,6 +131,19 @@ class RouteOpenDocumentationControls(unittest.TestCase):
                 self.assertIn("jvp", normalized)
                 self.assertIn("vjp", normalized)
 
+    def test_author_skill_and_v04_reference_require_strict_finite_json(self):
+        documents = (
+            REPOSITORY / "skills/adct-package-author/SKILL.md",
+            REPOSITORY
+            / "skills/adct-package-author/references/route-open-v0.4.md",
+        )
+        for path in documents:
+            with self.subTest(path=path):
+                normalized = " ".join(path.read_text(encoding="utf-8").split()).lower()
+                self.assertIn("non-finite json", normalized)
+                self.assertIn("nan", normalized)
+                self.assertIn("infinity", normalized)
+
     def test_v04_quality_contract_conditions_framework_connectivity(self):
         quality_path = ROUTE_OPEN / "PACKAGE_QUALITY_CONTRACT_V0.md"
         self.assertTrue(quality_path.is_file())
@@ -533,6 +546,25 @@ class RouteOpenSchemaControls(unittest.TestCase):
             for payload in payloads:
                 with self.subTest(loader=loader.__module__, payload=payload):
                     with self.assertRaisesRegex(ValueError, "duplicate JSON key"):
+                        loader(payload, "synthetic")
+
+    def test_all_shared_loaders_reject_nonfinite_json_constants(self):
+        payloads = (
+            '{"value":NaN}',
+            '{"value":Infinity}',
+            '{"nested":{"value":-Infinity}}',
+        )
+        loaders = (
+            SCOPE.legacy_scope.loads_json,
+            SCOPE.loads_json,
+            ROUTE.loads_json,
+        )
+        for loader in loaders:
+            for payload in payloads:
+                with self.subTest(loader=loader.__module__, payload=payload):
+                    with self.assertRaisesRegex(
+                        ValueError, "non-finite JSON constant"
+                    ):
                         loader(payload, "synthetic")
 
 

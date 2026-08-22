@@ -41,9 +41,17 @@ def reject_duplicate_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
     return result
 
 
+def reject_nonfinite_constant(token: str) -> Any:
+    raise ValueError(f"non-finite JSON constant is forbidden: {token}")
+
+
 def loads_json(text: str, source: str) -> dict[str, Any]:
     try:
-        value = json.loads(text, object_pairs_hook=reject_duplicate_keys)
+        value = json.loads(
+            text,
+            object_pairs_hook=reject_duplicate_keys,
+            parse_constant=reject_nonfinite_constant,
+        )
     except (json.JSONDecodeError, DuplicateKeyError) as error:
         raise ValueError(f"{source}: {error}") from error
     if not isinstance(value, dict):
@@ -250,6 +258,12 @@ def run_self_tests() -> list[str]:
         except ValueError:
             continue
         failures.append(f"{name}: duplicate key was accepted")
+    for token in ("NaN", "Infinity", "-Infinity"):
+        try:
+            loads_json('{"value":' + token + "}", "nonfinite control")
+        except ValueError:
+            continue
+        failures.append(f"{token}: non-finite JSON constant was accepted")
     return failures
 
 

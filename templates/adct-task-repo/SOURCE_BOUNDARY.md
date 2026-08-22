@@ -245,3 +245,24 @@ surface:
 `JVPEntry` and `VJPEntry` are now separate conditional protocols;
 `RouteOpenProductEntry` is only their compatibility composition. JVP-only and
 VJP-only tasks therefore expose no unrequested method.
+
+## 2026-08-22 strict JSON non-finite repair
+
+The shared loaders now reject `NaN`, `Infinity`, and `-Infinity` through
+`parse_constant` before schema or semantic validation. Duplicate-key behavior,
+schemas, routes, products, v0.3/v0.4 version selection, and second-order pending
+behavior are otherwise unchanged.
+
+| Current strict-JSON surface | SHA-256 |
+|-|-|
+| `skills/adct-package-author/SKILL.md` | `ca582880efdfacbaec1049cbcb80117fa6ef76019e393651c99409d0fe84aa8e` |
+| `skills/adct-package-author/references/route-open-v0.4.md` | `faa86a2009b1dbe01a533993d0d8c8e580585dbed2bc0a8e527dddbf7432c818` |
+| `verify_scope_schema.py` | `6c6d72dd2de43556277e7fd5a50261595971986eb8e719f0766c1f5550a44a3e` |
+| `route-open-v0.4/verify_scope_v0_4.py` | `86bc9ee58ccf2624f90e9904c8a3c51d79862be746490eee6957729b804dc2d7` |
+| `route-open-v0.4/verify_route_contract.py` | `8c70d8d2f599dca2a6159dd9053a78e767fbf5dbc7402a165978f4457a691a17` |
+| `tests/test_adct_route_open_template.py` | `3552cc862f0cb3f285b13b38a8138712152c7aa1d889fbe369cc000d95cc4a77` |
+| `evidence/probes/2026-08-22-adct-strict-json-nonfinite.md` | `950d5ed2187992c51ffc143788c699c3c9b60b5f7af5bc0bfb4f7dd5cb39c94b` |
+
+The RED control was supplied by a real public formal-task review and then
+generalized across all shared loaders. It is template mechanics evidence, not
+candidate or examiner acceptance.

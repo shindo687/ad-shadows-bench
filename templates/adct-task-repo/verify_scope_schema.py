@@ -34,9 +34,17 @@ def reject_duplicate_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
     return result
 
 
+def reject_nonfinite_constant(token: str) -> Any:
+    raise ValueError(f"non-finite JSON constant is forbidden: {token}")
+
+
 def loads_json(text: str, source: str) -> dict[str, Any]:
     try:
-        value = json.loads(text, object_pairs_hook=reject_duplicate_keys)
+        value = json.loads(
+            text,
+            object_pairs_hook=reject_duplicate_keys,
+            parse_constant=reject_nonfinite_constant,
+        )
     except (json.JSONDecodeError, DuplicateKeyError) as error:
         raise ValueError(f"{source}: {error}") from error
     if not isinstance(value, dict):
@@ -989,6 +997,17 @@ def duplicate_loader_failures() -> list[str]:
     return failures
 
 
+def nonfinite_loader_failures() -> list[str]:
+    failures: list[str] = []
+    for token in ("NaN", "Infinity", "-Infinity"):
+        try:
+            loads_json('{"value":' + token + "}", "nonfinite control")
+        except ValueError:
+            continue
+        failures.append(f"{token}: non-finite JSON constant was accepted")
+    return failures
+
+
 def run_self_tests() -> list[str]:
     failures: list[str] = []
     if version("jsonschema") != EXPECTED_JSONSCHEMA_VERSION:
@@ -1020,6 +1039,7 @@ def run_self_tests() -> list[str]:
         if failure:
             failures.append(failure)
     failures.extend(duplicate_loader_failures())
+    failures.extend(nonfinite_loader_failures())
     return failures
 
 
