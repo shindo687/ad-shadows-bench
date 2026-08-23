@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import copy
+from collections import Counter
 import importlib.util
 from pathlib import Path
 import sys
@@ -14,10 +15,8 @@ from jsonschema import Draft202012Validator
 
 
 ROOT = Path(__file__).resolve().parent
-TEMPLATE_ROOT = ROOT.parent
-for path in (ROOT, TEMPLATE_ROOT):
-    if str(path) not in sys.path:
-        sys.path.insert(0, str(path))
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 from contract_common import (  # noqa: E402
     document_sha256,
@@ -39,9 +38,6 @@ def _load_module(name: str, path: Path):
 
 
 SCOPE = _load_module("_adct_scope_v10_for_route", ROOT / "verify_scope_v1.py")
-V04_ROUTE = _load_module(
-    "_adct_route_v04_for_v1", TEMPLATE_ROOT / "route-open-v0.4/verify_route_contract.py"
-)
 
 POLICY_SCHEMA = load_json(ROOT / "route-policy-bundle-v1.0.schema.json")
 DECLARATION_SCHEMA = load_json(ROOT / "route-declaration-bundle-v1.0.schema.json")
@@ -243,23 +239,6 @@ def _schema_errors(schema: dict[str, Any], instance: dict[str, Any]) -> list[str
     return schema_error_messages(Draft202012Validator(schema), instance)
 
 
-def _v04_scope(scope: dict[str, Any]) -> dict[str, Any]:
-    return SCOPE._v04_projection(scope)
-
-
-def _v04_policy(policy: dict[str, Any]) -> dict[str, Any]:
-    projected = copy.deepcopy(policy)
-    projected["schema_version"] = "adct-route-policy-bundle-v0.4"
-    return projected
-
-
-def _v04_declaration(declaration: dict[str, Any]) -> dict[str, Any]:
-    projected = copy.deepcopy(declaration)
-    projected["schema_version"] = "adct-route-declaration-bundle-v0.4"
-    projected.pop("ready_authority", None)
-    return projected
-
-
 def ready_authority_from_issuance(
     issuance_receipt: dict[str, Any],
 ) -> dict[str, Any]:
@@ -304,9 +283,39 @@ def task_contract_errors(
     errors.extend(policy_schema)
     if errors:
         return errors
-    errors.extend(
-        V04_ROUTE.task_contract_errors(_v04_scope(scope), _v04_policy(policy))
+
+    if policy["task_id"] != scope["task_id"]:
+        errors.append("policy task_id differs from scope task_id")
+    entries = scope["required_entries"]
+    policies = policy["policies"]
+    expected = [
+        (entry["entry_id"], entry["entry_spec_version"])
+        for entry in entries
+    ]
+    actual = [
+        (record["entry"], record["entry_spec_version"])
+        for record in policies
+    ]
+    if actual != expected:
+        errors.append(
+            "policy entry order, set, or entry_spec_version differs from scope"
+        )
+    duplicate_entries = sorted(
+        value
+        for value, count in Counter(
+            record["entry"] for record in policies
+        ).items()
+        if count > 1
     )
+    if duplicate_entries:
+        errors.append(f"duplicate policy entries: {duplicate_entries}")
+    for record in policies:
+        if record["mode"] == "host_primal_required" and not set(
+            record["allowed_routes"]
+        ).issubset({"native", "bridge"}):
+            errors.append(
+                f"{record['entry']} host_primal_required permits only native/bridge"
+            )
     return errors
 
 
@@ -364,11 +373,67 @@ def candidate_contract_errors(
     errors.extend(f"issuance receipt: {item}" for item in issuance_schema)
     if errors:
         return errors
-    errors.extend(
-        V04_ROUTE.candidate_contract_errors(
-            _v04_scope(scope), _v04_policy(policy), _v04_declaration(declaration)
+
+    if declaration["task_id"] != scope["task_id"]:
+        errors.append("declaration task_id differs from scope task_id")
+    entries = scope["required_entries"]
+    policies = policy["policies"]
+    declarations = declaration["declarations"]
+    expected_records = [
+        (entry["entry_id"], entry["entry_spec_version"])
+        for entry in entries
+    ]
+    actual_records = [
+        (record["entry"], record["entry_spec_version"])
+        for record in declarations
+    ]
+    if actual_records != expected_records:
+        errors.append(
+            "declaration entry order, set, or entry_spec_version differs from scope"
         )
+    duplicate_entries = sorted(
+        value
+        for value, count in Counter(
+            record["entry"] for record in declarations
+        ).items()
+        if count > 1
     )
+    if duplicate_entries:
+        errors.append(f"duplicate declaration entries: {duplicate_entries}")
+
+    if len(declarations) == len(entries) and len(policies) == len(entries):
+        for entry, policy_record, declaration_record in zip(
+            entries, policies, declarations, strict=True
+        ):
+            entry_id = entry["entry_id"]
+            selected = declaration_record["selected_route"]
+            runtime = declaration_record["host_runtime"]
+            if selected not in policy_record["allowed_routes"]:
+                errors.append(f"{entry_id} selected route is not task-allowed")
+            if selected == "shadow" and runtime != "none":
+                errors.append(f"{entry_id} shadow route requires host_runtime none")
+            if selected in {"native", "bridge"} and runtime not in {
+                "required",
+                "embedded",
+            }:
+                errors.append(
+                    f"{entry_id} native/bridge route requires required or embedded runtime"
+                )
+            if policy_record["mode"] == "standalone_required" and runtime not in {
+                "embedded",
+                "none",
+            }:
+                errors.append(
+                    f"{entry_id} standalone_required forbids required host runtime"
+                )
+            if declaration_record["products"] != entry["required_products"]:
+                errors.append(
+                    f"{entry_id} declaration products differ from exact scope order"
+                )
+            if "value" not in declaration_record["products"]:
+                errors.append(
+                    f"{entry_id} declaration products must include value"
+                )
     try:
         expected = ready_authority_from_issuance(issuance_receipt)
     except ValueError as error:

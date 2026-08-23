@@ -9,7 +9,6 @@ from typing import Any
 
 
 ROOT = Path(__file__).resolve().parent
-TEMPLATE_ROOT = ROOT.parent
 
 
 def _load_module(name: str, path: Path):
@@ -22,21 +21,31 @@ def _load_module(name: str, path: Path):
     return module
 
 
-V04 = _load_module(
-    "_adct_scope_v04_for_dispatch", TEMPLATE_ROOT / "route-open-v0.4/verify_scope_v0_4.py"
-)
 V10 = _load_module("_adct_scope_v10_for_dispatch", ROOT / "verify_scope_v1.py")
 
 VALIDATORS = {
-    "adct-package-scope-v0.4": V04.validation_errors,
     "adct-package-scope-v1.0": V10.validation_errors,
 }
+
+
+def _v04_validation_errors(
+    instance: dict[str, Any],
+) -> tuple[list[str], list[str]]:
+    """Retain full-template v0.4 dispatch without requiring it for v1.0."""
+
+    path = ROOT.parent / "route-open-v0.4/verify_scope_v0_4.py"
+    if not path.is_file():
+        raise ValueError("v0.4 validator is not installed in this v1.0-only task")
+    module = _load_module("_adct_scope_v04_for_dispatch", path)
+    return module.validation_errors(instance)
 
 
 def scope_validation_errors(
     instance: dict[str, Any],
 ) -> tuple[list[str], list[str]]:
     version = instance.get("schema_version")
+    if version == "adct-package-scope-v0.4":
+        return _v04_validation_errors(instance)
     validator = VALIDATORS.get(version)
     if validator is None:
         raise ValueError(f"unsupported route-open schema version: {version!r}")
