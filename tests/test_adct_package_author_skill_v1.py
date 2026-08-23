@@ -71,6 +71,21 @@ class TaskOrchestratorControls(unittest.TestCase):
             with self.subTest(required=required):
                 self.assertIn(required, text)
 
+    def test_parent_is_autonomous_after_dispatch_and_coordinator_is_observer(self):
+        text = _normalized(SKILL_ROOT / "references/task-orchestrator.md")
+        for required in (
+            "autonomous after exact dispatch",
+            "milestone receipts",
+            "authority conflict",
+            "owner science decision",
+            "permission",
+            "cross-project contract defect",
+            "never self-accepts",
+            "does not micromanage child turns",
+        ):
+            with self.subTest(required=required):
+                self.assertIn(required, text)
+
 
 class UniverseAdequacyControls(unittest.TestCase):
     def test_skill_requires_host_wide_maximal_feasible_high_value_coverage(self):
@@ -88,6 +103,25 @@ class UniverseAdequacyControls(unittest.TestCase):
             "no api quota",
             "symbols are not entries",
             "lkm/lcm is discovery only",
+        ):
+            with self.subTest(required=required):
+                self.assertIn(required, skill)
+
+    def test_skill_requires_bounded_entry_workflow_convergence_and_fallback(self):
+        skill = _normalized(SKILL_ROOT / "SKILL.md")
+        for required in (
+            "provisional entries",
+            "bounded convergence",
+            "bohrium-lkm",
+            "matrixlab/lcm",
+            "direct paper or official source",
+            "minimal public host runtime probe",
+            "lkm is unavailable",
+            "lkm returns no result",
+            "reopen the entry audit",
+            "standalone rationale",
+            "finite stop",
+            "no count quota",
         ):
             with self.subTest(required=required):
                 self.assertIn(required, skill)

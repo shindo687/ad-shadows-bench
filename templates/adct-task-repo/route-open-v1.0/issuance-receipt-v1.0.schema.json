@@ -68,12 +68,13 @@
     "content_paths": {
       "type": "object", "additionalProperties": false,
       "required": [
-        "scope", "route_policy", "public_sanity", "examiner_handoff",
+        "scope", "route_policy", "review_ledger", "public_sanity", "examiner_handoff",
         "task_local_acceptance", "adapter_contract"
       ],
       "properties": {
         "scope": {"$ref": "#/$defs/safe_path"},
         "route_policy": {"$ref": "#/$defs/safe_path"},
+        "review_ledger": {"$ref": "#/$defs/safe_path"},
         "public_sanity": {"$ref": "#/$defs/safe_path"},
         "examiner_handoff": {"$ref": "#/$defs/safe_path"},
         "task_local_acceptance": {"$ref": "#/$defs/safe_path"},
@@ -84,11 +85,13 @@
       "type": "object", "additionalProperties": false,
       "required": [
         "scope_sha256", "route_policy_sha256", "public_sanity_sha256",
-        "task_local_acceptance_sha256", "adapter_contract_sha256"
+        "review_ledger_sha256", "task_local_acceptance_sha256",
+        "adapter_contract_sha256"
       ],
       "properties": {
         "scope_sha256": {"$ref": "#/$defs/sha256"},
         "route_policy_sha256": {"$ref": "#/$defs/sha256"},
+        "review_ledger_sha256": {"$ref": "#/$defs/sha256"},
         "public_sanity_sha256": {"$ref": "#/$defs/sha256"},
         "task_local_acceptance_sha256": {"$ref": "#/$defs/sha256"},
         "adapter_contract_sha256": {"$ref": "#/$defs/sha256"}
@@ -98,12 +101,13 @@
       "type": "object", "additionalProperties": false,
       "required": [
         "scope_sha256", "route_policy_sha256", "public_sanity_sha256",
-        "examiner_handoff_sha256", "task_local_acceptance_sha256",
+        "review_ledger_sha256", "examiner_handoff_sha256", "task_local_acceptance_sha256",
         "adapter_contract_sha256"
       ],
       "properties": {
         "scope_sha256": {"$ref": "#/$defs/sha256"},
         "route_policy_sha256": {"$ref": "#/$defs/sha256"},
+        "review_ledger_sha256": {"$ref": "#/$defs/sha256"},
         "public_sanity_sha256": {"$ref": "#/$defs/sha256"},
         "examiner_handoff_sha256": {"$ref": "#/$defs/sha256"},
         "task_local_acceptance_sha256": {"$ref": "#/$defs/sha256"},

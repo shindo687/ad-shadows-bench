@@ -290,3 +290,44 @@ routing, role separation, universe/maximal-feasible closure, and exact issuance
 wording were absent, while legitimate discrete exclusions were already
 distinguishable from weak high-value deferral. These fixtures test public skill
 judgment only; they are not task, candidate, or examiner acceptance evidence.
+
+## 2026-08-23 entry-workflow convergence and public seed successor
+
+The existing v1.0 review ledger now closes one ordered evidence row per scope
+workflow. Noncanonical Bohrium-LKM discovery and fallback remain separate from
+mandatory direct paper/official evidence and a content-addressed public host
+probe. Continuous operations bind exact interface groups and entries; truthful
+standalone rationales close entries outside all workflows. The external
+maturity authority, freeze and ready Git closure, issuance receipt, and thin
+handoff bind the exact review-ledger bytes. The handoff projects only stable
+public seed IDs and exact scope/evidence references.
+
+| Current convergence/issuance surface | SHA-256 |
+|-|-|
+| `skills/adct-package-author/SKILL.md` | `de13c130f3bc99efe749da2f66a42f7ecfbc929984bbd907be0c93a625bff2e0` |
+| `skills/adct-package-author/references/route-open-v1.0.md` | `a1e72e4e400ddbfccce92044b71d7f669f65c14e49c8d32a305ab57a4c45d1cf` |
+| `skills/adct-package-author/references/task-orchestrator.md` | `ebc49be9b6adff44fcf8048527ca348c67e22748813cd1ac6251e094f116a4c9` |
+| `route-open-v1.0/review-ledger-v1.0.schema.json` | `018c6897ac8b232a814a4fd612716efc427082f6d5db7404b51c6b5ed40ab418` |
+| `route-open-v1.0/verify_review_ledger_v1.py` | `2461a5fd36d1b23de2c356af4690300393a5c037920ea31aea182f52517f3820` |
+| `route-open-v1.0/REVIEW_LEDGER.example.json` | `11e8d0f172a0dab4e289fc3e0b143a31457ab05f310f42b93f7674ce089f276a` |
+| `route-open-v1.0/public-examiner-handoff-v1.0.schema.json` | `e2062579168305f9681053683da1372f0dad8c5cfcbba71a04b2395c1b7874ec` |
+| `route-open-v1.0/examiner_handoff.py` | `c2228ec6505eeae448d720907fb58e34a7e4735cb725ab42e0854849518f92a9` |
+| `route-open-v1.0/EXAMINER_HANDOFF.json` | `9ae21ac4f156abd2014a1d57e1a9c3796db4cf98f70a1eb13782f29e2945c4df` |
+| `route-open-v1.0/issuance-receipt-v1.0.schema.json` | `797685cec91ee81fbe9b435f0e9cef2180dc837e470c8802cb296c41fbc390e3` |
+| `route-open-v1.0/verify_issuance_v1.py` | `0612a1662d8f5b22529bb43a00483586ed2a64f4fc9386e8e77d3e48180cc45b` |
+| `route-open-v1.0/ISSUANCE_RECEIPT.example.json` | `f1721dd087413861a1023b3ef566f0d668c6b32ead89ab6c77e7d6454647b41e` |
+| `route-open-v1.0/MATURITY_REVIEW.example.json` | `5a48b1ea261e03edbf4eae505750c5155ccddaef029a1fd168955f381a988a5b` |
+| `route-open-v1.0/README.md` | `7b970b60aba8ed3854cfef64e836544ad6133ecc90d349159679bba2fb2a01d3` |
+| `route-open-v1.0/TASK.md` | `ec9d523ba7312fe1da23b21e95c08a4b8d66119fd693499e896d85d918deaa74` |
+| `route-open-v1.0/MIGRATION.md` | `0707669272605afb949f6db97427480d218a8af1e125dde8741660ffe41ce414` |
+| `route-open-v1.0/INDEPENDENT_ENGINEERING_REVIEW.md` | `9bc067019bd14d406d29cb0da4ad780b44f84acaeb091af6e3ab4c735ee182d7` |
+| `tests/test_adct_package_author_skill_v1.py` | `3123d90794c2fc8eee3deace08f695060c63557dd4d7be3e5b2adae13465038e` |
+| `tests/test_adct_route_open_v1_template.py` | `52f6e3271c2704997aacd9ceb5a0e2cf6054636c37146c61e8c214c9c25d7f4e` |
+
+The RED controls rejected LKM-only authority, missing host probes, unbound
+continuous operations, missing workflow/standalone evidence, false standalone
+dispositions, handoff seed/digest mutation, maturity authority that did not
+bind the ledger, and freeze-to-ready ledger mutation. These are public task
+contract mechanics. They do not establish task, candidate, examiner,
+`package_built`, official-final, or scientific acceptance, and add no new
+skill, service, registry, DSL, or workflow file type.

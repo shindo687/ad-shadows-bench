@@ -15,14 +15,29 @@ propagation; task-frozen numeric type, dtype, shape, and finiteness checks;
 source-to-binary, platform, licence, and dependency closure; and independent
 reviewer attacks.
 
+The review ledger carries one ordered `workflow_evidence` row per scope
+workflow. Bohrium LKM and optional MatrixLab/LCM records are noncanonical
+discovery only. Every row still requires direct paper or official-source
+evidence, a content-addressed public host probe, interface-group-bound
+continuous operations, and a stable public examiner seed ID. LKM unavailable
+or no-result fallback does not waive direct evidence or the probe. Entries not
+used by a workflow require a standalone rationale; closure has no count or
+round quota.
+
 The issuance receipt is external to the future ready commit and contains a
 required local-Git object/content closure. `verify_issuance_v1.py` resolves the
 actual commits, trees, unique parents, and committed public bytes before
-recognizing `ISSUED_TASK_READY`. Candidate and engineering validators take
+recognizing `ISSUED_TASK_READY`. The normalized external maturity-review
+authority includes the exact review-ledger digest. Freeze and ready content
+closure record that digest and require identical review-ledger bytes. Candidate
+and engineering validators take
 explicit issuance/expected-authority files; checked-in identities are examples,
 never generic defaults.
 
 `EXAMINER_HANDOFF.json` is a deterministic noncanonical public projection. It
+binds the exact review-ledger digest and emits ordered `public_workflow_seeds`
+from direct canonical evidence, the public host probe, and exact scope purpose,
+domain, target, and binding references. It omits LKM discovery history and
 contains no private cases, oracle, tolerance, mutant, custody, runner/image,
 platform-root, registry, router, DSL, plugin, resolver, or service field. It
 does not provision or design an examiner. `official_final_may_open=false`.

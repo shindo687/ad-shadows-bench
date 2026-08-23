@@ -243,6 +243,95 @@ class ScopeAndWorkflowControls(unittest.TestCase):
         candidate["standalone_entry_rationales"][0]["entry_id"] = "unknown"
         self.assertTrue(any(LEDGER.validation_errors(scope, candidate)))
 
+    def test_workflow_convergence_requires_direct_source_and_host_probe(self):
+        scope = _scope()
+        ledger = copy.deepcopy(LEDGER.EXAMPLE)
+        row = ledger["workflow_evidence"][0]
+
+        lkm_only = copy.deepcopy(ledger)
+        lkm_only["workflow_evidence"][0]["noncanonical_discovery"] = {
+            "default_source": "bohrium_lkm",
+            "status": "used",
+            "fallback": "none",
+            "rationale": "Bohrium LKM returned a candidate workflow.",
+            "refs": ["bohrium-lkm#candidate-workflow"],
+        }
+        lkm_only["workflow_evidence"][0]["direct_canonical_refs"] = []
+        self.assertTrue(any(LEDGER.validation_errors(scope, lkm_only)))
+
+        direct_without_probe = copy.deepcopy(ledger)
+        direct_without_probe["workflow_evidence"][0].pop("public_host_probe")
+        self.assertTrue(any(LEDGER.validation_errors(scope, direct_without_probe)))
+
+        self.assertEqual(
+            row["noncanonical_discovery"],
+            {
+                "default_source": "bohrium_lkm",
+                "status": "unavailable",
+                "fallback": "direct_public_search",
+                "rationale": "Bohrium LKM was unavailable; direct public evidence discovery continued.",
+                "refs": [],
+            },
+        )
+        self.assertTrue(row["direct_canonical_refs"])
+        self.assertRegex(row["public_host_probe"]["sha256"], r"^[0-9a-f]{64}$")
+        self.assertEqual(LEDGER.validation_errors(scope, ledger), ([], []))
+
+        matrixlab_without_ref = copy.deepcopy(ledger)
+        discovery = matrixlab_without_ref["workflow_evidence"][0][
+            "noncanonical_discovery"
+        ]
+        discovery.update({"fallback": "matrixlab_lcm", "refs": []})
+        self.assertTrue(any(LEDGER.validation_errors(scope, matrixlab_without_ref)))
+
+    def test_workflow_convergence_reopens_unbound_continuous_operation(self):
+        scope = _scope()
+        ledger = copy.deepcopy(LEDGER.EXAMPLE)
+        ledger["workflow_evidence"][0]["continuous_operation_bindings"].append(
+            {
+                "operation_ref": "synthetic_route_open.unbound_continuous_step",
+                "interface_group_id": "GROUP-UNKNOWN",
+                "entry_ids": ["unbound-entry"],
+            }
+        )
+        _schema, semantic = LEDGER.validation_errors(scope, ledger)
+        self.assertTrue(semantic)
+        self.assertTrue(any("reopen entry audit" in item for item in semantic))
+
+    def test_workflow_evidence_and_truthful_standalone_rationale_are_exact(self):
+        scope = _scope()
+        ledger = copy.deepcopy(LEDGER.EXAMPLE)
+        ledger["workflow_evidence"].pop()
+        self.assertTrue(any(LEDGER.validation_errors(scope, ledger)))
+
+        ledger = copy.deepcopy(LEDGER.EXAMPLE)
+        ledger["standalone_entry_rationales"].pop()
+        self.assertTrue(any(LEDGER.validation_errors(scope, ledger)))
+
+        ledger = copy.deepcopy(LEDGER.EXAMPLE)
+        ledger["standalone_entry_rationales"][0]["disposition"] = "standalone_required"
+        _schema, semantic = LEDGER.validation_errors(scope, ledger)
+        self.assertTrue(any("standalone rationale" in item for item in semantic))
+
+    def test_valid_entry_workflow_convergence_closes_without_count_quota(self):
+        scope = _scope()
+        ledger = copy.deepcopy(LEDGER.EXAMPLE)
+        self.assertEqual(len(ledger["workflow_evidence"]), len(scope["required_workflows"]))
+        self.assertEqual(LEDGER.validation_errors(scope, ledger), ([], []))
+
+    def test_private_l2_rows_are_evidence_obligations_not_self_acceptance(self):
+        row = copy.deepcopy(LEDGER.EXAMPLE)["private_l2_instantiability"][0]
+        self.assertEqual(
+            set(row),
+            {
+                "workflow_id",
+                "public_purpose_evidence_ref",
+                "bindings_evidence_ref",
+                "instantiation_plan_ref",
+            },
+        )
+        self.assertNotIn(True, row.values())
+
     def test_strict_v1_json_rejects_duplicate_and_nonfinite_values(self):
         for module in (SCOPE, ROUTE, ISSUANCE, LEDGER, HANDOFF):
             with self.subTest(module=module.__name__):
@@ -253,6 +342,22 @@ class ScopeAndWorkflowControls(unittest.TestCase):
 
 
 class IssuanceAndCandidateProvenanceControls(unittest.TestCase):
+    def test_maturity_authority_digest_changes_with_review_ledger(self):
+        ledger_sha256 = HANDOFF.document_sha256(LEDGER.EXAMPLE)
+        baseline = ISSUANCE.normalized_issuance_authority_sha256(
+            _scope(),
+            _policy(),
+            ISSUANCE.PUBLIC_SANITY_SHA256,
+            ledger_sha256,
+        )
+        changed = ISSUANCE.normalized_issuance_authority_sha256(
+            _scope(),
+            _policy(),
+            ISSUANCE.PUBLIC_SANITY_SHA256,
+            "0" * 64,
+        )
+        self.assertNotEqual(baseline, changed)
+
     def test_review_authorized_freeze_then_ready_chain_is_exact(self):
         with tempfile.TemporaryDirectory(prefix="adct-v1-issuance-") as raw:
             fixture = ISSUANCE.build_self_test_fixture(Path(raw) / "task")
@@ -280,6 +385,65 @@ class IssuanceAndCandidateProvenanceControls(unittest.TestCase):
                         ),
                         name,
                     )
+
+    def test_freeze_to_ready_review_ledger_mutation_is_rejected(self):
+        with tempfile.TemporaryDirectory(prefix="adct-v1-ledger-mutation-") as raw:
+            fixture = ISSUANCE.build_self_test_fixture(Path(raw) / "task")
+            repository = fixture["repository"]
+            ledger = copy.deepcopy(LEDGER.EXAMPLE)
+            ledger["workflow_evidence"][0]["public_host_probe"]["sha256"] = "5" * 64
+            (repository / "REVIEW_LEDGER.json").write_bytes(
+                HANDOFF.canonical_json_bytes(ledger)
+            )
+            handoff = HANDOFF.generate_handoff(repository)
+            (repository / "EXAMINER_HANDOFF.json").write_bytes(
+                HANDOFF.canonical_json_bytes(handoff)
+            )
+            subprocess.run(
+                ["git", "-C", str(repository), "add", "REVIEW_LEDGER.json", "EXAMINER_HANDOFF.json"],
+                check=True,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+            )
+            subprocess.run(
+                [
+                    "git", "-C", str(repository),
+                    "-c", "user.name=ADCT test", "-c", "user.email=adct@example.invalid",
+                    "commit", "--amend", "-m", "mutated ready ledger",
+                ],
+                check=True,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+            )
+            ready_commit = subprocess.check_output(
+                ["git", "-C", str(repository), "rev-parse", "HEAD"], text=True
+            ).strip()
+            ready_tree = subprocess.check_output(
+                ["git", "-C", str(repository), "rev-parse", "HEAD^{tree}"], text=True
+            ).strip()
+
+            receipt = copy.deepcopy(fixture["receipt"])
+            receipt["ready_authority"].update(
+                {"ready_commit": ready_commit, "ready_tree": ready_tree}
+            )
+            closure = receipt["git_object_closure"]
+            closure.update({"ready_commit": ready_commit, "ready_tree": ready_tree})
+            closure["ready_content"]["review_ledger_sha256"] = hashlib.sha256(
+                (repository / "REVIEW_LEDGER.json").read_bytes()
+            ).hexdigest()
+            closure["ready_content"]["examiner_handoff_sha256"] = hashlib.sha256(
+                (repository / "EXAMINER_HANDOFF.json").read_bytes()
+            ).hexdigest()
+            receipt["examiner_handoff_sha256"] = closure["ready_content"][
+                "examiner_handoff_sha256"
+            ]
+            errors = ISSUANCE.freeze_ready_errors(
+                fixture["review"], receipt, repository
+            )
+            self.assertTrue(
+                any("freeze-to-ready changed review ledger bytes" in item for item in errors),
+                errors,
+            )
 
     def test_candidate_source_and_shipped_forms_bind_exact_ready_authority(self):
         self.assertEqual(
@@ -506,6 +670,58 @@ class ExaminerHandoffControls(unittest.TestCase):
         serialized = json.dumps(first, sort_keys=True).lower()
         self.assertNotIn("ready_commit", serialized)
         self.assertNotIn("ready_tree", serialized)
+
+        self.assertEqual(len(first["public_workflow_seeds"]), 1)
+        seed = first["public_workflow_seeds"][0]
+        ledger = copy.deepcopy(LEDGER.EXAMPLE)
+        evidence = ledger["workflow_evidence"][0]
+        self.assertEqual(seed["workflow_id"], evidence["workflow_id"])
+        self.assertEqual(
+            seed["public_examiner_seed_id"],
+            evidence["public_examiner_seed"]["seed_id"],
+        )
+        self.assertEqual(seed["direct_canonical_refs"], evidence["direct_canonical_refs"])
+        self.assertEqual(seed["public_host_probe"], evidence["public_host_probe"])
+        self.assertNotIn("noncanonical_discovery", seed)
+        self.assertNotIn("convergence_round", seed)
+        self.assertEqual(
+            seed["scientific_purpose_ref"],
+            "PACKAGE_SCOPE.v1.0.example.json#required_workflows/0/scientific_purpose",
+        )
+        self.assertEqual(
+            seed["domain_refs"],
+            [
+                "PACKAGE_SCOPE.v1.0.example.json#required_entries/0/domain_policy",
+                "PACKAGE_SCOPE.v1.0.example.json#required_entries/0/nonsmoothness_policy",
+            ],
+        )
+
+    def test_handoff_rejects_review_ledger_digest_and_seed_mutation(self):
+        handoff = HANDOFF.generate_handoff(V1)
+        ledger_contract = next(
+            item for item in handoff["canonical_contracts"]
+            if item["role"] == "review_ledger"
+        )
+        self.assertEqual(
+            ledger_contract["sha256"],
+            HANDOFF.file_sha256(V1 / "REVIEW_LEDGER.example.json"),
+        )
+
+        changed = copy.deepcopy(handoff)
+        next(
+            item for item in changed["canonical_contracts"]
+            if item["role"] == "review_ledger"
+        )["sha256"] = "0" * 64
+        self.assertTrue(HANDOFF.validation_errors(changed, V1))
+
+        changed = copy.deepcopy(handoff)
+        changed["public_workflow_seeds"][0]["public_examiner_seed_id"] += "-mutated"
+        self.assertTrue(HANDOFF.validation_errors(changed, V1))
+
+        changed = copy.deepcopy(handoff)
+        changed["public_workflow_seeds"][0]["thresholds"] = ["private"]
+        errors = HANDOFF.validation_errors(changed, V1)
+        self.assertTrue(any("forbidden public handoff field" in item for item in errors))
 
     def test_handoff_rejects_canonical_divergence_and_every_private_field_family(self):
         handoff = HANDOFF.generate_handoff(V1)

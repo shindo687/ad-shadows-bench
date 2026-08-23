@@ -9,6 +9,10 @@
 - v1.0 authority is supplied through external issuance and explicit expected-
   authority records. No validator requires a ready commit to self-record its
   own future identity.
+- The v1.0 normalized maturity-review authority binds the exact review-ledger
+  digest. Freeze and ready Git-content closures both record it and require
+  byte-identical ledgers; the deterministic handoff binds the same ledger and
+  projects only public workflow-seed references.
 - Existing accepted v0.4 subjects are neither modified nor invalidated.
 
 There is no registry, no service, no router, no plugin system, no generator

@@ -67,9 +67,58 @@ def _example() -> dict[str, Any]:
         "private_l2_instantiability": [
             {
                 "workflow_id": workflow["workflow_id"],
-                "public_purpose_preserved": True,
-                "bindings_preserved": True,
-                "review_ref": f"independent-review#workflow-{workflow['workflow_id']}",
+                "public_purpose_evidence_ref": (
+                    f"author-evidence#workflow-{workflow['workflow_id']}-purpose"
+                ),
+                "bindings_evidence_ref": (
+                    f"author-evidence#workflow-{workflow['workflow_id']}-bindings"
+                ),
+                "instantiation_plan_ref": (
+                    f"author-evidence#workflow-{workflow['workflow_id']}-private-l2-plan"
+                ),
+            }
+            for workflow in scope["required_workflows"]
+        ],
+        "workflow_evidence": [
+            {
+                "workflow_id": workflow["workflow_id"],
+                "noncanonical_discovery": {
+                    "default_source": "bohrium_lkm",
+                    "status": "unavailable",
+                    "fallback": "direct_public_search",
+                    "rationale": "Bohrium LKM was unavailable; direct public evidence discovery continued.",
+                    "refs": [],
+                },
+                "direct_canonical_refs": [
+                    {
+                        "kind": "official_source",
+                        "ref": scope["upstream"]["public_api_docs_ref"],
+                    }
+                ],
+                "public_host_probe": {
+                    "ref": f"public-host-probes#{workflow['workflow_id']}",
+                    "sha256": "4" * 64,
+                },
+                "continuous_operation_bindings": [
+                    {
+                        "operation_ref": group["host_interface_refs"][0],
+                        "interface_group_id": group["group_id"],
+                        "entry_ids": [
+                            entry_id
+                            for entry_id in group["entry_ids"]
+                            if entry_id in workflow["entry_ids"]
+                        ],
+                    }
+                    for group in scope["interface_dispositions"]
+                    if group["disposition"] in {"required_entry", "covered_by_entry"}
+                    and any(
+                        entry_id in workflow["entry_ids"]
+                        for entry_id in group["entry_ids"]
+                    )
+                ],
+                "public_examiner_seed": {
+                    "seed_id": f"{workflow['workflow_id']}-public-v1",
+                },
             }
             for workflow in scope["required_workflows"]
         ],
@@ -123,6 +172,84 @@ def validation_errors(
     ]
     if actual_workflows != workflow_ids:
         semantic.append("private L2 instantiability must close every workflow family")
+
+    evidence_workflows = [
+        item["workflow_id"] for item in ledger["workflow_evidence"]
+    ]
+    if evidence_workflows != workflow_ids:
+        semantic.append(
+            "workflow evidence/seed rows must close every workflow exactly once in scope order"
+        )
+    else:
+        seed_ids: list[str] = []
+        for workflow, evidence in zip(
+            scope["required_workflows"], ledger["workflow_evidence"]
+        ):
+            seed = evidence["public_examiner_seed"]
+            seed_ids.append(seed["seed_id"])
+            workflow_entries = set(workflow["entry_ids"])
+            bound_entries: set[str] = set()
+            operation_refs: set[str] = set()
+            groups = {
+                item["group_id"]: item for item in scope["interface_dispositions"]
+            }
+            for operation in evidence["continuous_operation_bindings"]:
+                operation_ref = operation["operation_ref"]
+                if operation_ref in operation_refs:
+                    semantic.append(
+                        f"{workflow['workflow_id']}: duplicate continuous operation {operation_ref}"
+                    )
+                operation_refs.add(operation_ref)
+                group = groups.get(operation["interface_group_id"])
+                if group is None:
+                    semantic.append(
+                        f"{workflow['workflow_id']}: {operation_ref} has no interface group; reopen entry audit"
+                    )
+                    continue
+                if operation_ref not in group["host_interface_refs"]:
+                    semantic.append(
+                        f"{workflow['workflow_id']}: {operation_ref} is outside {group['group_id']}; reopen entry audit"
+                    )
+                if group["disposition"] not in {
+                    "required_entry",
+                    "covered_by_entry",
+                }:
+                    semantic.append(
+                        f"{workflow['workflow_id']}: {operation_ref} has non-entry disposition; reopen entry audit"
+                    )
+                if operation["entry_ids"] != group["entry_ids"]:
+                    semantic.append(
+                        f"{workflow['workflow_id']}: {operation_ref} entry IDs differ from interface group; reopen entry audit"
+                    )
+                operation_entries = set(operation["entry_ids"])
+                if not operation_entries <= workflow_entries:
+                    semantic.append(
+                        f"{workflow['workflow_id']}: {operation_ref} is outside workflow entries; reopen entry audit"
+                    )
+                bound_entries.update(operation_entries & workflow_entries)
+            if bound_entries != workflow_entries:
+                missing = sorted(workflow_entries - bound_entries)
+                semantic.append(
+                    f"{workflow['workflow_id']}: continuous operations do not bind entries {missing}; reopen entry audit"
+                )
+        if len(seed_ids) != len(set(seed_ids)):
+            semantic.append("public examiner seed IDs must be unique")
+
+    workflow_entry_ids = {
+        entry_id
+        for workflow in scope["required_workflows"]
+        for entry_id in workflow["entry_ids"]
+    }
+    for item in ledger["standalone_entry_rationales"]:
+        expected_disposition = (
+            "covered_by_workflow"
+            if item["entry_id"] in workflow_entry_ids
+            else "standalone_required"
+        )
+        if item["disposition"] != expected_disposition:
+            semantic.append(
+                f"{item['entry_id']}: standalone rationale disposition contradicts workflow coverage"
+            )
 
     expected_na = [
         (cell["review_ledger_ref"], cell["entry_id"], cell["stratum_id"])

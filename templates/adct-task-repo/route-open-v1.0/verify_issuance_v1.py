@@ -57,6 +57,20 @@ def _load_route():
 
 
 ROUTE = _load_route()
+
+
+def _load_ledger():
+    path = ROOT / "verify_review_ledger_v1.py"
+    spec = importlib.util.spec_from_file_location("_adct_ledger_v10_for_issuance", path)
+    if spec is None or spec.loader is None:  # pragma: no cover
+        raise RuntimeError(f"cannot load {path}")
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+LEDGER = _load_ledger()
 REVIEW_SCHEMA = load_json(ROOT / "maturity-review-v1.0.schema.json")
 RECEIPT_SCHEMA = load_json(ROOT / "issuance-receipt-v1.0.schema.json")
 
@@ -107,6 +121,7 @@ def normalized_issuance_authority_sha256(
     scope: dict[str, Any],
     policy: dict[str, Any],
     public_sanity_sha256: str,
+    review_ledger_sha256: str,
 ) -> str:
     """Bind normalized science, route policy, fixture, and source identities."""
 
@@ -115,6 +130,7 @@ def normalized_issuance_authority_sha256(
             "normalized_scope": SCOPE.normalized_scientific_authority(scope),
             "route_policy": policy,
             "public_sanity_fixture_sha256": public_sanity_sha256,
+            "review_ledger_sha256": review_ledger_sha256,
             "source_input_identities": {
                 "upstream": scope["upstream"],
                 "included_public_symbol_ledger": scope["scope_boundary"][
@@ -126,13 +142,18 @@ def normalized_issuance_authority_sha256(
 
 
 PUBLIC_SANITY_SHA256 = file_sha256(ROOT / "sanity_check_route_open.py")
+REVIEW_LEDGER_SHA256 = document_sha256(LEDGER.EXAMPLE)
 NORMALIZED_AUTHORITY_SHA256 = normalized_issuance_authority_sha256(
-    READY_SCOPE_EXAMPLE, ROUTE.POLICY_EXAMPLE, PUBLIC_SANITY_SHA256
+    READY_SCOPE_EXAMPLE,
+    ROUTE.POLICY_EXAMPLE,
+    PUBLIC_SANITY_SHA256,
+    REVIEW_LEDGER_SHA256,
 )
 
 CONTENT_PATHS_EXAMPLE = {
     "scope": "PACKAGE_SCOPE.json",
     "route_policy": "ROUTE_POLICY.json",
+    "review_ledger": "REVIEW_LEDGER.json",
     "public_sanity": "sanity_check_route_open.py",
     "examiner_handoff": "EXAMINER_HANDOFF.json",
     "task_local_acceptance": "PACKAGE_QUALITY_CONTRACT_V1.md",
@@ -142,6 +163,7 @@ FREEZE_CONTENT_EXAMPLE = {
     "scope_sha256": document_sha256(FREEZE_SCOPE_EXAMPLE),
     "route_policy_sha256": document_sha256(ROUTE.POLICY_EXAMPLE),
     "public_sanity_sha256": PUBLIC_SANITY_SHA256,
+    "review_ledger_sha256": REVIEW_LEDGER_SHA256,
     "task_local_acceptance_sha256": file_sha256(
         ROOT / "PACKAGE_QUALITY_CONTRACT_V1.md"
     ),
@@ -151,6 +173,7 @@ READY_CONTENT_EXAMPLE = {
     "scope_sha256": document_sha256(READY_SCOPE_EXAMPLE),
     "route_policy_sha256": document_sha256(ROUTE.POLICY_EXAMPLE),
     "public_sanity_sha256": PUBLIC_SANITY_SHA256,
+    "review_ledger_sha256": REVIEW_LEDGER_SHA256,
     "examiner_handoff_sha256": HANDOFF_SHA256,
     "task_local_acceptance_sha256": file_sha256(
         ROOT / "PACKAGE_QUALITY_CONTRACT_V1.md"
@@ -328,6 +351,9 @@ def freeze_ready_errors(
         freeze_sanity_bytes = _blob(
             repository, freeze["commit"], paths["public_sanity"]
         )
+        freeze_ledger_bytes = _blob(
+            repository, freeze["commit"], paths["review_ledger"]
+        )
         freeze_acceptance_bytes = _blob(
             repository, freeze["commit"], paths["task_local_acceptance"]
         )
@@ -340,6 +366,9 @@ def freeze_ready_errors(
         )
         ready_sanity_bytes = _blob(
             repository, ready["ready_commit"], paths["public_sanity"]
+        )
+        ready_ledger_bytes = _blob(
+            repository, ready["ready_commit"], paths["review_ledger"]
         )
         ready_handoff_bytes = _blob(
             repository, ready["ready_commit"], paths["examiner_handoff"]
@@ -358,6 +387,12 @@ def freeze_ready_errors(
         ready_policy = loads_json(
             ready_policy_bytes.decode("utf-8"), "ready route policy"
         )
+        freeze_ledger = loads_json(
+            freeze_ledger_bytes.decode("utf-8"), "freeze review ledger"
+        )
+        ready_ledger = loads_json(
+            ready_ledger_bytes.decode("utf-8"), "ready review ledger"
+        )
         handoff = loads_json(ready_handoff_bytes.decode("utf-8"), "ready handoff")
     except (UnicodeDecodeError, ValueError) as error:
         return [f"exact Git content load failed: {error}"]
@@ -366,6 +401,7 @@ def freeze_ready_errors(
         "scope_sha256": _sha256_bytes(freeze_scope_bytes),
         "route_policy_sha256": _sha256_bytes(freeze_policy_bytes),
         "public_sanity_sha256": _sha256_bytes(freeze_sanity_bytes),
+        "review_ledger_sha256": _sha256_bytes(freeze_ledger_bytes),
         "task_local_acceptance_sha256": _sha256_bytes(freeze_acceptance_bytes),
         "adapter_contract_sha256": _sha256_bytes(freeze_adapter_bytes),
     }
@@ -373,6 +409,7 @@ def freeze_ready_errors(
         "scope_sha256": _sha256_bytes(ready_scope_bytes),
         "route_policy_sha256": _sha256_bytes(ready_policy_bytes),
         "public_sanity_sha256": _sha256_bytes(ready_sanity_bytes),
+        "review_ledger_sha256": _sha256_bytes(ready_ledger_bytes),
         "examiner_handoff_sha256": _sha256_bytes(ready_handoff_bytes),
         "task_local_acceptance_sha256": _sha256_bytes(ready_acceptance_bytes),
         "adapter_contract_sha256": _sha256_bytes(ready_adapter_bytes),
@@ -389,6 +426,14 @@ def freeze_ready_errors(
     for label, scope in (("freeze", freeze_scope), ("ready", ready_scope)):
         schema, semantic = SCOPE.validation_errors(scope)
         errors.extend(f"{label}: {item}" for item in (*schema, *semantic))
+    for label, scope, ledger in (
+        ("freeze", freeze_scope, freeze_ledger),
+        ("ready", ready_scope, ready_ledger),
+    ):
+        schema, semantic = LEDGER.validation_errors(scope, ledger)
+        errors.extend(
+            f"{label} review ledger: {item}" for item in (*schema, *semantic)
+        )
     errors.extend(
         f"freeze route: {item}"
         for item in ROUTE.task_contract_errors(freeze_scope, freeze_policy)
@@ -421,11 +466,13 @@ def freeze_ready_errors(
         freeze_scope,
         freeze_policy,
         actual_freeze_content["public_sanity_sha256"],
+        actual_freeze_content["review_ledger_sha256"],
     )
     ready_digest = normalized_issuance_authority_sha256(
         ready_scope,
         ready_policy,
         actual_ready_content["public_sanity_sha256"],
+        actual_ready_content["review_ledger_sha256"],
     )
     if freeze_digest != ready_digest:
         errors.append("freeze-to-ready changed normalized scientific authority")
@@ -465,6 +512,8 @@ def freeze_ready_errors(
         errors.append("freeze-to-ready changed route policy bytes")
     if freeze_sanity_bytes != ready_sanity_bytes:
         errors.append("freeze-to-ready changed public sanity bytes")
+    if freeze_ledger_bytes != ready_ledger_bytes:
+        errors.append("freeze-to-ready changed review ledger bytes")
     if freeze_acceptance_bytes != ready_acceptance_bytes:
         errors.append("freeze-to-ready changed task-local acceptance bytes")
     if freeze_adapter_bytes != ready_adapter_bytes:
@@ -480,6 +529,7 @@ def freeze_ready_errors(
     expected_role_paths = {
         "scope": paths["scope"],
         "route_policy": paths["route_policy"],
+        "review_ledger": paths["review_ledger"],
         "package_quality_or_milestone_contract": paths["task_local_acceptance"],
         "adapter_contract": paths["adapter_contract"],
         "public_sanity": paths["public_sanity"],
@@ -555,6 +605,7 @@ def build_self_test_fixture(repository: Path) -> dict[str, Any]:
     ):
         (repository / name).write_bytes((ROOT / name).read_bytes())
     _write_document(repository / "ROUTE_POLICY.json", ROUTE.POLICY_EXAMPLE)
+    _write_document(repository / "REVIEW_LEDGER.json", LEDGER.EXAMPLE)
 
     author_scope = copy.deepcopy(SCOPE.EXAMPLE)
     author_scope["scope_status"] = "draft"
@@ -582,7 +633,12 @@ def build_self_test_fixture(repository: Path) -> dict[str, Any]:
         _blob(repository, freeze_commit, CONTENT_PATHS_EXAMPLE["public_sanity"])
     )
     normalized = normalized_issuance_authority_sha256(
-        FREEZE_SCOPE_EXAMPLE, ROUTE.POLICY_EXAMPLE, sanity_sha256
+        FREEZE_SCOPE_EXAMPLE,
+        ROUTE.POLICY_EXAMPLE,
+        sanity_sha256,
+        _sha256_bytes(
+            _blob(repository, freeze_commit, CONTENT_PATHS_EXAMPLE["review_ledger"])
+        ),
     )
     review = {
         "schema_version": "adct-maturity-review-v1.0",
@@ -603,6 +659,9 @@ def build_self_test_fixture(repository: Path) -> dict[str, Any]:
             _blob(repository, freeze_commit, CONTENT_PATHS_EXAMPLE["route_policy"])
         ),
         "public_sanity_sha256": sanity_sha256,
+        "review_ledger_sha256": _sha256_bytes(
+            _blob(repository, freeze_commit, CONTENT_PATHS_EXAMPLE["review_ledger"])
+        ),
         "task_local_acceptance_sha256": _sha256_bytes(
             _blob(
                 repository,
@@ -623,6 +682,9 @@ def build_self_test_fixture(repository: Path) -> dict[str, Any]:
         ),
         "public_sanity_sha256": _sha256_bytes(
             _blob(repository, ready_commit, CONTENT_PATHS_EXAMPLE["public_sanity"])
+        ),
+        "review_ledger_sha256": _sha256_bytes(
+            _blob(repository, ready_commit, CONTENT_PATHS_EXAMPLE["review_ledger"])
         ),
         "examiner_handoff_sha256": _sha256_bytes(
             _blob(repository, ready_commit, CONTENT_PATHS_EXAMPLE["examiner_handoff"])

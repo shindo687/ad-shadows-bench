@@ -8,8 +8,11 @@ ready child second. At freeze, `task_ready=false`; at ready,
 The candidate implements the exact first-order entries, products, domains,
 machine workflow graph, and one declared route. It does not implement a private
 L2 runner. The review ledger separately closes external/discrete operations,
-standalone rationale, direct L1/L2 product evidence, and private-L2 workflow
-instantiability without changing public purpose or bindings.
+standalone rationale, direct L1/L2 product evidence, direct workflow
+source/probe evidence, continuous-operation/interface-group closure, and author
+evidence for private-L2 workflow instantiability without changing public
+purpose or bindings. These ledger rows are obligations, not author acceptance;
+the external maturity review binds the exact ledger digest.
 
 The installed declaration and every shipped form bind the exact ready commit,
 tree, scope digest, route-policy digest, and task-local acceptance digest. The
@@ -23,7 +26,10 @@ copies module example constants or asks frozen task bytes to self-embed a future
 commit. Before `ISSUED_TASK_READY`, the issuance validator resolves a supplied
 local Git repository, checks commit-to-tree identity, sole-parent
 author→freeze→ready lineage, and reloads scope, route policy, public sanity,
-adapter, acceptance, and handoff bytes from the exact freeze/ready trees.
+review ledger, adapter, acceptance, and handoff bytes from the exact
+freeze/ready trees. The review-ledger digest is part of normalized review
+authority and both content closures; its bytes cannot change from freeze to
+ready.
 
 The candidate must capture deep prepared state and all mutable call inputs before
 any lock wait, dispatch, callback, `await`, or other consumption gap. Its selected

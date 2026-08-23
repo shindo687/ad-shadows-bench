@@ -21,6 +21,15 @@ The parent gives the Reviewer the exact commit and tree plus the commands and
 content digests needed to reconstruct the subject. Chat summaries and branch
 names are navigation only.
 
+After an exact dispatch, the parent is autonomous after exact dispatch: it
+advances the closed loop from returned evidence and immutable milestone
+receipts without waiting for turn-by-turn instructions. An external
+coordinator observes milestone receipts and intervenes only for an authority
+conflict, owner science decision, missing permission, or cross-project contract
+defect. The coordinator never self-accepts a subject and does not micromanage
+child turns. Ordinary test failures, repair iterations, receipt forwarding,
+and fresh rereview remain within the parent's dispatched authority.
+
 ## Closed loop
 
 1. The parent fixes one task-authoring authority and dispatches the Author.

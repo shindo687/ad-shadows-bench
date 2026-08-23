@@ -104,6 +104,35 @@ An entry is a stable differentiable scientific semantic contract and a
 host-domain research-user API operation. It is not required to mirror one
 upstream Python callable.
 
+### Converge provisional entries with public workflows
+
+Treat the first interface audit as a provisional entry set and run a bounded
+convergence with public research workflows before freezing either side. For
+each nontrivial workflow discovery, use the available `bohrium-lkm` skill as
+the default noncanonical discovery source. MatrixLab/LCM is optional
+enrichment. Neither source is scientific authority. Confirm every retained
+workflow through a direct paper or official source and a minimal public host
+runtime probe of the relevant operation before recording it as task evidence.
+When LKM is unavailable or LKM returns no result, record that status, rationale,
+and the `matrixlab_lcm` or `direct_public_search` fallback; direct canonical
+evidence and the host probe remain mandatory.
+
+Audit the workflow's operations against the interface-group ledger. Any newly
+exposed in-scope continuous operation must reopen the entry audit: bind it to
+an existing entry through its exact interface group, add or split an entry,
+narrow the workflow, or record a reviewed research gap. External and discrete
+operations retain their separate ledger dispositions. Every required entry
+not used by a frozen workflow needs a standalone rationale.
+
+This is bounded convergence, not an exploration quota. The finite stop
+conditions close when every workflow has direct evidence, a content-addressed
+public host probe, exact
+operation/entry/binding closure and a public seed identifier; every entry is
+workflow-covered or has a standalone rationale; and no operation or scientific
+decision remains open. Otherwise stop at the finite authority, permission,
+runtime, or owner-decision blocker and preserve draft status. There is no count
+quota and no convergence-round counter.
+
 Allow and document these mappings when scientifically justified:
 
 - one host interface to several entries when `wrt`, output topology, derivative

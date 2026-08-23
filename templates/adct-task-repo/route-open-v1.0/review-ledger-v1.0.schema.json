@@ -7,7 +7,8 @@
   "required": [
     "schema_version", "task_id", "external_discrete_operations",
     "standalone_entry_rationales", "product_coverage",
-    "private_l2_instantiability", "applicability_rationales",
+    "private_l2_instantiability", "workflow_evidence",
+    "applicability_rationales",
     "independent_review_required"
   ],
   "properties": {
@@ -27,6 +28,10 @@
     "private_l2_instantiability": {
       "type": "array", "minItems": 1,
       "items": {"$ref": "#/$defs/workflow_review"}
+    },
+    "workflow_evidence": {
+      "type": "array", "minItems": 1,
+      "items": {"$ref": "#/$defs/workflow_evidence_record"}
     },
     "applicability_rationales": {
       "type": "array", "items": {"$ref": "#/$defs/applicability_rationale"}
@@ -66,12 +71,119 @@
     },
     "workflow_review": {
       "type": "object", "additionalProperties": false,
-      "required": ["workflow_id", "public_purpose_preserved", "bindings_preserved", "review_ref"],
+      "required": [
+        "workflow_id", "public_purpose_evidence_ref", "bindings_evidence_ref",
+        "instantiation_plan_ref"
+      ],
       "properties": {
         "workflow_id": {"$ref": "#/$defs/safe_identifier"},
-        "public_purpose_preserved": {"const": true},
-        "bindings_preserved": {"const": true},
-        "review_ref": {"$ref": "#/$defs/nonempty_string"}
+        "public_purpose_evidence_ref": {"$ref": "#/$defs/nonempty_string"},
+        "bindings_evidence_ref": {"$ref": "#/$defs/nonempty_string"},
+        "instantiation_plan_ref": {"$ref": "#/$defs/nonempty_string"}
+      }
+    },
+    "workflow_evidence_record": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "workflow_id", "noncanonical_discovery", "direct_canonical_refs",
+        "public_host_probe",
+        "continuous_operation_bindings", "public_examiner_seed"
+      ],
+      "properties": {
+        "workflow_id": {"$ref": "#/$defs/safe_identifier"},
+        "noncanonical_discovery": {"$ref": "#/$defs/noncanonical_discovery"},
+        "direct_canonical_refs": {
+          "type": "array", "minItems": 1, "uniqueItems": true,
+          "items": {"$ref": "#/$defs/direct_canonical_ref"}
+        },
+        "public_host_probe": {"$ref": "#/$defs/public_host_probe"},
+        "continuous_operation_bindings": {
+          "type": "array", "minItems": 1,
+          "items": {"$ref": "#/$defs/continuous_operation_binding"}
+        },
+        "public_examiner_seed": {"$ref": "#/$defs/public_examiner_seed"}
+      }
+    },
+    "noncanonical_discovery": {
+      "type": "object", "additionalProperties": false,
+      "required": ["default_source", "status", "fallback", "rationale", "refs"],
+      "properties": {
+        "default_source": {"const": "bohrium_lkm"},
+        "status": {"enum": ["used", "unavailable", "no_result"]},
+        "fallback": {"enum": ["none", "matrixlab_lcm", "direct_public_search"]},
+        "rationale": {"$ref": "#/$defs/nonempty_string"},
+        "refs": {
+          "type": "array", "uniqueItems": true,
+          "items": {"$ref": "#/$defs/nonempty_string"}
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {"status": {"const": "used"}},
+            "required": ["status"]
+          },
+          "then": {
+            "properties": {
+              "fallback": {"const": "none"},
+              "refs": {"minItems": 1}
+            }
+          },
+          "else": {
+            "properties": {
+              "fallback": {"enum": ["matrixlab_lcm", "direct_public_search"]}
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {"fallback": {"const": "matrixlab_lcm"}},
+            "required": ["fallback"]
+          },
+          "then": {"properties": {"refs": {"minItems": 1}}},
+          "else": {
+            "if": {
+              "properties": {"fallback": {"const": "direct_public_search"}},
+              "required": ["fallback"]
+            },
+            "then": {"properties": {"refs": {"maxItems": 0}}}
+          }
+        }
+      ]
+    },
+    "direct_canonical_ref": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "ref"],
+      "properties": {
+        "kind": {"enum": ["paper", "official_source"]},
+        "ref": {"$ref": "#/$defs/nonempty_string"}
+      }
+    },
+    "public_host_probe": {
+      "type": "object", "additionalProperties": false,
+      "required": ["ref", "sha256"],
+      "properties": {
+        "ref": {"$ref": "#/$defs/nonempty_string"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "continuous_operation_binding": {
+      "type": "object", "additionalProperties": false,
+      "required": ["operation_ref", "interface_group_id", "entry_ids"],
+      "properties": {
+        "operation_ref": {"$ref": "#/$defs/nonempty_string"},
+        "interface_group_id": {"$ref": "#/$defs/safe_identifier"},
+        "entry_ids": {
+          "type": "array", "minItems": 1, "uniqueItems": true,
+          "items": {"$ref": "#/$defs/safe_identifier"}
+        }
+      }
+    },
+    "public_examiner_seed": {
+      "type": "object", "additionalProperties": false,
+      "required": ["seed_id"],
+      "properties": {
+        "seed_id": {"$ref": "#/$defs/safe_identifier"}
       }
     },
     "applicability_rationale": {

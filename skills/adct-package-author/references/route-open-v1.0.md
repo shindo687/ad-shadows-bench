@@ -33,8 +33,22 @@ Keep the machine workflow graph and review ledger separate. The graph closes
 references, ordered products, producer/consumer bindings, WRT targets, shared
 prepared constants, and terminal reachability. Independent review closes
 external/discrete operations, standalone rationale, direct L1/L2 evidence for
-every product, and private-L2 instantiability without changing public purpose or
-bindings. LKM/LCM may suggest workflows but is not canonical evidence.
+every product, and author evidence for private-L2 instantiability without
+changing public purpose or bindings. The author evidence is not self-review or
+acceptance. The external maturity review binds the exact `REVIEW_LEDGER.json`
+digest through normalized authority; freeze and ready Git closure record that
+digest and require identical ledger bytes. LKM/LCM may suggest workflows but is
+not canonical evidence.
+
+Each scope workflow has exactly one ordered review-ledger evidence row. It
+records the noncanonical Bohrium-LKM status and fallback, nonempty direct paper
+or official-source references, a content-addressed public host probe, exact
+continuous-operation bindings to interface groups and entries, and only a
+stable public examiner seed ID. LKM `unavailable` or `no_result` may close with
+a recorded fallback only when direct evidence and the probe close. A newly
+exposed unbound continuous operation reopens entry audit. Entries outside all
+workflows require a truthful standalone rationale. Closure is by finite
+invariants, never by a workflow, entry, or convergence-round quota.
 
 Before freeze, independent review must explicitly close host-wide
 `universe_adequacy`, `maximal_feasible_high_value_coverage`, and
@@ -51,6 +65,11 @@ type, dtype, shape, and finiteness policy per task. Require exact ready-authorit
 source-to-binary, platform, licence, dependency, and shipped-form closure.
 
 Materialize and validate `EXAMINER_HANDOFF.json` only from frozen public task
-files. It contains no private cases/oracles/tolerances/mutants/custody or runner
-configuration and never constitutes examiner design, candidate acceptance, or
-official final authority.
+files. It binds the exact review-ledger digest and projects ordered public
+workflow seeds only from the ledger's direct sources and host probe plus exact
+scope purpose, domain, target, and binding references. It omits LKM discovery
+history and contains no concrete instance, value, tolerance, seed value, size,
+threshold, mutant, custody data, or runner configuration. The stable public
+seed ID is a handoff key, not a numeric/random seed or examiner instance. The
+handoff never constitutes examiner design, candidate acceptance, or official
+final authority.
