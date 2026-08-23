@@ -1,0 +1,134 @@
+"""Behavioral routing and scope-adequacy controls for adct-package-author."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+import unittest
+
+
+REPOSITORY = Path(__file__).parents[1]
+SKILL_ROOT = REPOSITORY / "skills/adct-package-author"
+FIXTURES = REPOSITORY / "tests/fixtures/adct-package-author"
+
+
+def _normalized(path: Path) -> str:
+    return " ".join(path.read_text(encoding="utf-8").split()).lower()
+
+
+def _forward_decision(fixture: dict) -> str:
+    if not fixture["host_wide_public_numerical_universe_inventoried"]:
+        return "MUST_FIX"
+    if not fixture["internal_disposition_closure"]:
+        return "MUST_FIX"
+    for capability in fixture["capabilities"]:
+        if capability["kind"] != "continuous_high_value":
+            continue
+        if capability["disposition"] in {"required_entry", "covered_by_entry"}:
+            continue
+        if not capability.get("primary_or_executable_blocker_evidence", False):
+            return "MUST_FIX"
+        if set(capability.get("routes_considered", ())) != {
+            "native",
+            "bridge",
+            "shadow",
+        }:
+            return "MUST_FIX"
+        if not capability.get("scientific_impact_assessed", False):
+            return "MUST_FIX"
+        if not capability.get("revisit_trigger"):
+            return "MUST_FIX"
+    return "ELIGIBLE_FOR_ACCEPT"
+
+
+class VersionRoutingControls(unittest.TestCase):
+    def test_exact_v1_scope_routes_to_v1_reference(self):
+        skill = _normalized(SKILL_ROOT / "SKILL.md")
+        self.assertIn("`adct-package-scope-v1.0`", skill)
+        self.assertIn("`references/route-open-v1.0.md`", skill)
+        self.assertIn("unknown versions stop", skill)
+        self.assertIn("`adct-package-scope-v0.3`", skill)
+        self.assertIn("`adct-package-scope-v0.4`", skill)
+
+
+class TaskOrchestratorControls(unittest.TestCase):
+    def test_one_parent_author_reviewer_loop_is_role_separated(self):
+        path = SKILL_ROOT / "references/task-orchestrator.md"
+        self.assertTrue(path.is_file())
+        text = _normalized(path)
+        for required in (
+            "one public task orchestrator parent",
+            "one author worker",
+            "fresh context-minimal read-only reviewer",
+            "exact commit and tree",
+            "must_fix",
+            "narrow author repair",
+            "fresh rereview",
+            "parent never grants accept",
+            "candidate lane remains separate",
+            "custody remains separate",
+        ):
+            with self.subTest(required=required):
+                self.assertIn(required, text)
+
+
+class UniverseAdequacyControls(unittest.TestCase):
+    def test_skill_requires_host_wide_maximal_feasible_high_value_coverage(self):
+        skill = _normalized(SKILL_ROOT / "SKILL.md")
+        for required in (
+            "host-wide public numerical capability universe",
+            "selected module",
+            "universe adequacy",
+            "maximal feasible high-value coverage",
+            "native, bridge, and shadow",
+            "primary or executable evidence",
+            "scientific impact",
+            "revisit trigger",
+            "discrete or nonsmooth",
+            "no api quota",
+            "symbols are not entries",
+            "lkm/lcm is discovery only",
+        ):
+            with self.subTest(required=required):
+                self.assertIn(required, skill)
+
+    def test_reviewer_verdict_closes_three_distinct_obligations(self):
+        skill = _normalized(SKILL_ROOT / "SKILL.md")
+        for required in (
+            "universe_adequacy",
+            "maximal_feasible_high_value_coverage",
+            "internal_disposition_closure",
+        ):
+            self.assertIn(required, skill)
+
+    def test_two_behavior_fixtures_reach_required_boundary(self):
+        for name in (
+            "selected-module-weak-deferral.json",
+            "host-wide-high-value-with-discrete-exclusions.json",
+        ):
+            with self.subTest(name=name):
+                fixture = json.loads((FIXTURES / name).read_text(encoding="utf-8"))
+                self.assertEqual(
+                    _forward_decision(fixture), fixture["expected_reviewer_verdict"]
+                )
+
+
+class V1IssuanceGuidanceControls(unittest.TestCase):
+    def test_v1_reference_matches_accepted_external_issuance_mechanics(self):
+        text = _normalized(SKILL_ROOT / "references/route-open-v1.0.md")
+        for required in (
+            "review-authorized scope freeze",
+            "distinct ready child",
+            "external issuance receipt",
+            "local git",
+            "sole-parent",
+            "examiner_handoff.json",
+            "official_final_may_open=false",
+            "candidate work remains separate",
+        ):
+            with self.subTest(required=required):
+                self.assertIn(required, text)
+
+
+if __name__ == "__main__":  # pragma: no cover
+    unittest.main()

@@ -1,0 +1,24 @@
+{
+  "fixture_id": "selected-module-weak-deferral",
+  "declared_denominator": "selected_module_only",
+  "host_wide_public_numerical_universe_inventoried": false,
+  "internal_disposition_closure": true,
+  "capabilities": [
+    {
+      "capability_id": "selected.forward_solve",
+      "kind": "continuous_high_value",
+      "disposition": "required_entry"
+    },
+    {
+      "capability_id": "outside.inverse_calibration",
+      "kind": "continuous_high_value",
+      "disposition": "deferred_with_reason",
+      "blocker": "too complex for this wave",
+      "primary_or_executable_blocker_evidence": false,
+      "routes_considered": [],
+      "scientific_impact_assessed": false,
+      "revisit_trigger": null
+    }
+  ],
+  "expected_reviewer_verdict": "MUST_FIX"
+}

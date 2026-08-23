@@ -266,3 +266,27 @@ behavior are otherwise unchanged.
 The RED control was supplied by a real public formal-task review and then
 generalized across all shared loaders. It is template mechanics evidence, not
 candidate or examiner acceptance.
+
+## 2026-08-23 v1 routing and Task Orchestrator skill update
+
+The existing package-author skill now routes the exact v1 scope version, starts
+scope adequacy from the host-wide public numerical capability universe, and
+requires independent closure of universe adequacy, maximal feasible high-value
+coverage, and internal dispositions. One focused reference records the
+role-separated public parent→Author→Reviewer repair loop. This adds no service,
+second skill, candidate authority, custody workflow, API quota, or v0.4 change.
+
+| Current skill behavior surface | SHA-256 |
+|-|-|
+| `skills/adct-package-author/SKILL.md` | `7faf2154f326f927add7ae22ac47330acd6b5ab8b3ca776b1823b4e3aad7a0a0` |
+| `skills/adct-package-author/references/route-open-v1.0.md` | `ef014c6b5c12571e0f443e0b5aeee711bd2a2f2976a44a0e00df4d9e5c91879f` |
+| `skills/adct-package-author/references/task-orchestrator.md` | `5815e22c75ac4eda7073496cdd6256e78ff14b39408c313939951ab9cd5df78a` |
+| `tests/fixtures/adct-package-author/selected-module-weak-deferral.json` | `be4727a32ad1bfddc07c80686cd3b22f5c3793bce35638de4dd277bba7e5742c` |
+| `tests/fixtures/adct-package-author/host-wide-high-value-with-discrete-exclusions.json` | `ef48a4e0b2c754444600c2013798fc9c578eeba90f95311b6dbc6aab03e539ea` |
+| `tests/test_adct_package_author_skill_v1.py` | `864cde1322e7d39faad0636c4be277cdc4150ef151d19b8c685745262ab6f251` |
+
+The RED baseline produced five failures and one positive fixture pass: v1
+routing, role separation, universe/maximal-feasible closure, and exact issuance
+wording were absent, while legitimate discrete exclusions were already
+distinguishable from weak high-value deferral. These fixtures test public skill
+judgment only; they are not task, candidate, or examiner acceptance evidence.

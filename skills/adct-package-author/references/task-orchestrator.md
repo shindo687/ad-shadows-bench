@@ -1,0 +1,53 @@
+# Public Task Orchestrator role loop
+
+Use this reference only when coordinating task authoring and independent public
+review. It is a role-separation loop, not a service, registry, or replacement
+for the task template.
+
+## Roles
+
+- **One public Task Orchestrator parent** records live authority, exact paths,
+  role state, and immutable handoffs. The parent does not author task bytes,
+  perform the independent review, or decide acceptance.
+- **One Author worker** owns the writable public task repository/worktree. It
+  inventories the host-wide universe, drafts or repairs task bytes, runs public
+  checks, and commits each review subject.
+- **One fresh context-minimal read-only Reviewer** receives the pinned upstream
+  boundary, applicable template/reference, raw public task artifacts, and exact
+  committed subject. It does not receive Author reasoning or an intended
+  verdict and never edits the subject.
+
+The parent gives the Reviewer the exact commit and tree plus the commands and
+content digests needed to reconstruct the subject. Chat summaries and branch
+names are navigation only.
+
+## Closed loop
+
+1. The parent fixes one task-authoring authority and dispatches the Author.
+2. The Author commits a complete review subject and returns its exact commit and
+   tree, changed paths, checks, evidence gaps, and nonclaims.
+3. The parent freezes that subject read-only and dispatches a fresh Reviewer
+   with minimum raw context.
+4. The Reviewer returns one committed `ACCEPT` or `MUST_FIX` bound to the exact
+   subject. `ACCEPT` must explicitly close universe adequacy, maximal feasible
+   high-value coverage, and internal disposition closure.
+5. On `MUST_FIX`, the parent returns only the closed findings to the Author. A
+   narrow Author repair preserves accepted science and unrelated bytes, commits
+   a successor, and receives a fresh rereview. A finding that requires changing
+   owner authority or task science stops for owner direction rather than being
+   disguised as a narrow repair.
+6. The loop ends only at an independent `ACCEPT` of the exact successor or an
+   explicit blocked/owner-decision state. The parent never grants ACCEPT,
+   downgrades `MUST_FIX`, or treats green Author checks as review.
+
+The same reviewer identity may rereview, but each rereview starts fresh from
+the new exact subject and reruns affected evidence. The prior writable Author
+worktree is never the Reviewer subject.
+
+## Boundary after task acceptance
+
+The Candidate lane remains separate and starts only from exact accepted/issued
+task authority under the Candidate Orchestrator. Candidate engineering review
+cannot retroactively approve task scope. Custody remains separate: this public
+loop never reads hidden cases, examiner controls, tolerances, mutations,
+credentials, or official-attempt state, and it never opens official final.

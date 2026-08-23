@@ -77,10 +77,9 @@ def _candidate_errors(
 
 
 class VersionAndDocumentationControls(unittest.TestCase):
-    def test_v04_bytes_and_existing_author_dispatch_are_unchanged(self):
+    def test_v04_bytes_and_v04_author_reference_are_unchanged(self):
         protected = (
             "templates/adct-task-repo/route-open-v0.4",
-            "skills/adct-package-author/SKILL.md",
             "skills/adct-package-author/references/route-open-v0.4.md",
         )
         result = subprocess.run(

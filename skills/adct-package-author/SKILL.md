@@ -1,6 +1,6 @@
 ---
 name: adct-package-author
-description: Author or independently review a complete-but-bounded scientific-software AD shadow-package task from public upstream interfaces. Use for interface inventory, PACKAGE_SCOPE freeze, public task-template instantiation, host smoke, task_ready review, or author/reviewer prompts; not for candidate implementation or private examiner construction.
+description: Use when authoring or independently reviewing a complete-but-bounded public scientific-software AD shadow-package task, including host-wide capability inventory, PACKAGE_SCOPE freeze, versioned template instantiation, task_ready issuance, or task author/reviewer coordination; not for candidate implementation or private examiner construction.
 ---
 
 # ADCT Package Author
@@ -20,8 +20,14 @@ identities. If they conflict, stop at draft status and report the conflict.
 Select the authoring branch from the exact scope `schema_version`. For
 `adct-package-scope-v0.3`, continue under the legacy requirements below. For
 `adct-package-scope-v0.4`, also read
-`references/route-open-v0.4.md`. Unknown versions stop; sidecar presence never
+`references/route-open-v0.4.md`. For `adct-package-scope-v1.0`, read
+`references/route-open-v1.0.md`. Unknown versions stop; sidecar presence never
 upgrades a legacy scope.
+
+When coordinating task authoring rather than performing one role, use one
+public parent and read [references/task-orchestrator.md](references/task-orchestrator.md).
+That loop ends at accepted public task authority; it never absorbs Candidate or
+custody work.
 
 Use only public upstream source/documentation, public fixtures, and explicitly
 approved public project evidence. Do not read or copy task-instance evaluation
@@ -37,9 +43,12 @@ does not introduce a registry, DSL, generator, plugin system, or platform.
 ## 1. Freeze the upstream universe
 
 Pin the upstream package/runtime version and immutable public source identity.
-Define the included public numerical modules, documented public methods, and any
-stable scientific operations composed from them. State the exclusions and the
-classification unit.
+Start from the **host-wide public numerical capability universe**: all public
+numerical modules, documented numerical methods, and stable scientific
+operations composed from them at the pin. A selected module may organize work
+but cannot define the denominator. State the exclusions and classification unit.
+LKM/LCM is discovery only; canonical scope evidence is pinned primary source,
+official documentation, and executable public host evidence.
 
 Before grouping, produce an exact version-bound ledger of public qualified
 symbols and methods with their public source or documentation references. For a
@@ -68,6 +77,22 @@ non-differentiable groups. Enumeration, documentation extraction, and closure
 tools may find symbols and verify mappings; they must not choose scientific
 entries, merge semantic groups, or approve exclusions. Those decisions require
 human scientific judgment and independent review.
+
+Require **maximal feasible high-value coverage**, not merely internal closure of
+an author-selected set. A high-value continuous capability may be deferred only
+when its record includes:
+
+- primary or executable evidence of the present blocker;
+- considered native, bridge, and shadow routes for route-open scopes (or the
+  exact legacy strategy choices for v0.3), with why none currently closes;
+- the capability's scientific impact if omitted; and
+- an executable revisit trigger such as a named upstream fix, adapter closure,
+  stable-trace demonstration, or bounded resource result.
+
+A discrete or nonsmooth capability may be `non_differentiable` or excluded when
+primary/executable evidence supports that classification. Do not force such APIs
+into AD entries. There is no API quota, and symbols are not entries: raw symbols
+support universe reconstruction while semantic capabilities determine entries.
 
 Completeness is 100% disposition of the declared public universe, not a target
 entry count and not selection of representative capability families.
@@ -104,25 +129,25 @@ For each required entry freeze:
   order, offsets, and real/complex packing needed to reconstruct each target;
 - input/output semantics, shapes, axes, packing, dtype, units, and ordering;
 - the base adapter derivative. V0.3 uses a Jacobian, or a gradient for scalar
-  output. V0.4 may instead be product-first: freeze `jvp` or `vjp` as
+  output. V0.4/v1.0 may instead be product-first: freeze `jvp` or `vjp` as
   `base_adapter_derivative` when a dense derivative is not a scientifically
   usable product; put the other required product in
   `additional_required_derivatives`. In v0.3, require one real
   framework-native connectivity probe for every
-  differentiated target, including differentiated prepared constants. In v0.4,
+  differentiated target, including differentiated prepared constants. In v0.4/v1.0,
   require explicit ordered products and require the framework probe only when
   `scientific_api.framework_native` is true;
 - JVP, VJP, HVP, or Hessian only when a named public consumer or required
   scientific workflow needs that product; do not add them as completeness
   decoration;
 - for v0.3, the primary framework-native route and public host value cross-check
-  route; for v0.4, the route-neutral scientific API and public host value replay;
+  route; for v0.4/v1.0, the route-neutral scientific API and public host value replay;
 - valid domain, singular/degenerate/branch behavior, nonsmoothness policy, and
   invalid-input behavior;
 - pre-frozen L3 state and its unique scientific scaling axis when applicable.
 
 The research API should use host-domain terminology. V0.3 requires
-framework-native values. V0.4 requires the route-neutral scientific operation
+framework-native values. V0.4/v1.0 requires the route-neutral scientific operation
 and exact explicit products; framework-native composition is required only
 when the frozen consumer sets `scientific_api.framework_native` true. It need
 not be a whole-host drop-in replacement. The common `adshadow-v0` adapter is a
@@ -173,7 +198,7 @@ complete the scope and route pilot but stop before `task_ready` with
 different-language reimplementation merely to fit the existing adapter, and do
 not invent a general cross-language platform in this skill.
 
-### V0.4 route-open branch
+### V0.4/v1.0 route-open branch
 
 Freeze scientific semantics plus task-authored `ROUTE_POLICY.json`; never put a
 selected route, mechanism, runtime, or candidate example in a real task. The
@@ -205,10 +230,15 @@ that rejects unknown fields, invalid enums, missing required fields, duplicate
 IDs, and broken symbol/group/entry/workflow references. Do not create a schema
 language, registry, or general validator framework.
 
-An independent reviewer must compare the declared universe with the pinned
-upstream source and documentation, challenge grouping and deferrals, and return
-`ACCEPT` or `MUST_FIX`. Mechanical validity cannot prove inventory completeness.
-Only an accepted scope may become `scope_frozen`.
+An independent reviewer must compare the declared universe with pinned primary
+and executable evidence, challenge grouping and deferrals, and return `ACCEPT`
+or `MUST_FIX`. The verdict must separately state
+`universe_adequacy: CLOSED`,
+`maximal_feasible_high_value_coverage: CLOSED`, and
+`internal_disposition_closure: CLOSED`. `ACCEPT` requires all three; internal
+100% disposition alone cannot cure a narrow denominator or weak high-value
+deferral. Mechanical validity cannot prove inventory completeness. Only an
+accepted scope may become `scope_frozen`.
 
 ### Required workflow record
 
@@ -255,6 +285,11 @@ real public transform for the exact ordered native targets, and set
 false, leave that gate false. The conditional surface never selects or proves a
 candidate route.
 
+For v1.0, instantiate only `route-open-v1.0/` surfaces and follow
+`references/route-open-v1.0.md` for exact review-authorized freeze, ready-child,
+external issuance, Git-object closure, public handoff, and final-closed
+mechanics. Do not reinterpret or automatically upgrade v0.3/v0.4 tasks.
+
 Add only package-level material demonstrated necessary by the frozen scope:
 
 - the frozen `PACKAGE_SCOPE.json`;
@@ -275,7 +310,7 @@ API/adapter structure, shapes, dtypes, finite outputs, rejection paths, and
 native derivative connectivity. It must not compare hidden references or expose
 grading signals.
 
-V0.4 sanity calls value and exactly the ordered first-order products. It calls
+V0.4/v1.0 sanity calls value and exactly the ordered first-order products. It calls
 `jacobian()` only when `base_adapter_derivative` is `gradient` or `jacobian`.
 A product-first `jvp` or `vjp` base is validated through its tangent or
 cotangent fixture and does not require a dense derivative method. HVP or
@@ -330,6 +365,11 @@ task-authored framework probe only for entries whose frozen
 `scientific_api.framework_native` value is true. V0.4 cannot be `task_ready`
 while `second_order_adapter_pending` is present.
 
+For v1.0, `task_ready` additionally requires the exact external issuance and
+local-Git/content closure in `references/route-open-v1.0.md`, including the thin
+public `EXAMINER_HANDOFF.json`. Candidate start may open only after that receipt;
+official final remains closed.
+
 Report `task_ready` separately from candidate correctness, `package_built`, and
 `research_validated`. Missing registry/journal completion, complete provenance,
 core projection, or finished examiner implementation is not by itself a
@@ -349,7 +389,7 @@ candidate to implement private L2 instances or the grader. The candidate may
 choose implementation techniques but must not add,
 drop, merge, split, rename, reprioritize, or otherwise reselect scientific
 entries. A v0.3 candidate must not change its frozen implementation strategy. A
-v0.4 candidate may explore any allowed native, bridge, or shadow approach, but
+v0.4/v1.0 candidate may explore any allowed native, bridge, or shadow approach, but
 must deliver exactly one truthful route declaration and one canonical adapter
 path without dispatch or fallback. A discovered task defect is reported through
 the task/evaluator-defect route; it is not repaired by silently changing scope
@@ -357,9 +397,11 @@ or moving the primal between host and shadow.
 
 The reviewer prompt must provide the raw public scope/task artifacts and pinned
 upstream boundary, not the author's intended verdict. Ask the reviewer to test
+host-wide universe adequacy, maximal feasible high-value coverage,
 symbol-ledger completeness, semantic grouping, disposition rationale, entry
 semantics, API/adapter relationship, bidirectional workflow bindings,
 cross-reference closure, smoke coverage, leakage, and maturity claims. The
+reviewer verdict must explicitly close the three fields in section 3. The
 author cannot approve their own scope or task.
 
 ## Handoff

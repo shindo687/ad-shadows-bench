@@ -1,0 +1,31 @@
+{
+  "fixture_id": "host-wide-high-value-with-discrete-exclusions",
+  "declared_denominator": "host_wide_public_numerical_capability_universe",
+  "host_wide_public_numerical_universe_inventoried": true,
+  "internal_disposition_closure": true,
+  "capabilities": [
+    {
+      "capability_id": "dynamics.coupled_continuous_solve",
+      "kind": "continuous_high_value",
+      "disposition": "required_entry"
+    },
+    {
+      "capability_id": "analysis.continuous_observable",
+      "kind": "continuous_high_value",
+      "disposition": "covered_by_entry"
+    },
+    {
+      "capability_id": "topology.enumerate_components",
+      "kind": "discrete",
+      "disposition": "non_differentiable",
+      "primary_or_executable_evidence": true
+    },
+    {
+      "capability_id": "selection.argmax_branch",
+      "kind": "nonsmooth",
+      "disposition": "non_differentiable",
+      "primary_or_executable_evidence": true
+    }
+  ],
+  "expected_reviewer_verdict": "ELIGIBLE_FOR_ACCEPT"
+}
