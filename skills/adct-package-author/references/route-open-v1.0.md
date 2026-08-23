@@ -3,6 +3,12 @@
 Use only for a new v1.0 task or an independently reviewed science-preserving
 successor. Never rewrite or automatically upgrade v0.4 authority.
 
+Bind the current accepted mechanics commit/tree and independent review before
+freeze. When an accepted science subject used older mechanics, create a
+science-preserving mechanics rebind and obtain a fresh preservation review.
+If protected science bytes and normalized authority are unchanged, this does
+not repeat the accepted scientific review; it closes lifecycle mechanics only.
+
 Require a review-authorized scope freeze, a distinct ready child, and an
 external issuance receipt. Preserve normalized scope/dispositions,
 entries/products/WRTs, workflow graph/bindings, route policy, domains, fixture

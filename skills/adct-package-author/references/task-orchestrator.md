@@ -31,6 +31,18 @@ accepted complete coverage, genuine redundancy, or concrete evidence that the
 closure cost is disproportionate within a stated bounded-cost envelope plus
 scientific impact accounting and an executable revisit trigger.
 
+Before accepting an Author subject, require two complementary universe
+projections when the host exposes public re-exports, inherited members, and
+generated APIs. One omission projection must be independent and does not share
+the Author's enumeration blind spot. Every retained ref maps to an executable
+partition or independently attackable non-circular equivalence evidence, every
+WRT block is consumed, and receipts distinguish refs actually called from refs
+only classified. For workflows, the producer value is actually passed to the
+consumer and the terminal is recomputed; matching digests alone are
+insufficient. Candidate-facing normative files, including task prose, Candidate
+prompt, source boundary, fixtures, product plans, and sanity, must be exact
+committed bytes in the transitive manifest and agree with machine authority.
+
 After an exact dispatch, the parent is autonomous after exact dispatch: it
 advances the closed loop from returned evidence and immutable milestone
 receipts without waiting for turn-by-turn instructions. An external
@@ -59,6 +71,13 @@ and fresh rereview remain within the parent's dispatched authority.
 6. The loop ends only at an independent `ACCEPT` of the exact successor or an
    explicit blocked/owner-decision state. The parent never grants ACCEPT,
    downgrades `MUST_FIX`, or treats green Author checks as review.
+
+For v1.0, the parent also binds the current accepted mechanics and its review
+before freeze. A science subject accepted on older mechanics receives a
+science-preserving mechanics rebind plus a fresh preservation review. When
+protected science bytes and normalized authority are unchanged, this does not
+repeat the accepted scientific review; it is a lifecycle/mechanics migration,
+not a new science-authoring round.
 
 The same reviewer identity may rereview, but each rereview starts fresh from
 the new exact subject and reruns affected evidence. The prior writable Author
