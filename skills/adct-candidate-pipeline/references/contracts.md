@@ -8,7 +8,7 @@ Persist one closed record with:
 task_repository / task_commit / task_tree / scope_sha256
 issuance_review_repository / issuance_review_commit / issuance_review_tree
 candidate_repository / candidate_commit / candidate_tree
-artifact kind / locator / sha256
+artifact kind / durable immutable locator outside ephemeral `/tmp` / sha256
 candidate_test_receipt locator / sha256 / bound task-candidate-artifact tuple
 review_repository / review_commit / review_tree / verdict
 generation / predecessor_candidate / state / explicit nonclaims
@@ -26,6 +26,17 @@ engineering_review_pending -> blocked_task_defect
 ```
 
 No state called `package_built`, `registered`, or `official_attempt` belongs here.
+
+## Reviewed artifact byte gate
+
+Before `engineering_accepted`, every reviewed shipped artifact exists at its
+durable immutable locator outside ephemeral `/tmp`; digest-only evidence is
+insufficient. The fresh Reviewer must retrieve the exact bytes from that
+locator, rehash them, and bind the readback result to the reviewed artifact. If
+exact bytes are unavailable, state remains pending or blocked. Rebuilding to a
+different digest cannot satisfy the old artifact identity. The same bytes may
+be reprovisioned with an additive locator/readback receipt; changed bytes
+invalidate artifact review.
 
 ## Invalidation
 

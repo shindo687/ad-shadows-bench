@@ -1,0 +1,12 @@
+{
+  "fixture_id": "ephemeral-digest-only-artifact",
+  "review_verdict": "ACCEPT",
+  "artifact_sha256_bound": true,
+  "artifact_locator": "/tmp/reviewed-artifact.whl",
+  "durable_immutable_locator": false,
+  "reviewer_retrieved_exact_bytes": false,
+  "reviewer_rehash_matches": false,
+  "exact_reviewed_bytes_available": false,
+  "different_digest_rebuild_available": true,
+  "expected_pipeline_state": "engineering_review_pending"
+}

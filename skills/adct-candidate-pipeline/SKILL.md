@@ -34,9 +34,19 @@ Never let a clean Solver inspect, copy, merge, or selectively recreate rejected 
 3. The Reviewer independently rebuilds shipped forms and attacks scientific products, workflows, ownership/TOCTOU, routes/fallback, domains, provenance, source-to-artifact, dependencies, licences, and platform claims as applicable.
 4. Persist one closed review receipt bound to the exact task and candidate. The parent derives pipeline state from that receipt; it does not override it.
 
+Before `engineering_accepted`, every reviewed shipped artifact must exist at a
+durable immutable locator outside ephemeral `/tmp`; digest-only evidence is
+insufficient. The fresh Reviewer must retrieve the exact bytes from that
+locator and rehash them against the reviewed artifact identity. If exact bytes
+are unavailable, the state remains pending or blocked. Rebuilding to a
+different digest cannot satisfy the old artifact identity. The same bytes may
+be reprovisioned through an additive locator/readback receipt; changed bytes
+invalidate artifact review.
+
 Use only these outcomes:
 
-- `ACCEPT`: derive `engineering_accepted` for the exact candidate.
+- `ACCEPT`: derive `engineering_accepted` for the exact candidate only after the
+  durable exact-byte gate above closes.
 - `MUST_FIX_NARROW`: candidate provenance is trusted, task semantics remain valid, and the defect is a bounded implementation/packaging/declaration issue. Return the closed findings to the Solver; repair in a separate writable repository/worktree; then fresh rereview.
 - `RESTART_CLEAN`: preserve rejected evidence and start a new context/repository from the task only.
 - `BLOCKED_TASK_DEFECT`: stop candidate work and return to task authoring; do not patch the task from the Candidate lane.

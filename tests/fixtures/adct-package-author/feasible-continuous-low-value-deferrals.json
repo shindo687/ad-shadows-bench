@@ -1,0 +1,44 @@
+{
+  "fixture_id": "feasible-continuous-low-value-deferrals",
+  "host_wide_public_numerical_universe_inventoried": true,
+  "internal_disposition_closure": true,
+  "capabilities": [
+    {
+      "capability_id": "map.continuous_1",
+      "kind": "continuous_feasible_nonredundant",
+      "disposition": "deferred_with_reason",
+      "reason": "low_value"
+    },
+    {
+      "capability_id": "map.continuous_2",
+      "kind": "continuous_feasible_nonredundant",
+      "disposition": "deferred_with_reason",
+      "reason": "low_value"
+    },
+    {
+      "capability_id": "map.continuous_3",
+      "kind": "continuous_feasible_nonredundant",
+      "disposition": "deferred_with_reason",
+      "reason": "low_value"
+    },
+    {
+      "capability_id": "map.continuous_4",
+      "kind": "continuous_feasible_nonredundant",
+      "disposition": "deferred_with_reason",
+      "reason": "low_value"
+    },
+    {
+      "capability_id": "map.continuous_5",
+      "kind": "continuous_feasible_nonredundant",
+      "disposition": "deferred_with_reason",
+      "reason": "low_value"
+    },
+    {
+      "capability_id": "map.continuous_6",
+      "kind": "continuous_feasible_nonredundant",
+      "disposition": "deferred_with_reason",
+      "reason": "low_value"
+    }
+  ],
+  "expected_reviewer_verdict": "MUST_FIX"
+}

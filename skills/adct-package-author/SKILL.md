@@ -78,9 +78,20 @@ tools may find symbols and verify mappings; they must not choose scientific
 entries, merge semantic groups, or approve exclusions. Those decisions require
 human scientific judgment and independent review.
 
-Require **maximal feasible high-value coverage**, not merely internal closure of
-an author-selected set. A high-value continuous capability may be deferred only
-when its record includes:
+Keep the compatibility machine field
+`maximal_feasible_high_value_coverage`, but interpret high value as priority and
+a stronger no-deferral burden, never as an admission filter. Every feasible
+nonredundant continuous semantic group defaults to `required_entry` or
+`covered_by_entry`; `low_value` alone is forbidden as a deferral reason. Any
+feasible continuous group outside those dispositions requires independently
+accepted complete coverage, genuine redundancy, or concrete evidence that its
+closure cost is disproportionate within a stated bounded-cost envelope together
+with scientific impact accounting and an executable revisit trigger. The
+independent Reviewer must attack every feasible continuous group outside
+`required_entry` and `covered_by_entry` against those exceptions.
+
+For a high-value continuous capability, the disproportionate-cost path has the
+stronger no-deferral burden and may close only when its record includes:
 
 - primary or executable evidence of the present blocker;
 - considered native, bridge, and shadow routes for route-open scopes (or the
@@ -260,8 +271,9 @@ IDs, and broken symbol/group/entry/workflow references. Do not create a schema
 language, registry, or general validator framework.
 
 An independent reviewer must compare the declared universe with pinned primary
-and executable evidence, challenge grouping and deferrals, and return `ACCEPT`
-or `MUST_FIX`. The verdict must separately state
+and executable evidence, challenge grouping and deferrals, attack every
+feasible continuous group outside `required_entry` and `covered_by_entry`, and
+return `ACCEPT` or `MUST_FIX`. The verdict must separately state
 `universe_adequacy: CLOSED`,
 `maximal_feasible_high_value_coverage: CLOSED`, and
 `internal_disposition_closure: CLOSED`. `ACCEPT` requires all three; internal

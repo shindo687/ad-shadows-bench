@@ -363,3 +363,31 @@ extra, unknown, unbound, and wrong-order operation entries, while accepting two
 single-entry workflows over one two-entry interface group. These are public
 contract mechanics only and make no task, candidate, examiner, official-final,
 `package_built`, or scientific acceptance claim.
+
+## 2026-08-24 feasible-coverage and durable-artifact skill repair
+
+Two supplied public-safe failures drove this narrow successor. One Author used
+high value as an admission filter and deferred six feasible continuous maps
+until independent review returned `MUST_FIX`. Separately, a reviewed artifact
+digest lacked a durable exact-byte locator, so a later intake could not directly
+attest the reviewed bytes. The successor keeps the existing machine field and
+state names while closing those interpretation and artifact-handoff gaps. It
+changes no schema, route enum, frozen task, Candidate implementation, examiner,
+or result.
+
+| Current skill-hardening surface | SHA-256 |
+|-|-|
+| `skills/adct-package-author/SKILL.md` | `f12d89f106ea1ff195d600c6d7da65479371e2d0c58127e19219467cb74e6a60` |
+| `skills/adct-package-author/references/task-orchestrator.md` | `d110a0bb098ade31c14d4210d371249291d6865d78c109284657073abe2afeaa` |
+| `skills/adct-package-author/references/route-open-v1.0.md` | `fa7c986c97cf434274bfdd2c79af165bf77463b468245f4902996410155be069` |
+| `skills/adct-candidate-pipeline/SKILL.md` | `fe345ddb2cd6e6e270fafb5975ff1d992ae221505566b0be499227bb8528a631` |
+| `skills/adct-candidate-pipeline/references/contracts.md` | `3050b0c98f56e087f4fc66abd9f0cf46c8ced6dd623e4e60a0012c10ec2dbbc0` |
+| `tests/test_adct_skill_hardening.py` | `acdca5dc3550fb456c7ac2c7cd5f9bb0127ee052c2047b41c675bc73c53fd260` |
+| `tests/test_adct_route_open_v1_template.py` | `e732442e2bffad09c51feb461962ca9239c96d23fddc5faed6b0b3df16191f55` |
+| `tests/fixtures/adct-package-author/feasible-continuous-low-value-deferrals.json` | `cfabe36415812c529e7c89de1119ba373559f9ce29faebb785fb588ac7a8d8d8` |
+| `tests/fixtures/adct-candidate-pipeline/ephemeral-digest-only-artifact.json` | `7bdbb621df554e884d81dc6f2937d3942233478cbc52fbe8cf57631c208da82b` |
+
+The pressure fixtures and static controls test public skill judgment and exact
+artifact retention mechanics only. They establish no task acceptance,
+Candidate correctness, examiner acceptance, official-final outcome,
+`package_built`, or research validation.

@@ -21,6 +21,16 @@ The parent gives the Reviewer the exact commit and tree plus the commands and
 content digests needed to reconstruct the subject. Chat summaries and branch
 names are navigation only.
 
+The compatibility verdict field remains
+`maximal_feasible_high_value_coverage`: high value sets priority and a stronger
+no-deferral burden, never an admission filter. Every feasible nonredundant
+continuous semantic group defaults to `required_entry` or `covered_by_entry`,
+and `low_value` alone is forbidden. The Reviewer must attack every feasible
+continuous group outside those dispositions. Closure requires independently
+accepted complete coverage, genuine redundancy, or concrete evidence that the
+closure cost is disproportionate within a stated bounded-cost envelope plus
+scientific impact accounting and an executable revisit trigger.
+
 After an exact dispatch, the parent is autonomous after exact dispatch: it
 advances the closed loop from returned evidence and immutable milestone
 receipts without waiting for turn-by-turn instructions. An external
@@ -39,7 +49,8 @@ and fresh rereview remain within the parent's dispatched authority.
    with minimum raw context.
 4. The Reviewer returns one committed `ACCEPT` or `MUST_FIX` bound to the exact
    subject. `ACCEPT` must explicitly close universe adequacy, maximal feasible
-   high-value coverage, and internal disposition closure.
+   high-value coverage under the compatibility interpretation above, and
+   internal disposition closure.
 5. On `MUST_FIX`, the parent returns only the closed findings to the Author. A
    narrow Author repair preserves accepted science and unrelated bytes, commits
    a successor, and receives a fresh rereview. A finding that requires changing

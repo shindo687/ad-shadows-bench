@@ -64,6 +64,15 @@ of native/bridge/shadow routes, scientific impact, and a revisit trigger returns
 `MUST_FIX`. Legitimate discrete or nonsmooth exclusions remain allowed and do
 not create an API or entry quota.
 
+The compatibility field does not make high value an admission filter: it sets
+priority and a stronger no-deferral burden. Every feasible nonredundant
+continuous semantic group defaults to `required_entry` or `covered_by_entry`;
+`low_value` alone is forbidden. The Reviewer must attack every feasible
+continuous group outside those dispositions. Closure requires independently
+accepted complete coverage, genuine redundancy, or concrete evidence that the
+closure cost is disproportionate within a stated bounded-cost envelope plus
+scientific impact accounting and an executable revisit trigger.
+
 Declare the optional closed entry-by-stratum matrix only for a finite execution
 or topology partition. Require deep prepared state and pre-consumption x,
 tangent, cotangent, nested, file, and opaque snapshots. Freeze the exact numeric
