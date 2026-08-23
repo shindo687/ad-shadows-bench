@@ -28,9 +28,11 @@ The issuance receipt is external to the future ready commit and contains a
 required local-Git object/content closure. `verify_issuance_v1.py` resolves the
 actual commits, trees, unique parents, and committed public bytes before
 recognizing `ISSUED_TASK_READY`. The normalized external maturity-review
-authority includes the exact review-ledger digest. Freeze and ready content
-closure record that digest and require identical review-ledger bytes. Candidate
-and engineering validators take
+authority is recomputed from exact author-commit scope, route-policy, public
+sanity, and review-ledger bytes. Explicit `author_content` digests bind those
+inputs; the ledger must remain byte-identical from author to freeze and ready,
+and normalized author/freeze/ready authority must be equal. Candidate and
+engineering validators take
 explicit issuance/expected-authority files; checked-in identities are examples,
 never generic defaults.
 

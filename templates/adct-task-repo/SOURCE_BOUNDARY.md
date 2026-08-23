@@ -331,3 +331,35 @@ bind the ledger, and freeze-to-ready ledger mutation. These are public task
 contract mechanics. They do not establish task, candidate, examiner,
 `package_built`, official-final, or scientific acceptance, and add no new
 skill, service, registry, DSL, or workflow file type.
+
+## 2026-08-23 reviewed-author and shared-interface repair
+
+The independent review of commit `9a8fb69dfdaab5e32b369ed0a448862ff16848f9`
+found two executable closure defects. The narrow successor adds explicit
+author-content digests, recomputes maturity authority from exact author-commit
+scope/policy/sanity/ledger bytes, validates those author files, and requires
+author→freeze ledger identity plus normalized author→freeze→ready equality. It
+also permits a continuous-operation row to name a nonempty ordered subset of a
+shared interface group's entries while requiring membership in both group and
+workflow and exact workflow-entry union closure.
+
+| Current independent-review repair surface | SHA-256 |
+|-|-|
+| `skills/adct-package-author/references/route-open-v1.0.md` | `5e7befb04a99937fd00c171fbdd32767bba38c72863e762d916a67b8e2b720c4` |
+| `route-open-v1.0/ISSUANCE_RECEIPT.example.json` | `7efd9439f71b0a1eca6bc8b779a0598bdb4add6ae783907f35bcc8b5d7029cfd` |
+| `route-open-v1.0/issuance-receipt-v1.0.schema.json` | `76ad2f838c7ef2488b4bfebd60d7d70a4ac6c9fe2dfeef9d410c6ac981fa07a8` |
+| `route-open-v1.0/verify_issuance_v1.py` | `ad2c8062cb74f59e35ab1f3f05b0337a80b9a7670cc1a9727b61b88ce46d0b62` |
+| `route-open-v1.0/verify_review_ledger_v1.py` | `2547c45937cc8e9ea7c807916a474ea593ecdd35d1ed18a9ad5a8f81e3eb8e80` |
+| `route-open-v1.0/README.md` | `0b78a20a2906adbb2fa01650167d496a970dd6ea25d7fcabcc3250c2958406b2` |
+| `route-open-v1.0/TASK.md` | `bd8d3f0622fd119d01e385200d883a72cafff92058dfe89954070b51408da515` |
+| `route-open-v1.0/MIGRATION.md` | `543b42a5347036e16a14c892c258c3a82a678b88c4c793464e9ef5ea7e6e84cc` |
+| `route-open-v1.0/INDEPENDENT_ENGINEERING_REVIEW.md` | `d128abbb2e1861d70d498e39fb6172383f7aedc5ce7b9a4d91ca9789a612fb7a` |
+| `tests/test_adct_route_open_v1_template.py` | `bffa1a26311f140813a12d7ddd9c69b670e2feb9800edae21a4c304478b50d16` |
+
+The RED controls reproduced the accepted future-ledger counterexample and the
+unrepresentable shared-interface scope before repair. They now reject
+author→freeze ledger mutation even when every later digest is rebound, plus
+extra, unknown, unbound, and wrong-order operation entries, while accepting two
+single-entry workflows over one two-entry interface group. These are public
+contract mechanics only and make no task, candidate, examiner, official-final,
+`package_built`, or scientific acceptance claim.

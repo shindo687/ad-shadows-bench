@@ -35,10 +35,12 @@ prepared constants, and terminal reachability. Independent review closes
 external/discrete operations, standalone rationale, direct L1/L2 evidence for
 every product, and author evidence for private-L2 instantiability without
 changing public purpose or bindings. The author evidence is not self-review or
-acceptance. The external maturity review binds the exact `REVIEW_LEDGER.json`
-digest through normalized authority; freeze and ready Git closure record that
-digest and require identical ledger bytes. LKM/LCM may suggest workflows but is
-not canonical evidence.
+acceptance. The external maturity review binds normalized authority computed
+from exact reviewed-author scope, route policy, public sanity, and
+`REVIEW_LEDGER.json` bytes. Git closure records those author-content digests;
+the validator reloads and validates the author files, requires author-to-freeze
+ledger byte equality, and requires equal normalized author, freeze, and ready
+authority. LKM/LCM may suggest workflows but is not canonical evidence.
 
 Each scope workflow has exactly one ordered review-ledger evidence row. It
 records the noncanonical Bohrium-LKM status and fallback, nonempty direct paper
@@ -49,6 +51,10 @@ a recorded fallback only when direct evidence and the probe close. A newly
 exposed unbound continuous operation reopens entry audit. Entries outside all
 workflows require a truthful standalone rationale. Closure is by finite
 invariants, never by a workflow, entry, or convergence-round quota.
+For one host interface mapped to several entries, each operation binding uses a
+nonempty ordered subset of its interface-group entries, every member also
+belongs to that workflow, and the union of operation bindings equals the exact
+workflow entry set.
 
 Before freeze, independent review must explicitly close host-wide
 `universe_adequacy`, `maximal_feasible_high_value_coverage`, and

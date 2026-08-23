@@ -9,8 +9,8 @@ The applicability-based review covers:
 1. review-authorized scope freeze, distinct ready child, issuance receipt, and
    exact installed ready-task provenance;
 2. the machine workflow graph, one exact workflow-evidence row per workflow,
-   and the separately maturity-reviewed review-ledger digest preserved from
-   freeze to ready;
+   and the separately maturity-reviewed author-commit review-ledger digest
+   preserved byte-for-byte through freeze and ready;
 3. every required entry/product/stratum cell and terminal workflow consumer;
 4. prepared/declaration/nested/file/opaque mutation and pre-lock, worker
    dispatch, callback, `await`, tangent, cotangent, and x races;

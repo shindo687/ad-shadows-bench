@@ -217,11 +217,22 @@ def validation_errors(
                     semantic.append(
                         f"{workflow['workflow_id']}: {operation_ref} has non-entry disposition; reopen entry audit"
                     )
-                if operation["entry_ids"] != group["entry_ids"]:
+                operation_entry_ids = operation["entry_ids"]
+                operation_entries = set(operation_entry_ids)
+                group_entry_ids = group["entry_ids"]
+                group_entries = set(group_entry_ids)
+                if not operation_entries <= group_entries:
                     semantic.append(
-                        f"{workflow['workflow_id']}: {operation_ref} entry IDs differ from interface group; reopen entry audit"
+                        f"{workflow['workflow_id']}: {operation_ref} has unknown interface-group entry IDs; reopen entry audit"
                     )
-                operation_entries = set(operation["entry_ids"])
+                elif operation_entry_ids != [
+                    entry_id
+                    for entry_id in group_entry_ids
+                    if entry_id in operation_entries
+                ]:
+                    semantic.append(
+                        f"{workflow['workflow_id']}: {operation_ref} entry IDs must be an ordered subset of the interface group; reopen entry audit"
+                    )
                 if not operation_entries <= workflow_entries:
                     semantic.append(
                         f"{workflow['workflow_id']}: {operation_ref} is outside workflow entries; reopen entry audit"

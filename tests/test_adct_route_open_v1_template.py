@@ -6,6 +6,7 @@ import copy
 import hashlib
 import importlib.util
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -74,6 +75,100 @@ def _candidate_errors(
         route_policy_sha256=ROUTE.document_sha256(policy),
         acceptance_sha256=ROUTE.file_sha256(V1 / "PACKAGE_QUALITY_CONTRACT_V1.md"),
     )
+
+
+def _two_entry_shared_interface_scope_and_ledger() -> tuple[dict, dict]:
+    scope = _scope()
+    first_entry = scope["required_entries"][0]
+    first_workflow = scope["required_workflows"][0]
+    first_workflow["workflow_id"] = "fit-synthetic-model-a"
+    for derivative in first_entry["additional_required_derivatives"]:
+        derivative["workflow_id"] = first_workflow["workflow_id"]
+
+    second_entry = copy.deepcopy(first_entry)
+    second_entry["entry_id"] = "synthetic_scalar_objective_b"
+    second_entry["entry_spec_version"] = "synthetic-scalar-objective-b-v1"
+    second_entry["protocol_id"] = "scalar-objective-gradient-b-v1"
+    second_entry["scientific_api"]["qualified_name"] = "synthetic_candidate.objective_b"
+    for derivative in second_entry["additional_required_derivatives"]:
+        derivative["workflow_id"] = "fit-synthetic-model-b"
+    scope["required_entries"].append(second_entry)
+    for entry in scope["required_entries"]:
+        entry["mapping_kind"] = "one_host_interface_to_multiple_entries"
+
+    required_group = scope["interface_dispositions"][0]
+    required_group["entry_ids"] = [first_entry["entry_id"], second_entry["entry_id"]]
+    scope["coverage_summary"]["required_entry_total"] = 2
+
+    first_workflow["entry_ids"] = [first_entry["entry_id"]]
+    second_workflow = copy.deepcopy(first_workflow)
+    second_workflow["workflow_id"] = "fit-synthetic-model-b"
+    second_workflow["entry_ids"] = [second_entry["entry_id"]]
+    for binding in second_workflow["input_output_bindings"]:
+        binding["producer_entry_id"] = second_entry["entry_id"]
+    for target in second_workflow["differentiation_targets"]:
+        target["entry_id"] = second_entry["entry_id"]
+    scope["required_workflows"].append(second_workflow)
+
+    matrix = scope["applicability_matrix"]
+    for cell in copy.deepcopy(matrix["cells"]):
+        cell["entry_id"] = second_entry["entry_id"]
+        if cell["status"] == "not_applicable":
+            cell["review_ledger_ref"] = "REVIEW_LEDGER.json#entry-b-partitioned"
+        matrix["cells"].append(cell)
+
+    ledger = copy.deepcopy(LEDGER.EXAMPLE)
+    ledger["standalone_entry_rationales"][0]["rationale"] = (
+        "The first entry is consumed by its frozen workflow family."
+    )
+    ledger["standalone_entry_rationales"].append(
+        {
+            "entry_id": second_entry["entry_id"],
+            "disposition": "covered_by_workflow",
+            "rationale": "The second entry is consumed by its frozen workflow family.",
+        }
+    )
+    ledger["product_coverage"].extend(
+        {
+            **copy.deepcopy(item),
+            "entry_id": second_entry["entry_id"],
+            "l1_ref": item["l1_ref"].replace(first_entry["entry_id"], second_entry["entry_id"]),
+            "l2_ref": item["l2_ref"].replace(first_entry["entry_id"], second_entry["entry_id"]),
+        }
+        for item in copy.deepcopy(ledger["product_coverage"])
+    )
+    first_private_l2 = ledger["private_l2_instantiability"][0]
+    first_private_l2["workflow_id"] = first_workflow["workflow_id"]
+    second_private_l2 = {
+        key: value.replace(first_workflow["workflow_id"], second_workflow["workflow_id"])
+        if isinstance(value, str)
+        else value
+        for key, value in first_private_l2.items()
+    }
+    ledger["private_l2_instantiability"].append(second_private_l2)
+
+    first_evidence = ledger["workflow_evidence"][0]
+    first_evidence["workflow_id"] = first_workflow["workflow_id"]
+    first_evidence["continuous_operation_bindings"][0]["entry_ids"] = [
+        first_entry["entry_id"]
+    ]
+    first_evidence["public_examiner_seed"]["seed_id"] = "fit-synthetic-model-a-public-v1"
+    second_evidence = copy.deepcopy(first_evidence)
+    second_evidence["workflow_id"] = second_workflow["workflow_id"]
+    second_evidence["continuous_operation_bindings"][0]["entry_ids"] = [
+        second_entry["entry_id"]
+    ]
+    second_evidence["public_examiner_seed"]["seed_id"] = "fit-synthetic-model-b-public-v1"
+    ledger["workflow_evidence"].append(second_evidence)
+    ledger["applicability_rationales"].append(
+        {
+            "ref": "REVIEW_LEDGER.json#entry-b-partitioned",
+            "entry_id": second_entry["entry_id"],
+            "stratum_id": "partitioned",
+            "rationale": "Independent review accepted this public not-applicable disposition.",
+        }
+    )
+    return scope, ledger
 
 
 class VersionAndDocumentationControls(unittest.TestCase):
@@ -298,6 +393,54 @@ class ScopeAndWorkflowControls(unittest.TestCase):
         self.assertTrue(semantic)
         self.assertTrue(any("reopen entry audit" in item for item in semantic))
 
+    def test_shared_interface_operation_can_bind_ordered_workflow_subsets(self):
+        scope, ledger = _two_entry_shared_interface_scope_and_ledger()
+        self.assertEqual(SCOPE.validation_errors(scope), ([], []))
+        self.assertEqual(LEDGER.validation_errors(scope, ledger), ([], []))
+
+    def test_shared_interface_operation_subset_rejects_invalid_membership_and_order(self):
+        scope, baseline = _two_entry_shared_interface_scope_and_ledger()
+        mutations = {
+            "extra workflow entry": lambda row: row["entry_ids"].append(
+                "synthetic_scalar_objective_b"
+            ),
+            "unknown entry": lambda row: row["entry_ids"].append("unknown-entry"),
+        }
+        for name, mutation in mutations.items():
+            with self.subTest(name=name):
+                ledger = copy.deepcopy(baseline)
+                mutation(ledger["workflow_evidence"][0]["continuous_operation_bindings"][0])
+                self.assertTrue(any(LEDGER.validation_errors(scope, ledger)), name)
+
+        combined_scope, combined = _two_entry_shared_interface_scope_and_ledger()
+        combined_scope["required_workflows"] = [
+            copy.deepcopy(combined_scope["required_workflows"][0])
+        ]
+        workflow = combined_scope["required_workflows"][0]
+        workflow["entry_ids"] = [
+            "synthetic_scalar_objective",
+            "synthetic_scalar_objective_b",
+        ]
+        for entry in combined_scope["required_entries"]:
+            for derivative in entry["additional_required_derivatives"]:
+                derivative["workflow_id"] = workflow["workflow_id"]
+        combined["private_l2_instantiability"] = [
+            combined["private_l2_instantiability"][0]
+        ]
+        combined["workflow_evidence"] = [combined["workflow_evidence"][0]]
+        missing = copy.deepcopy(combined)
+        missing["workflow_evidence"][0]["continuous_operation_bindings"][0][
+            "entry_ids"
+        ] = ["synthetic_scalar_objective"]
+        _schema, semantic = LEDGER.validation_errors(combined_scope, missing)
+        self.assertTrue(any("do not bind entries" in item for item in semantic), semantic)
+
+        combined["workflow_evidence"][0]["continuous_operation_bindings"][0][
+            "entry_ids"
+        ] = ["synthetic_scalar_objective_b", "synthetic_scalar_objective"]
+        _schema, semantic = LEDGER.validation_errors(combined_scope, combined)
+        self.assertTrue(any("ordered subset" in item for item in semantic), semantic)
+
     def test_workflow_evidence_and_truthful_standalone_rationale_are_exact(self):
         scope = _scope()
         ledger = copy.deepcopy(LEDGER.EXAMPLE)
@@ -361,6 +504,16 @@ class IssuanceAndCandidateProvenanceControls(unittest.TestCase):
     def test_review_authorized_freeze_then_ready_chain_is_exact(self):
         with tempfile.TemporaryDirectory(prefix="adct-v1-issuance-") as raw:
             fixture = ISSUANCE.build_self_test_fixture(Path(raw) / "task")
+            author_content = fixture["receipt"]["git_object_closure"]["author_content"]
+            self.assertEqual(
+                set(author_content),
+                {
+                    "scope_sha256",
+                    "route_policy_sha256",
+                    "public_sanity_sha256",
+                    "review_ledger_sha256",
+                },
+            )
             self.assertEqual(
                 ISSUANCE.freeze_ready_errors(
                     fixture["review"], fixture["receipt"], fixture["repository"]
@@ -442,6 +595,126 @@ class IssuanceAndCandidateProvenanceControls(unittest.TestCase):
             )
             self.assertTrue(
                 any("freeze-to-ready changed review ledger bytes" in item for item in errors),
+                errors,
+            )
+
+    def test_author_to_freeze_ledger_mutation_rejects_rebound_future_digest(self):
+        with tempfile.TemporaryDirectory(prefix="adct-v1-author-ledger-mutation-") as raw:
+            fixture = ISSUANCE.build_self_test_fixture(Path(raw) / "task")
+            repository = fixture["repository"]
+            receipt = copy.deepcopy(fixture["receipt"])
+            review = copy.deepcopy(fixture["review"])
+            closure = receipt["git_object_closure"]
+
+            author_ledger = copy.deepcopy(LEDGER.EXAMPLE)
+            author_ledger["workflow_evidence"][0]["public_host_probe"]["sha256"] = "5" * 64
+            author_ledger_path = Path(raw) / "author-ledger.json"
+            author_ledger_path.write_bytes(HANDOFF.canonical_json_bytes(author_ledger))
+
+            index_path = Path(raw) / "author.index"
+            git_environment = {
+                **os.environ,
+                "GIT_INDEX_FILE": str(index_path),
+                "GIT_AUTHOR_NAME": "ADCT mutation test",
+                "GIT_AUTHOR_EMAIL": "adct@example.invalid",
+                "GIT_COMMITTER_NAME": "ADCT mutation test",
+                "GIT_COMMITTER_EMAIL": "adct@example.invalid",
+            }
+            subprocess.run(
+                ["git", "-C", str(repository), "read-tree", receipt["author_authority"]["tree"]],
+                check=True,
+                env=git_environment,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+            )
+            ledger_blob = subprocess.check_output(
+                ["git", "-C", str(repository), "hash-object", "-w", str(author_ledger_path)],
+                text=True,
+            ).strip()
+            subprocess.run(
+                [
+                    "git", "-C", str(repository), "update-index", "--add", "--cacheinfo",
+                    "100644", ledger_blob, "REVIEW_LEDGER.json",
+                ],
+                check=True,
+                env=git_environment,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+            )
+            author_tree = subprocess.check_output(
+                ["git", "-C", str(repository), "write-tree"],
+                env=git_environment,
+                text=True,
+            ).strip()
+
+            def commit_tree(tree: str, message: str, parent: str | None = None) -> str:
+                command = ["git", "-C", str(repository), "commit-tree", tree]
+                if parent is not None:
+                    command.extend(["-p", parent])
+                return subprocess.check_output(
+                    command,
+                    input=message + "\n",
+                    env=git_environment,
+                    text=True,
+                ).strip()
+
+            author_commit = commit_tree(author_tree, "reviewed author with prior ledger")
+            freeze_commit = commit_tree(
+                receipt["freeze_authority"]["tree"],
+                "freeze with changed ledger",
+                author_commit,
+            )
+            ready_commit = commit_tree(
+                receipt["ready_authority"]["ready_tree"],
+                "ready with changed ledger",
+                freeze_commit,
+            )
+
+            review.update({"author_commit": author_commit, "author_tree": author_tree})
+            receipt["author_authority"].update(
+                {"commit": author_commit, "tree": author_tree}
+            )
+            receipt["freeze_authority"].update(
+                {"commit": freeze_commit, "parent_commit": author_commit}
+            )
+            receipt["ready_authority"].update(
+                {"ready_commit": ready_commit, "parent_commit": freeze_commit}
+            )
+            closure.update(
+                {
+                    "author_commit": author_commit,
+                    "author_tree": author_tree,
+                    "freeze_commit": freeze_commit,
+                    "freeze_parent_commit": author_commit,
+                    "ready_commit": ready_commit,
+                    "ready_parent_commit": freeze_commit,
+                }
+            )
+
+            if "author_content" in closure:
+                def committed_sha256(path: str) -> str:
+                    return hashlib.sha256(
+                        subprocess.check_output(
+                            ["git", "-C", str(repository), "show", f"{author_commit}:{path}"]
+                        )
+                    ).hexdigest()
+
+                closure["author_content"] = {
+                    "scope_sha256": committed_sha256(closure["content_paths"]["scope"]),
+                    "route_policy_sha256": committed_sha256(
+                        closure["content_paths"]["route_policy"]
+                    ),
+                    "public_sanity_sha256": committed_sha256(
+                        closure["content_paths"]["public_sanity"]
+                    ),
+                    "review_ledger_sha256": committed_sha256(
+                        closure["content_paths"]["review_ledger"]
+                    ),
+                }
+
+            errors = ISSUANCE.freeze_ready_errors(review, receipt, repository)
+            self.assertTrue(
+                any("author-to-freeze changed review ledger bytes" in item for item in errors),
                 errors,
             )
 

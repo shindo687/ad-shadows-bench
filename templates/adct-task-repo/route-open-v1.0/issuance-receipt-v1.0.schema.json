@@ -97,6 +97,19 @@
         "adapter_contract_sha256": {"$ref": "#/$defs/sha256"}
       }
     },
+    "author_content": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "scope_sha256", "route_policy_sha256", "public_sanity_sha256",
+        "review_ledger_sha256"
+      ],
+      "properties": {
+        "scope_sha256": {"$ref": "#/$defs/sha256"},
+        "route_policy_sha256": {"$ref": "#/$defs/sha256"},
+        "public_sanity_sha256": {"$ref": "#/$defs/sha256"},
+        "review_ledger_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
     "ready_content": {
       "type": "object", "additionalProperties": false,
       "required": [
@@ -119,7 +132,8 @@
       "required": [
         "schema_version", "author_commit", "author_tree", "freeze_commit",
         "freeze_tree", "freeze_parent_commit", "ready_commit", "ready_tree",
-        "ready_parent_commit", "content_paths", "freeze_content", "ready_content"
+        "ready_parent_commit", "content_paths", "author_content",
+        "freeze_content", "ready_content"
       ],
       "properties": {
         "schema_version": {"const": "adct-local-git-object-closure-v1.0"},
@@ -132,6 +146,7 @@
         "ready_tree": {"$ref": "#/$defs/git_identity"},
         "ready_parent_commit": {"$ref": "#/$defs/git_identity"},
         "content_paths": {"$ref": "#/$defs/content_paths"},
+        "author_content": {"$ref": "#/$defs/author_content"},
         "freeze_content": {"$ref": "#/$defs/freeze_content"},
         "ready_content": {"$ref": "#/$defs/ready_content"}
       }

@@ -26,10 +26,11 @@ copies module example constants or asks frozen task bytes to self-embed a future
 commit. Before `ISSUED_TASK_READY`, the issuance validator resolves a supplied
 local Git repository, checks commit-to-tree identity, sole-parent
 author→freeze→ready lineage, and reloads scope, route policy, public sanity,
-review ledger, adapter, acceptance, and handoff bytes from the exact
-freeze/ready trees. The review-ledger digest is part of normalized review
-authority and both content closures; its bytes cannot change from freeze to
-ready.
+review ledger, adapter, acceptance, and handoff bytes from the exact trees. The
+explicit author-content closure binds author scope, policy, sanity, and ledger
+digests. Maturity authority is recomputed from those author bytes; normalized
+authority must remain equal through freeze and ready, and ledger bytes cannot
+change from author to freeze or ready.
 
 The candidate must capture deep prepared state and all mutable call inputs before
 any lock wait, dispatch, callback, `await`, or other consumption gap. Its selected
