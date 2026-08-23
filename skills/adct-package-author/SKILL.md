@@ -57,10 +57,24 @@ is materialized or otherwise deterministically reproducible at the pin; do not
 leave unresolved globs or prose such as "all similar methods". Map every ledger
 item to exactly one semantic group so the raw denominator can be reconstructed.
 
+Use two complementary universe projections whenever the host can expose public
+re-exports, inherited members, and generated APIs. At least one independent
+projection does not share the Author's enumeration blind spot; for example,
+pair a source/documentation projection with a pinned runtime/module projection.
+Record and classify the symmetric difference. This is an omission attack, not
+a requirement to duplicate every discovery tool or create a generic DSL.
+
 Use semantic interface groups rather than raw symbol counts. Group aliases,
 storage forms, or solver backends only when they implement the same scientific
 value map with the same differentiated variables, output topology, derivative
 object, and smooth-domain policy.
+
+For every admitted group, every retained ref maps to an executable partition
+or to non-circular equivalence evidence that the independent Reviewer can
+attack. Each public replay records the refs it actually calls, and every WRT
+block is consumed by the frozen operation. A representative call, norm,
+coordinate, or aggregate cannot claim a wider value map merely because the
+refs share a group label.
 
 Inventory every group in the declared universe. Give each group exactly one
 disposition:
@@ -307,6 +321,12 @@ and one of its declared outputs/inputs, and every entry/workflow relationship
 claimed by an entry record resolves back to that workflow. A workflow mention
 never substitutes for the direct L2 derivative subgate of an entry.
 
+Public workflow evidence must execute the declared dataflow: the producer value
+is actually passed to the consumer and the terminal is recomputed from the
+consumer output. Matching digests alone are insufficient; copied identifiers,
+metadata-only edge order, or separately evaluated endpoints do not establish a
+composition.
+
 ## 4. Instantiate the existing public task template
 
 Reuse the approved public package-task template in place; do not duplicate it
@@ -331,6 +351,12 @@ For v1.0, instantiate only `route-open-v1.0/` surfaces and follow
 external issuance, Git-object closure, public handoff, and final-closed
 mechanics. Do not reinterpret or automatically upgrade v0.3/v0.4 tasks.
 
+Before freeze, bind the task to the current accepted mechanics commit/tree and
+its independent review. If an otherwise accepted task was authored on older
+mechanics, create a science-preserving mechanics rebind and obtain a fresh
+preservation review; this does not repeat the accepted scientific review when
+the normalized authority and protected science bytes are unchanged.
+
 Add only package-level material demonstrated necessary by the frozen scope:
 
 - the frozen `PACKAGE_SCOPE.json`;
@@ -345,6 +371,12 @@ Add only package-level material demonstrated necessary by the frozen scope:
   case that must be rejected before the host call for every derived or
   co-identifying prepared-input route;
 - category-only package quality disclosure.
+
+Candidate-facing normative files—including `TASK.md`, the Candidate prompt,
+source boundary, fixtures, product plans, and public sanity—must agree with the
+machine scope and enter the task's transitive manifest as exact committed
+bytes. A prose file outside that closure cannot define or override Candidate
+obligations.
 
 Public sanity is zero-scoring. It may check installation/import, exact entries,
 API/adapter structure, shapes, dtypes, finite outputs, rejection paths, and

@@ -411,3 +411,26 @@ complete-coverage, genuine-redundancy, and disproportionate-cost exceptions,
 and distinguish digest-only, `/tmp`-only, changed-digest, missing-receipt, and
 durable same-byte readback outcomes. They add no schema, runtime decision
 engine, route, Candidate implementation, examiner, or result.
+
+## 2026-08-24 cross-host Task factory discipline successor
+
+The RED pressure review correctly stopped a deliberately narrow universe and
+fake workflow coidentity, but exposed two explicit guidance gaps and one partial
+gap: no complementary projection was required for re-export/inherited/generated
+APIs; retained refs and WRT consumption were not required to map to executable
+partitions; and Candidate-facing normative prose was not explicitly part of the
+transitive manifest. The narrow successor closes those judgment surfaces and
+requires old-mechanics science subjects to receive a preserving rebind/review
+before freeze. It changes no schema, route enum, validator, adapter, frozen
+task, Candidate, Examiner, custody artifact, or result.
+
+| Current Task-factory discipline surface | SHA-256 |
+|-|-|
+| `skills/adct-package-author/SKILL.md` | `0bee4656b96120f35625938d30d26a94b8c7fd472fa5b53d7fd7576cb63da827` |
+| `skills/adct-package-author/references/task-orchestrator.md` | `a214c82db8ee302f0acbea95b544fe3641b0d872d5657b284cf99691f196d29a` |
+| `skills/adct-package-author/references/route-open-v1.0.md` | `e3b08825ea528a81b0a25df72ef6e22138633def114f41ee89cedce9a318e4c6` |
+| `tests/test_adct_skill_hardening.py` | `ede1e507fede64ce9fdbbbeb09d81d5f5d7534684b3eeaefab2a21a1716aa909` |
+
+These are public Task Author/Reviewer discipline checks. They do not establish
+any host task acceptance, Candidate correctness, Examiner calibration,
+official-final outcome, `package_built`, or research validation.

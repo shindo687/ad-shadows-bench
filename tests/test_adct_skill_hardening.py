@@ -103,6 +103,38 @@ def _artifact_pipeline_decision(scenario: dict) -> dict:
     }
 
 
+def _task_factory_scale_guidance_errors(text: str) -> list[str]:
+    errors = []
+    for required in (
+        "two complementary universe projections",
+        "public re-exports, inherited members, and generated apis",
+        "does not share the author's enumeration blind spot",
+        "every retained ref maps to an executable partition",
+        "every wrt block is consumed",
+        "producer value is actually passed to the consumer",
+        "matching digests alone are insufficient",
+        "candidate-facing normative files",
+        "transitive manifest",
+    ):
+        if required not in text:
+            errors.append(f"missing: {required}")
+    return errors
+
+
+def _mechanics_rebind_guidance_errors(text: str) -> list[str]:
+    errors = []
+    for required in (
+        "current accepted mechanics",
+        "before freeze",
+        "science-preserving mechanics rebind",
+        "fresh preservation review",
+        "does not repeat the accepted scientific review",
+    ):
+        if required not in text:
+            errors.append(f"missing: {required}")
+    return errors
+
+
 class FeasibleContinuousCoverageContract(unittest.TestCase):
     def test_high_value_is_priority_not_admission_filter_across_author_surfaces(self):
         for relative in (
@@ -192,6 +224,36 @@ class DurableReviewedArtifactContract(unittest.TestCase):
                     decision["artifact_review_valid"],
                     scenario["expected_artifact_review_valid"],
                 )
+
+
+class ScaleReadyTaskFactoryContract(unittest.TestCase):
+    def test_author_and_orchestrator_close_cross_host_task_failures(self):
+        for relative in ("SKILL.md", "references/task-orchestrator.md"):
+            text = _normalized(AUTHOR / relative)
+            with self.subTest(relative=relative):
+                self.assertEqual(_task_factory_scale_guidance_errors(text), [])
+
+    def test_matching_digest_cannot_replace_real_workflow_value_flow(self):
+        for relative in ("SKILL.md", "references/task-orchestrator.md"):
+            text = _normalized(AUTHOR / relative)
+            inverse = text.replace(
+                "matching digests alone are insufficient",
+                "matching digests alone are sufficient",
+            )
+            with self.subTest(relative=relative):
+                self.assertNotEqual(
+                    _task_factory_scale_guidance_errors(inverse), []
+                )
+
+    def test_v1_freeze_requires_current_mechanics_or_preserving_rebind(self):
+        for relative in (
+            "SKILL.md",
+            "references/task-orchestrator.md",
+            "references/route-open-v1.0.md",
+        ):
+            text = _normalized(AUTHOR / relative)
+            with self.subTest(relative=relative):
+                self.assertEqual(_mechanics_rebind_guidance_errors(text), [])
 
 
 if __name__ == "__main__":  # pragma: no cover
