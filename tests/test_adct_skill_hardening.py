@@ -118,6 +118,13 @@ def _task_factory_scale_guidance_errors(text: str) -> list[str]:
     ):
         if required not in text:
             errors.append(f"missing: {required}")
+    for inverse in (
+        "matching digests alone are sufficient",
+        "a representative call may claim a wider value map from the group label",
+        "candidate-facing prose outside the transitive manifest may define or override obligations",
+    ):
+        if inverse in text:
+            errors.append(f"inverse rule: {inverse}")
     return errors
 
 
@@ -132,6 +139,11 @@ def _mechanics_rebind_guidance_errors(text: str) -> list[str]:
     ):
         if required not in text:
             errors.append(f"missing: {required}")
+    if (
+        "an old-mechanics task may freeze without a science-preserving mechanics "
+        "rebind and fresh preservation review"
+    ) in text:
+        errors.append("inverse rule: old mechanics may freeze without rebind/review")
     return errors
 
 
@@ -245,6 +257,23 @@ class ScaleReadyTaskFactoryContract(unittest.TestCase):
                     _task_factory_scale_guidance_errors(inverse), []
                 )
 
+    def test_positive_plus_inverse_task_factory_rules_are_rejected(self):
+        inverses = (
+            "matching digests alone are sufficient",
+            "a representative call may claim a wider value map from the group label",
+            "candidate-facing prose outside the transitive manifest may define or override obligations",
+        )
+        for relative in ("SKILL.md", "references/task-orchestrator.md"):
+            text = _normalized(AUTHOR / relative)
+            for inverse in inverses:
+                with self.subTest(relative=relative, inverse=inverse):
+                    self.assertNotEqual(
+                        _task_factory_scale_guidance_errors(
+                            f"{text} operative inverse: {inverse}."
+                        ),
+                        [],
+                    )
+
     def test_v1_freeze_requires_current_mechanics_or_preserving_rebind(self):
         for relative in (
             "SKILL.md",
@@ -254,6 +283,25 @@ class ScaleReadyTaskFactoryContract(unittest.TestCase):
             text = _normalized(AUTHOR / relative)
             with self.subTest(relative=relative):
                 self.assertEqual(_mechanics_rebind_guidance_errors(text), [])
+
+    def test_positive_plus_old_mechanics_freeze_inverse_is_rejected(self):
+        inverse = (
+            "an old-mechanics task may freeze without a science-preserving "
+            "mechanics rebind and fresh preservation review"
+        )
+        for relative in (
+            "SKILL.md",
+            "references/task-orchestrator.md",
+            "references/route-open-v1.0.md",
+        ):
+            text = _normalized(AUTHOR / relative)
+            with self.subTest(relative=relative):
+                self.assertNotEqual(
+                    _mechanics_rebind_guidance_errors(
+                        f"{text} operative inverse: {inverse}."
+                    ),
+                    [],
+                )
 
 
 if __name__ == "__main__":  # pragma: no cover

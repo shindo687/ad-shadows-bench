@@ -429,8 +429,12 @@ task, Candidate, Examiner, custody artifact, or result.
 | `skills/adct-package-author/SKILL.md` | `0bee4656b96120f35625938d30d26a94b8c7fd472fa5b53d7fd7576cb63da827` |
 | `skills/adct-package-author/references/task-orchestrator.md` | `a214c82db8ee302f0acbea95b544fe3641b0d872d5657b284cf99691f196d29a` |
 | `skills/adct-package-author/references/route-open-v1.0.md` | `e3b08825ea528a81b0a25df72ef6e22138633def114f41ee89cedce9a318e4c6` |
-| `tests/test_adct_skill_hardening.py` | `ede1e507fede64ce9fdbbbeb09d81d5f5d7534684b3eeaefab2a21a1716aa909` |
+| `tests/test_adct_skill_hardening.py` | `4b85550a1748c01843986e0df4caecc57e8c5ace0386f55664d6b99447efb7b5` |
 
+Fresh independent review found that the initial token-presence regressions
+accepted positive guidance plus an operative inverse. The successor now rejects
+positive-plus-inverse mutations for digest sufficiency, representative-ref
+overclaim, old-mechanics freeze, and out-of-manifest Candidate obligations.
 These are public Task Author/Reviewer discipline checks. They do not establish
 any host task acceptance, Candidate correctness, Examiner calibration,
 official-final outcome, `package_built`, or research validation.
