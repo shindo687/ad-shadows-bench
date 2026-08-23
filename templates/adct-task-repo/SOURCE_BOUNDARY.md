@@ -391,3 +391,23 @@ The pressure fixtures and static controls test public skill judgment and exact
 artifact retention mechanics only. They establish no task acceptance,
 Candidate correctness, examiner acceptance, official-final outcome,
 `package_built`, or research validation.
+
+## 2026-08-24 polarity-sensitive test successor
+
+Fresh independent review of the preceding skill-hardening subject confirmed
+its prose but showed that token-presence tests survived a resealed inverse
+mutation. This narrow successor preserves the five guidance surfaces and adds
+decision-derived fixture branches plus polarity-sensitive inverse checks.
+
+| Current polarity-test surface | SHA-256 |
+|-|-|
+| `tests/test_adct_package_author_skill_v1.py` | `ef096317891b8a64bf03a71e1cace67da2d9213bbbffe6b8cf083fb4c40e4158` |
+| `tests/test_adct_skill_hardening.py` | `6bcd5088b2a7ab4bc48b6f8199fa68aeb9760876210b7d5c7519b890189fff20` |
+| `tests/fixtures/adct-package-author/feasible-continuous-accepted-exceptions.json` | `33516dd70afc569a23f3612b1c52541cf132be2028d6edcfa1cfed5b410d000d` |
+| `tests/fixtures/adct-candidate-pipeline/artifact-identity-scenarios.json` | `c60524c0fc83527fe5099703b6df52d6884378ffd9317153250ca3af983eaf0a` |
+
+The tests now derive `MUST_FIX` for six low-value-only deferrals, exercise
+complete-coverage, genuine-redundancy, and disproportionate-cost exceptions,
+and distinguish digest-only, `/tmp`-only, changed-digest, missing-receipt, and
+durable same-byte readback outcomes. They add no schema, runtime decision
+engine, route, Candidate implementation, examiner, or result.

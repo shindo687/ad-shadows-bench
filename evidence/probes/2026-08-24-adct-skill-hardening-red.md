@@ -84,3 +84,56 @@ full-suite command above passed.
 A fresh-context pressure Reviewer was requested after GREEN, but no agent slot
 was available. The two exact public-safe scenarios remain ready in this note
 and the accompanying JSON fixtures for independent replay.
+
+## Fresh-review MUST_FIX and successor RED
+
+Fresh independent review commit
+`494cb73f4cc876135076274abea4e2c6a23a4404`, tree
+`071d76593deff7bb974f0a22b46aceed45658f2f`, returned `MUST_FIX` on exact
+subject `9de12177ff4c64b25a407a3f6373df574de3c366` / tree
+`7970424038dd11b642a5fec4452a2324d3020c1a`. It confirmed the prose semantics
+but showed that a resealed inverse mutation made high value an admission filter
+and digest-only evidence sufficient while focused 5, all-ADCT 131, and full
+139 tests still passed.
+
+Before changing the rejected subject's guidance bytes, successor fixtures and
+behavior assertions were added and run against its existing decision helpers:
+
+```text
+rtk pytest -q tests/test_adct_package_author_skill_v1.py \
+  tests/test_adct_skill_hardening.py
+Pytest: 12 passed, 3 failed
+```
+
+The expected failures reproduced all three missing decision surfaces: the six
+`low_value` deferrals were returned as `ELIGIBLE_FOR_ACCEPT`, removal of the
+accepted exception evidence did not force `MUST_FIX`, and changed-digest or
+missing-readback-receipt artifact branches could still derive acceptance.
+
+## Polarity-sensitive successor GREEN
+
+The successor preserved all five guidance files and repaired only the test
+decision helpers, fixtures, and evidence ledger. Correct-semantics results were:
+
+```text
+focused behavior and polarity tests: 16 passed
+all six ADCT test modules: 134 passed
+full suite with PYTHONPATH=.:src: 142 passed
+git diff --check: clean
+```
+
+A detached temporary worktree then applied the same five inverse decisions as
+the controlling review: high value became an admission filter in all Author
+surfaces and digest-only evidence became sufficient in both Candidate
+surfaces. All five mutated content hashes, the source-boundary hashes, and the
+Candidate byte pins were rebound before testing. Results were:
+
+```text
+focused: 14 passed, 2 failed
+all six ADCT modules: 132 passed, 2 failed
+full suite: 140 passed, 2 failed
+```
+
+The only failures were the Author admission-filter polarity check and the
+Candidate digest-only polarity check. Hash-binding tests passed, so this is a
+semantic rejection of the resealed inverse mutation rather than hash drift.

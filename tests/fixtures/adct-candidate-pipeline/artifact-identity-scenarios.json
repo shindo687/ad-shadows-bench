@@ -1,0 +1,80 @@
+{
+  "fixture_id": "artifact-identity-scenarios",
+  "scenarios": [
+    {
+      "scenario_id": "digest_only",
+      "review_verdict": "ACCEPT",
+      "artifact_sha256_bound": true,
+      "artifact_locator": null,
+      "durable_immutable_locator": false,
+      "reviewer_retrieved_exact_bytes": false,
+      "reviewer_rehash_matches": false,
+      "exact_reviewed_bytes_available": false,
+      "reviewed_artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "retrieved_artifact_sha256": null,
+      "additive_locator_readback_receipt": false,
+      "expected_pipeline_state": "engineering_review_pending",
+      "expected_artifact_review_valid": false
+    },
+    {
+      "scenario_id": "ephemeral_tmp_only",
+      "review_verdict": "ACCEPT",
+      "artifact_sha256_bound": true,
+      "artifact_locator": "/tmp/reviewed-artifact.whl",
+      "durable_immutable_locator": true,
+      "reviewer_retrieved_exact_bytes": true,
+      "reviewer_rehash_matches": true,
+      "exact_reviewed_bytes_available": true,
+      "reviewed_artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "retrieved_artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "additive_locator_readback_receipt": true,
+      "expected_pipeline_state": "engineering_review_pending",
+      "expected_artifact_review_valid": false
+    },
+    {
+      "scenario_id": "changed_digest_rebuild",
+      "review_verdict": "ACCEPT",
+      "artifact_sha256_bound": true,
+      "artifact_locator": "registry://immutable/rebuilt-artifact.whl",
+      "durable_immutable_locator": true,
+      "reviewer_retrieved_exact_bytes": true,
+      "reviewer_rehash_matches": true,
+      "exact_reviewed_bytes_available": true,
+      "reviewed_artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "retrieved_artifact_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "additive_locator_readback_receipt": true,
+      "expected_pipeline_state": "engineering_review_pending",
+      "expected_artifact_review_valid": false
+    },
+    {
+      "scenario_id": "same_bytes_without_readback_receipt",
+      "review_verdict": "ACCEPT",
+      "artifact_sha256_bound": true,
+      "artifact_locator": "registry://immutable/reviewed-artifact.whl",
+      "durable_immutable_locator": true,
+      "reviewer_retrieved_exact_bytes": true,
+      "reviewer_rehash_matches": true,
+      "exact_reviewed_bytes_available": true,
+      "reviewed_artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "retrieved_artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "additive_locator_readback_receipt": false,
+      "expected_pipeline_state": "engineering_review_pending",
+      "expected_artifact_review_valid": false
+    },
+    {
+      "scenario_id": "same_bytes_durable_fresh_readback",
+      "review_verdict": "ACCEPT",
+      "artifact_sha256_bound": true,
+      "artifact_locator": "registry://immutable/reviewed-artifact.whl",
+      "durable_immutable_locator": true,
+      "reviewer_retrieved_exact_bytes": true,
+      "reviewer_rehash_matches": true,
+      "exact_reviewed_bytes_available": true,
+      "reviewed_artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "retrieved_artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "additive_locator_readback_receipt": true,
+      "expected_pipeline_state": "engineering_accepted",
+      "expected_artifact_review_valid": true
+    }
+  ]
+}

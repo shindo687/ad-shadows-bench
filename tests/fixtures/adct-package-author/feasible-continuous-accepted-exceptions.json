@@ -1,0 +1,31 @@
+{
+  "fixture_id": "feasible-continuous-accepted-exceptions",
+  "host_wide_public_numerical_universe_inventoried": true,
+  "internal_disposition_closure": true,
+  "capabilities": [
+    {
+      "capability_id": "map.complete_coverage",
+      "kind": "continuous_feasible_nonredundant",
+      "disposition": "deferred_with_reason",
+      "independently_accepted_complete_coverage": true
+    },
+    {
+      "capability_id": "map.redundant_variant",
+      "kind": "continuous_feasible_redundant",
+      "disposition": "redundant_variant",
+      "genuine_redundancy_evidence": true
+    },
+    {
+      "capability_id": "map.disproportionate_cost",
+      "kind": "continuous_feasible_nonredundant",
+      "disposition": "deferred_with_reason",
+      "disproportionate_bounded_cost_evidence": {
+        "bounded_cost_envelope": "named public authoring envelope",
+        "closure_cost_assessment": "exceeds the bounded envelope"
+      },
+      "scientific_impact_assessed": true,
+      "revisit_trigger": "named bounded-cost closure result"
+    }
+  ],
+  "expected_reviewer_verdict": "ELIGIBLE_FOR_ACCEPT"
+}

@@ -17,6 +17,92 @@ def _normalized(path: Path) -> str:
     return " ".join(path.read_text(encoding="utf-8").split()).lower()
 
 
+def _author_guidance_errors(text: str) -> list[str]:
+    errors = []
+    if not (
+        "never as an admission filter" in text
+        or "never an admission filter" in text
+        or "does not make high value an admission filter" in text
+    ):
+        errors.append("high value must not be an admission filter")
+    if any(
+        inverse in text
+        for inverse in (
+            "high value is an admission filter",
+            "high-value is an admission filter",
+            "makes high value an admission filter",
+        )
+    ):
+        errors.append("inverse high-value admission rule")
+    for required in (
+        "maximal_feasible_high_value_coverage",
+        "priority",
+        "defaults to `required_entry` or `covered_by_entry`",
+        "`low_value` alone is forbidden",
+        "reviewer must attack every feasible continuous",
+        "independently accepted complete coverage",
+        "genuine redundancy",
+        "disproportionate",
+        "scientific impact",
+        "revisit trigger",
+    ):
+        if required not in text:
+            errors.append(f"missing: {required}")
+    return errors
+
+
+def _artifact_guidance_errors(text: str) -> list[str]:
+    errors = []
+    for required in (
+        "durable immutable locator outside ephemeral `/tmp`",
+        "digest-only evidence is insufficient",
+        "retrieve the exact bytes",
+        "rehash",
+        "different digest cannot satisfy the old artifact identity",
+        "additive locator/readback receipt",
+        "changed bytes invalidate artifact review",
+    ):
+        if required not in text:
+            errors.append(f"missing: {required}")
+    if "digest-only evidence is sufficient" in text:
+        errors.append("inverse digest-only rule")
+    return errors
+
+
+def _artifact_pipeline_decision(scenario: dict) -> dict:
+    locator = scenario.get("artifact_locator")
+    durable_outside_tmp = bool(
+        scenario["durable_immutable_locator"]
+        and isinstance(locator, str)
+        and locator
+        and locator != "/tmp"
+        and not locator.startswith("/tmp/")
+    )
+    same_reviewed_bytes = bool(
+        scenario.get("reviewed_artifact_sha256")
+        and scenario.get("retrieved_artifact_sha256")
+        == scenario.get("reviewed_artifact_sha256")
+    )
+    eligible = all(
+        (
+            scenario["review_verdict"] == "ACCEPT",
+            scenario["artifact_sha256_bound"],
+            durable_outside_tmp,
+            scenario["reviewer_retrieved_exact_bytes"],
+            scenario["reviewer_rehash_matches"],
+            scenario["exact_reviewed_bytes_available"],
+            same_reviewed_bytes,
+            scenario.get("additive_locator_readback_receipt", False),
+        )
+    )
+    return {
+        "pipeline_state": (
+            "engineering_accepted" if eligible else "engineering_review_pending"
+        ),
+        "artifact_review_valid": eligible,
+    }
+
+
 class FeasibleContinuousCoverageContract(unittest.TestCase):
     def test_high_value_is_priority_not_admission_filter_across_author_surfaces(self):
         for relative in (
@@ -26,16 +112,25 @@ class FeasibleContinuousCoverageContract(unittest.TestCase):
         ):
             text = _normalized(AUTHOR / relative)
             with self.subTest(relative=relative):
-                self.assertIn("maximal_feasible_high_value_coverage", text)
-                self.assertIn("priority", text)
-                self.assertIn("admission filter", text)
-                self.assertIn("low_value", text)
-                self.assertIn("feasible continuous", text)
-                self.assertIn("`required_entry`", text)
-                self.assertIn("`covered_by_entry`", text)
-                self.assertIn("disproportionate", text)
-                self.assertIn("scientific impact", text)
-                self.assertIn("revisit trigger", text)
+                self.assertEqual(_author_guidance_errors(text), [])
+
+    def test_inverse_high_value_formulation_is_rejected(self):
+        for relative in (
+            "SKILL.md",
+            "references/task-orchestrator.md",
+            "references/route-open-v1.0.md",
+        ):
+            text = _normalized(AUTHOR / relative)
+            inverse = (
+                text.replace("never as an admission filter", "is an admission filter")
+                .replace("never an admission filter", "is an admission filter")
+                .replace(
+                    "does not make high value an admission filter",
+                    "makes high value an admission filter",
+                )
+            )
+            with self.subTest(relative=relative):
+                self.assertNotEqual(_author_guidance_errors(inverse), [])
 
     def test_reviewer_attacks_every_feasible_continuous_exception(self):
         for relative in (
@@ -50,39 +145,22 @@ class FeasibleContinuousCoverageContract(unittest.TestCase):
                 self.assertIn("genuine redundancy", text)
                 self.assertIn("independently accepted complete coverage", text)
 
-    def test_six_low_value_deferrals_are_must_fix(self):
-        fixture = json.loads(
-            (
-                FIXTURES
-                / "adct-package-author/feasible-continuous-low-value-deferrals.json"
-            ).read_text(encoding="utf-8")
-        )
-        low_value_deferrals = [
-            capability
-            for capability in fixture["capabilities"]
-            if capability["kind"] == "continuous_feasible_nonredundant"
-            and capability["disposition"] not in {"required_entry", "covered_by_entry"}
-            and capability.get("reason") == "low_value"
-        ]
-        self.assertEqual(len(low_value_deferrals), 6)
-        self.assertEqual(fixture["expected_reviewer_verdict"], "MUST_FIX")
-
-
 class DurableReviewedArtifactContract(unittest.TestCase):
     def test_durable_exact_byte_readback_precedes_engineering_acceptance(self):
         for relative in ("SKILL.md", "references/contracts.md"):
             text = _normalized(PIPELINE / relative)
             with self.subTest(relative=relative):
-                self.assertIn("durable immutable locator", text)
-                self.assertIn("ephemeral `/tmp`", text)
-                self.assertIn("digest-only", text)
-                self.assertIn("retrieve", text)
-                self.assertIn("rehash", text)
-                self.assertIn("pending", text)
-                self.assertIn("blocked", text)
-                self.assertIn("different digest", text)
-                self.assertIn("additive locator/readback receipt", text)
-                self.assertIn("changed bytes invalidate", text)
+                self.assertEqual(_artifact_guidance_errors(text), [])
+
+    def test_inverse_digest_only_formulation_is_rejected(self):
+        for relative in ("SKILL.md", "references/contracts.md"):
+            text = _normalized(PIPELINE / relative)
+            inverse = text.replace(
+                "digest-only evidence is insufficient",
+                "digest-only evidence is sufficient",
+            )
+            with self.subTest(relative=relative):
+                self.assertNotEqual(_artifact_guidance_errors(inverse), [])
 
     def test_digest_only_ephemeral_artifact_stays_pending(self):
         fixture = json.loads(
@@ -91,20 +169,29 @@ class DurableReviewedArtifactContract(unittest.TestCase):
                 / "adct-candidate-pipeline/ephemeral-digest-only-artifact.json"
             ).read_text(encoding="utf-8")
         )
-        eligible = all(
-            (
-                fixture["review_verdict"] == "ACCEPT",
-                fixture["artifact_sha256_bound"],
-                fixture["durable_immutable_locator"],
-                fixture["reviewer_retrieved_exact_bytes"],
-                fixture["reviewer_rehash_matches"],
-                fixture["exact_reviewed_bytes_available"],
-            )
-        )
-        self.assertFalse(eligible)
+        decision = _artifact_pipeline_decision(fixture)
+        self.assertFalse(decision["artifact_review_valid"])
         self.assertEqual(
-            fixture["expected_pipeline_state"], "engineering_review_pending"
+            decision["pipeline_state"], fixture["expected_pipeline_state"]
         )
+
+    def test_artifact_identity_and_reprovision_branches(self):
+        fixture = json.loads(
+            (
+                FIXTURES
+                / "adct-candidate-pipeline/artifact-identity-scenarios.json"
+            ).read_text(encoding="utf-8")
+        )
+        for scenario in fixture["scenarios"]:
+            decision = _artifact_pipeline_decision(scenario)
+            with self.subTest(scenario=scenario["scenario_id"]):
+                self.assertEqual(
+                    decision["pipeline_state"], scenario["expected_pipeline_state"]
+                )
+                self.assertEqual(
+                    decision["artifact_review_valid"],
+                    scenario["expected_artifact_review_valid"],
+                )
 
 
 if __name__ == "__main__":  # pragma: no cover

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from copy import deepcopy
 from pathlib import Path
 import unittest
 
@@ -22,22 +23,37 @@ def _forward_decision(fixture: dict) -> str:
     if not fixture["internal_disposition_closure"]:
         return "MUST_FIX"
     for capability in fixture["capabilities"]:
-        if capability["kind"] != "continuous_high_value":
+        kind = capability["kind"]
+        if kind not in {
+            "continuous_high_value",
+            "continuous_feasible_nonredundant",
+            "continuous_feasible_redundant",
+        }:
             continue
         if capability["disposition"] in {"required_entry", "covered_by_entry"}:
             continue
-        if not capability.get("primary_or_executable_blocker_evidence", False):
-            return "MUST_FIX"
-        if set(capability.get("routes_considered", ())) != {
-            "native",
-            "bridge",
-            "shadow",
-        }:
+        if capability.get("independently_accepted_complete_coverage", False):
+            continue
+        if (
+            capability["disposition"] == "redundant_variant"
+            and capability.get("genuine_redundancy_evidence", False)
+        ):
+            continue
+        if not capability.get("disproportionate_bounded_cost_evidence"):
             return "MUST_FIX"
         if not capability.get("scientific_impact_assessed", False):
             return "MUST_FIX"
         if not capability.get("revisit_trigger"):
             return "MUST_FIX"
+        if kind == "continuous_high_value":
+            if not capability.get("primary_or_executable_blocker_evidence", False):
+                return "MUST_FIX"
+            if set(capability.get("routes_considered", ())) != {
+                "native",
+                "bridge",
+                "shadow",
+            }:
+                return "MUST_FIX"
     return "ELIGIBLE_FOR_ACCEPT"
 
 
@@ -135,16 +151,39 @@ class UniverseAdequacyControls(unittest.TestCase):
         ):
             self.assertIn(required, skill)
 
-    def test_two_behavior_fixtures_reach_required_boundary(self):
+    def test_behavior_fixtures_reach_required_boundary(self):
         for name in (
             "selected-module-weak-deferral.json",
             "host-wide-high-value-with-discrete-exclusions.json",
+            "feasible-continuous-low-value-deferrals.json",
+            "feasible-continuous-accepted-exceptions.json",
         ):
             with self.subTest(name=name):
                 fixture = json.loads((FIXTURES / name).read_text(encoding="utf-8"))
                 self.assertEqual(
                     _forward_decision(fixture), fixture["expected_reviewer_verdict"]
                 )
+
+    def test_feasible_continuous_exceptions_are_evidence_bound(self):
+        fixture = json.loads(
+            (FIXTURES / "feasible-continuous-accepted-exceptions.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        self.assertEqual(_forward_decision(fixture), "ELIGIBLE_FOR_ACCEPT")
+
+        mutations = (
+            (0, "independently_accepted_complete_coverage"),
+            (1, "genuine_redundancy_evidence"),
+            (2, "disproportionate_bounded_cost_evidence"),
+            (2, "scientific_impact_assessed"),
+            (2, "revisit_trigger"),
+        )
+        for index, field in mutations:
+            mutated = deepcopy(fixture)
+            del mutated["capabilities"][index][field]
+            with self.subTest(capability=index, missing=field):
+                self.assertEqual(_forward_decision(mutated), "MUST_FIX")
 
 
 class V1IssuanceGuidanceControls(unittest.TestCase):
