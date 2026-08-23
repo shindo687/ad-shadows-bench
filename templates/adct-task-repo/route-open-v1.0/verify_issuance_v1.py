@@ -515,19 +515,19 @@ def freeze_ready_errors(
         author_scope,
         author_policy,
         actual_author_content["public_sanity_sha256"],
-        actual_author_content["review_ledger_sha256"],
+        document_sha256(author_ledger),
     )
     freeze_digest = normalized_issuance_authority_sha256(
         freeze_scope,
         freeze_policy,
         actual_freeze_content["public_sanity_sha256"],
-        actual_freeze_content["review_ledger_sha256"],
+        document_sha256(freeze_ledger),
     )
     ready_digest = normalized_issuance_authority_sha256(
         ready_scope,
         ready_policy,
         actual_ready_content["public_sanity_sha256"],
-        actual_ready_content["review_ledger_sha256"],
+        document_sha256(ready_ledger),
     )
     if author_digest != freeze_digest:
         errors.append("author-to-freeze changed normalized scientific authority")

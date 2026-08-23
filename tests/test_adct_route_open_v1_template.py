@@ -12,6 +12,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 from jsonschema import Draft202012Validator
 import numpy as np
@@ -538,6 +539,51 @@ class IssuanceAndCandidateProvenanceControls(unittest.TestCase):
                         ),
                         name,
                     )
+
+    def test_pretty_printed_ledger_uses_canonical_digest_for_normalized_authority(self):
+        original_write = ISSUANCE._write_document
+
+        def write_with_pretty_ledger(path: Path, value: dict) -> None:
+            if path.name == "REVIEW_LEDGER.json":
+                path.write_text(
+                    json.dumps(value, indent=2, sort_keys=False) + "\n",
+                    encoding="utf-8",
+                )
+            else:
+                original_write(path, value)
+
+        with tempfile.TemporaryDirectory(prefix="adct-v1-pretty-ledger-") as raw:
+            with mock.patch.object(
+                ISSUANCE, "_write_document", side_effect=write_with_pretty_ledger
+            ):
+                fixture = ISSUANCE.build_self_test_fixture(Path(raw) / "task")
+
+            closure = fixture["receipt"]["git_object_closure"]
+            raw_ledger_sha256 = closure["author_content"][
+                "review_ledger_sha256"
+            ]
+            canonical_ledger_sha256 = HANDOFF.document_sha256(LEDGER.EXAMPLE)
+            self.assertNotEqual(raw_ledger_sha256, canonical_ledger_sha256)
+
+            expected = ISSUANCE.normalized_issuance_authority_sha256(
+                ISSUANCE.AUTHOR_SCOPE_EXAMPLE,
+                ROUTE.POLICY_EXAMPLE,
+                closure["author_content"]["public_sanity_sha256"],
+                canonical_ledger_sha256,
+            )
+            fixture["review"][
+                "reviewed_normalized_scientific_authority_sha256"
+            ] = expected
+            fixture["receipt"][
+                "normalized_scientific_authority_sha256"
+            ] = expected
+
+            self.assertEqual(
+                ISSUANCE.freeze_ready_errors(
+                    fixture["review"], fixture["receipt"], fixture["repository"]
+                ),
+                [],
+            )
 
     def test_freeze_to_ready_review_ledger_mutation_is_rejected(self):
         with tempfile.TemporaryDirectory(prefix="adct-v1-ledger-mutation-") as raw:

@@ -411,3 +411,23 @@ complete-coverage, genuine-redundancy, and disproportionate-cost exceptions,
 and distinguish digest-only, `/tmp`-only, changed-digest, missing-receipt, and
 durable same-byte readback outcomes. They add no schema, runtime decision
 engine, route, Candidate implementation, examiner, or result.
+
+## 2026-08-24 review-ledger normalization repair
+
+A real pretty-printed QuantumOptics review ledger exposed a shared issuance
+defect: Git-content closure correctly recorded raw blob digests, but normalized
+scientific authority incorrectly consumed that formatting-sensitive digest.
+The narrow repair canonicalizes the already parsed ledger only for normalized
+authority computation. Raw author/freeze/ready content digests and exact ledger
+byte-equality checks remain unchanged.
+
+| Current ledger-normalization surface | SHA-256 |
+|-|-|
+| `route-open-v1.0/verify_issuance_v1.py` | `6b866b982aa33ab8eaec5895a74c14dced4d0c476e6d7a832a2c63eb0bacc6c2` |
+| `tests/test_adct_route_open_v1_template.py` | `655f6ad4905cdaa92ea816fc0b0e71865d01f78e688e3e919217baaf41a34b07` |
+
+The RED regression reproduced two authority mismatches while all raw content
+bindings were correct; the repaired regression passes for formatting-distinct
+but document-identical ledgers and retains the existing raw-byte mutation
+negatives. This is public task mechanics only and does not issue a task or
+accept any Candidate, Examiner, official final, attempt, package, or result.
