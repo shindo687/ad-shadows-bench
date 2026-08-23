@@ -1,0 +1,3 @@
+interface:
+  display_name: "ADCT Candidate Pipeline"
+  short_description: "Orchestrate clean AD candidates and independent reviews"

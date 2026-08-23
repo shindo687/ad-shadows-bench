@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:matrixharness:adct:candidate-delivery:v1.0",
+  "title": "ADCT candidate delivery v1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "task_id", "ready_authority", "route_declaration_sha256",
+    "task_required_forms",
+    "shipped_forms", "production_builds", "licence_files",
+    "dependency_manifests", "supported_platforms", "test_commands", "nonclaims"
+  ],
+  "properties": {
+    "schema_version": {"const": "adct-candidate-delivery-v1.0"},
+    "task_id": {"$ref": "#/$defs/nonempty_string"},
+    "ready_authority": {"$ref": "#/$defs/ready_authority"},
+    "route_declaration_sha256": {"$ref": "#/$defs/sha256"},
+    "task_required_forms": {
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "items": {"enum": ["source", "wheel", "sdist", "installed"]}
+    },
+    "shipped_forms": {
+      "type": "array", "minItems": 1,
+      "items": {"$ref": "#/$defs/shipped_form"}
+    },
+    "production_builds": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/production_build"}
+    },
+    "licence_files": {
+      "type": "array", "minItems": 1,
+      "items": {"$ref": "#/$defs/path_digest"}
+    },
+    "dependency_manifests": {
+      "type": "object", "additionalProperties": false,
+      "required": ["runtime", "build", "test"],
+      "properties": {
+        "runtime": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/path_digest"}},
+        "build": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/path_digest"}},
+        "test": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/path_digest"}}
+      }
+    },
+    "supported_platforms": {
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "items": {"$ref": "#/$defs/nonempty_string"}
+    },
+    "test_commands": {
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "items": {"$ref": "#/$defs/nonempty_string"}
+    },
+    "nonclaims": {
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "items": {"$ref": "#/$defs/nonempty_string"}
+    }
+  },
+  "$defs": {
+    "nonempty_string": {"type": "string", "minLength": 1},
+    "git_identity": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "ready_authority": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "ready_task_repository", "ready_task_commit", "ready_task_tree",
+        "scope_sha256", "route_policy_sha256", "task_local_acceptance_sha256"
+      ],
+      "properties": {
+        "ready_task_repository": {"$ref": "#/$defs/nonempty_string"},
+        "ready_task_commit": {"$ref": "#/$defs/git_identity"},
+        "ready_task_tree": {"$ref": "#/$defs/git_identity"},
+        "scope_sha256": {"$ref": "#/$defs/sha256"},
+        "route_policy_sha256": {"$ref": "#/$defs/sha256"},
+        "task_local_acceptance_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "path_digest": {
+      "type": "object", "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"$ref": "#/$defs/nonempty_string"},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "shipped_form": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "path", "sha256", "has_native_binary", "platform_tag", "purelib"],
+      "properties": {
+        "kind": {"enum": ["source", "wheel", "sdist", "installed"]},
+        "path": {"$ref": "#/$defs/nonempty_string"},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "has_native_binary": {"type": "boolean"},
+        "platform_tag": {"$ref": "#/$defs/nonempty_string"},
+        "purelib": {"type": "boolean"}
+      }
+    },
+    "production_build": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "production_source_path", "production_source_sha256", "build_inputs",
+        "toolchain", "command", "output_path", "artifact_sha256",
+        "diagnostic_or_test_code_excluded"
+      ],
+      "properties": {
+        "production_source_path": {"$ref": "#/$defs/nonempty_string"},
+        "production_source_sha256": {"$ref": "#/$defs/sha256"},
+        "build_inputs": {"type": "array", "items": {"$ref": "#/$defs/path_digest"}},
+        "toolchain": {"$ref": "#/$defs/nonempty_string"},
+        "command": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/nonempty_string"}},
+        "output_path": {"$ref": "#/$defs/nonempty_string"},
+        "artifact_sha256": {"$ref": "#/$defs/sha256"},
+        "diagnostic_or_test_code_excluded": {"const": true}
+      }
+    }
+  }
+}

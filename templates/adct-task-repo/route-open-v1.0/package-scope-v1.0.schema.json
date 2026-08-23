@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:matrixharness:adct:package-scope:v1.0",
+  "title": "ADCT route-open package scope v1.0",
+  "description": "Closed v1.0 outer profile. Unchanged v0.4 scientific fields are additionally checked through their exact validator.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "scope_kind", "scope_status", "task_id", "upstream",
+    "readiness", "scope_boundary", "interface_dispositions", "required_entries",
+    "required_workflows", "explicit_gaps", "explicit_exclusions",
+    "coverage_summary", "non_claims"
+  ],
+  "properties": {
+    "schema_version": {"const": "adct-package-scope-v1.0"},
+    "scope_kind": {"const": "full_package"},
+    "scope_status": {"enum": ["draft", "scope_frozen"]},
+    "task_id": {"$ref": "#/$defs/nonempty_string"},
+    "upstream": {"type": "object"},
+    "readiness": {"$ref": "#/$defs/readiness"},
+    "scope_boundary": {"type": "object"},
+    "interface_dispositions": {"type": "array", "minItems": 1},
+    "required_entries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/required_entry"}
+    },
+    "required_workflows": {"type": "array", "minItems": 1},
+    "applicability_matrix": {"$ref": "#/$defs/applicability_matrix"},
+    "explicit_gaps": {"type": "array"},
+    "explicit_exclusions": {"type": "array"},
+    "coverage_summary": {"type": "object"},
+    "non_claims": {"type": "array"}
+  },
+  "$defs": {
+    "nonempty_string": {"type": "string", "minLength": 1},
+    "safe_identifier": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "readiness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scope_frozen", "task_ready", "candidate_may_start",
+        "official_final_may_open"
+      ],
+      "properties": {
+        "scope_frozen": {"type": "boolean"},
+        "task_ready": {"type": "boolean"},
+        "candidate_may_start": {"type": "boolean"},
+        "official_final_may_open": {"const": false}
+      }
+    },
+    "required_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entry_id", "entry_spec_version", "protocol_id", "signature_id",
+        "host_interface_refs", "mapping_kind", "scientific_api", "inputs",
+        "outputs", "wrt", "base_adapter_derivative", "required_products",
+        "native_differentiable_target_refs", "additional_required_derivatives",
+        "adapter_x_layout", "derivative_representation", "route_policy_ref",
+        "domain_policy", "nonsmoothness_policy", "units_dtype_axes", "l3",
+        "prepared_state_contract", "call_input_snapshot_contract",
+        "output_validation_contract"
+      ],
+      "properties": {
+        "entry_id": {"$ref": "#/$defs/safe_identifier"},
+        "entry_spec_version": {"$ref": "#/$defs/safe_identifier"},
+        "protocol_id": {"$ref": "#/$defs/nonempty_string"},
+        "signature_id": {"$ref": "#/$defs/nonempty_string"},
+        "host_interface_refs": {"type": "array"},
+        "mapping_kind": {"type": "string"},
+        "scientific_api": {"type": "object"},
+        "inputs": {"type": "array"},
+        "outputs": {"type": "array"},
+        "wrt": {"type": "array"},
+        "base_adapter_derivative": {"enum": ["gradient", "jacobian", "jvp", "vjp"]},
+        "required_products": {
+          "type": "array", "minItems": 2, "uniqueItems": true,
+          "items": {"enum": ["value", "gradient", "jacobian", "jvp", "vjp", "hvp", "hessian"]}
+        },
+        "native_differentiable_target_refs": {"type": "array"},
+        "additional_required_derivatives": {"type": "array"},
+        "adapter_x_layout": {"type": "object"},
+        "derivative_representation": {"$ref": "#/$defs/nonempty_string"},
+        "route_policy_ref": {"const": "ROUTE_POLICY.json"},
+        "domain_policy": {"$ref": "#/$defs/nonempty_string"},
+        "nonsmoothness_policy": {"$ref": "#/$defs/nonempty_string"},
+        "units_dtype_axes": {"type": "object"},
+        "l3": {"type": "object"},
+        "prepared_state_contract": {"$ref": "#/$defs/prepared_state_contract"},
+        "call_input_snapshot_contract": {"$ref": "#/$defs/call_input_snapshot_contract"},
+        "output_validation_contract": {"$ref": "#/$defs/output_validation_contract"}
+      }
+    },
+    "prepared_state_contract": {
+      "oneOf": [
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["status"],
+          "properties": {"status": {"const": "not_applicable"}}
+        },
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["status", "ownership", "mutation_policy", "host_use_policy"],
+          "properties": {
+            "status": {"const": "required"},
+            "ownership": {"const": "candidate_owned_snapshot"},
+            "mutation_policy": {"const": "deep_immutable_or_defensive_materialization"},
+            "host_use_policy": {"const": "consume_verified_snapshot_or_revalidate_before_host_call"}
+          }
+        }
+      ]
+    },
+    "call_input_snapshot_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["inputs", "timing", "ownership", "consumption"],
+      "properties": {
+        "inputs": {
+          "const": [
+            "x", "declared_tangent", "declared_cotangent", "nested_buffers",
+            "files", "opaque_handle_material"
+          ]
+        },
+        "timing": {"const": "before_lock_wait_worker_dispatch_callback_await_or_other_consumption_gap"},
+        "ownership": {"const": "candidate_owned_no_alias_snapshot"},
+        "consumption": {"const": "consume_exact_verified_snapshot_without_new_mutable_alias_or_toctou_window"}
+      }
+    },
+    "output_validation_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["policy_source", "applies_to_decoded_bridge_output", "products"],
+      "properties": {
+        "policy_source": {"const": "task_frozen"},
+        "applies_to_decoded_bridge_output": {"const": true},
+        "products": {
+          "type": "array", "minItems": 1,
+          "items": {"$ref": "#/$defs/output_product_policy"}
+        }
+      }
+    },
+    "output_product_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["product", "numeric_type", "dtype", "shape", "finite"],
+      "properties": {
+        "product": {"enum": ["value", "gradient", "jacobian", "jvp", "vjp", "hvp", "hessian"]},
+        "numeric_type": {"enum": ["real", "complex", "integer"]},
+        "dtype": {"$ref": "#/$defs/nonempty_string"},
+        "shape": {
+          "type": "array",
+          "items": {"oneOf": [{"type": "integer", "minimum": 0}, {"$ref": "#/$defs/safe_identifier"}]}
+        },
+        "finite": {"const": true}
+      }
+    },
+    "applicability_matrix": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["matrix_kind", "strata", "cells"],
+      "properties": {
+        "matrix_kind": {"const": "entry_x_stratum"},
+        "strata": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["stratum_id", "semantics"],
+            "properties": {
+              "stratum_id": {"$ref": "#/$defs/safe_identifier"},
+              "semantics": {"$ref": "#/$defs/nonempty_string"}
+            }
+          }
+        },
+        "cells": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["entry_id", "stratum_id", "status"],
+            "properties": {
+              "entry_id": {"$ref": "#/$defs/safe_identifier"},
+              "stratum_id": {"$ref": "#/$defs/safe_identifier"},
+              "status": {"enum": ["required", "not_applicable"]},
+              "review_ledger_ref": {"$ref": "#/$defs/nonempty_string"}
+            },
+            "allOf": [
+              {
+                "if": {"properties": {"status": {"const": "not_applicable"}}, "required": ["status"]},
+                "then": {"required": ["review_ledger_ref"]},
+                "else": {"not": {"required": ["review_ledger_ref"]}}
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

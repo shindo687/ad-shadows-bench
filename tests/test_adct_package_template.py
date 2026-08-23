@@ -215,7 +215,7 @@ class PackageTemplateSanityControls(unittest.TestCase):
                 path.name
                 for path in sorted((skill_directory / "references").iterdir())
             ],
-            ["route-open-v0.4.md"],
+            ["route-open-v0.4.md", "route-open-v1.0.md"],
         )
         digest = hashlib.sha256((skill_directory / "SKILL.md").read_bytes()).hexdigest()
         boundary = (REPOSITORY / "templates/adct-task-repo/SOURCE_BOUNDARY.md").read_text(

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:matrixharness:adct:route-policy-bundle:v1.0",
+  "title": "ADCT route-policy bundle v1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "task_id", "policies"],
+  "properties": {
+    "schema_version": {"const": "adct-route-policy-bundle-v1.0"},
+    "task_id": {"$ref": "#/$defs/nonempty_string"},
+    "policies": {
+      "type": "array", "minItems": 1,
+      "items": {"$ref": "#/$defs/route_policy"}
+    }
+  },
+  "$defs": {
+    "nonempty_string": {"type": "string", "minLength": 1},
+    "safe_identifier": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"},
+    "route_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "entry", "entry_spec_version", "mode", "allowed_routes"],
+      "properties": {
+        "schema_version": {"const": "adshadow-route-v1"},
+        "entry": {"$ref": "#/$defs/safe_identifier"},
+        "entry_spec_version": {"$ref": "#/$defs/safe_identifier"},
+        "mode": {"enum": ["implementation_open", "host_primal_required", "standalone_required"]},
+        "allowed_routes": {
+          "type": "array", "minItems": 1, "uniqueItems": true,
+          "items": {"enum": ["native", "bridge", "shadow"]}
+        }
+      }
+    }
+  }
+}

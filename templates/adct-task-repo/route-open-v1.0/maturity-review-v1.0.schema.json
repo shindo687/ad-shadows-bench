@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:matrixharness:adct:maturity-review:v1.0",
+  "title": "ADCT external maturity review v1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "author_repository", "author_commit", "author_tree",
+    "review_repository", "review_commit", "review_tree", "verdict",
+    "reviewed_normalized_scientific_authority_sha256"
+  ],
+  "properties": {
+    "schema_version": {"const": "adct-maturity-review-v1.0"},
+    "author_repository": {"type": "string", "minLength": 1},
+    "author_commit": {"$ref": "#/$defs/git_identity"},
+    "author_tree": {"$ref": "#/$defs/git_identity"},
+    "review_repository": {"type": "string", "minLength": 1},
+    "review_commit": {"$ref": "#/$defs/git_identity"},
+    "review_tree": {"$ref": "#/$defs/git_identity"},
+    "verdict": {"const": "AUTHORIZE_SCOPE_FREEZE"},
+    "reviewed_normalized_scientific_authority_sha256": {"$ref": "#/$defs/sha256"}
+  },
+  "$defs": {
+    "git_identity": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  }
+}

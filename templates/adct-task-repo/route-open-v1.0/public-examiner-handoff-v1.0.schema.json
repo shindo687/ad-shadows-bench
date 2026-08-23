@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:matrixharness:adct:public-examiner-handoff:v1.0",
+  "title": "ADCT thin public examiner handoff v1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "task_id", "host_id", "readiness", "canonical_contracts",
+    "ordered_public_identities", "normalized_projection_sha256", "nonclaims"
+  ],
+  "properties": {
+    "schema_version": {"const": "adct-public-examiner-handoff-v1.0"},
+    "task_id": {"$ref": "#/$defs/nonempty_string"},
+    "host_id": {"$ref": "#/$defs/nonempty_string"},
+    "readiness": {
+      "type": "object", "additionalProperties": false,
+      "required": ["scope_frozen", "task_ready", "candidate_may_start", "official_final_may_open"],
+      "properties": {
+        "scope_frozen": {"const": true},
+        "task_ready": {"const": true},
+        "candidate_may_start": {"const": true},
+        "official_final_may_open": {"const": false}
+      }
+    },
+    "canonical_contracts": {
+      "type": "array", "minItems": 5, "maxItems": 5,
+      "items": {"$ref": "#/$defs/canonical_contract"}
+    },
+    "ordered_public_identities": {
+      "type": "array", "minItems": 1,
+      "items": {"$ref": "#/$defs/public_identity"}
+    },
+    "normalized_projection_sha256": {"$ref": "#/$defs/sha256"},
+    "nonclaims": {
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "items": {"$ref": "#/$defs/nonempty_string"}
+    }
+  },
+  "$defs": {
+    "nonempty_string": {"type": "string", "minLength": 1},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "canonical_contract": {
+      "type": "object", "additionalProperties": false,
+      "required": ["role", "path", "sha256"],
+      "properties": {
+        "role": {
+          "enum": [
+            "scope", "route_policy", "package_quality_or_milestone_contract",
+            "adapter_contract", "public_sanity"
+          ]
+        },
+        "path": {"$ref": "#/$defs/nonempty_string"},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "public_identity": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "id"],
+      "properties": {
+        "kind": {
+          "enum": [
+            "entry", "product", "workflow", "binding", "occurrence",
+            "l3_disposition", "route", "delivery", "sanity"
+          ]
+        },
+        "id": {"$ref": "#/$defs/nonempty_string"}
+      }
+    }
+  }
+}

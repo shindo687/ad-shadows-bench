@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:matrixharness:adct:route-declaration-bundle:v1.0",
+  "title": "ADCT route-declaration bundle v1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "task_id", "ready_authority", "declarations"],
+  "properties": {
+    "schema_version": {"const": "adct-route-declaration-bundle-v1.0"},
+    "task_id": {"$ref": "#/$defs/nonempty_string"},
+    "ready_authority": {"$ref": "#/$defs/ready_authority"},
+    "declarations": {
+      "type": "array", "minItems": 1,
+      "items": {"$ref": "#/$defs/route_declaration"}
+    }
+  },
+  "$defs": {
+    "nonempty_string": {"type": "string", "minLength": 1},
+    "safe_identifier": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"},
+    "git_identity": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "ready_authority": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "ready_task_repository", "ready_task_commit", "ready_task_tree",
+        "scope_sha256", "route_policy_sha256", "task_local_acceptance_sha256"
+      ],
+      "properties": {
+        "ready_task_repository": {"$ref": "#/$defs/nonempty_string"},
+        "ready_task_commit": {"$ref": "#/$defs/git_identity"},
+        "ready_task_tree": {"$ref": "#/$defs/git_identity"},
+        "scope_sha256": {"$ref": "#/$defs/sha256"},
+        "route_policy_sha256": {"$ref": "#/$defs/sha256"},
+        "task_local_acceptance_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "route_declaration": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "schema_version", "entry", "entry_spec_version", "selected_route",
+        "mechanism", "host_runtime", "derivative_claim", "fallback", "products"
+      ],
+      "properties": {
+        "schema_version": {"const": "adshadow-route-v1"},
+        "entry": {"$ref": "#/$defs/safe_identifier"},
+        "entry_spec_version": {"$ref": "#/$defs/safe_identifier"},
+        "selected_route": {"enum": ["native", "bridge", "shadow"]},
+        "mechanism": {"enum": ["autodiff", "analytic_rule", "adjoint", "implicit", "compiler_ad"]},
+        "host_runtime": {"enum": ["required", "embedded", "none"]},
+        "derivative_claim": {"enum": ["direct_program", "fixed_iterations", "converged_solution", "continuous_model"]},
+        "fallback": {"const": "forbidden"},
+        "products": {
+          "type": "array", "minItems": 1, "uniqueItems": true,
+          "items": {"enum": ["value", "gradient", "jacobian", "jvp", "vjp", "hvp", "hessian"]}
+        }
+      }
+    }
+  }
+}

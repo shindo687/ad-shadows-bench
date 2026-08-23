@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:matrixharness:adct:issuance-receipt:v1.0",
+  "title": "ADCT independent issuance receipt v1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "repository", "author_authority", "maturity_review_authority",
+    "freeze_authority", "ready_authority", "normalized_scientific_authority_sha256",
+    "examiner_handoff_sha256", "verdict", "official_final_may_open"
+  ],
+  "properties": {
+    "schema_version": {"const": "adct-issuance-receipt-v1.0"},
+    "repository": {"type": "string", "minLength": 1},
+    "author_authority": {"$ref": "#/$defs/commit_tree"},
+    "maturity_review_authority": {"$ref": "#/$defs/repository_commit_tree"},
+    "freeze_authority": {"$ref": "#/$defs/child_commit_tree"},
+    "ready_authority": {"$ref": "#/$defs/ready_child_commit_tree"},
+    "normalized_scientific_authority_sha256": {"$ref": "#/$defs/sha256"},
+    "examiner_handoff_sha256": {"$ref": "#/$defs/sha256"},
+    "verdict": {"const": "ISSUED_TASK_READY"},
+    "official_final_may_open": {"const": false}
+  },
+  "$defs": {
+    "git_identity": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "commit_tree": {
+      "type": "object", "additionalProperties": false,
+      "required": ["commit", "tree"],
+      "properties": {
+        "commit": {"$ref": "#/$defs/git_identity"},
+        "tree": {"$ref": "#/$defs/git_identity"}
+      }
+    },
+    "repository_commit_tree": {
+      "type": "object", "additionalProperties": false,
+      "required": ["repository", "commit", "tree"],
+      "properties": {
+        "repository": {"type": "string", "minLength": 1},
+        "commit": {"$ref": "#/$defs/git_identity"},
+        "tree": {"$ref": "#/$defs/git_identity"}
+      }
+    },
+    "child_commit_tree": {
+      "type": "object", "additionalProperties": false,
+      "required": ["commit", "tree", "parent_commit"],
+      "properties": {
+        "commit": {"$ref": "#/$defs/git_identity"},
+        "tree": {"$ref": "#/$defs/git_identity"},
+        "parent_commit": {"$ref": "#/$defs/git_identity"}
+      }
+    },
+    "ready_child_commit_tree": {
+      "type": "object", "additionalProperties": false,
+      "required": ["ready_commit", "ready_tree", "parent_commit"],
+      "properties": {
+        "ready_commit": {"$ref": "#/$defs/git_identity"},
+        "ready_tree": {"$ref": "#/$defs/git_identity"},
+        "parent_commit": {"$ref": "#/$defs/git_identity"}
+      }
+    }
+  }
+}

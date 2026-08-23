@@ -1,0 +1,34 @@
+# Route-open v1.0 author reference
+
+Use only for a new v1.0 task or an independently reviewed science-preserving
+successor. Never rewrite or automatically upgrade v0.4 authority.
+
+Require an external review-authorized scope freeze, a distinct ready child, and
+an independent issuance receipt. Preserve normalized scope/dispositions,
+entries/products/WRTs, workflow graph/bindings, route policy, domains, fixture
+and source-input identities, and L3 dispositions. Candidate start never opens
+official final.
+
+Issuance may change lifecycle prose/status, review bindings, derived validation
+or provenance evidence, deterministic materializers, tests, manifests, and
+checksums only when the normalized scientific authority above is unchanged. A
+filename such as `evidence` or `source` does not decide whether a change is
+scientific; changed normalized authority returns to authoring review.
+
+Keep the machine workflow graph and review ledger separate. The graph closes
+references, ordered products, producer/consumer bindings, WRT targets, shared
+prepared constants, and terminal reachability. Independent review closes
+external/discrete operations, standalone rationale, direct L1/L2 evidence for
+every product, and private-L2 instantiability without changing public purpose or
+bindings. LKM/LCM may suggest workflows but is not canonical evidence.
+
+Declare the optional closed entry-by-stratum matrix only for a finite execution
+or topology partition. Require deep prepared state and pre-consumption x,
+tangent, cotangent, nested, file, and opaque snapshots. Freeze the exact numeric
+type, dtype, shape, and finiteness policy per task. Require exact ready-authority,
+source-to-binary, platform, licence, dependency, and shipped-form closure.
+
+Materialize and validate `EXAMINER_HANDOFF.json` only from frozen public task
+files. It contains no private cases/oracles/tolerances/mutants/custody or runner
+configuration and never constitutes examiner design, candidate acceptance, or
+official final authority.

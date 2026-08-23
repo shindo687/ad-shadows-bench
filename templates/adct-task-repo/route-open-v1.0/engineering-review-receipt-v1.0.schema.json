@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:matrixharness:adct:engineering-review-receipt:v1.0",
+  "title": "ADCT independent engineering review receipt v1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "candidate_repository", "candidate_commit", "candidate_tree",
+    "issuance_review_repository", "issuance_review_commit", "issuance_review_tree",
+    "verdict", "attack_evidence", "candidate_self_tests_authoritative",
+    "official_final_may_open"
+  ],
+  "properties": {
+    "schema_version": {"const": "adct-engineering-review-receipt-v1.0"},
+    "candidate_repository": {"type": "string", "minLength": 1},
+    "candidate_commit": {"$ref": "#/$defs/git_identity"},
+    "candidate_tree": {"$ref": "#/$defs/git_identity"},
+    "issuance_review_repository": {"type": "string", "minLength": 1},
+    "issuance_review_commit": {"$ref": "#/$defs/git_identity"},
+    "issuance_review_tree": {"$ref": "#/$defs/git_identity"},
+    "verdict": {"enum": ["ACCEPT", "MUST_FIX_NARROW", "RESTART_CLEAN", "BLOCKED_TASK_DEFECT"]},
+    "attack_evidence": {
+      "type": "array", "minItems": 1,
+      "items": {"$ref": "#/$defs/attack_evidence"}
+    },
+    "candidate_self_tests_authoritative": {"const": false},
+    "official_final_may_open": {"const": false}
+  },
+  "$defs": {
+    "git_identity": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "attack_evidence": {
+      "type": "object", "additionalProperties": false,
+      "required": ["category", "applicability", "status", "evidence_sha256"],
+      "properties": {
+        "category": {
+          "enum": [
+            "ready_and_issuance_provenance", "installable_forms",
+            "ownership_and_toctou", "route_failure_and_finiteness",
+            "domain_scale_and_branch", "source_to_binary",
+            "applicability_and_products", "workflow_terminals"
+          ]
+        },
+        "applicability": {"enum": ["required", "not_applicable"]},
+        "status": {"enum": ["PASS", "FAIL", "NOT_APPLICABLE"]},
+        "evidence_sha256": {"$ref": "#/$defs/sha256"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"applicability": {"const": "required"}}, "required": ["applicability"]},
+          "then": {"properties": {"status": {"enum": ["PASS", "FAIL"]}}},
+          "else": {"properties": {"status": {"const": "NOT_APPLICABLE"}}}
+        }
+      ]
+    }
+  }
+}
