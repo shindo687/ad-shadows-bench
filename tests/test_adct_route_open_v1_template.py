@@ -57,6 +57,25 @@ def _delivery() -> dict:
     return copy.deepcopy(ROUTE.DELIVERY_EXAMPLE)
 
 
+def _candidate_errors(
+    scope: dict,
+    policy: dict,
+    declaration: dict,
+    delivery: dict,
+    issuance: dict | None = None,
+) -> list[str]:
+    return ROUTE.candidate_contract_errors(
+        scope,
+        policy,
+        declaration,
+        delivery,
+        issuance or ISSUANCE.RECEIPT_EXAMPLE,
+        scope_sha256=ROUTE.document_sha256(scope),
+        route_policy_sha256=ROUTE.document_sha256(policy),
+        acceptance_sha256=ROUTE.file_sha256(V1 / "PACKAGE_QUALITY_CONTRACT_V1.md"),
+    )
+
+
 class VersionAndDocumentationControls(unittest.TestCase):
     def test_v04_bytes_and_existing_author_dispatch_are_unchanged(self):
         protected = (
@@ -134,6 +153,7 @@ class ScopeAndWorkflowControls(unittest.TestCase):
             ROUTE.DECLARATION_SCHEMA,
             ROUTE.DELIVERY_SCHEMA,
             ROUTE.ENGINEERING_RECEIPT_SCHEMA,
+            ROUTE.ENGINEERING_EXPECTED_AUTHORITY_SCHEMA,
             ISSUANCE.REVIEW_SCHEMA,
             ISSUANCE.RECEIPT_SCHEMA,
             LEDGER.SCHEMA,
@@ -235,51 +255,40 @@ class ScopeAndWorkflowControls(unittest.TestCase):
 
 class IssuanceAndCandidateProvenanceControls(unittest.TestCase):
     def test_review_authorized_freeze_then_ready_chain_is_exact(self):
-        self.assertEqual(
-            ISSUANCE.freeze_ready_errors(
-                ISSUANCE.FREEZE_SCOPE_EXAMPLE,
-                ISSUANCE.READY_SCOPE_EXAMPLE,
-                ISSUANCE.REVIEW_EXAMPLE,
-                ISSUANCE.RECEIPT_EXAMPLE,
-            ),
-            [],
-        )
-        controls = {
-            "review did not authorize": lambda f, r, v, i: v.__setitem__("verdict", "REJECT"),
-            "freeze ready early": lambda f, r, v, i: f["readiness"].__setitem__("task_ready", True),
-            "ready parent mismatch": lambda f, r, v, i: i["ready_authority"].__setitem__("parent_commit", "0" * 40),
-            "same freeze and ready commit": lambda f, r, v, i: i["ready_authority"].__setitem__("ready_commit", i["freeze_authority"]["commit"]),
-            "science changed": lambda f, r, v, i: r["required_entries"][0].__setitem__("domain_policy", "changed"),
-            "official final open": lambda f, r, v, i: r["readiness"].__setitem__("official_final_may_open", True),
-            "handoff not bound": lambda f, r, v, i: i.__setitem__("examiner_handoff_sha256", "0" * 64),
-        }
-        for name, mutation in controls.items():
-            with self.subTest(name=name):
-                freeze = copy.deepcopy(ISSUANCE.FREEZE_SCOPE_EXAMPLE)
-                ready = copy.deepcopy(ISSUANCE.READY_SCOPE_EXAMPLE)
-                review = copy.deepcopy(ISSUANCE.REVIEW_EXAMPLE)
-                receipt = copy.deepcopy(ISSUANCE.RECEIPT_EXAMPLE)
-                mutation(freeze, ready, review, receipt)
-                self.assertTrue(
-                    ISSUANCE.freeze_ready_errors(freeze, ready, review, receipt), name
-                )
-        changed_policy = _policy()
-        changed_policy["policies"][0]["allowed_routes"] = ["shadow"]
-        self.assertTrue(
-            ISSUANCE.freeze_ready_errors(
-                ISSUANCE.FREEZE_SCOPE_EXAMPLE,
-                ISSUANCE.READY_SCOPE_EXAMPLE,
-                ISSUANCE.REVIEW_EXAMPLE,
-                ISSUANCE.RECEIPT_EXAMPLE,
-                freeze_policy=_policy(),
-                ready_policy=changed_policy,
+        with tempfile.TemporaryDirectory(prefix="adct-v1-issuance-") as raw:
+            fixture = ISSUANCE.build_self_test_fixture(Path(raw) / "task")
+            self.assertEqual(
+                ISSUANCE.freeze_ready_errors(
+                    fixture["review"], fixture["receipt"], fixture["repository"]
+                ),
+                [],
             )
-        )
+            controls = {
+                "review did not authorize": lambda v, i: v.__setitem__("verdict", "REJECT"),
+                "ready parent mismatch": lambda v, i: i["ready_authority"].__setitem__("parent_commit", "0" * 40),
+                "same freeze and ready commit": lambda v, i: i["ready_authority"].__setitem__("ready_commit", i["freeze_authority"]["commit"]),
+                "official final open": lambda v, i: i.__setitem__("official_final_may_open", True),
+                "handoff not bound": lambda v, i: i.__setitem__("examiner_handoff_sha256", "0" * 64),
+            }
+            for name, mutation in controls.items():
+                with self.subTest(name=name):
+                    review = copy.deepcopy(fixture["review"])
+                    receipt = copy.deepcopy(fixture["receipt"])
+                    mutation(review, receipt)
+                    self.assertTrue(
+                        ISSUANCE.freeze_ready_errors(
+                            review, receipt, fixture["repository"]
+                        ),
+                        name,
+                    )
 
     def test_candidate_source_and_shipped_forms_bind_exact_ready_authority(self):
         self.assertEqual(
-            ROUTE.candidate_contract_errors(
-                _scope(), _policy(), _declaration(), _delivery()
+            _candidate_errors(
+                _scope(),
+                _policy(),
+                _declaration(),
+                _delivery(),
             ),
             [],
         )
@@ -290,19 +299,32 @@ class IssuanceAndCandidateProvenanceControls(unittest.TestCase):
                 container = declaration if container_name == "declaration" else delivery
                 container["ready_authority"]["ready_task_tree"] = "0" * 40
                 self.assertTrue(
-                    ROUTE.candidate_contract_errors(
-                        _scope(), _policy(), declaration, delivery
+                    _candidate_errors(
+                        _scope(),
+                        _policy(),
+                        declaration,
+                        delivery,
                     )
                 )
         declaration = _declaration()
         declaration["ready_authority"]["issuance_review_commit"] = "0" * 40
         self.assertTrue(
-            ROUTE.candidate_contract_errors(_scope(), _policy(), declaration, _delivery())
+            _candidate_errors(
+                _scope(),
+                _policy(),
+                declaration,
+                _delivery(),
+            )
         )
 
     def test_engineering_receipt_separately_binds_candidate_and_issuance(self):
         receipt = copy.deepcopy(ROUTE.ENGINEERING_RECEIPT_EXAMPLE)
-        self.assertEqual(ROUTE.engineering_receipt_errors(receipt), [])
+        self.assertEqual(
+            ROUTE.engineering_receipt_errors(
+                receipt, ROUTE.ENGINEERING_EXPECTED_AUTHORITY_EXAMPLE
+            ),
+            [],
+        )
         self.assertFalse(receipt["candidate_self_tests_authoritative"])
         self.assertEqual(len(receipt["attack_evidence"]), 8)
         for field in (
@@ -313,16 +335,34 @@ class IssuanceAndCandidateProvenanceControls(unittest.TestCase):
         ):
             candidate = copy.deepcopy(receipt)
             candidate[field] = "0" * 40
-            self.assertTrue(ROUTE.engineering_receipt_errors(candidate), field)
+            self.assertTrue(
+                ROUTE.engineering_receipt_errors(
+                    candidate, ROUTE.ENGINEERING_EXPECTED_AUTHORITY_EXAMPLE
+                ),
+                field,
+            )
         incomplete = copy.deepcopy(receipt)
         incomplete["attack_evidence"].pop()
-        self.assertTrue(ROUTE.engineering_receipt_errors(incomplete))
+        self.assertTrue(
+            ROUTE.engineering_receipt_errors(
+                incomplete, ROUTE.ENGINEERING_EXPECTED_AUTHORITY_EXAMPLE
+            )
+        )
         rejected = copy.deepcopy(receipt)
         rejected["verdict"] = "MUST_FIX_NARROW"
         rejected["attack_evidence"][2]["status"] = "FAIL"
-        self.assertEqual(ROUTE.engineering_receipt_errors(rejected), [])
+        self.assertEqual(
+            ROUTE.engineering_receipt_errors(
+                rejected, ROUTE.ENGINEERING_EXPECTED_AUTHORITY_EXAMPLE
+            ),
+            [],
+        )
         rejected["verdict"] = "ACCEPT"
-        self.assertTrue(ROUTE.engineering_receipt_errors(rejected))
+        self.assertTrue(
+            ROUTE.engineering_receipt_errors(
+                rejected, ROUTE.ENGINEERING_EXPECTED_AUTHORITY_EXAMPLE
+            )
+        )
 
     def test_delivery_closes_source_binary_wheel_sdist_licence_dependencies(self):
         delivery = _delivery()
@@ -357,12 +397,12 @@ class IssuanceAndCandidateProvenanceControls(unittest.TestCase):
         declaration = _declaration()
         declaration["declarations"][0]["fallback"] = "allowed"
         self.assertTrue(
-            ROUTE.candidate_contract_errors(_scope(), _policy(), declaration, _delivery())
+            _candidate_errors(_scope(), _policy(), declaration, _delivery())
         )
         declaration = _declaration()
         declaration["declarations"][0]["selected_route"] = ["native", "shadow"]
         self.assertTrue(
-            ROUTE.candidate_contract_errors(_scope(), _policy(), declaration, _delivery())
+            _candidate_errors(_scope(), _policy(), declaration, _delivery())
         )
 
 
@@ -500,7 +540,7 @@ class ExaminerHandoffControls(unittest.TestCase):
         self.assertNotIn("ready_commit", handoff)
         self.assertEqual(
             receipt["ready_authority"]["ready_commit"],
-            ROUTE.READY_AUTHORITY["ready_task_commit"],
+            ROUTE.READY_AUTHORITY_EXAMPLE["ready_task_commit"],
         )
 
 

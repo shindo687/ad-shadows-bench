@@ -49,6 +49,10 @@ DELIVERY_SCHEMA = load_json(ROOT / "candidate-delivery-v1.0.schema.json")
 ENGINEERING_RECEIPT_SCHEMA = load_json(
     ROOT / "engineering-review-receipt-v1.0.schema.json"
 )
+ENGINEERING_EXPECTED_AUTHORITY_SCHEMA = load_json(
+    ROOT / "engineering-review-expected-authority-v1.0.schema.json"
+)
+ISSUANCE_RECEIPT_SCHEMA = load_json(ROOT / "issuance-receipt-v1.0.schema.json")
 
 
 def _policy_example() -> dict[str, Any]:
@@ -70,7 +74,7 @@ def _policy_example() -> dict[str, Any]:
 
 
 POLICY_EXAMPLE = _policy_example()
-READY_AUTHORITY = {
+READY_AUTHORITY_EXAMPLE = {
     "ready_task_repository": "https://example.invalid/adct-synthetic-ready",
     "ready_task_commit": "1" * 40,
     "ready_task_tree": "2" * 40,
@@ -87,7 +91,7 @@ def _declaration_example() -> dict[str, Any]:
     return {
         "schema_version": "adct-route-declaration-bundle-v1.0",
         "task_id": scope["task_id"],
-        "ready_authority": copy.deepcopy(READY_AUTHORITY),
+        "ready_authority": copy.deepcopy(READY_AUTHORITY_EXAMPLE),
         "declarations": [
             {
                 "schema_version": "adshadow-route-v1",
@@ -115,7 +119,7 @@ def _digest_record(path: str, digit: str) -> dict[str, str]:
 DELIVERY_EXAMPLE = {
     "schema_version": "adct-candidate-delivery-v1.0",
     "task_id": SCOPE.EXAMPLE["task_id"],
-    "ready_authority": copy.deepcopy(READY_AUTHORITY),
+    "ready_authority": copy.deepcopy(READY_AUTHORITY_EXAMPLE),
     "route_declaration_sha256": document_sha256(DECLARATION_EXAMPLE),
     "task_required_forms": ["source", "wheel", "sdist", "installed"],
     "shipped_forms": [
@@ -178,20 +182,20 @@ DELIVERY_EXAMPLE = {
     ],
 }
 
-CANDIDATE_AUTHORITY = {
+CANDIDATE_AUTHORITY_EXAMPLE = {
     "candidate_repository": "https://example.invalid/adct-synthetic-candidate",
     "candidate_commit": "e" * 40,
     "candidate_tree": "f" * 40,
 }
-ISSUANCE_REVIEW_AUTHORITY = {
+ISSUANCE_REVIEW_AUTHORITY_EXAMPLE = {
     "issuance_review_repository": "https://example.invalid/adct-synthetic-issuance-review",
     "issuance_review_commit": "a" * 40,
     "issuance_review_tree": "b" * 40,
 }
 ENGINEERING_RECEIPT_EXAMPLE = {
     "schema_version": "adct-engineering-review-receipt-v1.0",
-    **CANDIDATE_AUTHORITY,
-    **ISSUANCE_REVIEW_AUTHORITY,
+    **CANDIDATE_AUTHORITY_EXAMPLE,
+    **ISSUANCE_REVIEW_AUTHORITY_EXAMPLE,
     "verdict": "ACCEPT",
     "attack_evidence": [
         {
@@ -218,6 +222,21 @@ ENGINEERING_RECEIPT_EXAMPLE = {
     "candidate_self_tests_authoritative": False,
     "official_final_may_open": False,
 }
+ENGINEERING_EXPECTED_AUTHORITY_EXAMPLE = {
+    "schema_version": "adct-engineering-review-expected-authority-v1.0",
+    "candidate_authority": {
+        "repository": CANDIDATE_AUTHORITY_EXAMPLE["candidate_repository"],
+        "commit": CANDIDATE_AUTHORITY_EXAMPLE["candidate_commit"],
+        "tree": CANDIDATE_AUTHORITY_EXAMPLE["candidate_tree"],
+    },
+    "issuance_review_authority": {
+        "repository": ISSUANCE_REVIEW_AUTHORITY_EXAMPLE[
+            "issuance_review_repository"
+        ],
+        "commit": ISSUANCE_REVIEW_AUTHORITY_EXAMPLE["issuance_review_commit"],
+        "tree": ISSUANCE_REVIEW_AUTHORITY_EXAMPLE["issuance_review_tree"],
+    },
+}
 
 
 def _schema_errors(schema: dict[str, Any], instance: dict[str, Any]) -> list[str]:
@@ -241,21 +260,39 @@ def _v04_declaration(declaration: dict[str, Any]) -> dict[str, Any]:
     return projected
 
 
-def expected_ready_authority(
-    scope: dict[str, Any],
-    policy: dict[str, Any],
-    *,
-    scope_sha256: str | None = None,
-    route_policy_sha256: str | None = None,
-    acceptance_sha256: str | None = None,
+def ready_authority_from_issuance(
+    issuance_receipt: dict[str, Any],
 ) -> dict[str, Any]:
-    expected = copy.deepcopy(READY_AUTHORITY)
-    expected["scope_sha256"] = scope_sha256 or document_sha256(scope)
-    expected["route_policy_sha256"] = route_policy_sha256 or document_sha256(policy)
-    expected["task_local_acceptance_sha256"] = acceptance_sha256 or file_sha256(
-        ROOT / "PACKAGE_QUALITY_CONTRACT_V1.md"
-    )
-    return expected
+    schema_errors = _schema_errors(ISSUANCE_RECEIPT_SCHEMA, issuance_receipt)
+    if schema_errors:
+        raise ValueError("invalid issuance receipt: " + "; ".join(schema_errors))
+    closure = issuance_receipt["git_object_closure"]
+    ready = issuance_receipt["ready_authority"]
+    ready_content = closure["ready_content"]
+    internal_errors: list[str] = []
+    if ready["ready_commit"] != closure["ready_commit"]:
+        internal_errors.append("ready commit differs from Git closure")
+    if ready["ready_tree"] != closure["ready_tree"]:
+        internal_errors.append("ready tree differs from Git closure")
+    if ready["parent_commit"] != closure["ready_parent_commit"]:
+        internal_errors.append("ready parent differs from Git closure")
+    if (
+        issuance_receipt["examiner_handoff_sha256"]
+        != ready_content["examiner_handoff_sha256"]
+    ):
+        internal_errors.append("handoff digest differs from Git closure")
+    if internal_errors:
+        raise ValueError("invalid issuance receipt: " + "; ".join(internal_errors))
+    return {
+        "ready_task_repository": issuance_receipt["repository"],
+        "ready_task_commit": ready["ready_commit"],
+        "ready_task_tree": ready["ready_tree"],
+        "scope_sha256": ready_content["scope_sha256"],
+        "route_policy_sha256": ready_content["route_policy_sha256"],
+        "task_local_acceptance_sha256": ready_content[
+            "task_local_acceptance_sha256"
+        ],
+    }
 
 
 def task_contract_errors(
@@ -312,16 +349,19 @@ def candidate_contract_errors(
     policy: dict[str, Any],
     declaration: dict[str, Any],
     delivery: dict[str, Any],
+    issuance_receipt: dict[str, Any],
     *,
-    scope_sha256: str | None = None,
-    route_policy_sha256: str | None = None,
-    acceptance_sha256: str | None = None,
+    scope_sha256: str,
+    route_policy_sha256: str,
+    acceptance_sha256: str,
     declaration_sha256: str | None = None,
 ) -> list[str]:
     errors = task_contract_errors(scope, policy)
     declaration_schema = _schema_errors(DECLARATION_SCHEMA, declaration)
     errors.extend(declaration_schema)
     errors.extend(delivery_errors(delivery))
+    issuance_schema = _schema_errors(ISSUANCE_RECEIPT_SCHEMA, issuance_receipt)
+    errors.extend(f"issuance receipt: {item}" for item in issuance_schema)
     if errors:
         return errors
     errors.extend(
@@ -329,13 +369,25 @@ def candidate_contract_errors(
             _v04_scope(scope), _v04_policy(policy), _v04_declaration(declaration)
         )
     )
-    expected = expected_ready_authority(
-        scope,
-        policy,
-        scope_sha256=scope_sha256,
-        route_policy_sha256=route_policy_sha256,
-        acceptance_sha256=acceptance_sha256,
-    )
+    try:
+        expected = ready_authority_from_issuance(issuance_receipt)
+    except ValueError as error:
+        return [str(error)]
+    for label, actual, bound in (
+        ("scope", scope_sha256, expected["scope_sha256"]),
+        (
+            "route policy",
+            route_policy_sha256,
+            expected["route_policy_sha256"],
+        ),
+        (
+            "task-local acceptance",
+            acceptance_sha256,
+            expected["task_local_acceptance_sha256"],
+        ),
+    ):
+        if actual != bound:
+            errors.append(f"{label} bytes differ from issued ready authority")
     if declaration["ready_authority"] != expected:
         errors.append("installed declaration does not bind the exact ready authority")
     if delivery["ready_authority"] != expected:
@@ -351,11 +403,29 @@ def candidate_contract_errors(
     return errors
 
 
-def engineering_receipt_errors(receipt: dict[str, Any]) -> list[str]:
+def engineering_receipt_errors(
+    receipt: dict[str, Any], expected_authority: dict[str, Any]
+) -> list[str]:
     errors = _schema_errors(ENGINEERING_RECEIPT_SCHEMA, receipt)
+    errors.extend(
+        f"expected authority: {item}"
+        for item in _schema_errors(
+            ENGINEERING_EXPECTED_AUTHORITY_SCHEMA, expected_authority
+        )
+    )
     if errors:
         return errors
-    for field, expected in {**CANDIDATE_AUTHORITY, **ISSUANCE_REVIEW_AUTHORITY}.items():
+    candidate = expected_authority["candidate_authority"]
+    issuance_review = expected_authority["issuance_review_authority"]
+    expected_fields = {
+        "candidate_repository": candidate["repository"],
+        "candidate_commit": candidate["commit"],
+        "candidate_tree": candidate["tree"],
+        "issuance_review_repository": issuance_review["repository"],
+        "issuance_review_commit": issuance_review["commit"],
+        "issuance_review_tree": issuance_review["tree"],
+    }
+    for field, expected in expected_fields.items():
         if receipt[field] != expected:
             errors.append(f"engineering receipt {field} differs from exact authority")
     expected_categories = [
@@ -381,8 +451,8 @@ def engineering_receipt_errors(receipt: dict[str, Any]) -> list[str]:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--scope", type=Path, required=True)
-    parser.add_argument("--policy", type=Path, required=True)
+    parser.add_argument("--scope", type=Path)
+    parser.add_argument("--policy", type=Path)
     parser.add_argument(
         "--acceptance",
         type=Path,
@@ -390,28 +460,57 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--declaration", type=Path)
     parser.add_argument("--delivery", type=Path)
+    parser.add_argument("--issuance-receipt", type=Path)
+    parser.add_argument("--engineering-receipt", type=Path)
+    parser.add_argument("--engineering-expected-authority", type=Path)
     return parser.parse_args()
 
 
 def main() -> int:
     args = parse_args()
+    if args.engineering_receipt is not None or args.engineering_expected_authority is not None:
+        if args.engineering_receipt is None or args.engineering_expected_authority is None:
+            errors = [
+                "engineering receipt and explicit expected authority must be provided together"
+            ]
+        else:
+            errors = engineering_receipt_errors(
+                load_json(args.engineering_receipt),
+                load_json(args.engineering_expected_authority),
+            )
+        if errors:
+            for error in errors:
+                print(error, file=sys.stderr)
+            return 1
+        print("route-open v1.0 engineering receipt controls: PASS")
+        return 0
+    if args.scope is None or args.policy is None:
+        print("scope and policy are required outside engineering-receipt mode", file=sys.stderr)
+        return 1
     scope = load_json(args.scope)
     policy = load_json(args.policy)
     if args.declaration is None and args.delivery is None:
         errors = task_contract_errors(scope, policy)
-    elif args.declaration is not None and args.delivery is not None:
+    elif (
+        args.declaration is not None
+        and args.delivery is not None
+        and args.issuance_receipt is not None
+    ):
         errors = candidate_contract_errors(
             scope,
             policy,
             load_json(args.declaration),
             load_json(args.delivery),
+            load_json(args.issuance_receipt),
             scope_sha256=file_sha256(args.scope),
             route_policy_sha256=file_sha256(args.policy),
             acceptance_sha256=file_sha256(args.acceptance),
             declaration_sha256=file_sha256(args.declaration),
         )
     else:
-        errors = ["declaration and delivery must be provided together"]
+        errors = [
+            "declaration, delivery, and issuance receipt must be provided together"
+        ]
     if errors:
         for error in errors:
             print(error, file=sys.stderr)

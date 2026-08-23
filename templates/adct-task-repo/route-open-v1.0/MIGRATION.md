@@ -6,6 +6,9 @@
   science-preserving successor with new freeze, ready, and issuance identities.
 - `version_dispatch.py` dispatches by exact declared schema version and rejects
   unknown versions. It never rewrites an instance.
+- v1.0 authority is supplied through external issuance and explicit expected-
+  authority records. No validator requires a ready commit to self-record its
+  own future identity.
 - Existing accepted v0.4 subjects are neither modified nor invalidated.
 
 There is no registry, no service, no router, no plugin system, no generator

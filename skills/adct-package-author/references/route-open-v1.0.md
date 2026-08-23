@@ -9,6 +9,14 @@ entries/products/WRTs, workflow graph/bindings, route policy, domains, fixture
 and source-input identities, and L3 dispositions. Candidate start never opens
 official final.
 
+The external receipt, not frozen task source, records the exact ready identity.
+Issue only after `verify_issuance_v1.py` resolves the local Git commit objects,
+trees, sole-parent author→freeze→ready relation, and the canonical committed
+scope/policy/sanity/adapter/acceptance/handoff bytes. Candidate validation takes
+that receipt explicitly; engineering validation takes a separate exact expected
+candidate plus issuance-review authority record. Example identities are never
+generic validation authority.
+
 Issuance may change lifecycle prose/status, review bindings, derived validation
 or provenance evidence, deterministic materializers, tests, manifests, and
 checksums only when the normalized scientific authority above is unchanged. A

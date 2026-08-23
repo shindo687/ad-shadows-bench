@@ -41,6 +41,7 @@ def _documents() -> dict[str, Any]:
         "ROUTE_DECLARATION.example.json": ROUTE.DECLARATION_EXAMPLE,
         "CANDIDATE_DELIVERY.example.json": ROUTE.DELIVERY_EXAMPLE,
         "ENGINEERING_REVIEW_RECEIPT.example.json": ROUTE.ENGINEERING_RECEIPT_EXAMPLE,
+        "ENGINEERING_EXPECTED_AUTHORITY.example.json": ROUTE.ENGINEERING_EXPECTED_AUTHORITY_EXAMPLE,
         "MATURITY_REVIEW.example.json": ISSUANCE.REVIEW_EXAMPLE,
         "REVIEW_LEDGER.example.json": LEDGER.EXAMPLE,
     }
@@ -70,9 +71,17 @@ def materialize(check: bool = False) -> list[str]:
         handoff_path.write_bytes(handoff_bytes)
 
     issuance_receipt = dict(ISSUANCE.RECEIPT_EXAMPLE)
-    issuance_receipt["examiner_handoff_sha256"] = handoff_module.document_sha256(
-        handoff_module.generate_handoff(ROOT)
+    handoff_sha256 = handoff_module.document_sha256(handoff_module.generate_handoff(ROOT))
+    issuance_receipt["examiner_handoff_sha256"] = handoff_sha256
+    issuance_receipt["git_object_closure"] = dict(
+        issuance_receipt["git_object_closure"]
     )
+    issuance_receipt["git_object_closure"]["ready_content"] = dict(
+        issuance_receipt["git_object_closure"]["ready_content"]
+    )
+    issuance_receipt["git_object_closure"]["ready_content"][
+        "examiner_handoff_sha256"
+    ] = handoff_sha256
     issuance_path = ROOT / "ISSUANCE_RECEIPT.example.json"
     issuance_bytes = canonical_json_bytes(issuance_receipt)
     if check:

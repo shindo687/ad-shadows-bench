@@ -7,7 +7,8 @@
   "required": [
     "schema_version", "repository", "author_authority", "maturity_review_authority",
     "freeze_authority", "ready_authority", "normalized_scientific_authority_sha256",
-    "examiner_handoff_sha256", "verdict", "official_final_may_open"
+    "examiner_handoff_sha256", "git_object_closure", "verdict",
+    "official_final_may_open"
   ],
   "properties": {
     "schema_version": {"const": "adct-issuance-receipt-v1.0"},
@@ -18,12 +19,17 @@
     "ready_authority": {"$ref": "#/$defs/ready_child_commit_tree"},
     "normalized_scientific_authority_sha256": {"$ref": "#/$defs/sha256"},
     "examiner_handoff_sha256": {"$ref": "#/$defs/sha256"},
+    "git_object_closure": {"$ref": "#/$defs/git_object_closure"},
     "verdict": {"const": "ISSUED_TASK_READY"},
     "official_final_may_open": {"const": false}
   },
   "$defs": {
     "git_identity": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
     "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "safe_path": {
+      "type": "string",
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[A-Za-z0-9._/-]+$"
+    },
     "commit_tree": {
       "type": "object", "additionalProperties": false,
       "required": ["commit", "tree"],
@@ -57,6 +63,73 @@
         "ready_commit": {"$ref": "#/$defs/git_identity"},
         "ready_tree": {"$ref": "#/$defs/git_identity"},
         "parent_commit": {"$ref": "#/$defs/git_identity"}
+      }
+    },
+    "content_paths": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "scope", "route_policy", "public_sanity", "examiner_handoff",
+        "task_local_acceptance", "adapter_contract"
+      ],
+      "properties": {
+        "scope": {"$ref": "#/$defs/safe_path"},
+        "route_policy": {"$ref": "#/$defs/safe_path"},
+        "public_sanity": {"$ref": "#/$defs/safe_path"},
+        "examiner_handoff": {"$ref": "#/$defs/safe_path"},
+        "task_local_acceptance": {"$ref": "#/$defs/safe_path"},
+        "adapter_contract": {"$ref": "#/$defs/safe_path"}
+      }
+    },
+    "freeze_content": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "scope_sha256", "route_policy_sha256", "public_sanity_sha256",
+        "task_local_acceptance_sha256", "adapter_contract_sha256"
+      ],
+      "properties": {
+        "scope_sha256": {"$ref": "#/$defs/sha256"},
+        "route_policy_sha256": {"$ref": "#/$defs/sha256"},
+        "public_sanity_sha256": {"$ref": "#/$defs/sha256"},
+        "task_local_acceptance_sha256": {"$ref": "#/$defs/sha256"},
+        "adapter_contract_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "ready_content": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "scope_sha256", "route_policy_sha256", "public_sanity_sha256",
+        "examiner_handoff_sha256", "task_local_acceptance_sha256",
+        "adapter_contract_sha256"
+      ],
+      "properties": {
+        "scope_sha256": {"$ref": "#/$defs/sha256"},
+        "route_policy_sha256": {"$ref": "#/$defs/sha256"},
+        "public_sanity_sha256": {"$ref": "#/$defs/sha256"},
+        "examiner_handoff_sha256": {"$ref": "#/$defs/sha256"},
+        "task_local_acceptance_sha256": {"$ref": "#/$defs/sha256"},
+        "adapter_contract_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "git_object_closure": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "schema_version", "author_commit", "author_tree", "freeze_commit",
+        "freeze_tree", "freeze_parent_commit", "ready_commit", "ready_tree",
+        "ready_parent_commit", "content_paths", "freeze_content", "ready_content"
+      ],
+      "properties": {
+        "schema_version": {"const": "adct-local-git-object-closure-v1.0"},
+        "author_commit": {"$ref": "#/$defs/git_identity"},
+        "author_tree": {"$ref": "#/$defs/git_identity"},
+        "freeze_commit": {"$ref": "#/$defs/git_identity"},
+        "freeze_tree": {"$ref": "#/$defs/git_identity"},
+        "freeze_parent_commit": {"$ref": "#/$defs/git_identity"},
+        "ready_commit": {"$ref": "#/$defs/git_identity"},
+        "ready_tree": {"$ref": "#/$defs/git_identity"},
+        "ready_parent_commit": {"$ref": "#/$defs/git_identity"},
+        "content_paths": {"$ref": "#/$defs/content_paths"},
+        "freeze_content": {"$ref": "#/$defs/freeze_content"},
+        "ready_content": {"$ref": "#/$defs/ready_content"}
       }
     }
   }

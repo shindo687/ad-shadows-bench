@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:matrixharness:adct:engineering-review-expected-authority:v1.0",
+  "title": "ADCT explicit engineering review expected authority v1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "candidate_authority", "issuance_review_authority"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "adct-engineering-review-expected-authority-v1.0"
+    },
+    "candidate_authority": {"$ref": "#/$defs/repository_commit_tree"},
+    "issuance_review_authority": {"$ref": "#/$defs/repository_commit_tree"}
+  },
+  "$defs": {
+    "git_identity": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "repository_commit_tree": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository", "commit", "tree"],
+      "properties": {
+        "repository": {"type": "string", "minLength": 1},
+        "commit": {"$ref": "#/$defs/git_identity"},
+        "tree": {"$ref": "#/$defs/git_identity"}
+      }
+    }
+  }
+}

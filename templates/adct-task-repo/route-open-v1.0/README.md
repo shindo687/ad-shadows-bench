@@ -15,6 +15,13 @@ propagation; task-frozen numeric type, dtype, shape, and finiteness checks;
 source-to-binary, platform, licence, and dependency closure; and independent
 reviewer attacks.
 
+The issuance receipt is external to the future ready commit and contains a
+required local-Git object/content closure. `verify_issuance_v1.py` resolves the
+actual commits, trees, unique parents, and committed public bytes before
+recognizing `ISSUED_TASK_READY`. Candidate and engineering validators take
+explicit issuance/expected-authority files; checked-in identities are examples,
+never generic defaults.
+
 `EXAMINER_HANDOFF.json` is a deterministic noncanonical public projection. It
 contains no private cases, oracle, tolerance, mutant, custody, runner/image,
 platform-root, registry, router, DSL, plugin, resolver, or service field. It

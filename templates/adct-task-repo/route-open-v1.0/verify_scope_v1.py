@@ -26,6 +26,7 @@ from contract_common import (  # noqa: E402
     loads_json,
     schema_error_messages,
 )
+from numeric_policy import resolve_output_dtype  # noqa: E402
 
 
 def _load_v04():
@@ -172,6 +173,13 @@ def semantic_errors(instance: dict[str, Any]) -> list[str]:
             )
         if any(item["finite"] is not True for item in policies):
             errors.append(f"{entry_id} every output policy must require finiteness")
+        for policy in policies:
+            try:
+                resolve_output_dtype(policy["numeric_type"], policy["dtype"])
+            except (TypeError, ValueError) as error:
+                errors.append(
+                    f"{entry_id} {policy['product']} output policy: {error}"
+                )
 
     matrix = instance.get("applicability_matrix")
     if matrix is not None:

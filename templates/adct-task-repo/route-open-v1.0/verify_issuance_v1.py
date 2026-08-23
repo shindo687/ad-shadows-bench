@@ -5,9 +5,13 @@ from __future__ import annotations
 
 import argparse
 import copy
+import hashlib
 import importlib.util
+import os
 from pathlib import Path
+import subprocess
 import sys
+import tempfile
 from typing import Any
 
 from jsonschema import Draft202012Validator
@@ -18,6 +22,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from contract_common import (  # noqa: E402
+    canonical_json_bytes,
     document_sha256,
     file_sha256,
     load_json,
@@ -125,6 +130,34 @@ NORMALIZED_AUTHORITY_SHA256 = normalized_issuance_authority_sha256(
     READY_SCOPE_EXAMPLE, ROUTE.POLICY_EXAMPLE, PUBLIC_SANITY_SHA256
 )
 
+CONTENT_PATHS_EXAMPLE = {
+    "scope": "PACKAGE_SCOPE.json",
+    "route_policy": "ROUTE_POLICY.json",
+    "public_sanity": "sanity_check_route_open.py",
+    "examiner_handoff": "EXAMINER_HANDOFF.json",
+    "task_local_acceptance": "PACKAGE_QUALITY_CONTRACT_V1.md",
+    "adapter_contract": "adapter_spec.py",
+}
+FREEZE_CONTENT_EXAMPLE = {
+    "scope_sha256": document_sha256(FREEZE_SCOPE_EXAMPLE),
+    "route_policy_sha256": document_sha256(ROUTE.POLICY_EXAMPLE),
+    "public_sanity_sha256": PUBLIC_SANITY_SHA256,
+    "task_local_acceptance_sha256": file_sha256(
+        ROOT / "PACKAGE_QUALITY_CONTRACT_V1.md"
+    ),
+    "adapter_contract_sha256": file_sha256(ROOT / "adapter_spec.py"),
+}
+READY_CONTENT_EXAMPLE = {
+    "scope_sha256": document_sha256(READY_SCOPE_EXAMPLE),
+    "route_policy_sha256": document_sha256(ROUTE.POLICY_EXAMPLE),
+    "public_sanity_sha256": PUBLIC_SANITY_SHA256,
+    "examiner_handoff_sha256": HANDOFF_SHA256,
+    "task_local_acceptance_sha256": file_sha256(
+        ROOT / "PACKAGE_QUALITY_CONTRACT_V1.md"
+    ),
+    "adapter_contract_sha256": file_sha256(ROOT / "adapter_spec.py"),
+}
+
 REVIEW_EXAMPLE = {
     "schema_version": "adct-maturity-review-v1.0",
     "author_repository": AUTHOR_AUTHORITY["repository"],
@@ -148,6 +181,20 @@ RECEIPT_EXAMPLE = {
     "ready_authority": copy.deepcopy(READY_COMMIT_AUTHORITY),
     "normalized_scientific_authority_sha256": NORMALIZED_AUTHORITY_SHA256,
     "examiner_handoff_sha256": HANDOFF_SHA256,
+    "git_object_closure": {
+        "schema_version": "adct-local-git-object-closure-v1.0",
+        "author_commit": AUTHOR_AUTHORITY["commit"],
+        "author_tree": AUTHOR_AUTHORITY["tree"],
+        "freeze_commit": FREEZE_AUTHORITY["commit"],
+        "freeze_tree": FREEZE_AUTHORITY["tree"],
+        "freeze_parent_commit": FREEZE_AUTHORITY["parent_commit"],
+        "ready_commit": READY_COMMIT_AUTHORITY["ready_commit"],
+        "ready_tree": READY_COMMIT_AUTHORITY["ready_tree"],
+        "ready_parent_commit": READY_COMMIT_AUTHORITY["parent_commit"],
+        "content_paths": copy.deepcopy(CONTENT_PATHS_EXAMPLE),
+        "freeze_content": copy.deepcopy(FREEZE_CONTENT_EXAMPLE),
+        "ready_content": copy.deepcopy(READY_CONTENT_EXAMPLE),
+    },
     "verdict": "ISSUED_TASK_READY",
     "official_final_may_open": False,
 }
@@ -157,25 +204,198 @@ def _schema_errors(schema: dict[str, Any], instance: dict[str, Any]) -> list[str
     return schema_error_messages(Draft202012Validator(schema), instance)
 
 
+def _git(repository: Path, *arguments: str, input_bytes: bytes | None = None) -> bytes:
+    result = subprocess.run(
+        ["git", "-C", str(repository), *arguments],
+        input=input_bytes,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        check=False,
+    )
+    if result.returncode != 0:
+        detail = result.stderr.decode("utf-8", errors="replace").strip()
+        raise ValueError(f"git {' '.join(arguments)} failed: {detail}")
+    return result.stdout
+
+
+def _commit_object(repository: Path, commit: str) -> tuple[str, list[str]]:
+    _git(repository, "cat-file", "-e", f"{commit}^{{commit}}")
+    tree = _git(repository, "rev-parse", f"{commit}^{{tree}}").decode().strip()
+    parents_line = _git(repository, "rev-list", "--parents", "-n", "1", commit)
+    fields = parents_line.decode("ascii").strip().split()
+    if not fields or fields[0] != commit:
+        raise ValueError(f"Git returned inconsistent commit identity for {commit}")
+    return tree, fields[1:]
+
+
+def _blob(repository: Path, commit: str, path: str) -> bytes:
+    return _git(repository, "show", f"{commit}:{path}")
+
+
+def _sha256_bytes(value: bytes) -> str:
+    return hashlib.sha256(value).hexdigest()
+
+
+def _load_handoff_module():
+    path = ROOT / "examiner_handoff.py"
+    spec = importlib.util.spec_from_file_location("_adct_handoff_v10_for_issuance", path)
+    if spec is None or spec.loader is None:  # pragma: no cover
+        raise RuntimeError(f"cannot load {path}")
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
 def freeze_ready_errors(
-    freeze_scope: dict[str, Any],
-    ready_scope: dict[str, Any],
     review: dict[str, Any],
     receipt: dict[str, Any],
-    *,
-    freeze_policy: dict[str, Any] | None = None,
-    ready_policy: dict[str, Any] | None = None,
-    freeze_public_sanity_sha256: str | None = None,
-    ready_public_sanity_sha256: str | None = None,
+    repository: Path,
 ) -> list[str]:
     errors: list[str] = []
-    for label, scope in (("freeze", freeze_scope), ("ready", ready_scope)):
-        schema, semantic = SCOPE.validation_errors(scope)
-        errors.extend(f"{label}: {item}" for item in (*schema, *semantic))
     errors.extend(f"review: {item}" for item in _schema_errors(REVIEW_SCHEMA, review))
     errors.extend(
         f"issuance receipt: {item}"
         for item in _schema_errors(RECEIPT_SCHEMA, receipt)
+    )
+    if errors:
+        return errors
+
+    repository = Path(repository).resolve()
+    closure = receipt["git_object_closure"]
+    author = receipt["author_authority"]
+    freeze = receipt["freeze_authority"]
+    ready = receipt["ready_authority"]
+
+    if len({author["commit"], freeze["commit"], ready["ready_commit"]}) != 3:
+        errors.append("author, freeze, and ready must be distinct commits")
+    if freeze["commit"] == freeze["parent_commit"]:
+        errors.append("freeze commit cannot equal its parent")
+    if ready["ready_commit"] == ready["parent_commit"]:
+        errors.append("ready commit cannot equal its parent")
+    if freeze["tree"] == ready["ready_tree"]:
+        errors.append("freeze and ready trees cannot be identical")
+
+    authority_pairs = (
+        ("author commit", author["commit"], closure["author_commit"]),
+        ("author tree", author["tree"], closure["author_tree"]),
+        ("freeze commit", freeze["commit"], closure["freeze_commit"]),
+        ("freeze tree", freeze["tree"], closure["freeze_tree"]),
+        (
+            "freeze parent",
+            freeze["parent_commit"],
+            closure["freeze_parent_commit"],
+        ),
+        ("ready commit", ready["ready_commit"], closure["ready_commit"]),
+        ("ready tree", ready["ready_tree"], closure["ready_tree"]),
+        (
+            "ready parent",
+            ready["parent_commit"],
+            closure["ready_parent_commit"],
+        ),
+    )
+    for label, authority_value, closure_value in authority_pairs:
+        if authority_value != closure_value:
+            errors.append(f"{label} differs from Git object closure")
+    if errors:
+        return errors
+
+    try:
+        author_tree, _author_parents = _commit_object(repository, author["commit"])
+        freeze_tree, freeze_parents = _commit_object(repository, freeze["commit"])
+        ready_tree, ready_parents = _commit_object(repository, ready["ready_commit"])
+    except ValueError as error:
+        return [str(error)]
+    if author_tree != author["tree"]:
+        errors.append("author commit does not resolve to recorded tree")
+    if freeze_tree != freeze["tree"]:
+        errors.append("freeze commit does not resolve to recorded tree")
+    if ready_tree != ready["ready_tree"]:
+        errors.append("ready commit does not resolve to recorded tree")
+    if freeze_parents != [author["commit"]]:
+        errors.append("freeze must have exactly the reviewed author as its sole parent")
+    if ready_parents != [freeze["commit"]]:
+        errors.append("ready must have exactly freeze as its sole parent")
+    if errors:
+        return errors
+
+    paths = closure["content_paths"]
+    try:
+        freeze_scope_bytes = _blob(repository, freeze["commit"], paths["scope"])
+        freeze_policy_bytes = _blob(
+            repository, freeze["commit"], paths["route_policy"]
+        )
+        freeze_sanity_bytes = _blob(
+            repository, freeze["commit"], paths["public_sanity"]
+        )
+        freeze_acceptance_bytes = _blob(
+            repository, freeze["commit"], paths["task_local_acceptance"]
+        )
+        freeze_adapter_bytes = _blob(
+            repository, freeze["commit"], paths["adapter_contract"]
+        )
+        ready_scope_bytes = _blob(repository, ready["ready_commit"], paths["scope"])
+        ready_policy_bytes = _blob(
+            repository, ready["ready_commit"], paths["route_policy"]
+        )
+        ready_sanity_bytes = _blob(
+            repository, ready["ready_commit"], paths["public_sanity"]
+        )
+        ready_handoff_bytes = _blob(
+            repository, ready["ready_commit"], paths["examiner_handoff"]
+        )
+        ready_acceptance_bytes = _blob(
+            repository, ready["ready_commit"], paths["task_local_acceptance"]
+        )
+        ready_adapter_bytes = _blob(
+            repository, ready["ready_commit"], paths["adapter_contract"]
+        )
+        freeze_scope = loads_json(freeze_scope_bytes.decode("utf-8"), "freeze scope")
+        ready_scope = loads_json(ready_scope_bytes.decode("utf-8"), "ready scope")
+        freeze_policy = loads_json(
+            freeze_policy_bytes.decode("utf-8"), "freeze route policy"
+        )
+        ready_policy = loads_json(
+            ready_policy_bytes.decode("utf-8"), "ready route policy"
+        )
+        handoff = loads_json(ready_handoff_bytes.decode("utf-8"), "ready handoff")
+    except (UnicodeDecodeError, ValueError) as error:
+        return [f"exact Git content load failed: {error}"]
+
+    actual_freeze_content = {
+        "scope_sha256": _sha256_bytes(freeze_scope_bytes),
+        "route_policy_sha256": _sha256_bytes(freeze_policy_bytes),
+        "public_sanity_sha256": _sha256_bytes(freeze_sanity_bytes),
+        "task_local_acceptance_sha256": _sha256_bytes(freeze_acceptance_bytes),
+        "adapter_contract_sha256": _sha256_bytes(freeze_adapter_bytes),
+    }
+    actual_ready_content = {
+        "scope_sha256": _sha256_bytes(ready_scope_bytes),
+        "route_policy_sha256": _sha256_bytes(ready_policy_bytes),
+        "public_sanity_sha256": _sha256_bytes(ready_sanity_bytes),
+        "examiner_handoff_sha256": _sha256_bytes(ready_handoff_bytes),
+        "task_local_acceptance_sha256": _sha256_bytes(ready_acceptance_bytes),
+        "adapter_contract_sha256": _sha256_bytes(ready_adapter_bytes),
+    }
+    if closure["freeze_content"] != actual_freeze_content:
+        errors.append("freeze content digests differ from exact Git tree bytes")
+    if closure["ready_content"] != actual_ready_content:
+        errors.append("ready content digests differ from exact Git tree bytes")
+    if receipt["examiner_handoff_sha256"] != actual_ready_content[
+        "examiner_handoff_sha256"
+    ]:
+        errors.append("issuance receipt does not bind exact ready-tree handoff")
+
+    for label, scope in (("freeze", freeze_scope), ("ready", ready_scope)):
+        schema, semantic = SCOPE.validation_errors(scope)
+        errors.extend(f"{label}: {item}" for item in (*schema, *semantic))
+    errors.extend(
+        f"freeze route: {item}"
+        for item in ROUTE.task_contract_errors(freeze_scope, freeze_policy)
+    )
+    errors.extend(
+        f"ready route: {item}"
+        for item in ROUTE.task_contract_errors(ready_scope, ready_policy)
     )
     if errors:
         return errors
@@ -197,17 +417,15 @@ def freeze_ready_errors(
     if ready_scope["readiness"] != expected_ready:
         errors.append("ready child must open candidate start but keep final closed")
 
-    freeze_policy = freeze_policy or ROUTE.POLICY_EXAMPLE
-    ready_policy = ready_policy or ROUTE.POLICY_EXAMPLE
     freeze_digest = normalized_issuance_authority_sha256(
         freeze_scope,
         freeze_policy,
-        freeze_public_sanity_sha256 or PUBLIC_SANITY_SHA256,
+        actual_freeze_content["public_sanity_sha256"],
     )
     ready_digest = normalized_issuance_authority_sha256(
         ready_scope,
         ready_policy,
-        ready_public_sanity_sha256 or PUBLIC_SANITY_SHA256,
+        actual_ready_content["public_sanity_sha256"],
     )
     if freeze_digest != ready_digest:
         errors.append("freeze-to-ready changed normalized scientific authority")
@@ -243,56 +461,249 @@ def freeze_ready_errors(
         == receipt["freeze_authority"]["commit"]
     ):
         errors.append("freeze and ready must be distinct commits")
-    if receipt["examiner_handoff_sha256"] != expected_handoff_sha256():
-        errors.append("issuance receipt does not bind exact examiner handoff")
+    if freeze_policy_bytes != ready_policy_bytes:
+        errors.append("freeze-to-ready changed route policy bytes")
+    if freeze_sanity_bytes != ready_sanity_bytes:
+        errors.append("freeze-to-ready changed public sanity bytes")
+    if freeze_acceptance_bytes != ready_acceptance_bytes:
+        errors.append("freeze-to-ready changed task-local acceptance bytes")
+    if freeze_adapter_bytes != ready_adapter_bytes:
+        errors.append("freeze-to-ready changed adapter contract bytes")
+
+    handoff_module = _load_handoff_module()
+    handoff_schema_errors = schema_error_messages(
+        Draft202012Validator(handoff_module.SCHEMA), handoff
+    )
+    if handoff_schema_errors:
+        errors.extend(f"ready handoff: {item}" for item in handoff_schema_errors)
+        return errors
+    expected_role_paths = {
+        "scope": paths["scope"],
+        "route_policy": paths["route_policy"],
+        "package_quality_or_milestone_contract": paths["task_local_acceptance"],
+        "adapter_contract": paths["adapter_contract"],
+        "public_sanity": paths["public_sanity"],
+    }
+    actual_role_paths = {
+        record["role"]: record["path"] for record in handoff["canonical_contracts"]
+    }
+    if actual_role_paths != expected_role_paths:
+        errors.append("ready handoff canonical paths differ from Git closure paths")
+        return errors
+    with tempfile.TemporaryDirectory(prefix="adct-v1-handoff-tree-") as raw:
+        root = Path(raw)
+        for record in handoff["canonical_contracts"]:
+            relative = Path(record["path"])
+            if relative.is_absolute() or ".." in relative.parts:
+                errors.append("ready handoff canonical path is unsafe")
+                return errors
+            content = _blob(repository, ready["ready_commit"], record["path"])
+            destination = root / record["path"]
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            destination.write_bytes(content)
+        handoff_errors = handoff_module.validation_errors(handoff, root)
+    errors.extend(f"ready handoff: {item}" for item in handoff_errors)
     return errors
+
+
+def _write_document(path: Path, value: dict[str, Any]) -> None:
+    path.write_bytes(canonical_json_bytes(value))
+
+
+def _commit(repository: Path, message: str) -> tuple[str, str]:
+    environment = {
+        **os.environ,
+        "GIT_AUTHOR_NAME": "ADCT issuance fixture",
+        "GIT_AUTHOR_EMAIL": "adct@example.invalid",
+        "GIT_COMMITTER_NAME": "ADCT issuance fixture",
+        "GIT_COMMITTER_EMAIL": "adct@example.invalid",
+    }
+    subprocess.run(
+        ["git", "-C", str(repository), "add", "."],
+        check=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        env=environment,
+    )
+    subprocess.run(
+        ["git", "-C", str(repository), "commit", "-m", message],
+        check=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        env=environment,
+    )
+    commit = _git(repository, "rev-parse", "HEAD").decode().strip()
+    tree = _git(repository, "rev-parse", "HEAD^{tree}").decode().strip()
+    return commit, tree
+
+
+def build_self_test_fixture(repository: Path) -> dict[str, Any]:
+    """Build a real three-commit public Git fixture for CLI/tests only."""
+
+    repository = Path(repository).resolve()
+    repository.mkdir(parents=True, exist_ok=False)
+    subprocess.run(
+        ["git", "init", "-b", "main", str(repository)],
+        check=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+    )
+    for name in (
+        "sanity_check_route_open.py",
+        "PACKAGE_QUALITY_CONTRACT_V1.md",
+        "adapter_spec.py",
+    ):
+        (repository / name).write_bytes((ROOT / name).read_bytes())
+    _write_document(repository / "ROUTE_POLICY.json", ROUTE.POLICY_EXAMPLE)
+
+    author_scope = copy.deepcopy(SCOPE.EXAMPLE)
+    author_scope["scope_status"] = "draft"
+    author_scope["readiness"] = {
+        "scope_frozen": False,
+        "task_ready": False,
+        "candidate_may_start": False,
+        "official_final_may_open": False,
+    }
+    _write_document(repository / "PACKAGE_SCOPE.json", author_scope)
+    author_commit, author_tree = _commit(repository, "author scope")
+
+    _write_document(repository / "PACKAGE_SCOPE.json", FREEZE_SCOPE_EXAMPLE)
+    freeze_commit, freeze_tree = _commit(repository, "freeze scope")
+
+    _write_document(repository / "PACKAGE_SCOPE.json", READY_SCOPE_EXAMPLE)
+    handoff_module = _load_handoff_module()
+    handoff = handoff_module.generate_handoff(repository)
+    _write_document(repository / "EXAMINER_HANDOFF.json", handoff)
+    ready_commit, ready_tree = _commit(repository, "issue ready")
+
+    review_repository = "https://example.invalid/maturity-review"
+    repository_identity = "file://" + repository.as_posix()
+    sanity_sha256 = _sha256_bytes(
+        _blob(repository, freeze_commit, CONTENT_PATHS_EXAMPLE["public_sanity"])
+    )
+    normalized = normalized_issuance_authority_sha256(
+        FREEZE_SCOPE_EXAMPLE, ROUTE.POLICY_EXAMPLE, sanity_sha256
+    )
+    review = {
+        "schema_version": "adct-maturity-review-v1.0",
+        "author_repository": repository_identity,
+        "author_commit": author_commit,
+        "author_tree": author_tree,
+        "review_repository": review_repository,
+        "review_commit": "8" * 40,
+        "review_tree": "7" * 40,
+        "verdict": "AUTHORIZE_SCOPE_FREEZE",
+        "reviewed_normalized_scientific_authority_sha256": normalized,
+    }
+    freeze_content = {
+        "scope_sha256": _sha256_bytes(
+            _blob(repository, freeze_commit, CONTENT_PATHS_EXAMPLE["scope"])
+        ),
+        "route_policy_sha256": _sha256_bytes(
+            _blob(repository, freeze_commit, CONTENT_PATHS_EXAMPLE["route_policy"])
+        ),
+        "public_sanity_sha256": sanity_sha256,
+        "task_local_acceptance_sha256": _sha256_bytes(
+            _blob(
+                repository,
+                freeze_commit,
+                CONTENT_PATHS_EXAMPLE["task_local_acceptance"],
+            )
+        ),
+        "adapter_contract_sha256": _sha256_bytes(
+            _blob(repository, freeze_commit, CONTENT_PATHS_EXAMPLE["adapter_contract"])
+        ),
+    }
+    ready_content = {
+        "scope_sha256": _sha256_bytes(
+            _blob(repository, ready_commit, CONTENT_PATHS_EXAMPLE["scope"])
+        ),
+        "route_policy_sha256": _sha256_bytes(
+            _blob(repository, ready_commit, CONTENT_PATHS_EXAMPLE["route_policy"])
+        ),
+        "public_sanity_sha256": _sha256_bytes(
+            _blob(repository, ready_commit, CONTENT_PATHS_EXAMPLE["public_sanity"])
+        ),
+        "examiner_handoff_sha256": _sha256_bytes(
+            _blob(repository, ready_commit, CONTENT_PATHS_EXAMPLE["examiner_handoff"])
+        ),
+        "task_local_acceptance_sha256": _sha256_bytes(
+            _blob(
+                repository,
+                ready_commit,
+                CONTENT_PATHS_EXAMPLE["task_local_acceptance"],
+            )
+        ),
+        "adapter_contract_sha256": _sha256_bytes(
+            _blob(repository, ready_commit, CONTENT_PATHS_EXAMPLE["adapter_contract"])
+        ),
+    }
+    receipt = {
+        "schema_version": "adct-issuance-receipt-v1.0",
+        "repository": repository_identity,
+        "author_authority": {"commit": author_commit, "tree": author_tree},
+        "maturity_review_authority": {
+            "repository": review_repository,
+            "commit": review["review_commit"],
+            "tree": review["review_tree"],
+        },
+        "freeze_authority": {
+            "commit": freeze_commit,
+            "tree": freeze_tree,
+            "parent_commit": author_commit,
+        },
+        "ready_authority": {
+            "ready_commit": ready_commit,
+            "ready_tree": ready_tree,
+            "parent_commit": freeze_commit,
+        },
+        "normalized_scientific_authority_sha256": normalized,
+        "examiner_handoff_sha256": ready_content["examiner_handoff_sha256"],
+        "git_object_closure": {
+            "schema_version": "adct-local-git-object-closure-v1.0",
+            "author_commit": author_commit,
+            "author_tree": author_tree,
+            "freeze_commit": freeze_commit,
+            "freeze_tree": freeze_tree,
+            "freeze_parent_commit": author_commit,
+            "ready_commit": ready_commit,
+            "ready_tree": ready_tree,
+            "ready_parent_commit": freeze_commit,
+            "content_paths": copy.deepcopy(CONTENT_PATHS_EXAMPLE),
+            "freeze_content": freeze_content,
+            "ready_content": ready_content,
+        },
+        "verdict": "ISSUED_TASK_READY",
+        "official_final_may_open": False,
+    }
+    return {"review": review, "receipt": receipt, "repository": repository}
 
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--freeze-scope", type=Path, default=ROOT / "PACKAGE_SCOPE.freeze.example.json"
-    )
-    parser.add_argument(
-        "--ready-scope", type=Path, default=ROOT / "PACKAGE_SCOPE.v1.0.example.json"
-    )
-    parser.add_argument(
-        "--review", type=Path, default=ROOT / "MATURITY_REVIEW.example.json"
-    )
-    parser.add_argument(
-        "--freeze-policy", type=Path, default=ROOT / "ROUTE_POLICY.example.json"
-    )
-    parser.add_argument(
-        "--ready-policy", type=Path, default=ROOT / "ROUTE_POLICY.example.json"
-    )
-    parser.add_argument(
-        "--freeze-public-sanity",
-        type=Path,
-        default=ROOT / "sanity_check_route_open.py",
-    )
-    parser.add_argument(
-        "--ready-public-sanity",
-        type=Path,
-        default=ROOT / "sanity_check_route_open.py",
-    )
-    parser.add_argument(
-        "--receipt", type=Path, default=ROOT / "ISSUANCE_RECEIPT.example.json"
-    )
+    parser.add_argument("--repository", type=Path)
+    parser.add_argument("--review", type=Path)
+    parser.add_argument("--receipt", type=Path)
+    parser.add_argument("--self-test", action="store_true")
     return parser.parse_args()
 
 
 def main() -> int:
     args = parse_args()
-    errors = freeze_ready_errors(
-        load_json(args.freeze_scope),
-        load_json(args.ready_scope),
-        load_json(args.review),
-        load_json(args.receipt),
-        freeze_policy=load_json(args.freeze_policy),
-        ready_policy=load_json(args.ready_policy),
-        freeze_public_sanity_sha256=file_sha256(args.freeze_public_sanity),
-        ready_public_sanity_sha256=file_sha256(args.ready_public_sanity),
-    )
+    if args.self_test or (
+        args.repository is None and args.review is None and args.receipt is None
+    ):
+        with tempfile.TemporaryDirectory(prefix="adct-v1-issuance-self-test-") as raw:
+            fixture = build_self_test_fixture(Path(raw) / "task")
+            errors = freeze_ready_errors(
+                fixture["review"], fixture["receipt"], fixture["repository"]
+            )
+    elif args.repository is not None and args.review is not None and args.receipt is not None:
+        errors = freeze_ready_errors(
+            load_json(args.review), load_json(args.receipt), args.repository
+        )
+    else:
+        errors = ["repository, review, and receipt must be provided together"]
     if errors:
         for error in errors:
             print(error, file=sys.stderr)

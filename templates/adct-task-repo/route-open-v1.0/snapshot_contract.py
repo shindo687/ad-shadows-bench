@@ -15,6 +15,8 @@ from typing import Any, Mapping
 
 import numpy as np
 
+from numeric_policy import resolve_output_dtype, resolve_snapshot_array_dtype
+
 
 @dataclass(frozen=True)
 class FileMaterial:
@@ -35,10 +37,7 @@ class TaskFrozenOutputPolicy:
     finite: bool = True
 
     def __post_init__(self) -> None:
-        if self.numeric_type not in {"real", "complex", "integer"}:
-            raise ValueError("numeric_type must be real, complex, or integer")
-        if not self.dtype:
-            raise ValueError("dtype must be task-frozen")
+        resolve_output_dtype(self.numeric_type, self.dtype)
         if any(not isinstance(item, int) or item < 0 for item in self.shape):
             raise ValueError("shape dimensions must be non-negative integers")
         if self.finite is not True:
@@ -47,6 +46,7 @@ class TaskFrozenOutputPolicy:
 
 def _freeze(value: Any) -> Any:
     if isinstance(value, np.ndarray):
+        resolve_snapshot_array_dtype(value.dtype)
         material = np.array(value, copy=True, order="C")
         return (
             "ndarray",
@@ -65,9 +65,9 @@ def _freeze(value: Any) -> Any:
             content,
         )
     if isinstance(value, Mapping):
-        frozen_items = tuple((str(key), _freeze(item)) for key, item in value.items())
-        if len({key for key, _ in frozen_items}) != len(frozen_items):
-            raise ValueError("snapshot mapping keys are ambiguous after string conversion")
+        if not all(isinstance(key, str) for key in value):
+            raise TypeError("snapshot mapping keys must be strings")
+        frozen_items = tuple((key, _freeze(item)) for key, item in value.items())
         return ("mapping", frozen_items)
     if isinstance(value, list):
         return ("list", tuple(_freeze(item) for item in value))
@@ -210,7 +210,8 @@ def validate_numeric_output(
     if not isinstance(value, (np.ndarray, np.generic)):
         raise TypeError("output must be an explicit numeric array or scalar")
     material = np.asarray(value)
-    if material.dtype != np.dtype(policy.dtype):
+    expected_dtype = resolve_output_dtype(policy.numeric_type, policy.dtype)
+    if material.dtype != expected_dtype:
         raise TypeError(
             f"output dtype {material.dtype} differs from task-frozen {policy.dtype}"
         )
