@@ -19,4 +19,6 @@ QUSPIN-02 的唯一 primary public result 是 `2026-08-16-adbc-quspin-02-registr
 早期 staged-adapter 快照只作历史 join 说明，不向网页提供 headline 或曲线数值。
 
 运行 `PYTHONPATH=.:src python3 tools/check_web_benchmark_v0.py` 可检查跨文件引用、源摘要、JSON
-Pointer 数值、CSV 派生比例、QUSPIN-02 的 P 曲线分类和 Vina 的 fail-closed 边界。
+Pointer 字段绑定、七个 case 键的唯一性、QUSPIN-02 的 P 曲线分类和 Vina 的 fail-closed 边界。
+`web-demo-v0.schema.json` 是实际执行的 Draft 2020-12 多文档 schema；checker 会严格验证
+packages、runs、claims、nonclaims、figure specs 与 provenance，拒绝缺字段和额外字段。

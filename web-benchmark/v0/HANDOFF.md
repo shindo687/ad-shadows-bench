@@ -11,8 +11,12 @@
 - 画图约束：`figures-specs/figure-specs.json`
 - 字段来源与摘要：`provenance.json`
 
-网页第一屏只允许使用 manifest 的 `public_headline_policy.eligible_package_ids`。四张公开案例卡可显示
-`utility=verified`；engineering 与 examiner 仍显示 `not_claimed`。AutoDock Vina 必须显示为
+`web-demo-v0.schema.json` 是 checker 实际执行的严格多文档 schema。每个 run 的主值、门限、单位，
+每条 timing 的中位数与重复次数，以及 claims 中的复合 `values` 都有独立字段级 source binding；
+verified claim 必须绑定其 run 的 primary source，historical source 只能出现在 supporting 列表。
+
+网页第一屏只允许使用 manifest 的 `public_headline_policy.eligible_package_ids`。四个公开包包含七张
+独立 case 卡，可显示 `utility=verified`；engineering 与 examiner 仍显示 `not_claimed`。AutoDock Vina 必须显示为
 `review_pending / provisional`，不渲染结果数值、排名、通过徽章或 headline。
 
 ## 首批公开数值
@@ -27,8 +31,9 @@
 | pymatgen | ADBC-PMG-03 | 1.4210854715202004e-14 degree | 1e-12 | 六参数晶胞精修最大角度偏差 |
 | QuSpin | ADBC-QUSPIN-02 | 6.179196043731849e-12 | 4.421511128390815e-11 | 脉冲控制梯度相对精确 GRAPE |
 
-`gate_fraction` 只是上两列相除，便于画“是否在门内”的图，不是跨包精度排名。时间列只可在同一
-case facet 内展示，必须同时显示“描述性、不计分、不可外推”。FiPy 没有解析臂，空值不要补零。
+七张通过卡必须以唯一 `case_id` 为键，保持 CSV 源顺序且不排序。每张卡只显示本案例的实测值、
+原门限、单位和 `pass=true`；不得计算统一 `gate_fraction`，也不得形成跨软件精度排名。时间列只可
+在同一 case facet 内展示，必须同时显示“描述性、不计分、不可外推”。FiPy 没有解析臂，空值不要补零。
 
 QUSPIN-02 是网页必需主图，且唯一 primary public result 是 registry-resolved 快照：P=4…256，
 L=5/6。AD 归一化成本指数为 0.02823124727706086 / 0.11445626673693739，FD 为

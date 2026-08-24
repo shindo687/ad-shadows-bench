@@ -1,10 +1,12 @@
 from __future__ import annotations
 
+import copy
 import csv
 import json
 import sys
 from pathlib import Path
 
+import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -68,3 +70,62 @@ def test_status_and_claim_taxonomies_do_not_collapse() -> None:
             "examiner",
             "utility",
         }
+
+
+def test_strict_schema_rejects_malformed_package_document() -> None:
+    packages = copy.deepcopy(_load("packages.json"))
+    packages["records"][0]["unexpected"] = "not allowed"
+    with pytest.raises(AssertionError, match="schema validation failed for packages"):
+        validate({"packages": packages})
+
+
+def test_verified_headline_claim_rejects_historical_source_rebind() -> None:
+    claims = copy.deepcopy(_load("claims.json"))
+    claim = next(
+        row for row in claims["records"] if row["claim_id"] == "claim-quspin-02-gradient"
+    )
+    claim["source"]["source_id"] = "snapshot-adbc-quspin-02-historical"
+    with pytest.raises(AssertionError):
+        validate({"claims": claims})
+
+
+def test_primary_metric_rejects_wrong_threshold_mutation() -> None:
+    runs = copy.deepcopy(_load("runs.json"))
+    run = next(row for row in runs["records"] if row["run_id"] == "run-adbc-fipy-01")
+    run["primary_metric"]["allowed"] *= 2
+    with pytest.raises(AssertionError, match="primary_metric.allowed"):
+        validate({"runs": runs})
+
+
+def test_timing_rejects_wrong_repetition_mutation() -> None:
+    runs = copy.deepcopy(_load("runs.json"))
+    run = next(row for row in runs["records"] if row["run_id"] == "run-adbc-pmg-03")
+    run["descriptive_timings"][0]["repetitions"] = 6
+    with pytest.raises(AssertionError, match="repetitions"):
+        validate({"runs": runs})
+
+
+def test_composite_values_reject_wrong_bound_value_mutation() -> None:
+    claims = copy.deepcopy(_load("claims.json"))
+    claim = next(
+        row for row in claims["records"] if row["claim_id"] == "claim-fipy-structure"
+    )
+    claim["values"]["shadow_ad_compiled_flops_exponent"] *= 2
+    with pytest.raises(AssertionError, match="values.shadow_ad_compiled_flops_exponent"):
+        validate({"claims": claims})
+
+
+def test_figure_contract_uses_unique_case_keys_without_ranking() -> None:
+    figures = _load("figures-specs/figure-specs.json")
+    pass_cards = next(
+        row for row in figures["records"] if row["figure_id"] == "fig-case-pass-cards"
+    )
+    assert pass_cards["key_fields"] == ["case_id"]
+    assert pass_cards["sort"] == "none"
+    assert pass_cards["kind"] == "case_pass_card_facets"
+    assert "gate_fraction" not in json.dumps(figures)
+    with (BUNDLE / "tables" / "utility-overview.csv").open(
+        newline="", encoding="utf-8"
+    ) as handle:
+        rows = list(csv.DictReader(handle))
+    assert len({row["case_id"] for row in rows}) == len(rows) == 7

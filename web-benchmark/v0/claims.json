@@ -92,6 +92,10 @@
         "shadow_ad_compiled_flops_exponent": -1.7624434965488635e-5,
         "tuned_fd_host_solve_exponent": 1.0000000000000004
       },
+      "value_bindings": {
+        "shadow_ad_compiled_flops_exponent": {"source_id": "snapshot-adbc-fipy-01", "json_pointer": "/scaling_exponents/scorable_structural/arm_a_compiled_flops/exponent", "mode": "exact"},
+        "tuned_fd_host_solve_exponent": {"source_id": "snapshot-adbc-fipy-01", "json_pointer": "/scaling_exponents/scorable_structural/arm_b_host_solve_count/exponent", "mode": "exact"}
+      },
       "source": {
         "source_id": "snapshot-adbc-fipy-01",
         "json_pointer": "/scaling_exponents/scorable_structural"
@@ -249,6 +253,11 @@
         "tuned_fd_iterations": 100,
         "tuned_fd_converged": false
       },
+      "value_bindings": {
+        "shadow_ad_iterations": {"source_id": "snapshot-adbc-blt2-02", "json_pointer": "/descriptive/D2_cost_of_locating_the_optimum/arm_a_iterations", "mode": "exact"},
+        "tuned_fd_iterations": {"source_id": "snapshot-adbc-blt2-02", "json_pointer": "/descriptive/D2_cost_of_locating_the_optimum/arm_b_iterations", "mode": "exact"},
+        "tuned_fd_converged": {"source_id": "snapshot-adbc-blt2-02", "json_pointer": "/descriptive/D2_cost_of_locating_the_optimum/arm_b_converged", "mode": "exact"}
+      },
       "source": {
         "source_id": "snapshot-adbc-blt2-02",
         "json_pointer": "/descriptive/D2_cost_of_locating_the_optimum"
@@ -358,6 +367,10 @@
           0.9575674305349221,
           1.0057806920554884
         ]
+      },
+      "value_bindings": {
+        "shadow_ad_normalised_exponents": {"source_id": "snapshot-adbc-quspin-02", "json_pointer": "/gates/G3_scaling_exponent/ad_exponents", "mode": "exact"},
+        "tuned_fd_normalised_exponents": {"source_id": "snapshot-adbc-quspin-02", "json_pointer": "/gates/G3_scaling_exponent/fd_exponents", "mode": "exact"}
       },
       "source": {
         "source_id": "snapshot-adbc-quspin-02",

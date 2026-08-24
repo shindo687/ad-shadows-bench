@@ -1,103 +1,447 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:matrixlab:ad-shadows:web-benchmark-v0",
-  "schema_version": "web-benchmark-schema-v0",
-  "title": "AD Shadows web benchmark v0 shared schema",
-  "description": "Lightweight shared vocabulary for webpage-facing packages, runs, claims and provenance. Semantic cross-file validation is implemented by tools/check_web_benchmark_v0.py.",
-  "type": "object",
-  "required": [
-    "schema_version"
+  "title": "AD Shadows web benchmark v0 multi-document schema",
+  "description": "Executable strict schema for the six webpage JSON document kinds validated by tools/check_web_benchmark_v0.py.",
+  "oneOf": [
+    {"$ref": "#/$defs/packages_document"},
+    {"$ref": "#/$defs/runs_document"},
+    {"$ref": "#/$defs/claims_document"},
+    {"$ref": "#/$defs/nonclaims_document"},
+    {"$ref": "#/$defs/figures_document"},
+    {"$ref": "#/$defs/provenance_document"}
   ],
-  "properties": {
-    "schema_version": {
-      "type": "string",
-      "pattern": "^web-benchmark-"
-    },
-    "source_data_commit": {
-      "type": "string",
-      "pattern": "^[0-9a-f]{40}$"
-    },
-    "records": {
-      "type": "array"
-    },
-    "resources": {
-      "type": "array"
-    }
-  },
   "$defs": {
-    "surface_name": {
-      "enum": [
-        "engineering",
-        "examiner",
-        "utility"
-      ]
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "nonempty_string": {"type": "string", "minLength": 1},
+    "string_array": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/nonempty_string"},
+      "uniqueItems": true
+    },
+    "claim_source": {
+      "type": "object",
+      "required": ["source_id", "json_pointer"],
+      "properties": {
+        "source_id": {"$ref": "#/$defs/nonempty_string"},
+        "json_pointer": {"type": "string", "pattern": "^/"}
+      },
+      "additionalProperties": false
+    },
+    "field_binding": {
+      "type": "object",
+      "required": ["source_id", "json_pointer", "mode"],
+      "properties": {
+        "source_id": {"$ref": "#/$defs/nonempty_string"},
+        "json_pointer": {"type": "string", "pattern": "^/"},
+        "mode": {"enum": ["exact", "declared_unit"]},
+        "normalized_value": {"$ref": "#/$defs/nonempty_string"}
+      },
+      "allOf": [
+        {"if": {"properties": {"mode": {"const": "declared_unit"}}}, "then": {"required": ["normalized_value"]}},
+        {"if": {"properties": {"mode": {"const": "exact"}}}, "then": {"not": {"required": ["normalized_value"]}}}
+      ],
+      "additionalProperties": false
     },
     "surface_state": {
       "type": "object",
-      "required": [
-        "state",
-        "summary_zh",
-        "evidence_ids"
-      ],
+      "required": ["state", "summary_zh", "evidence_ids"],
       "properties": {
-        "state": {
-          "enum": [
-            "verified",
-            "review_pending",
-            "provisional",
-            "not_claimed"
-          ]
-        },
-        "summary_zh": {
-          "type": "string",
-          "minLength": 1
-        },
-        "evidence_ids": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          },
-          "uniqueItems": true
-        }
+        "state": {"enum": ["verified", "review_pending", "provisional", "not_claimed"]},
+        "summary_zh": {"$ref": "#/$defs/nonempty_string"},
+        "evidence_ids": {"$ref": "#/$defs/string_array"}
       },
       "additionalProperties": false
     },
-    "claim_class": {
-      "enum": [
-        "measured",
-        "projected",
-        "structural",
-        "workflow"
-      ]
-    },
-    "claim_status": {
-      "enum": [
-        "verified",
-        "provisional",
-        "withheld"
-      ]
-    },
-    "source_binding": {
+    "package_record": {
       "type": "object",
-      "required": [
-        "source_id",
-        "json_pointer"
-      ],
+      "required": ["package_id", "display_name", "candidate_name", "card_status", "headline_eligible", "case_ids", "surface_states", "card_copy_zh", "nonclaim_ids"],
       "properties": {
-        "source_id": {
-          "type": "string",
-          "minLength": 1
+        "package_id": {"$ref": "#/$defs/nonempty_string"},
+        "display_name": {"$ref": "#/$defs/nonempty_string"},
+        "candidate_name": {"type": ["string", "null"]},
+        "card_status": {"enum": ["public_verified", "review_pending"]},
+        "headline_eligible": {"type": "boolean"},
+        "case_ids": {"$ref": "#/$defs/string_array"},
+        "surface_states": {
+          "type": "object",
+          "required": ["engineering", "examiner", "utility"],
+          "properties": {
+            "engineering": {"$ref": "#/$defs/surface_state"},
+            "examiner": {"$ref": "#/$defs/surface_state"},
+            "utility": {"$ref": "#/$defs/surface_state"}
+          },
+          "additionalProperties": false
         },
-        "json_pointer": {
-          "type": "string",
-          "pattern": "^/"
+        "card_copy_zh": {"$ref": "#/$defs/nonempty_string"},
+        "nonclaim_ids": {"$ref": "#/$defs/string_array"}
+      },
+      "additionalProperties": false
+    },
+    "packages_document": {
+      "type": "object",
+      "required": ["schema_version", "source_data_commit", "records"],
+      "properties": {
+        "schema_version": {"const": "web-benchmark-packages-v0"},
+        "source_data_commit": {"$ref": "#/$defs/commit"},
+        "records": {"type": "array", "items": {"$ref": "#/$defs/package_record"}, "minItems": 1}
+      },
+      "additionalProperties": false
+    },
+    "candidate": {
+      "type": "object",
+      "required": ["name", "version", "capability"],
+      "properties": {
+        "name": {"$ref": "#/$defs/nonempty_string"},
+        "version": {"$ref": "#/$defs/nonempty_string"},
+        "capability": {"$ref": "#/$defs/nonempty_string"}
+      },
+      "additionalProperties": false
+    },
+    "measured_domain": {
+      "type": "object",
+      "required": ["host", "scientific_product_zh", "hardware", "environment_digest_sha256"],
+      "properties": {
+        "host": {"$ref": "#/$defs/nonempty_string"},
+        "scientific_product_zh": {"$ref": "#/$defs/nonempty_string"},
+        "hardware": {"$ref": "#/$defs/nonempty_string"},
+        "environment_digest_sha256": {"$ref": "#/$defs/sha256"}
+      },
+      "additionalProperties": false
+    },
+    "primary_metric": {
+      "type": "object",
+      "required": ["metric_id", "label_zh", "value", "unit", "allowed", "lower_is_better", "source_pointer", "source_bindings"],
+      "properties": {
+        "metric_id": {"$ref": "#/$defs/nonempty_string"},
+        "label_zh": {"$ref": "#/$defs/nonempty_string"},
+        "value": {"type": "number"},
+        "unit": {"$ref": "#/$defs/nonempty_string"},
+        "allowed": {"type": "number"},
+        "lower_is_better": {"type": "boolean"},
+        "source_pointer": {"type": "string", "pattern": "^/"},
+        "source_bindings": {
+          "type": "object",
+          "required": ["value", "allowed", "unit"],
+          "properties": {
+            "value": {"$ref": "#/$defs/field_binding"},
+            "allowed": {"$ref": "#/$defs/field_binding"},
+            "unit": {"$ref": "#/$defs/field_binding"}
+          },
+          "additionalProperties": false
         }
       },
       "additionalProperties": false
     },
-    "nonclaim_ref": {
-      "type": "string",
-      "pattern": "^nonclaim-"
+    "timing_record": {
+      "type": "object",
+      "required": ["arm", "median_seconds", "repetitions", "source_pointer", "source_bindings"],
+      "properties": {
+        "arm": {"$ref": "#/$defs/nonempty_string"},
+        "median_seconds": {"type": "number", "exclusiveMinimum": 0},
+        "repetitions": {"type": "integer", "minimum": 5},
+        "source_pointer": {"type": "string", "pattern": "^/"},
+        "source_bindings": {
+          "type": "object",
+          "required": ["median_seconds", "repetitions"],
+          "properties": {
+            "median_seconds": {"$ref": "#/$defs/field_binding"},
+            "repetitions": {"$ref": "#/$defs/field_binding"}
+          },
+          "additionalProperties": false
+        },
+        "note_zh": {"$ref": "#/$defs/nonempty_string"}
+      },
+      "additionalProperties": false
+    },
+    "timing_policy": {
+      "type": "object",
+      "required": ["scored", "paired", "statistic", "display_scope"],
+      "properties": {
+        "scored": {"const": false},
+        "paired": {"type": "boolean"},
+        "statistic": {"$ref": "#/$defs/nonempty_string"},
+        "display_scope": {"$ref": "#/$defs/nonempty_string"}
+      },
+      "additionalProperties": false
+    },
+    "workflow_metrics": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["shadow_ad_iterations", "shadow_ad_derivative_calls", "tuned_fd_iterations", "tuned_fd_converged", "source_pointer"],
+          "properties": {
+            "shadow_ad_iterations": {"type": "integer"},
+            "shadow_ad_derivative_calls": {"type": "integer"},
+            "tuned_fd_iterations": {"type": "integer"},
+            "tuned_fd_converged": {"type": "boolean"},
+            "source_pointer": {"type": "string", "pattern": "^/"}
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["parameters", "iterations_per_arm", "all_arms_converged", "source_pointer"],
+          "properties": {
+            "parameters": {"type": "integer"},
+            "iterations_per_arm": {"type": "integer"},
+            "all_arms_converged": {"type": "boolean"},
+            "source_pointer": {"type": "string", "pattern": "^/"}
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "structural_metrics": {
+      "type": "object",
+      "required": ["shadow_ad_normalised_exponents", "tuned_fd_normalised_exponents", "source_pointer"],
+      "properties": {
+        "shadow_ad_normalised_exponents": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+        "tuned_fd_normalised_exponents": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+        "source_pointer": {"type": "string", "pattern": "^/"}
+      },
+      "additionalProperties": false
+    },
+    "run_record": {
+      "type": "object",
+      "required": ["run_id", "case_id", "package_id", "status", "source_id", "candidate", "measured_domain", "arms", "all_gates_pass", "primary_metric", "descriptive_timings", "timing_policy", "nonclaim_ids"],
+      "properties": {
+        "run_id": {"$ref": "#/$defs/nonempty_string"},
+        "case_id": {"$ref": "#/$defs/nonempty_string"},
+        "package_id": {"$ref": "#/$defs/nonempty_string"},
+        "status": {"const": "verified"},
+        "source_id": {"$ref": "#/$defs/nonempty_string"},
+        "supporting_source_ids": {"$ref": "#/$defs/string_array"},
+        "candidate": {"$ref": "#/$defs/candidate"},
+        "measured_domain": {"$ref": "#/$defs/measured_domain"},
+        "arms": {"$ref": "#/$defs/string_array"},
+        "all_gates_pass": {"const": true},
+        "primary_metric": {"$ref": "#/$defs/primary_metric"},
+        "descriptive_timings": {"type": "array", "items": {"$ref": "#/$defs/timing_record"}},
+        "timing_policy": {"$ref": "#/$defs/timing_policy"},
+        "workflow_metrics": {"$ref": "#/$defs/workflow_metrics"},
+        "structural_metrics": {"$ref": "#/$defs/structural_metrics"},
+        "nonclaim_ids": {"$ref": "#/$defs/string_array"}
+      },
+      "additionalProperties": false
+    },
+    "runs_document": {
+      "type": "object",
+      "required": ["schema_version", "source_data_commit", "records"],
+      "properties": {
+        "schema_version": {"const": "web-benchmark-runs-v0"},
+        "source_data_commit": {"$ref": "#/$defs/commit"},
+        "records": {"type": "array", "items": {"$ref": "#/$defs/run_record"}, "minItems": 1}
+      },
+      "additionalProperties": false
+    },
+    "composite_values": {
+      "type": "object",
+      "minProperties": 2,
+      "properties": {
+        "shadow_ad_compiled_flops_exponent": {"type": "number"},
+        "tuned_fd_host_solve_exponent": {"type": "number"},
+        "shadow_ad_iterations": {"type": "integer"},
+        "tuned_fd_iterations": {"type": "integer"},
+        "tuned_fd_converged": {"type": "boolean"},
+        "shadow_ad_normalised_exponents": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+        "tuned_fd_normalised_exponents": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}
+      },
+      "additionalProperties": false
+    },
+    "value_bindings": {
+      "type": "object",
+      "minProperties": 2,
+      "properties": {
+        "shadow_ad_compiled_flops_exponent": {"$ref": "#/$defs/field_binding"},
+        "tuned_fd_host_solve_exponent": {"$ref": "#/$defs/field_binding"},
+        "shadow_ad_iterations": {"$ref": "#/$defs/field_binding"},
+        "tuned_fd_iterations": {"$ref": "#/$defs/field_binding"},
+        "tuned_fd_converged": {"$ref": "#/$defs/field_binding"},
+        "shadow_ad_normalised_exponents": {"$ref": "#/$defs/field_binding"},
+        "tuned_fd_normalised_exponents": {"$ref": "#/$defs/field_binding"}
+      },
+      "additionalProperties": false
+    },
+    "claim_record": {
+      "type": "object",
+      "required": ["claim_id", "package_id", "run_id", "class", "status", "headline_eligible", "text_zh", "source", "nonclaim_ids"],
+      "properties": {
+        "claim_id": {"$ref": "#/$defs/nonempty_string"},
+        "package_id": {"$ref": "#/$defs/nonempty_string"},
+        "run_id": {"$ref": "#/$defs/nonempty_string"},
+        "class": {"enum": ["measured", "projected", "structural", "workflow"]},
+        "status": {"enum": ["verified", "provisional", "withheld"]},
+        "headline_eligible": {"type": "boolean"},
+        "text_zh": {"$ref": "#/$defs/nonempty_string"},
+        "value": {"type": "number"},
+        "unit": {"$ref": "#/$defs/nonempty_string"},
+        "values": {"$ref": "#/$defs/composite_values"},
+        "value_bindings": {"$ref": "#/$defs/value_bindings"},
+        "source": {"$ref": "#/$defs/claim_source"},
+        "nonclaim_ids": {"$ref": "#/$defs/string_array"}
+      },
+      "allOf": [
+        {"if": {"required": ["values"]}, "then": {"required": ["value_bindings"]}},
+        {"if": {"required": ["value_bindings"]}, "then": {"required": ["values"]}}
+      ],
+      "additionalProperties": false
+    },
+    "category_definitions": {
+      "type": "object",
+      "required": ["measured", "projected", "structural", "workflow"],
+      "properties": {
+        "measured": {"$ref": "#/$defs/nonempty_string"},
+        "projected": {"$ref": "#/$defs/nonempty_string"},
+        "structural": {"$ref": "#/$defs/nonempty_string"},
+        "workflow": {"$ref": "#/$defs/nonempty_string"}
+      },
+      "additionalProperties": false
+    },
+    "projection_policy": {
+      "type": "object",
+      "required": ["published_projected_claim_count", "rule_zh"],
+      "properties": {
+        "published_projected_claim_count": {"const": 0},
+        "rule_zh": {"$ref": "#/$defs/nonempty_string"}
+      },
+      "additionalProperties": false
+    },
+    "claims_document": {
+      "type": "object",
+      "required": ["schema_version", "source_data_commit", "category_definitions", "projection_policy", "records"],
+      "properties": {
+        "schema_version": {"const": "web-benchmark-claims-v0"},
+        "source_data_commit": {"$ref": "#/$defs/commit"},
+        "category_definitions": {"$ref": "#/$defs/category_definitions"},
+        "projection_policy": {"$ref": "#/$defs/projection_policy"},
+        "records": {"type": "array", "items": {"$ref": "#/$defs/claim_record"}, "minItems": 1}
+      },
+      "additionalProperties": false
+    },
+    "nonclaim_record": {
+      "type": "object",
+      "required": ["nonclaim_id", "applies_to", "text_zh"],
+      "properties": {
+        "nonclaim_id": {"$ref": "#/$defs/nonempty_string"},
+        "applies_to": {"$ref": "#/$defs/string_array"},
+        "text_zh": {"$ref": "#/$defs/nonempty_string"},
+        "source": {"$ref": "#/$defs/claim_source"}
+      },
+      "additionalProperties": false
+    },
+    "nonclaims_document": {
+      "type": "object",
+      "required": ["schema_version", "records"],
+      "properties": {
+        "schema_version": {"const": "web-benchmark-nonclaims-v0"},
+        "records": {"type": "array", "items": {"$ref": "#/$defs/nonclaim_record"}, "minItems": 1}
+      },
+      "additionalProperties": false
+    },
+    "figure_record": {
+      "type": "object",
+      "required": ["figure_id", "title_zh", "kind", "data_resource", "key_fields", "caption_zh", "required_badges", "prohibited_copy"],
+      "properties": {
+        "figure_id": {"$ref": "#/$defs/nonempty_string"},
+        "title_zh": {"$ref": "#/$defs/nonempty_string"},
+        "kind": {"enum": ["case_pass_card_facets", "two_panel_log_line", "faceted_grouped_bar", "status_card_grid"]},
+        "data_resource": {"$ref": "#/$defs/nonempty_string"},
+        "caption_zh": {"$ref": "#/$defs/nonempty_string"},
+        "required_badges": {"$ref": "#/$defs/string_array"},
+        "prohibited_copy": {"$ref": "#/$defs/string_array"},
+        "key_fields": {"$ref": "#/$defs/string_array"},
+        "sort": {"const": "none"},
+        "fields": {"$ref": "#/$defs/string_array"},
+        "facet": {"$ref": "#/$defs/nonempty_string"},
+        "x": {"$ref": "#/$defs/nonempty_string"},
+        "series": {"$ref": "#/$defs/string_array"},
+        "scale": {"$ref": "#/$defs/nonempty_string"},
+        "primary_source_id": {"$ref": "#/$defs/nonempty_string"},
+        "style_rules": {
+          "type": "object",
+          "required": ["measured_full_gradient", "structural_scaled_from_16_components"],
+          "properties": {
+            "measured_full_gradient": {"$ref": "#/$defs/nonempty_string"},
+            "structural_scaled_from_16_components": {"$ref": "#/$defs/nonempty_string"}
+          },
+          "additionalProperties": false
+        },
+        "fit_annotations": {
+          "type": "object",
+          "required": ["L5_shadow_ad", "L6_shadow_ad", "L5_tuned_fd", "L6_tuned_fd"],
+          "properties": {
+            "L5_shadow_ad": {"type": "number"},
+            "L6_shadow_ad": {"type": "number"},
+            "L5_tuned_fd": {"type": "number"},
+            "L6_tuned_fd": {"type": "number"}
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "figures_document": {
+      "type": "object",
+      "required": ["schema_version", "records"],
+      "properties": {
+        "schema_version": {"const": "web-benchmark-figure-specs-v0"},
+        "records": {"type": "array", "items": {"$ref": "#/$defs/figure_record"}, "minItems": 1}
+      },
+      "additionalProperties": false
+    },
+    "provenance_source": {
+      "type": "object",
+      "required": ["source_id", "path", "sha256"],
+      "properties": {
+        "source_id": {"$ref": "#/$defs/nonempty_string"},
+        "path": {"$ref": "#/$defs/nonempty_string"},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "role": {"$ref": "#/$defs/nonempty_string"},
+        "problem_id": {"$ref": "#/$defs/nonempty_string"},
+        "spec_path": {"$ref": "#/$defs/nonempty_string"},
+        "spec_sha256": {"$ref": "#/$defs/sha256"}
+      },
+      "allOf": [
+        {"if": {"required": ["spec_path"]}, "then": {"required": ["spec_sha256", "problem_id"]}},
+        {"if": {"required": ["spec_sha256"]}, "then": {"required": ["spec_path", "problem_id"]}}
+      ],
+      "additionalProperties": false
+    },
+    "binding_policy": {
+      "type": "object",
+      "required": ["measured_values", "derived_values", "workflow_text", "projected_values"],
+      "properties": {
+        "measured_values": {"$ref": "#/$defs/nonempty_string"},
+        "derived_values": {"$ref": "#/$defs/nonempty_string"},
+        "workflow_text": {"$ref": "#/$defs/nonempty_string"},
+        "projected_values": {"$ref": "#/$defs/nonempty_string"}
+      },
+      "additionalProperties": false
+    },
+    "provisional_item": {
+      "type": "object",
+      "required": ["package_id", "evidence_status", "allowed_rendering", "forbidden_rendering"],
+      "properties": {
+        "package_id": {"$ref": "#/$defs/nonempty_string"},
+        "evidence_status": {"$ref": "#/$defs/nonempty_string"},
+        "allowed_rendering": {"$ref": "#/$defs/nonempty_string"},
+        "forbidden_rendering": {"$ref": "#/$defs/nonempty_string"}
+      },
+      "additionalProperties": false
+    },
+    "provenance_document": {
+      "type": "object",
+      "required": ["schema_version", "source_data_commit", "sources", "binding_policy", "provisional_items"],
+      "properties": {
+        "schema_version": {"const": "web-benchmark-provenance-v0"},
+        "source_data_commit": {"$ref": "#/$defs/commit"},
+        "sources": {"type": "array", "items": {"$ref": "#/$defs/provenance_source"}, "minItems": 1},
+        "binding_policy": {"$ref": "#/$defs/binding_policy"},
+        "provisional_items": {"type": "array", "items": {"$ref": "#/$defs/provisional_item"}, "minItems": 1}
+      },
+      "additionalProperties": false
     }
   }
 }

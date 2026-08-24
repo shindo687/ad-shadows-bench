@@ -2,25 +2,28 @@
   "schema_version": "web-benchmark-figure-specs-v0",
   "records": [
     {
-      "figure_id": "fig-utility-gate-fraction",
-      "title_zh": "四个冻结案例的主门占用比例",
-      "kind": "horizontal_bar",
+      "figure_id": "fig-case-pass-cards",
+      "title_zh": "七个冻结案例的独立通过卡片",
+      "kind": "case_pass_card_facets",
       "data_resource": "tables/utility-overview.csv",
-      "x": "gate_fraction",
-      "y": "display_name",
-      "scale": "linear",
-      "reference_lines": [
-        {
-          "x": 1.0,
-          "label_zh": "门限"
-        }
+      "key_fields": ["case_id"],
+      "sort": "none",
+      "fields": [
+        "case_id",
+        "display_name",
+        "primary_metric_id",
+        "measured_value",
+        "allowed_value",
+        "unit",
+        "pass"
       ],
-      "caption_zh": "主门实测偏差/允许偏差；低于 1 表示通过。不同案例的物理量不同，只比较门内余量，不作包排名。",
+      "caption_zh": "每个 case_id 独立展示原物理量、实测值、门限与通过状态；保持源文件顺序，不排序、不计算统一比例、不形成跨案例或跨包排名。",
       "required_badges": [
         "measured",
         "utility_verified"
       ],
       "prohibited_copy": [
+        "gate fraction ranking",
         "accuracy ranking",
         "overall winner"
       ]
@@ -30,6 +33,7 @@
       "title_zh": "QuSpin 脉冲控制梯度相对一次值求解的 P 标度",
       "kind": "two_panel_log_line",
       "data_resource": "tables/quspin-p-scaling.csv",
+      "key_fields": ["L", "P"],
       "primary_source_id": "snapshot-adbc-quspin-02",
       "facet": "L",
       "x": "P",
@@ -66,6 +70,7 @@
       "title_zh": "同案例三路线描述性时间",
       "kind": "faceted_grouped_bar",
       "data_resource": "tables/utility-overview.csv",
+      "key_fields": ["case_id"],
       "facet": "case_id",
       "series": [
         "shadow_ad_median_seconds",
@@ -88,6 +93,7 @@
       "title_zh": "工程、examiner 与 utility 三状态卡片",
       "kind": "status_card_grid",
       "data_resource": "packages.json",
+      "key_fields": ["package_id"],
       "fields": [
         "surface_states.engineering.state",
         "surface_states.examiner.state",

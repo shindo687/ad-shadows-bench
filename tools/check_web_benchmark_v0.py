@@ -10,6 +10,8 @@ import math
 from pathlib import Path
 from typing import Any
 
+from jsonschema import Draft202012Validator
+
 
 ROOT = Path(__file__).resolve().parents[1]
 BUNDLE = ROOT / "web-benchmark" / "v0"
@@ -19,6 +21,14 @@ SURFACES = {"engineering", "examiner", "utility"}
 SURFACE_STATES = {"verified", "review_pending", "provisional", "not_claimed"}
 PUBLIC_PACKAGES = {"boltztrap2", "fipy", "pymatgen", "quspin"}
 VINA_PACKAGE = "autodock-vina"
+SCHEMA_DOCUMENT_KEYS = (
+    "packages",
+    "runs",
+    "claims",
+    "nonclaims",
+    "figures",
+    "provenance",
+)
 
 
 def load_json(path: Path) -> dict[str, Any]:
@@ -72,15 +82,77 @@ def assert_numeric_equal(actual: Any, expected: Any, context: str) -> None:
         raise AssertionError(f"{context}: {actual!r} != {expected!r}")
 
 
-def validate() -> dict[str, int]:
-    manifest = load_json(BUNDLE / "manifest.json")
+def _load_documents() -> dict[str, dict[str, Any]]:
+    return {
+        "manifest": load_json(BUNDLE / "manifest.json"),
+        "packages": load_json(BUNDLE / "packages.json"),
+        "runs": load_json(BUNDLE / "runs.json"),
+        "claims": load_json(BUNDLE / "claims.json"),
+        "nonclaims": load_json(BUNDLE / "nonclaims.json"),
+        "figures": load_json(BUNDLE / "figures-specs" / "figure-specs.json"),
+        "provenance": load_json(BUNDLE / "provenance.json"),
+    }
+
+
+def _validate_schema_documents(
+    schema: dict[str, Any], documents: dict[str, dict[str, Any]]
+) -> None:
+    Draft202012Validator.check_schema(schema)
+    validator = Draft202012Validator(schema)
+    for key in SCHEMA_DOCUMENT_KEYS:
+        errors = sorted(validator.iter_errors(documents[key]), key=lambda error: list(error.path))
+        if errors:
+            error = errors[0]
+            location = "/" + "/".join(str(part) for part in error.path)
+            raise AssertionError(f"schema validation failed for {key}{location}: {error.message}")
+
+
+def _validate_field_binding(
+    binding: dict[str, Any],
+    expected: Any,
+    source_payloads: dict[str, dict[str, Any]],
+    required_source_id: str,
+    context: str,
+) -> None:
+    if binding["source_id"] != required_source_id:
+        raise AssertionError(
+            f"{context}: binding source {binding['source_id']} != primary {required_source_id}"
+        )
+    actual = json_pointer(
+        source_payloads[binding["source_id"]], binding["json_pointer"]
+    )
+    if binding["mode"] == "exact":
+        assert_numeric_equal(actual, expected, context)
+    elif binding["mode"] == "declared_unit":
+        if binding["normalized_value"] != expected:
+            raise AssertionError(
+                f"{context}: normalized unit {binding['normalized_value']} != {expected}"
+            )
+        if actual is None:
+            raise AssertionError(f"{context}: declared-unit source is null")
+    else:
+        raise AssertionError(f"{context}: unsupported binding mode {binding['mode']}")
+
+
+def validate(
+    overrides: dict[str, dict[str, Any]] | None = None,
+) -> dict[str, int]:
+    documents = _load_documents()
+    if overrides:
+        unknown = set(overrides) - set(documents)
+        if unknown:
+            raise AssertionError(f"unknown document overrides: {sorted(unknown)}")
+        documents.update(overrides)
+
+    manifest = documents["manifest"]
     schema = load_json(BUNDLE / "web-demo-v0.schema.json")
-    packages_doc = load_json(BUNDLE / "packages.json")
-    runs_doc = load_json(BUNDLE / "runs.json")
-    claims_doc = load_json(BUNDLE / "claims.json")
-    nonclaims_doc = load_json(BUNDLE / "nonclaims.json")
-    figures_doc = load_json(BUNDLE / "figures-specs" / "figure-specs.json")
-    provenance_doc = load_json(BUNDLE / "provenance.json")
+    _validate_schema_documents(schema, documents)
+    packages_doc = documents["packages"]
+    runs_doc = documents["runs"]
+    claims_doc = documents["claims"]
+    nonclaims_doc = documents["nonclaims"]
+    figures_doc = documents["figures"]
+    provenance_doc = documents["provenance"]
 
     source_commit = manifest["source_data_commit"]
     assert len(source_commit) == 40
@@ -88,8 +160,6 @@ def validate() -> dict[str, int]:
     assert runs_doc["source_data_commit"] == source_commit
     assert claims_doc["source_data_commit"] == source_commit
     assert provenance_doc["source_data_commit"] == source_commit
-    assert schema["schema_version"] == "web-benchmark-schema-v0"
-    assert set(schema["$defs"]["claim_class"]["enum"]) == CLAIM_CLASSES
     assert set(manifest["taxonomies"]["surfaces"]) == SURFACES
     assert set(manifest["taxonomies"]["claim_classes"]) == CLAIM_CLASSES
 
@@ -228,18 +298,29 @@ def validate() -> dict[str, int]:
             assert benchmark_case["snapshot_sha256"] == sources[run["source_id"]]["sha256"]
         assert benchmark_case["candidate_version"] == run["candidate"]["version"]
         primary = run["primary_metric"]
-        assert_numeric_equal(
-            json_pointer(source_payload, primary["source_pointer"]),
-            primary["value"],
-            f"{run_id} primary metric",
-        )
-        for timing in run["descriptive_timings"]:
-            assert timing["repetitions"] >= 5
-            assert_numeric_equal(
-                json_pointer(source_payload, timing["source_pointer"]),
-                timing["median_seconds"],
-                f"{run_id} {timing['arm']} timing",
+        bindings = primary["source_bindings"]
+        assert primary["source_pointer"] == bindings["value"]["json_pointer"]
+        for field in ("value", "allowed", "unit"):
+            _validate_field_binding(
+                bindings[field],
+                primary[field],
+                source_payloads,
+                run["source_id"],
+                f"{run_id} primary_metric.{field}",
             )
+        for timing in run["descriptive_timings"]:
+            timing_bindings = timing["source_bindings"]
+            assert timing["source_pointer"] == timing_bindings["median_seconds"][
+                "json_pointer"
+            ]
+            for field in ("median_seconds", "repetitions"):
+                _validate_field_binding(
+                    timing_bindings[field],
+                    timing[field],
+                    source_payloads,
+                    run["source_id"],
+                    f"{run_id} {timing['arm']}.{field}",
+                )
         assert run["timing_policy"]["scored"] is False
         for nonclaim_id in run["nonclaim_ids"]:
             assert nonclaim_id in nonclaims
@@ -253,11 +334,28 @@ def validate() -> dict[str, int]:
         assert claim["status"] == "verified"
         assert claim["package_id"] in PUBLIC_PACKAGES
         assert claim["run_id"] in runs
-        assert runs[claim["run_id"]]["package_id"] == claim["package_id"]
+        claim_run = runs[claim["run_id"]]
+        assert claim_run["package_id"] == claim["package_id"]
+        if claim["status"] == "verified":
+            assert claim["source"]["source_id"] == claim_run["source_id"]
+            assert claim["source"]["source_id"] not in claim_run.get(
+                "supporting_source_ids", []
+            )
         source_payload = source_payloads[claim["source"]["source_id"]]
         source_value = json_pointer(source_payload, claim["source"]["json_pointer"])
         if "value" in claim:
             assert_numeric_equal(source_value, claim["value"], f"{claim_id} value")
+        if "values" in claim:
+            if set(claim["values"]) != set(claim["value_bindings"]):
+                raise AssertionError(f"{claim_id}: composite values/bindings keys differ")
+            for field, expected in claim["values"].items():
+                _validate_field_binding(
+                    claim["value_bindings"][field],
+                    expected,
+                    source_payloads,
+                    claim_run["source_id"],
+                    f"{claim_id}.values.{field}",
+                )
         for nonclaim_id in claim["nonclaim_ids"]:
             assert nonclaim_id in nonclaims
 
@@ -298,6 +396,8 @@ def validate() -> dict[str, int]:
         rows = list(csv.DictReader(handle))
     assert len(rows) == 7
     assert {row["package_id"] for row in rows} == PUBLIC_PACKAGES
+    case_keys = [row["case_id"] for row in rows]
+    assert len(case_keys) == len(set(case_keys)) == 7
     for row in rows:
         package_id = row["package_id"]
         run = next(record for record in runs.values() if record["case_id"] == row["case_id"])
@@ -307,7 +407,8 @@ def validate() -> dict[str, int]:
         allowed = float(row["allowed_value"])
         assert_numeric_equal(measured, metric["value"], f"CSV {package_id} measured")
         assert_numeric_equal(allowed, metric["allowed"], f"CSV {package_id} allowed")
-        assert math.isclose(float(row["gate_fraction"]), measured / allowed, rel_tol=1e-15)
+        assert row["pass"] == "true"
+        assert "gate_fraction" not in row
         assert row["headline_eligible"] == "true"
         assert row["utility_state"] == "verified"
         timings = {timing["arm"]: timing["median_seconds"] for timing in run["descriptive_timings"]}
@@ -369,6 +470,31 @@ def validate() -> dict[str, int]:
             else "structural_scaled_from_16_components"
         )
         assert row["fd_timing_kind"] == expected_kind
+
+    figures = unique_index(figures_doc["records"], "figure_id")
+    pass_cards = figures["fig-case-pass-cards"]
+    assert pass_cards["kind"] == "case_pass_card_facets"
+    assert pass_cards["key_fields"] == ["case_id"]
+    assert pass_cards["sort"] == "none"
+    assert "七个" in pass_cards["title_zh"]
+    assert "pass" in pass_cards["fields"]
+    serialized_figures = json.dumps(figures_doc, ensure_ascii=False)
+    assert "horizontal_bar" not in serialized_figures
+    assert "gate_fraction" not in serialized_figures
+
+    figure_data: dict[str, list[dict[str, Any]]] = {
+        "tables/utility-overview.csv": rows,
+        "tables/quspin-p-scaling.csv": scaling_rows,
+        "packages.json": packages_doc["records"],
+    }
+    for figure_id, figure in figures.items():
+        data = figure_data[figure["data_resource"]]
+        key_fields = figure["key_fields"]
+        keys = [tuple(record[field] for field in key_fields) for record in data]
+        if len(keys) != len(set(keys)):
+            raise AssertionError(f"{figure_id}: figure keys are not unique")
+        prohibited = " ".join(figure["prohibited_copy"]).lower()
+        assert "ranking" in prohibited or "cross-package" in prohibited or figure_id == "fig-surface-status-cards"
 
     counts = manifest["counts"]
     assert counts == {

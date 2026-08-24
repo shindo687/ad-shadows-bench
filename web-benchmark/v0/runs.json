@@ -29,29 +29,46 @@
         "metric_id": "first_order_max_abs_deviation",
         "label_zh": "速度逐分量最大绝对偏差",
         "value": 5.218048215738236e-15,
-        "unit": "Ha·bohr",
+        "unit": "Ha*bohr",
         "allowed": 4.160314237760974e-14,
         "lower_is_better": true,
-        "source_pointer": "/gates/G1_first_order/measured_abs_deviation"
+        "source_pointer": "/gates/G1_first_order/measured_abs_deviation",
+        "source_bindings": {
+          "value": {"source_id": "snapshot-adbc-blt2-01", "json_pointer": "/gates/G1_first_order/measured_abs_deviation", "mode": "exact"},
+          "allowed": {"source_id": "snapshot-adbc-blt2-01", "json_pointer": "/gates/G1_first_order/allowed", "mode": "exact"},
+          "unit": {"source_id": "snapshot-adbc-blt2-01", "json_pointer": "/host/units/dE~1dk", "mode": "exact"}
+        }
       },
       "descriptive_timings": [
         {
           "arm": "A_shadow_ad",
           "median_seconds": 0.049602448999849,
           "repetitions": 7,
-          "source_pointer": "/timing/arms/A_shadow_ad/median_seconds"
+          "source_pointer": "/timing/arms/A_shadow_ad/median_seconds",
+          "source_bindings": {
+            "median_seconds": {"source_id": "snapshot-adbc-blt2-01", "json_pointer": "/timing/arms/A_shadow_ad/median_seconds", "mode": "exact"},
+            "repetitions": {"source_id": "snapshot-adbc-blt2-01", "json_pointer": "/timing/arms/A_shadow_ad/repetitions", "mode": "exact"}
+          }
         },
         {
           "arm": "B_tuned_fd",
           "median_seconds": 0.27755288099979225,
           "repetitions": 7,
-          "source_pointer": "/timing/arms/B_tuned_fd/median_seconds"
+          "source_pointer": "/timing/arms/B_tuned_fd/median_seconds",
+          "source_bindings": {
+            "median_seconds": {"source_id": "snapshot-adbc-blt2-01", "json_pointer": "/timing/arms/B_tuned_fd/median_seconds", "mode": "exact"},
+            "repetitions": {"source_id": "snapshot-adbc-blt2-01", "json_pointer": "/timing/arms/B_tuned_fd/repetitions", "mode": "exact"}
+          }
         },
         {
           "arm": "C_host_analytic",
           "median_seconds": 0.018727651000062906,
           "repetitions": 7,
-          "source_pointer": "/timing/arms/C_host_analytic/median_seconds"
+          "source_pointer": "/timing/arms/C_host_analytic/median_seconds",
+          "source_bindings": {
+            "median_seconds": {"source_id": "snapshot-adbc-blt2-01", "json_pointer": "/timing/arms/C_host_analytic/median_seconds", "mode": "exact"},
+            "repetitions": {"source_id": "snapshot-adbc-blt2-01", "json_pointer": "/timing/arms/C_host_analytic/repetitions", "mode": "exact"}
+          }
         }
       ],
       "timing_policy": {
@@ -94,7 +111,12 @@
         "unit": "dimensionless",
         "allowed": 1.4423412590281788e-5,
         "lower_is_better": true,
-        "source_pointer": "/verdicts/G4_recovery_in_scale_quotient/measured_abs_deviation"
+        "source_pointer": "/verdicts/G4_recovery_in_scale_quotient/measured_abs_deviation",
+        "source_bindings": {
+          "value": {"source_id": "snapshot-adbc-fipy-01", "json_pointer": "/verdicts/G4_recovery_in_scale_quotient/measured_abs_deviation", "mode": "exact"},
+          "allowed": {"source_id": "snapshot-adbc-fipy-01", "json_pointer": "/verdicts/G4_recovery_in_scale_quotient/allowed", "mode": "exact"},
+          "unit": {"source_id": "snapshot-adbc-fipy-01", "json_pointer": "/D4_recovery_fd_driven/recovered_shape", "mode": "declared_unit", "normalized_value": "dimensionless"}
+        }
       },
       "descriptive_timings": [
         {
@@ -102,6 +124,10 @@
           "median_seconds": 0.8986799909998808,
           "repetitions": 7,
           "source_pointer": "/scaling/4/timing/arms/A_shadow_ad/median_seconds",
+          "source_bindings": {
+            "median_seconds": {"source_id": "snapshot-adbc-fipy-01", "json_pointer": "/scaling/4/timing/arms/A_shadow_ad/median_seconds", "mode": "exact"},
+            "repetitions": {"source_id": "snapshot-adbc-fipy-01", "json_pointer": "/scaling/4/timing/arms/A_shadow_ad/repetitions", "mode": "exact"}
+          },
           "note_zh": "N=64 的 eager 路径"
         },
         {
@@ -109,6 +135,10 @@
           "median_seconds": 1.7104526610000903,
           "repetitions": 7,
           "source_pointer": "/scaling/4/timing/arms/B_tuned_fd/median_seconds",
+          "source_bindings": {
+            "median_seconds": {"source_id": "snapshot-adbc-fipy-01", "json_pointer": "/scaling/4/timing/arms/B_tuned_fd/median_seconds", "mode": "exact"},
+            "repetitions": {"source_id": "snapshot-adbc-fipy-01", "json_pointer": "/scaling/4/timing/arms/B_tuned_fd/repetitions", "mode": "exact"}
+          },
           "note_zh": "N=64"
         }
       ],
@@ -154,26 +184,43 @@
         "unit": "eV/angstrom",
         "allowed": 2.6529674967602855e-14,
         "lower_is_better": true,
-        "source_pointer": "/gates/G1_force_vs_host_analytic/measured_abs_deviation"
+        "source_pointer": "/gates/G1_force_vs_host_analytic/measured_abs_deviation",
+        "source_bindings": {
+          "value": {"source_id": "snapshot-adbc-pmg-01", "json_pointer": "/gates/G1_force_vs_host_analytic/measured_abs_deviation", "mode": "exact"},
+          "allowed": {"source_id": "snapshot-adbc-pmg-01", "json_pointer": "/gates/G1_force_vs_host_analytic/allowed", "mode": "exact"},
+          "unit": {"source_id": "snapshot-adbc-pmg-01", "json_pointer": "/host/units/F", "mode": "exact"}
+        }
       },
       "descriptive_timings": [
         {
           "arm": "A_shadow_ad",
           "median_seconds": 0.021188722000260896,
           "repetitions": 7,
-          "source_pointer": "/timing/arms/A_shadow_ad/median_seconds"
+          "source_pointer": "/timing/arms/A_shadow_ad/median_seconds",
+          "source_bindings": {
+            "median_seconds": {"source_id": "snapshot-adbc-pmg-01", "json_pointer": "/timing/arms/A_shadow_ad/median_seconds", "mode": "exact"},
+            "repetitions": {"source_id": "snapshot-adbc-pmg-01", "json_pointer": "/timing/arms/A_shadow_ad/repetitions", "mode": "exact"}
+          }
         },
         {
           "arm": "B_tuned_fd",
           "median_seconds": 0.049272911999651114,
           "repetitions": 7,
-          "source_pointer": "/timing/arms/B_tuned_fd/median_seconds"
+          "source_pointer": "/timing/arms/B_tuned_fd/median_seconds",
+          "source_bindings": {
+            "median_seconds": {"source_id": "snapshot-adbc-pmg-01", "json_pointer": "/timing/arms/B_tuned_fd/median_seconds", "mode": "exact"},
+            "repetitions": {"source_id": "snapshot-adbc-pmg-01", "json_pointer": "/timing/arms/B_tuned_fd/repetitions", "mode": "exact"}
+          }
         },
         {
           "arm": "C_host_analytic",
           "median_seconds": 0.001284154999666498,
           "repetitions": 7,
-          "source_pointer": "/timing/arms/C_host_analytic/median_seconds"
+          "source_pointer": "/timing/arms/C_host_analytic/median_seconds",
+          "source_bindings": {
+            "median_seconds": {"source_id": "snapshot-adbc-pmg-01", "json_pointer": "/timing/arms/C_host_analytic/median_seconds", "mode": "exact"},
+            "repetitions": {"source_id": "snapshot-adbc-pmg-01", "json_pointer": "/timing/arms/C_host_analytic/repetitions", "mode": "exact"}
+          }
         }
       ],
       "timing_policy": {
@@ -218,7 +265,12 @@
         "unit": "J",
         "allowed": 9.440756568175959e-12,
         "lower_is_better": true,
-        "source_pointer": "/gates/G1_hellmann_feynman/measured_abs_deviation"
+        "source_pointer": "/gates/G1_hellmann_feynman/measured_abs_deviation",
+        "source_bindings": {
+          "value": {"source_id": "snapshot-adbc-quspin-01", "json_pointer": "/gates/G1_hellmann_feynman/measured_abs_deviation", "mode": "exact"},
+          "allowed": {"source_id": "snapshot-adbc-quspin-01", "json_pointer": "/gates/G1_hellmann_feynman/allowed", "mode": "exact"},
+          "unit": {"source_id": "snapshot-adbc-quspin-01", "json_pointer": "/host/units/dE0~1dh", "mode": "declared_unit", "normalized_value": "J"}
+        }
       },
       "descriptive_timings": [
         {
@@ -226,6 +278,10 @@
           "median_seconds": 1.2952462789999117,
           "repetitions": 7,
           "source_pointer": "/timing/3/arms/A_shadow_ad/median_seconds",
+          "source_bindings": {
+            "median_seconds": {"source_id": "snapshot-adbc-quspin-01", "json_pointer": "/timing/3/arms/A_shadow_ad/median_seconds", "mode": "exact"},
+            "repetitions": {"source_id": "snapshot-adbc-quspin-01", "json_pointer": "/timing/3/arms/A_shadow_ad/repetitions", "mode": "exact"}
+          },
           "note_zh": "h=1.0"
         },
         {
@@ -233,6 +289,10 @@
           "median_seconds": 0.493538217999685,
           "repetitions": 7,
           "source_pointer": "/timing/3/arms/B_tuned_fd/median_seconds",
+          "source_bindings": {
+            "median_seconds": {"source_id": "snapshot-adbc-quspin-01", "json_pointer": "/timing/3/arms/B_tuned_fd/median_seconds", "mode": "exact"},
+            "repetitions": {"source_id": "snapshot-adbc-quspin-01", "json_pointer": "/timing/3/arms/B_tuned_fd/repetitions", "mode": "exact"}
+          },
           "note_zh": "h=1.0"
         },
         {
@@ -240,6 +300,10 @@
           "median_seconds": 0.7223886000001585,
           "repetitions": 7,
           "source_pointer": "/timing/3/arms/C_hellmann_feynman/median_seconds",
+          "source_bindings": {
+            "median_seconds": {"source_id": "snapshot-adbc-quspin-01", "json_pointer": "/timing/3/arms/C_hellmann_feynman/median_seconds", "mode": "exact"},
+            "repetitions": {"source_id": "snapshot-adbc-quspin-01", "json_pointer": "/timing/3/arms/C_hellmann_feynman/repetitions", "mode": "exact"}
+          },
           "note_zh": "h=1.0"
         }
       ],
@@ -285,7 +349,12 @@
         "unit": "eta",
         "allowed": 1e-7,
         "lower_is_better": true,
-        "source_pointer": "/gates/G4_optimum_arm_a/measured_abs_deviation"
+        "source_pointer": "/gates/G4_optimum_arm_a/measured_abs_deviation",
+        "source_bindings": {
+          "value": {"source_id": "snapshot-adbc-blt2-02", "json_pointer": "/gates/G4_optimum_arm_a/measured_abs_deviation", "mode": "exact"},
+          "allowed": {"source_id": "snapshot-adbc-blt2-02", "json_pointer": "/gates/G4_optimum_arm_a/allowed", "mode": "exact"},
+          "unit": {"source_id": "snapshot-adbc-blt2-02", "json_pointer": "/configuration/sub_configuration_O/eta_search_bracket", "mode": "declared_unit", "normalized_value": "eta"}
+        }
       },
       "descriptive_timings": [],
       "timing_policy": {
@@ -336,26 +405,43 @@
         "unit": "degree",
         "allowed": 1e-12,
         "lower_is_better": true,
-        "source_pointer": "/gates/G4_recovery/max_angle_deviation_degrees"
+        "source_pointer": "/gates/G4_recovery/max_angle_deviation_degrees",
+        "source_bindings": {
+          "value": {"source_id": "snapshot-adbc-pmg-03", "json_pointer": "/gates/G4_recovery/max_angle_deviation_degrees", "mode": "exact"},
+          "allowed": {"source_id": "snapshot-adbc-pmg-03", "json_pointer": "/gates/G4_recovery/allowed_angle_degrees", "mode": "exact"},
+          "unit": {"source_id": "snapshot-adbc-pmg-03", "json_pointer": "/host/units/cell", "mode": "declared_unit", "normalized_value": "degree"}
+        }
       },
       "descriptive_timings": [
         {
           "arm": "A_shadow_ad",
           "median_seconds": 0.12821846899987577,
           "repetitions": 7,
-          "source_pointer": "/timing_refinement/arms/A_shadow_ad/median_seconds"
+          "source_pointer": "/timing_refinement/arms/A_shadow_ad/median_seconds",
+          "source_bindings": {
+            "median_seconds": {"source_id": "snapshot-adbc-pmg-03", "json_pointer": "/timing_refinement/arms/A_shadow_ad/median_seconds", "mode": "exact"},
+            "repetitions": {"source_id": "snapshot-adbc-pmg-03", "json_pointer": "/timing_refinement/arms/A_shadow_ad/repetitions", "mode": "exact"}
+          }
         },
         {
           "arm": "B_tuned_fd",
           "median_seconds": 0.2987342530004753,
           "repetitions": 7,
-          "source_pointer": "/timing_refinement/arms/B_tuned_fd/median_seconds"
+          "source_pointer": "/timing_refinement/arms/B_tuned_fd/median_seconds",
+          "source_bindings": {
+            "median_seconds": {"source_id": "snapshot-adbc-pmg-03", "json_pointer": "/timing_refinement/arms/B_tuned_fd/median_seconds", "mode": "exact"},
+            "repetitions": {"source_id": "snapshot-adbc-pmg-03", "json_pointer": "/timing_refinement/arms/B_tuned_fd/repetitions", "mode": "exact"}
+          }
         },
         {
           "arm": "C_theory_closed_form",
           "median_seconds": 0.03935630699925241,
           "repetitions": 7,
-          "source_pointer": "/timing_refinement/arms/C_theory_closed_form/median_seconds"
+          "source_pointer": "/timing_refinement/arms/C_theory_closed_form/median_seconds",
+          "source_bindings": {
+            "median_seconds": {"source_id": "snapshot-adbc-pmg-03", "json_pointer": "/timing_refinement/arms/C_theory_closed_form/median_seconds", "mode": "exact"},
+            "repetitions": {"source_id": "snapshot-adbc-pmg-03", "json_pointer": "/timing_refinement/arms/C_theory_closed_form/repetitions", "mode": "exact"}
+          }
         }
       ],
       "timing_policy": {
@@ -409,7 +495,12 @@
         "unit": "dimensionless",
         "allowed": 4.421511128390815e-11,
         "lower_is_better": true,
-        "source_pointer": "/gates/G1_ad_vs_exact_grape/measured_abs_deviation"
+        "source_pointer": "/gates/G1_ad_vs_exact_grape/measured_abs_deviation",
+        "source_bindings": {
+          "value": {"source_id": "snapshot-adbc-quspin-02", "json_pointer": "/gates/G1_ad_vs_exact_grape/measured_abs_deviation", "mode": "exact"},
+          "allowed": {"source_id": "snapshot-adbc-quspin-02", "json_pointer": "/gates/G1_ad_vs_exact_grape/allowed", "mode": "exact"},
+          "unit": {"source_id": "snapshot-adbc-quspin-02", "json_pointer": "/host/objective", "mode": "declared_unit", "normalized_value": "dimensionless"}
+        }
       },
       "descriptive_timings": [
         {
@@ -417,6 +508,10 @@
           "median_seconds": 0.2112658959995315,
           "repetitions": 7,
           "source_pointer": "/timing/1/arms/A_shadow_ad/median_seconds",
+          "source_bindings": {
+            "median_seconds": {"source_id": "snapshot-adbc-quspin-02", "json_pointer": "/timing/1/arms/A_shadow_ad/median_seconds", "mode": "exact"},
+            "repetitions": {"source_id": "snapshot-adbc-quspin-02", "json_pointer": "/timing/1/arms/A_shadow_ad/repetitions", "mode": "exact"}
+          },
           "note_zh": "u_mod, P=32"
         },
         {
@@ -424,6 +519,10 @@
           "median_seconds": 0.24424477000138722,
           "repetitions": 7,
           "source_pointer": "/timing/1/arms/B_tuned_fd/median_seconds",
+          "source_bindings": {
+            "median_seconds": {"source_id": "snapshot-adbc-quspin-02", "json_pointer": "/timing/1/arms/B_tuned_fd/median_seconds", "mode": "exact"},
+            "repetitions": {"source_id": "snapshot-adbc-quspin-02", "json_pointer": "/timing/1/arms/B_tuned_fd/repetitions", "mode": "exact"}
+          },
           "note_zh": "u_mod, P=32"
         },
         {
@@ -431,6 +530,10 @@
           "median_seconds": 0.0077293579997785855,
           "repetitions": 7,
           "source_pointer": "/timing/1/arms/C_exact_grape/median_seconds",
+          "source_bindings": {
+            "median_seconds": {"source_id": "snapshot-adbc-quspin-02", "json_pointer": "/timing/1/arms/C_exact_grape/median_seconds", "mode": "exact"},
+            "repetitions": {"source_id": "snapshot-adbc-quspin-02", "json_pointer": "/timing/1/arms/C_exact_grape/repetitions", "mode": "exact"}
+          },
           "note_zh": "u_mod, P=32"
         }
       ],

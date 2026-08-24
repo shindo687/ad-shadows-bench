@@ -75,7 +75,7 @@
   ],
   "binding_policy": {
     "measured_values": "Every published measured value carries a source_id plus JSON Pointer and is checked byte-for-byte against the frozen snapshot digest. QUSPIN-02 headline and curves bind only the registry-resolved snapshot.",
-    "derived_values": "gate_fraction is measured_value / allowed_value. In the QuSpin P curve, FD points with P>16 are the snapshot's structurally scaled full-gradient cost from 16 directly timed components; fd_timing_kind keeps them distinct from directly timed full gradients.",
+    "derived_values": "No cross-case normalised gate ratio is published. Each pass card retains its raw measured value, raw allowed threshold and unit. In the QuSpin P curve, FD points with P>16 are the snapshot's structurally scaled full-gradient cost from 16 directly timed components; fd_timing_kind keeps them distinct from directly timed full gradients.",
     "workflow_text": "Chinese workflow text is a bounded paraphrase of the frozen problem title, workload and passing gates.",
     "projected_values": "None are published in v0."
   },
