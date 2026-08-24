@@ -458,3 +458,31 @@ overclaim, old-mechanics freeze, and out-of-manifest Candidate obligations.
 These are public Task Author/Reviewer discipline checks. They do not establish
 any host task acceptance, Candidate correctness, Examiner calibration,
 official-final outcome, `package_built`, or research validation.
+
+## 2026-08-24 Task v1.1 pressure author subject
+
+Four real cross-host failures define this unaccepted Author subject: Vina's
+repository/task-local path split, QuSpin's impossible duplicated readiness
+field, FiPy's mandatory nonsmooth fixture, and a route-open QuantumOptics Task
+whose Python-only consumer objective admitted an all-NumPy shadow while leaving
+the primary Julia research ecosystem unspecified. The narrow delta routes
+shared contract defects to repair, composes Candidate start from existing
+readiness and issuance carriers, requires mandatory fixtures to witness the
+frozen differentiability domain, and freezes route-neutral consumer outcomes
+while preserving the uniform Python adapter.
+
+| Task v1.1 pressure surface | SHA-256 |
+|-|-|
+| `skills/adct-package-author/SKILL.md` | `41a341776cf2230c0dd23ff9c387a0e04f3cfce998846db3ecbf4fd7800b762f` |
+| `skills/adct-package-author/references/route-open-v1.0.md` | `5f7378e976e54eb86433377c39c98fceb31df7c575d3595cbd15da7bf94a964a` |
+| `skills/adct-package-author/references/task-orchestrator.md` | `e2846e729ebb7aad98c62d544af544019de77ccd4ba0e15f0730c66baebc0d45` |
+| `tests/test_adct_package_author_skill_v1.py` | `f453df527236174e05d09c9d3a8e56edadae0ec72b0457a59ca0868cc88b2aa3` |
+
+The six RED controls failed on the accepted baseline before the minimum
+guidance repair and then passed. Consumer outcomes bind the primary ecosystem,
+existing workflow, and uniform agent-facing adapter; comparative metrics focus
+on AD-enabled scientific capability and time-to-solution, with startup and data
+movement retained only as secondary engineering diagnostics. They do not select
+a Candidate mechanism. This author subject is not
+independently reviewed or accepted. It changes no task schema, route, issued
+Task, Candidate, Examiner, attempt, register record, or scientific scope.

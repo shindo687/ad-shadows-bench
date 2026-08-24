@@ -28,7 +28,11 @@ def _task_orchestrator_stop_policy() -> dict[str, str]:
             continue
         condition = cells[0].strip("`")
         action = cells[1].strip("`")
-        if action in {"CONTINUE_AUTHOR_REVIEW", "BLOCK"}:
+        if action in {
+            "CONTINUE_AUTHOR_REVIEW",
+            "ROUTE_SHARED_CONTRACT_REPAIR",
+            "BLOCK",
+        }:
             if condition in policy:
                 raise AssertionError(f"duplicate stop-policy condition: {condition}")
             policy[condition] = action
@@ -112,6 +116,34 @@ class VersionRoutingControls(unittest.TestCase):
         self.assertIn("unknown versions stop", skill)
         self.assertIn("`adct-package-scope-v0.3`", skill)
         self.assertIn("`adct-package-scope-v0.4`", skill)
+
+    def test_route_open_reference_does_not_duplicate_readiness_in_receipt(self):
+        text = _normalized(
+            SKILL_ROOT / "references/route-open-v1.0.md"
+        )
+        for required in (
+            "ready scope and examiner handoff carry `candidate_may_start=true`",
+            "issuance receipt carries `verdict=issued_task_ready`",
+            "the receipt does not duplicate `candidate_may_start`",
+        ):
+            with self.subTest(required=required):
+                self.assertIn(required, text)
+        self.assertNotIn(
+            "receipt keeps `official_final_may_open=false`. it may set "
+            "`candidate_may_start=true`",
+            text,
+        )
+
+    def test_issued_task_surface_has_one_candidate_entry_and_profile(self):
+        skill = _normalized(SKILL_ROOT / "SKILL.md")
+        for required in (
+            "one root `task.md` is the only candidate-facing start document",
+            "supporting normative files are referenced authorities, not coequal entrypoints",
+            "materialize only the selected schema profile",
+            "inactive template versions never enter the issued task repository",
+        ):
+            with self.subTest(required=required):
+                self.assertIn(required, skill)
 
 
 class TaskOrchestratorControls(unittest.TestCase):
@@ -230,6 +262,34 @@ class TaskOrchestratorControls(unittest.TestCase):
         condition_ids = [row.split("`")[1] for row in rows]
         self.assertEqual(len(condition_ids), len(set(condition_ids)))
 
+    def test_shared_contract_defect_routes_repair_instead_of_owner_block(self):
+        policy = _task_orchestrator_stop_policy()
+        self.assertEqual(
+            policy.get("shared_public_contract_defect"),
+            "ROUTE_SHARED_CONTRACT_REPAIR",
+        )
+
+    def test_candidate_start_uses_existing_authority_conjunction(self):
+        text = _normalized(SKILL_ROOT / "references/task-orchestrator.md")
+        for required in (
+            "candidate start authority is the conjunction",
+            "ready scope and examiner handoff carry `candidate_may_start=true`",
+            "issuance receipt carries `verdict=issued_task_ready`",
+            "do not require `candidate_may_start` in the issuance receipt",
+        ):
+            with self.subTest(required=required):
+                self.assertIn(required, text)
+
+        schema = json.loads(
+            (
+                REPOSITORY
+                / "templates/adct-task-repo/route-open-v1.0"
+                / "issuance-receipt-v1.0.schema.json"
+            ).read_text(encoding="utf-8")
+        )
+        self.assertFalse(schema["additionalProperties"])
+        self.assertNotIn("candidate_may_start", schema["properties"])
+
 
 class UniverseAdequacyControls(unittest.TestCase):
     def test_skill_requires_host_wide_maximal_feasible_high_value_coverage(self):
@@ -266,6 +326,17 @@ class UniverseAdequacyControls(unittest.TestCase):
             "standalone rationale",
             "finite stop",
             "no count quota",
+        ):
+            with self.subTest(required=required):
+                self.assertIn(required, skill)
+
+    def test_task_ready_requires_fixture_derivative_domain_witness(self):
+        skill = _normalized(SKILL_ROOT / "SKILL.md")
+        for required in (
+            "mandatory public fixture",
+            "entry's differentiability-domain validator",
+            "fixture host execution alone is insufficient",
+            "unique linear derivative",
         ):
             with self.subTest(required=required):
                 self.assertIn(required, skill)
@@ -312,6 +383,51 @@ class UniverseAdequacyControls(unittest.TestCase):
             del mutated["capabilities"][index][field]
             with self.subTest(capability=index, missing=field):
                 self.assertEqual(_forward_decision(mutated), "MUST_FIX")
+
+
+class ResearchConsumerOutcomeControls(unittest.TestCase):
+    def test_route_open_task_freezes_consumer_outcomes_not_candidate_mechanism(self):
+        skill = _normalized(SKILL_ROOT / "SKILL.md")
+        orchestrator = _normalized(
+            SKILL_ROOT / "references/task-orchestrator.md"
+        )
+
+        for required in (
+            "primary research-user ecosystem",
+            "existing scientific workflow",
+            "agent-facing uniform adapter",
+            "hard consumer gates",
+            "comparative design metrics",
+            "ad-enabled research efficiency",
+            "host evaluations",
+            "time to scientific solution",
+            "optimizer iterations",
+            "parameter dimension",
+            "newly feasible",
+            "secondary engineering diagnostics",
+            "compare admissible implementation designs",
+            "why the delivered design is preferable",
+            "startup cost",
+            "data movement",
+            "time and memory",
+            "candidate-owned",
+            "not a route mandate",
+        ):
+            with self.subTest(required=required):
+                self.assertIn(required, skill)
+
+        for required in (
+            "consumer outcomes",
+            "does not select the candidate route",
+            "native, bridge, shadow, or a package-level mixture",
+            "scientific workflow",
+        ):
+            with self.subTest(required=required):
+                self.assertIn(required, orchestrator)
+
+        self.assertNotIn("quantumoptics must use julia", skill)
+        self.assertNotIn("shadow route is forbidden", skill)
+        self.assertNotIn("code-rewrite burden", skill)
 
 
 class V1IssuanceGuidanceControls(unittest.TestCase):

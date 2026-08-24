@@ -208,6 +208,62 @@ not be a whole-host drop-in replacement. The common `adshadow-v0` adapter is a
 thin NumPy/Python-boundary route into that API, not a second scientific
 implementation.
 
+### Freeze research consumer outcomes before route policy
+
+For every package, record the primary research-user ecosystem and one or more
+named consumer outcomes in the existing scope, entry, and workflow records.
+State which existing scientific workflow should remain usable without
+rewriting its scientific model, which host-native objects or results must cross
+the boundary, and which public optimizer or downstream consumer uses each
+required derivative product. Preserve the agent-facing uniform adapter: the
+common Python `adshadow-v0` facade remains a mandatory thin view for agents,
+generic optimizers, cross-package workflows, and public checks even when the
+canonical numerical implementation lives in Julia, C++, Python, or another
+host ecosystem.
+
+Bind the host-ecosystem surface and the agent-facing uniform adapter to one
+canonical scientific implementation per entry. They may translate declared
+types, ownership, and packing, but neither surface may own a second numerical
+program, silently recompute a result, repair an output, or select a fallback.
+
+Separate two roles in the Task. **Hard consumer gates** define whether a
+Candidate is deliverable: the uniform Python facade exists; all required values
+and products are correct; both public surfaces use one canonical scientific
+implementation; the named primary-ecosystem workflow executes with its frozen
+model-preservation expectation; and route/cost evidence is truthful and
+reproducible. **Comparative design metrics** help the Candidate choose a better
+implementation by measuring **AD-enabled research efficiency** against the
+pinned non-AD or finite-difference baseline: value/derivative accuracy, host
+evaluations, time to scientific solution, optimizer iterations and success
+rate, repeated-call stability, reachable parameter dimension and system scale,
+coverage, and newly feasible optimization, inverse, sensitivity, or control
+workflows. Cold/warm startup cost, data movement and copy count, and peak time
+and memory are secondary engineering diagnostics used to explain the
+end-to-end result. Cross-package universal performance thresholds are not
+implied. A task-specific feasibility bound is a hard gate only when direct
+workflow evidence justifies it before issuance. Model preservation is the
+qualitative consumer gate above; do not score changed lines or require a
+zero-edit workflow.
+
+The Candidate uses public probes, small route pilots, or primary evidence to
+compare admissible implementation designs; it need not fully implement every
+route. Its delivery explains why the delivered design is preferable for the
+frozen consumers and identifies any measured tradeoff. These metrics guide
+autonomous route choice and later append-only Utility benchmarking; they do not
+allow performance to compensate for a correctness or consumer hard-gate
+failure and are not a route mandate.
+
+The route remains candidate-owned for route-open tasks. The Task freezes
+consumer outcomes and exact semantics, not the implementation mechanism. A
+Candidate may use native, bridge, shadow, implicit, compiled, or mixed
+techniques and may choose different allowed routes for different entries. It
+must still deliver one truthful canonical route per entry, no fallback, and
+evidence that the selected package-level design serves the frozen consumers.
+A route-open Task is `MUST_FIX` if it can be satisfied only at the uniform
+adapter while leaving the declared primary ecosystem workflow unusable, unless
+that limitation is itself an independently accepted research gap with impact
+and a revisit trigger.
+
 **V0.3 branch:** the accepted strategy section below remains mandatory and
 keeps its historical `execution_route` meaning.
 
@@ -334,6 +390,13 @@ inside this skill. Preserve its exact `adshadow-v0` base protocol, candidate-
 neutral boundary, one official `final`, exactly three attempts, and the public
 task/evaluator-defect non-consuming rule.
 
+For every newly issued repository, one root `TASK.md` is the only candidate-facing
+start document. Supporting normative files are referenced authorities,
+not coequal entrypoints. Materialize only the selected schema profile at that
+root; inactive template versions never enter the issued task repository. Frozen
+legacy tasks remain reproducible from their exact Git authorities rather than
+by copying several template generations into each new task.
+
 For v0.3, instantiate the unchanged schema, fixture native fields, legacy
 sanity, real framework transform, and `execution_route` review. For v0.4,
 instantiate the files under `route-open-v0.4/`, freeze explicit
@@ -430,6 +493,14 @@ Require all of the following before issuing an author prompt to a candidate:
 5. placeholder, syntax/JSON, leakage, and lock-consistency checks pass; review
    the diff only for the files explicitly created or modified by this authoring
    task, without scanning unrelated worktree content.
+
+Every mandatory public fixture must pass the entry's differentiability-domain
+validator before derivative smoke. Fixture host execution alone is
+insufficient. For a smooth-domain entry, public pressure must support a unique
+linear derivative—for example JVP linearity and side agreement around frozen
+ties, extrema, absolute values, or active-set boundaries. If the fixture is
+nonsmooth under the entry policy, repair the fixture or entry contract before
+freeze; never make a Candidate differentiate a forbidden point.
 
 For v0.3, item 4 includes every nonempty native target and the real native
 probe. For v0.4, it includes task-only scope/policy validation, exact

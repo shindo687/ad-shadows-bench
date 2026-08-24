@@ -32,10 +32,12 @@ task-local path; the verifier resolves the committed blob as
 trailing separators, and duplicate path or handoff-role mappings must fail
 closed.
 
-The issuance receipt keeps `official_final_may_open=false`. It may set
-`candidate_may_start=true` only after the exact ready child and public
-`EXAMINER_HANDOFF.json` close. Candidate work remains separate: task issuance
-does not establish a candidate result, engineering acceptance, examiner pass,
+The ready scope and Examiner handoff carry `candidate_may_start=true` only after
+the exact ready child closes. The issuance receipt carries
+`verdict=ISSUED_TASK_READY`, binds that child, and keeps
+`official_final_may_open=false`; the receipt does not duplicate
+`candidate_may_start`. Candidate work remains separate: task issuance does not
+establish a candidate result, engineering acceptance, examiner pass,
 `package_built`, or research validation.
 
 Issuance may change lifecycle prose/status, review bindings, derived validation

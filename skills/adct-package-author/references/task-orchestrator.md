@@ -43,13 +43,25 @@ insufficient. Candidate-facing normative files, including task prose, Candidate
 prompt, source boundary, fixtures, product plans, and sanity, must be exact
 committed bytes in the transitive manifest and agree with machine authority.
 
+The Author also freezes route-neutral consumer outcomes: the primary research
+ecosystem, at least one existing scientific workflow and its code-preservation
+expectation, the agent-facing uniform Python adapter, named derivative
+consumers, and startup, data-movement, time, and memory evidence. This does not
+select the Candidate route. The Task states the research results and consumer
+experience to preserve; the Candidate may close them through native, bridge,
+shadow, or a package-level mixture in which different entries choose different
+allowed routes. Each entry still ends with one truthful canonical route and no
+fallback. The Reviewer attacks both surfaces as views of one scientific
+implementation and rejects a Task that can pass through the uniform adapter
+while its declared primary-ecosystem scientific workflow is unusable.
+
 After an exact dispatch, the parent is autonomous after exact dispatch: it
 advances the closed loop from returned evidence and immutable milestone
 receipts without waiting for turn-by-turn instructions. An external
 coordinator observes milestone receipts and intervenes only for an authority
-conflict, a scientific-objective conflict, missing permission, a shared public
-contract defect, or an unavailable required public source or runtime after safe
-in-scope alternatives are exhausted. A scientific-objective conflict exists
+conflict, a scientific-objective conflict, missing permission, or an unavailable
+required public source or runtime after safe in-scope alternatives are
+exhausted. A scientific-objective conflict exists
 only when no admissible design can satisfy the governing task principles and
 public evidence. Multiple scientifically admissible conventions are ordinary
 pre-freeze Author decisions; the Author selects and evidences one, and the
@@ -57,6 +69,13 @@ fresh Reviewer attacks it. The coordinator never self-accepts a subject and
 does not micromanage child turns. Ordinary test failures, scientific design
 choices, repair iterations, receipt forwarding, and fresh rereview remain
 within the parent's dispatched authority.
+
+A shared public contract defect is a route, not an owner stop. The parent
+preserves the exact failed task and receipt, dispatches a separate shared-
+contract Author and fresh Reviewer, then science-preserving-rebinds and resumes
+the affected task. It asks for external intervention only if that repair exposes
+a true authority conflict, needs missing permission, or would change the
+governing scientific objective.
 
 Use this stop policy; ordinary evidence production stays inside the loop:
 
@@ -69,7 +88,7 @@ Use this stop policy; ordinary evidence production stays inside the loop:
 | `scientific_objective_conflict` | `BLOCK` |
 | `accepted_or_issued_lifecycle_semantic_revision` | `BLOCK` |
 | `missing_permission` | `BLOCK` |
-| `shared_public_contract_defect` | `BLOCK` |
+| `shared_public_contract_defect` | `ROUTE_SHARED_CONTRACT_REPAIR` |
 | `required_public_source_or_runtime_unavailable` | `BLOCK` |
 
 ## Closed loop
@@ -89,9 +108,10 @@ Use this stop policy; ordinary evidence production stays inside the loop:
    terminal condition. Stop only when the evidence proves no admissible design
    satisfies the governing scientific objectives, when an independently
    accepted or issued lifecycle authority would need scientific-semantic
-   revision, when permission is missing, when a shared public contract defect
-   must be repaired outside this task, or when a required public source or
+   revision, when permission is missing, or when a required public source or
    runtime remains unavailable after safe in-scope alternatives are exhausted.
+   A shared public contract defect routes through the separate repair and fresh-
+   review lane above, then returns to this loop; it is not by itself terminal.
    Read-only review subject immutability is not a terminal condition: an
    ordinary `MUST_FIX` creates a new Author successor and fresh Reviewer
    subject. A science-preserving mechanics rebind is also nonterminal when the
@@ -119,3 +139,16 @@ task authority under the Candidate Orchestrator. Candidate engineering review
 cannot retroactively approve task scope. Custody remains separate: this public
 loop never reads hidden cases, examiner controls, tolerances, mutations,
 credentials, or official-attempt state, and it never opens official final.
+
+Candidate start authority is the conjunction of existing canonical carriers:
+
+- the ready scope and Examiner handoff carry `candidate_may_start=true`,
+  `task_ready=true`, and `official_final_may_open=false`;
+- the issuance receipt carries `verdict=ISSUED_TASK_READY`, binds that exact
+  ready identity after independent validation, and carries
+  `official_final_may_open=false`.
+
+Do not require `candidate_may_start` in the issuance receipt. The closed receipt
+schema intentionally does not duplicate the readiness field. Candidate-facing
+prose must name the conjunction above, and a Reviewer must reject any prompt
+whose required fields cannot be represented by the schemas it cites.
