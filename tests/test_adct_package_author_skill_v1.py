@@ -17,6 +17,22 @@ def _normalized(path: Path) -> str:
     return " ".join(path.read_text(encoding="utf-8").split()).lower()
 
 
+def _task_orchestrator_stop_policy() -> dict[str, str]:
+    path = SKILL_ROOT / "references/task-orchestrator.md"
+    policy: dict[str, str] = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.startswith("| `"):
+            continue
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        if len(cells) != 2:
+            continue
+        condition = cells[0].strip("`")
+        action = cells[1].strip("`")
+        if action in {"CONTINUE_AUTHOR_REVIEW", "BLOCK"}:
+            policy[condition] = action
+    return policy
+
+
 def _forward_decision(fixture: dict) -> str:
     if not fixture["host_wide_public_numerical_universe_inventoried"]:
         return "MUST_FIX"
@@ -111,13 +127,48 @@ class TaskOrchestratorControls(unittest.TestCase):
         for required in (
             "reviewer finding is not a terminal condition",
             "no admissible design",
-            "already-frozen authority",
+            "independently accepted or issued lifecycle authority",
+            "review subject immutability is not a terminal condition",
             "missing permission",
             "shared public contract defect",
             "required public source or runtime",
         ):
             with self.subTest(required=required):
                 self.assertIn(required, text)
+
+    def test_stop_policy_pressure_cases(self):
+        policy = _task_orchestrator_stop_policy()
+        cases = (
+            (
+                "pre-freeze analytic extension",
+                "pre_freeze_admissible_science_choice",
+                "CONTINUE_AUTHOR_REVIEW",
+            ),
+            (
+                "pre-freeze evidence-consistent complex semantics",
+                "pre_freeze_admissible_science_choice",
+                "CONTINUE_AUTHOR_REVIEW",
+            ),
+            (
+                "governing objectives cannot be jointly satisfied",
+                "scientific_objective_conflict",
+                "BLOCK",
+            ),
+            (
+                "issued task semantics require revision",
+                "accepted_or_issued_authority_revision",
+                "BLOCK",
+            ),
+            (
+                "required runtime unavailable after safe alternatives",
+                "required_public_source_or_runtime_unavailable",
+                "BLOCK",
+            ),
+        )
+        for case_id, condition_id, expected in cases:
+            with self.subTest(case_id=case_id):
+                self.assertEqual(policy.get(condition_id), expected)
+        self.assertEqual(policy.get("reviewer_must_fix"), "CONTINUE_AUTHOR_REVIEW")
 
 
 class UniverseAdequacyControls(unittest.TestCase):
