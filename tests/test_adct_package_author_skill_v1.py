@@ -93,11 +93,28 @@ class TaskOrchestratorControls(unittest.TestCase):
             "autonomous after exact dispatch",
             "milestone receipts",
             "authority conflict",
-            "owner science decision",
+            "scientific-objective conflict",
+            "multiple scientifically admissible conventions",
+            "pre-freeze",
             "permission",
-            "cross-project contract defect",
+            "shared public contract defect",
             "never self-accepts",
             "does not micromanage child turns",
+        ):
+            with self.subTest(required=required):
+                self.assertIn(required, text)
+        self.assertNotIn("owner science decision", text)
+        self.assertNotIn("owner-dependent scientific choice", text)
+
+    def test_reviewer_findings_remain_in_loop_unless_objectives_conflict(self):
+        text = _normalized(SKILL_ROOT / "references/task-orchestrator.md")
+        for required in (
+            "reviewer finding is not a terminal condition",
+            "no admissible design",
+            "already-frozen authority",
+            "missing permission",
+            "shared public contract defect",
+            "required public source or runtime",
         ):
             with self.subTest(required=required):
                 self.assertIn(required, text)

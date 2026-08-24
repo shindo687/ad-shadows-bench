@@ -47,10 +47,16 @@ After an exact dispatch, the parent is autonomous after exact dispatch: it
 advances the closed loop from returned evidence and immutable milestone
 receipts without waiting for turn-by-turn instructions. An external
 coordinator observes milestone receipts and intervenes only for an authority
-conflict, owner science decision, missing permission, or cross-project contract
-defect. The coordinator never self-accepts a subject and does not micromanage
-child turns. Ordinary test failures, repair iterations, receipt forwarding,
-and fresh rereview remain within the parent's dispatched authority.
+conflict, a scientific-objective conflict, missing permission, a shared public
+contract defect, or an unavailable required public source or runtime after safe
+in-scope alternatives are exhausted. A scientific-objective conflict exists
+only when no admissible design can satisfy the governing task principles and
+public evidence. Multiple scientifically admissible conventions are ordinary
+pre-freeze Author decisions; the Author selects and evidences one, and the
+fresh Reviewer attacks it. The coordinator never self-accepts a subject and
+does not micromanage child turns. Ordinary test failures, scientific design
+choices, repair iterations, receipt forwarding, and fresh rereview remain
+within the parent's dispatched authority.
 
 ## Closed loop
 
@@ -65,12 +71,16 @@ and fresh rereview remain within the parent's dispatched authority.
    internal disposition closure.
 5. On `MUST_FIX`, the parent returns only the closed findings to the Author. A
    narrow Author repair preserves accepted science and unrelated bytes, commits
-   a successor, and receives a fresh rereview. A finding that requires changing
-   owner authority or task science stops for owner direction rather than being
-   disguised as a narrow repair.
-6. The loop ends only at an independent `ACCEPT` of the exact successor or an
-   explicit blocked/owner-decision state. The parent never grants ACCEPT,
-   downgrades `MUST_FIX`, or treats green Author checks as review.
+   a successor, and receives a fresh rereview. A Reviewer finding is not a
+   terminal condition. Stop only when the evidence proves no admissible design
+   satisfies the governing scientific objectives, when an already-frozen
+   authority would need revision, when permission is missing, when a shared
+   public contract defect must be repaired outside this task, or when a
+   required public source or runtime remains unavailable after safe in-scope
+   alternatives are exhausted.
+6. The loop ends only at an independent `ACCEPT` of the exact successor or one
+   of those explicit blocked states. The parent never grants ACCEPT, downgrades
+   `MUST_FIX`, or treats green Author checks as review.
 
 For v1.0, the parent also binds the current accepted mechanics and its review
 before freeze. A science subject accepted on older mechanics receives a
