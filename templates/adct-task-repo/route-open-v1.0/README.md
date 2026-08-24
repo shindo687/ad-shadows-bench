@@ -36,6 +36,14 @@ engineering validators take
 explicit issuance/expected-authority files; checked-in identities are examples,
 never generic defaults.
 
+The Git closure explicitly binds one normalized repository-relative
+`task_root` (`.` for a repository-root task). Every `content_paths` value and
+every handoff canonical path remains task-local. Exact Git blobs are resolved
+only as `task_root/content_path`; absolute, traversal, noncanonical, and
+duplicate mappings fail closed. This keeps a subdirectory task's Git namespace
+distinct from its portable handoff namespace without weakening any identity,
+digest, regeneration, drift, or final-closed gate.
+
 `EXAMINER_HANDOFF.json` is a deterministic noncanonical public projection. It
 binds the exact review-ledger digest and emits ordered `public_workflow_seeds`
 from direct canonical evidence, the public host probe, and exact scope purpose,

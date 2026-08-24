@@ -28,7 +28,11 @@
     "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
     "safe_path": {
       "type": "string",
-      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[A-Za-z0-9._/-]+$"
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)*$"
+    },
+    "task_root": {
+      "type": "string",
+      "pattern": "^(?:\\.|(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)*)$"
     },
     "commit_tree": {
       "type": "object", "additionalProperties": false,
@@ -132,7 +136,7 @@
       "required": [
         "schema_version", "author_commit", "author_tree", "freeze_commit",
         "freeze_tree", "freeze_parent_commit", "ready_commit", "ready_tree",
-        "ready_parent_commit", "content_paths", "author_content",
+        "ready_parent_commit", "task_root", "content_paths", "author_content",
         "freeze_content", "ready_content"
       ],
       "properties": {
@@ -145,6 +149,7 @@
         "ready_commit": {"$ref": "#/$defs/git_identity"},
         "ready_tree": {"$ref": "#/$defs/git_identity"},
         "ready_parent_commit": {"$ref": "#/$defs/git_identity"},
+        "task_root": {"$ref": "#/$defs/task_root"},
         "content_paths": {"$ref": "#/$defs/content_paths"},
         "author_content": {"$ref": "#/$defs/author_content"},
         "freeze_content": {"$ref": "#/$defs/freeze_content"},

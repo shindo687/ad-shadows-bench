@@ -23,6 +23,15 @@ that receipt explicitly; engineering validation takes a separate exact expected
 candidate plus issuance-review authority record. Example identities are never
 generic validation authority.
 
+Bind exactly one canonical repository-relative `task_root` in the Git closure:
+use `.` only when the task files are at repository root. Keep every
+`content_paths` value task-local and, for shared roles, equal to its handoff
+task-local path; the verifier resolves the committed blob as
+`task_root/content_path`. Do not duplicate the task-root prefix in
+`content_paths`. Absolute paths, traversal, `.` segments, repeated separators,
+trailing separators, and duplicate path or handoff-role mappings must fail
+closed.
+
 The issuance receipt keeps `official_final_may_open=false`. It may set
 `candidate_may_start=true` only after the exact ready child and public
 `EXAMINER_HANDOFF.json` close. Candidate work remains separate: task issuance

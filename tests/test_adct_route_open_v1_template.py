@@ -540,6 +540,109 @@ class IssuanceAndCandidateProvenanceControls(unittest.TestCase):
                         name,
                     )
 
+    def test_subdirectory_task_root_closes_git_and_handoff_path_namespaces(self):
+        with tempfile.TemporaryDirectory(prefix="adct-v1-subdir-issuance-") as raw:
+            fixture = ISSUANCE.build_self_test_fixture(
+                Path(raw) / "repository", task_root="route-open-v1.0"
+            )
+            closure = fixture["receipt"]["git_object_closure"]
+            self.assertEqual(closure["task_root"], "route-open-v1.0")
+            self.assertEqual(
+                closure["content_paths"], ISSUANCE.CONTENT_PATHS_EXAMPLE
+            )
+            self.assertEqual(
+                ISSUANCE.freeze_ready_errors(
+                    fixture["review"], fixture["receipt"], fixture["repository"]
+                ),
+                [],
+            )
+
+    def test_task_root_and_task_local_paths_are_fail_closed(self):
+        with tempfile.TemporaryDirectory(prefix="adct-v1-task-root-negative-") as raw:
+            fixture = ISSUANCE.build_self_test_fixture(
+                Path(raw) / "repository", task_root="route-open-v1.0"
+            )
+            invalid_roots = (
+                "/route-open-v1.0",
+                "../route-open-v1.0",
+                "route-open-v1.0/../other",
+                "./route-open-v1.0",
+                "route-open-v1.0//nested",
+                "route-open-v1.0/",
+                "route-open-v1.0\\nested",
+            )
+            for task_root in invalid_roots:
+                with self.subTest(task_root=task_root):
+                    receipt = copy.deepcopy(fixture["receipt"])
+                    receipt["git_object_closure"]["task_root"] = task_root
+                    self.assertTrue(
+                        ISSUANCE.freeze_ready_errors(
+                            fixture["review"], receipt, fixture["repository"]
+                        )
+                    )
+
+            missing_root = copy.deepcopy(fixture["receipt"])
+            del missing_root["git_object_closure"]["task_root"]
+            self.assertTrue(
+                ISSUANCE.freeze_ready_errors(
+                    fixture["review"], missing_root, fixture["repository"]
+                )
+            )
+
+            invalid_task_local_paths = (
+                "/PACKAGE_SCOPE.json",
+                "../PACKAGE_SCOPE.json",
+                "nested/../PACKAGE_SCOPE.json",
+                "./PACKAGE_SCOPE.json",
+                "nested//PACKAGE_SCOPE.json",
+                "nested/",
+                "nested\\PACKAGE_SCOPE.json",
+            )
+            for task_local_path in invalid_task_local_paths:
+                with self.subTest(task_local_path=task_local_path):
+                    receipt = copy.deepcopy(fixture["receipt"])
+                    receipt["git_object_closure"]["content_paths"][
+                        "scope"
+                    ] = task_local_path
+                    self.assertTrue(
+                        ISSUANCE.freeze_ready_errors(
+                            fixture["review"], receipt, fixture["repository"]
+                        )
+                    )
+
+            duplicate_path = copy.deepcopy(fixture["receipt"])
+            duplicate_path["git_object_closure"]["content_paths"][
+                "scope"
+            ] = duplicate_path["git_object_closure"]["content_paths"][
+                "route_policy"
+            ]
+            errors = ISSUANCE.freeze_ready_errors(
+                fixture["review"], duplicate_path, fixture["repository"]
+            )
+            self.assertTrue(
+                any("duplicate task-local content path" in item for item in errors),
+                errors,
+            )
+
+            repository_prefixed = copy.deepcopy(fixture["receipt"])
+            repository_prefixed["git_object_closure"]["content_paths"][
+                "scope"
+            ] = "route-open-v1.0/PACKAGE_SCOPE.json"
+            errors = ISSUANCE.freeze_ready_errors(
+                fixture["review"], repository_prefixed, fixture["repository"]
+            )
+            self.assertTrue(
+                any("task-local paths differ" in item for item in errors), errors
+            )
+
+    def test_duplicate_handoff_role_mapping_is_rejected_before_materialization(self):
+        handoff = HANDOFF.generate_handoff(V1)
+        handoff["canonical_contracts"][-1]["role"] = handoff[
+            "canonical_contracts"
+        ][0]["role"]
+        with self.assertRaisesRegex(ValueError, "duplicate canonical role"):
+            ISSUANCE._canonical_role_paths(handoff)
+
     def test_pretty_printed_ledger_uses_canonical_digest_for_normalized_authority(self):
         original_write = ISSUANCE._write_document
 

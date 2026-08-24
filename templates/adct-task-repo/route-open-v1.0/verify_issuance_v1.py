@@ -8,7 +8,7 @@ import copy
 import hashlib
 import importlib.util
 import os
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import subprocess
 import sys
 import tempfile
@@ -228,6 +228,7 @@ RECEIPT_EXAMPLE = {
         "ready_commit": READY_COMMIT_AUTHORITY["ready_commit"],
         "ready_tree": READY_COMMIT_AUTHORITY["ready_tree"],
         "ready_parent_commit": READY_COMMIT_AUTHORITY["parent_commit"],
+        "task_root": ".",
         "content_paths": copy.deepcopy(CONTENT_PATHS_EXAMPLE),
         "author_content": copy.deepcopy(AUTHOR_CONTENT_EXAMPLE),
         "freeze_content": copy.deepcopy(FREEZE_CONTENT_EXAMPLE),
@@ -268,6 +269,39 @@ def _commit_object(repository: Path, commit: str) -> tuple[str, list[str]]:
 
 def _blob(repository: Path, commit: str, path: str) -> bytes:
     return _git(repository, "show", f"{commit}:{path}")
+
+
+def _normalized_repository_path(value: str, *, allow_root: bool = False) -> str:
+    if allow_root and value == ".":
+        return value
+    path = PurePosixPath(value)
+    normalized = path.as_posix()
+    if (
+        not value
+        or "\\" in value
+        or path.is_absolute()
+        or normalized != value
+        or any(part in {"", ".", ".."} for part in path.parts)
+    ):
+        raise ValueError(f"unsafe or ambiguous repository-relative path: {value!r}")
+    return normalized
+
+
+def _repository_blob_path(task_root: str, task_local_path: str) -> str:
+    root = _normalized_repository_path(task_root, allow_root=True)
+    local = _normalized_repository_path(task_local_path)
+    if root == ".":
+        return local
+    return f"{root}/{local}"
+
+
+def _canonical_role_paths(handoff: dict[str, Any]) -> dict[str, str]:
+    roles = [record["role"] for record in handoff["canonical_contracts"]]
+    if len(set(roles)) != len(roles):
+        raise ValueError("ready handoff contains duplicate canonical role mapping")
+    return {
+        record["role"]: record["path"] for record in handoff["canonical_contracts"]
+    }
 
 
 def _sha256_bytes(value: bytes) -> str:
@@ -357,52 +391,90 @@ def freeze_ready_errors(
     if errors:
         return errors
 
+    task_root = closure["task_root"]
     paths = closure["content_paths"]
+    if len(set(paths.values())) != len(paths):
+        return ["Git closure contains duplicate task-local content path mappings"]
     try:
-        author_scope_bytes = _blob(repository, author["commit"], paths["scope"])
+        git_paths = {
+            role: _repository_blob_path(task_root, path)
+            for role, path in paths.items()
+        }
+    except ValueError as error:
+        return [str(error)]
+    try:
+        ready_handoff_bytes = _blob(
+            repository, ready["ready_commit"], git_paths["examiner_handoff"]
+        )
+        handoff = loads_json(ready_handoff_bytes.decode("utf-8"), "ready handoff")
+    except (UnicodeDecodeError, ValueError) as error:
+        return [f"exact Git handoff load failed: {error}"]
+
+    handoff_module = _load_handoff_module()
+    handoff_schema_errors = schema_error_messages(
+        Draft202012Validator(handoff_module.SCHEMA), handoff
+    )
+    if handoff_schema_errors:
+        return [f"ready handoff: {item}" for item in handoff_schema_errors]
+    try:
+        actual_role_paths = _canonical_role_paths(handoff)
+    except ValueError as error:
+        return [str(error)]
+    expected_role_paths = {
+        "scope": paths["scope"],
+        "route_policy": paths["route_policy"],
+        "review_ledger": paths["review_ledger"],
+        "package_quality_or_milestone_contract": paths["task_local_acceptance"],
+        "adapter_contract": paths["adapter_contract"],
+        "public_sanity": paths["public_sanity"],
+    }
+    if actual_role_paths != expected_role_paths:
+        return [
+            "ready handoff canonical task-local paths differ from Git closure "
+            "task-local paths"
+        ]
+    try:
+        author_scope_bytes = _blob(repository, author["commit"], git_paths["scope"])
         author_policy_bytes = _blob(
-            repository, author["commit"], paths["route_policy"]
+            repository, author["commit"], git_paths["route_policy"]
         )
         author_sanity_bytes = _blob(
-            repository, author["commit"], paths["public_sanity"]
+            repository, author["commit"], git_paths["public_sanity"]
         )
         author_ledger_bytes = _blob(
-            repository, author["commit"], paths["review_ledger"]
+            repository, author["commit"], git_paths["review_ledger"]
         )
-        freeze_scope_bytes = _blob(repository, freeze["commit"], paths["scope"])
+        freeze_scope_bytes = _blob(repository, freeze["commit"], git_paths["scope"])
         freeze_policy_bytes = _blob(
-            repository, freeze["commit"], paths["route_policy"]
+            repository, freeze["commit"], git_paths["route_policy"]
         )
         freeze_sanity_bytes = _blob(
-            repository, freeze["commit"], paths["public_sanity"]
+            repository, freeze["commit"], git_paths["public_sanity"]
         )
         freeze_ledger_bytes = _blob(
-            repository, freeze["commit"], paths["review_ledger"]
+            repository, freeze["commit"], git_paths["review_ledger"]
         )
         freeze_acceptance_bytes = _blob(
-            repository, freeze["commit"], paths["task_local_acceptance"]
+            repository, freeze["commit"], git_paths["task_local_acceptance"]
         )
         freeze_adapter_bytes = _blob(
-            repository, freeze["commit"], paths["adapter_contract"]
+            repository, freeze["commit"], git_paths["adapter_contract"]
         )
-        ready_scope_bytes = _blob(repository, ready["ready_commit"], paths["scope"])
+        ready_scope_bytes = _blob(repository, ready["ready_commit"], git_paths["scope"])
         ready_policy_bytes = _blob(
-            repository, ready["ready_commit"], paths["route_policy"]
+            repository, ready["ready_commit"], git_paths["route_policy"]
         )
         ready_sanity_bytes = _blob(
-            repository, ready["ready_commit"], paths["public_sanity"]
+            repository, ready["ready_commit"], git_paths["public_sanity"]
         )
         ready_ledger_bytes = _blob(
-            repository, ready["ready_commit"], paths["review_ledger"]
-        )
-        ready_handoff_bytes = _blob(
-            repository, ready["ready_commit"], paths["examiner_handoff"]
+            repository, ready["ready_commit"], git_paths["review_ledger"]
         )
         ready_acceptance_bytes = _blob(
-            repository, ready["ready_commit"], paths["task_local_acceptance"]
+            repository, ready["ready_commit"], git_paths["task_local_acceptance"]
         )
         ready_adapter_bytes = _blob(
-            repository, ready["ready_commit"], paths["adapter_contract"]
+            repository, ready["ready_commit"], git_paths["adapter_contract"]
         )
         author_scope = loads_json(author_scope_bytes.decode("utf-8"), "author scope")
         author_policy = loads_json(
@@ -425,7 +497,6 @@ def freeze_ready_errors(
         ready_ledger = loads_json(
             ready_ledger_bytes.decode("utf-8"), "ready review ledger"
         )
-        handoff = loads_json(ready_handoff_bytes.decode("utf-8"), "ready handoff")
     except (UnicodeDecodeError, ValueError) as error:
         return [f"exact Git content load failed: {error}"]
 
@@ -578,27 +649,6 @@ def freeze_ready_errors(
     if freeze_adapter_bytes != ready_adapter_bytes:
         errors.append("freeze-to-ready changed adapter contract bytes")
 
-    handoff_module = _load_handoff_module()
-    handoff_schema_errors = schema_error_messages(
-        Draft202012Validator(handoff_module.SCHEMA), handoff
-    )
-    if handoff_schema_errors:
-        errors.extend(f"ready handoff: {item}" for item in handoff_schema_errors)
-        return errors
-    expected_role_paths = {
-        "scope": paths["scope"],
-        "route_policy": paths["route_policy"],
-        "review_ledger": paths["review_ledger"],
-        "package_quality_or_milestone_contract": paths["task_local_acceptance"],
-        "adapter_contract": paths["adapter_contract"],
-        "public_sanity": paths["public_sanity"],
-    }
-    actual_role_paths = {
-        record["role"]: record["path"] for record in handoff["canonical_contracts"]
-    }
-    if actual_role_paths != expected_role_paths:
-        errors.append("ready handoff canonical paths differ from Git closure paths")
-        return errors
     with tempfile.TemporaryDirectory(prefix="adct-v1-handoff-tree-") as raw:
         root = Path(raw)
         for record in handoff["canonical_contracts"]:
@@ -606,7 +656,11 @@ def freeze_ready_errors(
             if relative.is_absolute() or ".." in relative.parts:
                 errors.append("ready handoff canonical path is unsafe")
                 return errors
-            content = _blob(repository, ready["ready_commit"], record["path"])
+            content = _blob(
+                repository,
+                ready["ready_commit"],
+                _repository_blob_path(task_root, record["path"]),
+            )
             destination = root / record["path"]
             destination.parent.mkdir(parents=True, exist_ok=True)
             destination.write_bytes(content)
@@ -646,10 +700,13 @@ def _commit(repository: Path, message: str) -> tuple[str, str]:
     return commit, tree
 
 
-def build_self_test_fixture(repository: Path) -> dict[str, Any]:
+def build_self_test_fixture(
+    repository: Path, *, task_root: str = "."
+) -> dict[str, Any]:
     """Build a real three-commit public Git fixture for CLI/tests only."""
 
     repository = Path(repository).resolve()
+    task_root = _normalized_repository_path(task_root, allow_root=True)
     repository.mkdir(parents=True, exist_ok=False)
     subprocess.run(
         ["git", "init", "-b", "main", str(repository)],
@@ -657,46 +714,54 @@ def build_self_test_fixture(repository: Path) -> dict[str, Any]:
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
     )
+    task_directory = repository
+    if task_root != ".":
+        task_directory = repository.joinpath(*PurePosixPath(task_root).parts)
+        task_directory.mkdir(parents=True)
+    git_paths = {
+        role: _repository_blob_path(task_root, path)
+        for role, path in CONTENT_PATHS_EXAMPLE.items()
+    }
     for name in (
         "sanity_check_route_open.py",
         "PACKAGE_QUALITY_CONTRACT_V1.md",
         "adapter_spec.py",
     ):
-        (repository / name).write_bytes((ROOT / name).read_bytes())
-    _write_document(repository / "ROUTE_POLICY.json", ROUTE.POLICY_EXAMPLE)
-    _write_document(repository / "REVIEW_LEDGER.json", LEDGER.EXAMPLE)
+        (task_directory / name).write_bytes((ROOT / name).read_bytes())
+    _write_document(task_directory / "ROUTE_POLICY.json", ROUTE.POLICY_EXAMPLE)
+    _write_document(task_directory / "REVIEW_LEDGER.json", LEDGER.EXAMPLE)
 
     author_scope = copy.deepcopy(AUTHOR_SCOPE_EXAMPLE)
-    _write_document(repository / "PACKAGE_SCOPE.json", author_scope)
+    _write_document(task_directory / "PACKAGE_SCOPE.json", author_scope)
     author_commit, author_tree = _commit(repository, "author scope")
 
-    _write_document(repository / "PACKAGE_SCOPE.json", FREEZE_SCOPE_EXAMPLE)
+    _write_document(task_directory / "PACKAGE_SCOPE.json", FREEZE_SCOPE_EXAMPLE)
     freeze_commit, freeze_tree = _commit(repository, "freeze scope")
 
-    _write_document(repository / "PACKAGE_SCOPE.json", READY_SCOPE_EXAMPLE)
+    _write_document(task_directory / "PACKAGE_SCOPE.json", READY_SCOPE_EXAMPLE)
     handoff_module = _load_handoff_module()
-    handoff = handoff_module.generate_handoff(repository)
-    _write_document(repository / "EXAMINER_HANDOFF.json", handoff)
+    handoff = handoff_module.generate_handoff(task_directory)
+    _write_document(task_directory / "EXAMINER_HANDOFF.json", handoff)
     ready_commit, ready_tree = _commit(repository, "issue ready")
 
     review_repository = "https://example.invalid/maturity-review"
     repository_identity = "file://" + repository.as_posix()
     author_content = {
         "scope_sha256": _sha256_bytes(
-            _blob(repository, author_commit, CONTENT_PATHS_EXAMPLE["scope"])
+            _blob(repository, author_commit, git_paths["scope"])
         ),
         "route_policy_sha256": _sha256_bytes(
-            _blob(repository, author_commit, CONTENT_PATHS_EXAMPLE["route_policy"])
+            _blob(repository, author_commit, git_paths["route_policy"])
         ),
         "public_sanity_sha256": _sha256_bytes(
-            _blob(repository, author_commit, CONTENT_PATHS_EXAMPLE["public_sanity"])
+            _blob(repository, author_commit, git_paths["public_sanity"])
         ),
         "review_ledger_sha256": _sha256_bytes(
-            _blob(repository, author_commit, CONTENT_PATHS_EXAMPLE["review_ledger"])
+            _blob(repository, author_commit, git_paths["review_ledger"])
         ),
     }
     sanity_sha256 = _sha256_bytes(
-        _blob(repository, freeze_commit, CONTENT_PATHS_EXAMPLE["public_sanity"])
+        _blob(repository, freeze_commit, git_paths["public_sanity"])
     )
     normalized = normalized_issuance_authority_sha256(
         author_scope,
@@ -717,51 +782,51 @@ def build_self_test_fixture(repository: Path) -> dict[str, Any]:
     }
     freeze_content = {
         "scope_sha256": _sha256_bytes(
-            _blob(repository, freeze_commit, CONTENT_PATHS_EXAMPLE["scope"])
+            _blob(repository, freeze_commit, git_paths["scope"])
         ),
         "route_policy_sha256": _sha256_bytes(
-            _blob(repository, freeze_commit, CONTENT_PATHS_EXAMPLE["route_policy"])
+            _blob(repository, freeze_commit, git_paths["route_policy"])
         ),
         "public_sanity_sha256": sanity_sha256,
         "review_ledger_sha256": _sha256_bytes(
-            _blob(repository, freeze_commit, CONTENT_PATHS_EXAMPLE["review_ledger"])
+            _blob(repository, freeze_commit, git_paths["review_ledger"])
         ),
         "task_local_acceptance_sha256": _sha256_bytes(
             _blob(
                 repository,
                 freeze_commit,
-                CONTENT_PATHS_EXAMPLE["task_local_acceptance"],
+                git_paths["task_local_acceptance"],
             )
         ),
         "adapter_contract_sha256": _sha256_bytes(
-            _blob(repository, freeze_commit, CONTENT_PATHS_EXAMPLE["adapter_contract"])
+            _blob(repository, freeze_commit, git_paths["adapter_contract"])
         ),
     }
     ready_content = {
         "scope_sha256": _sha256_bytes(
-            _blob(repository, ready_commit, CONTENT_PATHS_EXAMPLE["scope"])
+            _blob(repository, ready_commit, git_paths["scope"])
         ),
         "route_policy_sha256": _sha256_bytes(
-            _blob(repository, ready_commit, CONTENT_PATHS_EXAMPLE["route_policy"])
+            _blob(repository, ready_commit, git_paths["route_policy"])
         ),
         "public_sanity_sha256": _sha256_bytes(
-            _blob(repository, ready_commit, CONTENT_PATHS_EXAMPLE["public_sanity"])
+            _blob(repository, ready_commit, git_paths["public_sanity"])
         ),
         "review_ledger_sha256": _sha256_bytes(
-            _blob(repository, ready_commit, CONTENT_PATHS_EXAMPLE["review_ledger"])
+            _blob(repository, ready_commit, git_paths["review_ledger"])
         ),
         "examiner_handoff_sha256": _sha256_bytes(
-            _blob(repository, ready_commit, CONTENT_PATHS_EXAMPLE["examiner_handoff"])
+            _blob(repository, ready_commit, git_paths["examiner_handoff"])
         ),
         "task_local_acceptance_sha256": _sha256_bytes(
             _blob(
                 repository,
                 ready_commit,
-                CONTENT_PATHS_EXAMPLE["task_local_acceptance"],
+                git_paths["task_local_acceptance"],
             )
         ),
         "adapter_contract_sha256": _sha256_bytes(
-            _blob(repository, ready_commit, CONTENT_PATHS_EXAMPLE["adapter_contract"])
+            _blob(repository, ready_commit, git_paths["adapter_contract"])
         ),
     }
     receipt = {
@@ -795,6 +860,7 @@ def build_self_test_fixture(repository: Path) -> dict[str, Any]:
             "ready_commit": ready_commit,
             "ready_tree": ready_tree,
             "ready_parent_commit": freeze_commit,
+            "task_root": task_root,
             "content_paths": copy.deepcopy(CONTENT_PATHS_EXAMPLE),
             "author_content": author_content,
             "freeze_content": freeze_content,
