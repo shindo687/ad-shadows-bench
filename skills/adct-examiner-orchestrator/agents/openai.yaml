@@ -1,0 +1,4 @@
+interface:
+  display_name: "ADCT Examiner Orchestrator"
+  short_description: "Coordinate bounded AD package qualification evidence"
+  default_prompt: "Use $adct-examiner-orchestrator to coordinate this exact scientific AD package Examiner lane."

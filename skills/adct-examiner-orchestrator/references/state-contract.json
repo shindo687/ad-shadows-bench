@@ -1,0 +1,101 @@
+{
+  "schema_version": "adct-examiner-orchestrator-state-v0.1",
+  "identity_kinds": [
+    "examiner_authority_id",
+    "calibration_run_id",
+    "qualification_run_id",
+    "official_attempt_number"
+  ],
+  "roles": {
+    "builder": {
+      "fresh_from_candidate": true,
+      "may_access_real_candidate": false,
+      "may_self_accept": false
+    },
+    "fresh_reviewer": {
+      "distinct_context_from_builder": true,
+      "receives_builder_reasoning": false,
+      "may_author_subject": false
+    },
+    "candidate_sandbox": {
+      "may_read_hidden_material": false,
+      "may_read_private_receipts": false,
+      "comparison_occurs_outside": true
+    }
+  },
+  "states": [
+    "EXAMINER_PREFLIGHT",
+    "EXAMINER_BUILDING",
+    "EXAMINER_REVIEW_PENDING",
+    "CALIBRATION_READY",
+    "CALIBRATION_RUNNING",
+    "CALIBRATION_PASS",
+    "CANDIDATE_INTAKE",
+    "QUALIFICATION_PREFLIGHT",
+    "QUALIFICATION_READY",
+    "QUALIFICATION_RUNNING",
+    "EXAMINER_EVIDENCE_READY",
+    "CANDIDATE_INTAKE_REJECTED",
+    "TASK_DEFECT",
+    "EXAMINER_DEFECT",
+    "ENVIRONMENT_DEFECT"
+  ],
+  "transitions": [
+    ["EXAMINER_PREFLIGHT", "preflight_pass", "EXAMINER_BUILDING"],
+    ["EXAMINER_PREFLIGHT", "task_defect", "TASK_DEFECT"],
+    ["EXAMINER_BUILDING", "builder_frozen", "EXAMINER_REVIEW_PENDING"],
+    ["EXAMINER_REVIEW_PENDING", "review_accept", "CALIBRATION_READY"],
+    ["EXAMINER_REVIEW_PENDING", "task_defect", "TASK_DEFECT"],
+    ["EXAMINER_REVIEW_PENDING", "examiner_defect", "EXAMINER_DEFECT"],
+    ["EXAMINER_REVIEW_PENDING", "environment_defect", "ENVIRONMENT_DEFECT"],
+    ["CALIBRATION_READY", "first_control_dispatched", "CALIBRATION_RUNNING"],
+    ["CALIBRATION_RUNNING", "valid_pass", "CALIBRATION_PASS"],
+    ["CALIBRATION_RUNNING", "task_defect", "TASK_DEFECT"],
+    ["CALIBRATION_RUNNING", "examiner_defect", "EXAMINER_DEFECT"],
+    ["CALIBRATION_RUNNING", "environment_defect", "ENVIRONMENT_DEFECT"],
+    ["CALIBRATION_PASS", "candidate_proposed", "CANDIDATE_INTAKE"],
+    ["CANDIDATE_INTAKE", "identity_accept", "QUALIFICATION_PREFLIGHT"],
+    ["CANDIDATE_INTAKE", "identity_reject", "CANDIDATE_INTAKE_REJECTED"],
+    ["QUALIFICATION_PREFLIGHT", "preflight_pass", "QUALIFICATION_READY"],
+    ["QUALIFICATION_PREFLIGHT", "identity_reject", "CANDIDATE_INTAKE_REJECTED"],
+    ["QUALIFICATION_PREFLIGHT", "task_defect", "TASK_DEFECT"],
+    ["QUALIFICATION_PREFLIGHT", "examiner_defect", "EXAMINER_DEFECT"],
+    ["QUALIFICATION_PREFLIGHT", "environment_defect", "ENVIRONMENT_DEFECT"],
+    ["QUALIFICATION_READY", "first_candidate_byte_dispatched", "QUALIFICATION_RUNNING"],
+    ["QUALIFICATION_RUNNING", "valid_candidate_pass", "EXAMINER_EVIDENCE_READY"],
+    ["QUALIFICATION_RUNNING", "valid_candidate_fail", "EXAMINER_EVIDENCE_READY"],
+    ["QUALIFICATION_RUNNING", "task_defect", "TASK_DEFECT"],
+    ["QUALIFICATION_RUNNING", "examiner_defect", "EXAMINER_DEFECT"],
+    ["QUALIFICATION_RUNNING", "environment_defect", "ENVIRONMENT_DEFECT"]
+  ],
+  "retry_policy": {
+    "pre_dispatch_preflight_repeatable": true,
+    "same_run_identity_retry_allowed": false,
+    "unchanged_authority_external_transient_renewal_limit": 1,
+    "changed_authority_requires_fresh_review_and_calibration": true,
+    "defect_terminates_current_invocation": true,
+    "renewal_requires_fresh_invocation": true,
+    "renewal_binds_parent_invocation_and_defect_receipt": true
+  },
+  "attempt_policy": {
+    "start_state": "QUALIFICATION_READY",
+    "start_event": "first_candidate_byte_dispatched",
+    "running_state": "QUALIFICATION_RUNNING",
+    "prestart_identity_rejection_consumes_attempt": false,
+    "valid_candidate_pass_consumes_attempt": true,
+    "valid_candidate_fail_consumes_attempt": true,
+    "task_examiner_environment_defect_consumes_attempt": false
+  },
+  "terminal_states": [
+    "EXAMINER_EVIDENCE_READY",
+    "CANDIDATE_INTAKE_REJECTED",
+    "TASK_DEFECT",
+    "EXAMINER_DEFECT",
+    "ENVIRONMENT_DEFECT"
+  ],
+  "post_examiner_roles": [
+    "peer_reviewer",
+    "editor",
+    "official_register"
+  ]
+}
