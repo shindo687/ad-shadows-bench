@@ -1,0 +1,105 @@
+{
+  "schema_version": "web-benchmark-nonclaims-v0",
+  "records": [
+    {
+      "nonclaim_id": "nonclaim-no-acceptance-inference",
+      "applies_to": [
+        "all"
+      ],
+      "text_zh": "utility 快照不能推出 engineering acceptance、private examiner 通过或 official-final。"
+    },
+    {
+      "nonclaim_id": "nonclaim-no-speed-extrapolation",
+      "applies_to": [
+        "all_verified_runs"
+      ],
+      "text_zh": "墙钟时间与速度比仅描述原机器、原规模和原环境，不外推到其他硬件、规模或宿主配置。"
+    },
+    {
+      "nonclaim_id": "nonclaim-no-package-coverage",
+      "applies_to": [
+        "all_verified_packages"
+      ],
+      "text_zh": "单个 ADBC 案例不代表覆盖宿主或候选包的全部科学价值。"
+    },
+    {
+      "nonclaim_id": "nonclaim-fipy-identifiability",
+      "applies_to": [
+        "fipy",
+        "ADBC-FIPY-01"
+      ],
+      "text_zh": "恢复门在尺度商中定义；该案例不声明原反问题全局适定，也不从绝对尺度漂移得出结论。",
+      "source": {
+        "source_id": "snapshot-adbc-fipy-01",
+        "json_pointer": "/non_claims/2"
+      }
+    },
+    {
+      "nonclaim_id": "nonclaim-pmg-constructed-cell",
+      "applies_to": [
+        "pymatgen",
+        "ADBC-PMG-01"
+      ],
+      "text_zh": "该晶胞与尺度为构造输入，不声明复现已发表 Ewald 数值或实测 NaCl 晶格常数。",
+      "source": {
+        "source_id": "snapshot-adbc-pmg-01",
+        "json_pointer": "/non_claims/0"
+      }
+    },
+    {
+      "nonclaim_id": "nonclaim-quspin-no-thermodynamic-limit",
+      "applies_to": [
+        "quspin",
+        "ADBC-QUSPIN-01"
+      ],
+      "text_zh": "该有限尺寸结果不声明热力学极限或相变位置。",
+      "source": {
+        "source_id": "snapshot-adbc-quspin-01",
+        "json_pointer": "/non_claims/3"
+      }
+    },
+    {
+      "nonclaim_id": "nonclaim-vina-provisional-only",
+      "applies_to": [
+        "autodock-vina"
+      ],
+      "text_zh": "Vina 只是一张 review_pending/provisional 占位卡；没有公开 run、数值、排名或 headline。"
+    },
+    {
+      "nonclaim_id": "nonclaim-blt2-02-different-stationary-points",
+      "applies_to": [
+        "boltztrap2",
+        "ADBC-BLT2-02"
+      ],
+      "text_zh": "AD 与 tuned-FD 在该案例中定位的是不同冻结函数的驻点，窗口也不同；7 对 100 只陈述原 workflow 的可靠性结果，不是一般速度结论。",
+      "source": {
+        "source_id": "snapshot-adbc-blt2-02",
+        "json_pointer": "/gates/G4_optimum_arm_b/statement"
+      }
+    },
+    {
+      "nonclaim_id": "nonclaim-pmg-03-not-rietveld",
+      "applies_to": [
+        "pymatgen",
+        "ADBC-PMG-03"
+      ],
+      "text_zh": "该构造峰位置精修不声明覆盖 Rietveld refinement；强度、峰形、零点偏移和择优取向均在范围外。",
+      "source": {
+        "source_id": "snapshot-adbc-pmg-03",
+        "json_pointer": "/non_claims/2"
+      }
+    },
+    {
+      "nonclaim_id": "nonclaim-quspin02-scaling-boundary",
+      "applies_to": [
+        "quspin",
+        "ADBC-QUSPIN-02"
+      ],
+      "text_zh": "QUSPIN-02 只声明 P=4…256、L=5/6 原机器上的结构指数；P>16 的 FD 完整梯度时间由同一分量循环实测后按 P/16 结构缩放，必须与直接实测点区分。",
+      "source": {
+        "source_id": "snapshot-adbc-quspin-02",
+        "json_pointer": "/scaling"
+      }
+    }
+  ]
+}

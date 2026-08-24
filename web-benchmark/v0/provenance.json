@@ -1,0 +1,90 @@
+{
+  "schema_version": "web-benchmark-provenance-v0",
+  "source_data_commit": "5f8950a6e6ac8145498fb87c8a42375f9da0bf4e",
+  "sources": [
+    {
+      "source_id": "benchmark-problems-manifest",
+      "path": "benchmark/problems.json",
+      "sha256": "0e1b295bae2f050146cd601aaf96bc523a9f559f2602b48d07aa6413ab053579",
+      "role": "case identity and frozen snapshot join"
+    },
+    {
+      "source_id": "snapshot-adbc-blt2-01",
+      "path": "results/verified/2026-08-16-adbc-blt2-01.json",
+      "sha256": "1e2422b66bcc0513edbe8b4545ef3ae75ce0515d4ded48c12ae08c340322c941",
+      "problem_id": "ADBC-BLT2-01",
+      "spec_path": "docs/problems/adbc-blt2-01.md",
+      "spec_sha256": "7ca86be3146f29b6b05c1dfc3aef536bdaeb3d03393d56a549cbc778790463c8"
+    },
+    {
+      "source_id": "snapshot-adbc-fipy-01",
+      "path": "results/verified/2026-08-16-adbc-fipy-01.json",
+      "sha256": "16c620f67a00321d7d6301ca68613e3bdaa43e501f06377221c49af07cc9cf52",
+      "problem_id": "ADBC-FIPY-01",
+      "spec_path": "docs/problems/adbc-fipy-01.md",
+      "spec_sha256": "ca7fe736fe01fe68189947e80361b4f181f4e8180c1efe165989f5c7421ee84c"
+    },
+    {
+      "source_id": "snapshot-adbc-pmg-01",
+      "path": "results/verified/2026-08-16-adbc-pmg-01.json",
+      "sha256": "ec3a848643936bbcb0bddd027a06b1261ddebb79d319f88457da61d465cdecb6",
+      "problem_id": "ADBC-PMG-01",
+      "spec_path": "docs/problems/adbc-pmg-01.md",
+      "spec_sha256": "3b2e0b62314da9ad76c2b7a0aa3c01ce09d7cbd98001276828a3de2e358ad267"
+    },
+    {
+      "source_id": "snapshot-adbc-quspin-01",
+      "path": "results/verified/2026-08-16-adbc-quspin-01.json",
+      "sha256": "1a9a66660e59a1c6e21d2105d37aedd5826b63aca5e4eca9a680257d3924da4a",
+      "problem_id": "ADBC-QUSPIN-01",
+      "spec_path": "docs/problems/adbc-quspin-01.md",
+      "spec_sha256": "67024662b4dde841fcac8f8dd64d74bce04adfbeb055beaa8a141c188408baa0"
+    },
+    {
+      "source_id": "snapshot-adbc-blt2-02",
+      "path": "results/verified/2026-08-16-adbc-blt2-02.json",
+      "sha256": "b1614069acf1e17c8fe56c10e71b46d006d2c29ef00a1923861306f6355e4463",
+      "problem_id": "ADBC-BLT2-02",
+      "spec_path": "docs/problems/adbc-blt2-02.md",
+      "spec_sha256": "a565dcfd5be04b3ba6a1623cb944208a6894bd36700eb5057097a0e449a8cd6a"
+    },
+    {
+      "source_id": "snapshot-adbc-pmg-03",
+      "path": "results/verified/2026-08-16-adbc-pmg-03.json",
+      "sha256": "0b8377167f317e93e820fc0d4fe1158ae209aba31709ddbc84ebc056e45d9fbe",
+      "problem_id": "ADBC-PMG-03",
+      "spec_path": "docs/problems/adbc-pmg-03.md",
+      "spec_sha256": "a64b76dea5a815fc9df11e41f6103a32ed36caabd35717e0a5f4990637319d40"
+    },
+    {
+      "source_id": "snapshot-adbc-quspin-02-historical",
+      "path": "results/verified/2026-08-16-adbc-quspin-02.json",
+      "sha256": "7751076e6021ba543cb562640a8cad7cc62d36459edf0ae485a7488647e785b7",
+      "problem_id": "ADBC-QUSPIN-02",
+      "role": "historical staged-adapter snapshot; retained only to explain benchmark/problems.json legacy join and forbidden as webpage headline source"
+    },
+    {
+      "source_id": "snapshot-adbc-quspin-02",
+      "path": "results/verified/2026-08-16-adbc-quspin-02-registry-resolved.json",
+      "sha256": "b81c5ced5cd918e2565381a73ecc3b54e68fbd85824e9d1d854570bf8bf612fc",
+      "problem_id": "ADBC-QUSPIN-02",
+      "spec_path": "docs/problems/adbc-quspin-02.md",
+      "spec_sha256": "9ae9b215f93d26f59df092414db47e24bd124bab25a1d8e0e51e7c1e982a1d55",
+      "role": "sole primary public QUSPIN-02 result; repository registry resolved"
+    }
+  ],
+  "binding_policy": {
+    "measured_values": "Every published measured value carries a source_id plus JSON Pointer and is checked byte-for-byte against the frozen snapshot digest. QUSPIN-02 headline and curves bind only the registry-resolved snapshot.",
+    "derived_values": "gate_fraction is measured_value / allowed_value. In the QuSpin P curve, FD points with P>16 are the snapshot's structurally scaled full-gradient cost from 16 directly timed components; fd_timing_kind keeps them distinct from directly timed full gradients.",
+    "workflow_text": "Chinese workflow text is a bounded paraphrase of the frozen problem title, workload and passing gates.",
+    "projected_values": "None are published in v0."
+  },
+  "provisional_items": [
+    {
+      "package_id": "autodock-vina",
+      "evidence_status": "not_provisioned_for_public_utility",
+      "allowed_rendering": "review_pending/provisional card only",
+      "forbidden_rendering": "run, metric, ranking, headline or acceptance badge"
+    }
+  ]
+}

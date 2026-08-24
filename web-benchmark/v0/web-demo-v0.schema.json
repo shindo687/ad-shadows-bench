@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:matrixlab:ad-shadows:web-benchmark-v0",
+  "schema_version": "web-benchmark-schema-v0",
+  "title": "AD Shadows web benchmark v0 shared schema",
+  "description": "Lightweight shared vocabulary for webpage-facing packages, runs, claims and provenance. Semantic cross-file validation is implemented by tools/check_web_benchmark_v0.py.",
+  "type": "object",
+  "required": [
+    "schema_version"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^web-benchmark-"
+    },
+    "source_data_commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "records": {
+      "type": "array"
+    },
+    "resources": {
+      "type": "array"
+    }
+  },
+  "$defs": {
+    "surface_name": {
+      "enum": [
+        "engineering",
+        "examiner",
+        "utility"
+      ]
+    },
+    "surface_state": {
+      "type": "object",
+      "required": [
+        "state",
+        "summary_zh",
+        "evidence_ids"
+      ],
+      "properties": {
+        "state": {
+          "enum": [
+            "verified",
+            "review_pending",
+            "provisional",
+            "not_claimed"
+          ]
+        },
+        "summary_zh": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "claim_class": {
+      "enum": [
+        "measured",
+        "projected",
+        "structural",
+        "workflow"
+      ]
+    },
+    "claim_status": {
+      "enum": [
+        "verified",
+        "provisional",
+        "withheld"
+      ]
+    },
+    "source_binding": {
+      "type": "object",
+      "required": [
+        "source_id",
+        "json_pointer"
+      ],
+      "properties": {
+        "source_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "json_pointer": {
+          "type": "string",
+          "pattern": "^/"
+        }
+      },
+      "additionalProperties": false
+    },
+    "nonclaim_ref": {
+      "type": "string",
+      "pattern": "^nonclaim-"
+    }
+  }
+}

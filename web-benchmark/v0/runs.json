@@ -1,0 +1,461 @@
+{
+  "schema_version": "web-benchmark-runs-v0",
+  "source_data_commit": "5f8950a6e6ac8145498fb87c8a42375f9da0bf4e",
+  "records": [
+    {
+      "run_id": "run-adbc-blt2-01",
+      "case_id": "ADBC-BLT2-01",
+      "package_id": "boltztrap2",
+      "status": "verified",
+      "source_id": "snapshot-adbc-blt2-01",
+      "candidate": {
+        "name": "blt2-ad",
+        "version": "fc64d95c7230",
+        "capability": "band_derivative"
+      },
+      "measured_domain": {
+        "host": "BoltzTraP2",
+        "scientific_product_zh": "4 个冻结 k 点上的速度向量与曲率张量",
+        "hardware": "AMD Ryzen 7 8845H / Linux WSL2",
+        "environment_digest_sha256": "7e609c1dc9171bb354f6438e371c3d66260d38ca1efcec7c772057ec826f3790"
+      },
+      "arms": [
+        "A_shadow_ad",
+        "B_tuned_fd",
+        "C_host_analytic"
+      ],
+      "all_gates_pass": true,
+      "primary_metric": {
+        "metric_id": "first_order_max_abs_deviation",
+        "label_zh": "速度逐分量最大绝对偏差",
+        "value": 5.218048215738236e-15,
+        "unit": "Ha·bohr",
+        "allowed": 4.160314237760974e-14,
+        "lower_is_better": true,
+        "source_pointer": "/gates/G1_first_order/measured_abs_deviation"
+      },
+      "descriptive_timings": [
+        {
+          "arm": "A_shadow_ad",
+          "median_seconds": 0.049602448999849,
+          "repetitions": 7,
+          "source_pointer": "/timing/arms/A_shadow_ad/median_seconds"
+        },
+        {
+          "arm": "B_tuned_fd",
+          "median_seconds": 0.27755288099979225,
+          "repetitions": 7,
+          "source_pointer": "/timing/arms/B_tuned_fd/median_seconds"
+        },
+        {
+          "arm": "C_host_analytic",
+          "median_seconds": 0.018727651000062906,
+          "repetitions": 7,
+          "source_pointer": "/timing/arms/C_host_analytic/median_seconds"
+        }
+      ],
+      "timing_policy": {
+        "scored": false,
+        "paired": true,
+        "statistic": "median",
+        "display_scope": "same case, machine and measured domain only"
+      },
+      "nonclaim_ids": [
+        "nonclaim-no-speed-extrapolation",
+        "nonclaim-no-package-coverage"
+      ]
+    },
+    {
+      "run_id": "run-adbc-fipy-01",
+      "case_id": "ADBC-FIPY-01",
+      "package_id": "fipy",
+      "status": "verified",
+      "source_id": "snapshot-adbc-fipy-01",
+      "candidate": {
+        "name": "fipy-ad",
+        "version": "579a0965f031",
+        "capability": "block_diffusivity_solve"
+      },
+      "measured_domain": {
+        "host": "FiPy",
+        "scientific_product_zh": "64 单元非均匀一维扩散反演，分块参数 N=4,8,16,32,64",
+        "hardware": "AMD Ryzen 7 8845H / Linux WSL2",
+        "environment_digest_sha256": "f52841f2ab95477df9777f484eaf90a4f0076ee0433e80ef614937a1580b3981"
+      },
+      "arms": [
+        "A_shadow_ad",
+        "B_tuned_fd"
+      ],
+      "all_gates_pass": true,
+      "primary_metric": {
+        "metric_id": "recovered_shape_max_abs_deviation",
+        "label_zh": "尺度商中的恢复形状最大绝对偏差",
+        "value": 4.11191577454062e-7,
+        "unit": "dimensionless",
+        "allowed": 1.4423412590281788e-5,
+        "lower_is_better": true,
+        "source_pointer": "/verdicts/G4_recovery_in_scale_quotient/measured_abs_deviation"
+      },
+      "descriptive_timings": [
+        {
+          "arm": "A_shadow_ad",
+          "median_seconds": 0.8986799909998808,
+          "repetitions": 7,
+          "source_pointer": "/scaling/4/timing/arms/A_shadow_ad/median_seconds",
+          "note_zh": "N=64 的 eager 路径"
+        },
+        {
+          "arm": "B_tuned_fd",
+          "median_seconds": 1.7104526610000903,
+          "repetitions": 7,
+          "source_pointer": "/scaling/4/timing/arms/B_tuned_fd/median_seconds",
+          "note_zh": "N=64"
+        }
+      ],
+      "timing_policy": {
+        "scored": false,
+        "paired": true,
+        "statistic": "median",
+        "display_scope": "same case, N=64, machine and measured domain only"
+      },
+      "nonclaim_ids": [
+        "nonclaim-no-speed-extrapolation",
+        "nonclaim-no-package-coverage",
+        "nonclaim-fipy-identifiability"
+      ]
+    },
+    {
+      "run_id": "run-adbc-pmg-01",
+      "case_id": "ADBC-PMG-01",
+      "package_id": "pymatgen",
+      "status": "verified",
+      "source_id": "snapshot-adbc-pmg-01",
+      "candidate": {
+        "name": "pmg-ad",
+        "version": "30c321fac7bf",
+        "capability": "periodic_electrostatic_force"
+      },
+      "measured_domain": {
+        "host": "pymatgen",
+        "scientific_product_zh": "构造的畸变 Na4Cl4 周期胞上完整 8×3 力矩阵",
+        "hardware": "AMD Ryzen 7 8845H / Linux WSL2",
+        "environment_digest_sha256": "5d010ebb1ac83054e65eb5c55c4855ded4f653c72dd447f597cb29db9df90cf3"
+      },
+      "arms": [
+        "A_shadow_ad",
+        "B_tuned_fd",
+        "C_host_analytic"
+      ],
+      "all_gates_pass": true,
+      "primary_metric": {
+        "metric_id": "force_max_abs_deviation",
+        "label_zh": "相对宿主解析力的逐分量最大绝对偏差",
+        "value": 3.608224830031759e-15,
+        "unit": "eV/angstrom",
+        "allowed": 2.6529674967602855e-14,
+        "lower_is_better": true,
+        "source_pointer": "/gates/G1_force_vs_host_analytic/measured_abs_deviation"
+      },
+      "descriptive_timings": [
+        {
+          "arm": "A_shadow_ad",
+          "median_seconds": 0.021188722000260896,
+          "repetitions": 7,
+          "source_pointer": "/timing/arms/A_shadow_ad/median_seconds"
+        },
+        {
+          "arm": "B_tuned_fd",
+          "median_seconds": 0.049272911999651114,
+          "repetitions": 7,
+          "source_pointer": "/timing/arms/B_tuned_fd/median_seconds"
+        },
+        {
+          "arm": "C_host_analytic",
+          "median_seconds": 0.001284154999666498,
+          "repetitions": 7,
+          "source_pointer": "/timing/arms/C_host_analytic/median_seconds"
+        }
+      ],
+      "timing_policy": {
+        "scored": false,
+        "paired": true,
+        "statistic": "median",
+        "display_scope": "same case, machine and measured domain only"
+      },
+      "nonclaim_ids": [
+        "nonclaim-no-speed-extrapolation",
+        "nonclaim-no-package-coverage",
+        "nonclaim-pmg-constructed-cell"
+      ]
+    },
+    {
+      "run_id": "run-adbc-quspin-01",
+      "case_id": "ADBC-QUSPIN-01",
+      "package_id": "quspin",
+      "status": "verified",
+      "source_id": "snapshot-adbc-quspin-01",
+      "candidate": {
+        "name": "quspin-ad",
+        "version": "5d88f7c1874d",
+        "capability": "scalar_coupling_spectrum"
+      },
+      "measured_domain": {
+        "host": "QuSpin",
+        "scientific_product_zh": "L=10、Ns=1024 的周期横场 Ising 基态能量导数，h=0.2…2.0 七点",
+        "hardware": "AMD Ryzen 7 8845H / Linux WSL2",
+        "environment_digest_sha256": "e9003c1e26503e16903f94c45e94b81774dedaf6f6bb69ca0b25f96459ae0068"
+      },
+      "arms": [
+        "A_shadow_ad",
+        "B_tuned_fd",
+        "C_hellmann_feynman"
+      ],
+      "all_gates_pass": true,
+      "primary_metric": {
+        "metric_id": "hellmann_feynman_max_abs_deviation",
+        "label_zh": "相对 Hellmann–Feynman 解析恒等式的最大绝对偏差",
+        "value": 1.9895196601282805e-13,
+        "unit": "J",
+        "allowed": 9.440756568175959e-12,
+        "lower_is_better": true,
+        "source_pointer": "/gates/G1_hellmann_feynman/measured_abs_deviation"
+      },
+      "descriptive_timings": [
+        {
+          "arm": "A_shadow_ad",
+          "median_seconds": 1.2952462789999117,
+          "repetitions": 7,
+          "source_pointer": "/timing/3/arms/A_shadow_ad/median_seconds",
+          "note_zh": "h=1.0"
+        },
+        {
+          "arm": "B_tuned_fd",
+          "median_seconds": 0.493538217999685,
+          "repetitions": 7,
+          "source_pointer": "/timing/3/arms/B_tuned_fd/median_seconds",
+          "note_zh": "h=1.0"
+        },
+        {
+          "arm": "C_hellmann_feynman",
+          "median_seconds": 0.7223886000001585,
+          "repetitions": 7,
+          "source_pointer": "/timing/3/arms/C_hellmann_feynman/median_seconds",
+          "note_zh": "h=1.0"
+        }
+      ],
+      "timing_policy": {
+        "scored": false,
+        "paired": true,
+        "statistic": "median",
+        "display_scope": "same case, h=1.0, machine and measured domain only"
+      },
+      "nonclaim_ids": [
+        "nonclaim-no-speed-extrapolation",
+        "nonclaim-no-package-coverage",
+        "nonclaim-quspin-no-thermodynamic-limit"
+      ]
+    },
+    {
+      "run_id": "run-adbc-blt2-02",
+      "case_id": "ADBC-BLT2-02",
+      "package_id": "boltztrap2",
+      "status": "verified",
+      "source_id": "snapshot-adbc-blt2-02",
+      "candidate": {
+        "name": "blt2-ad",
+        "version": "fc64d95c7230",
+        "capability": "transport_chemical_potential"
+      },
+      "measured_domain": {
+        "host": "BoltzTraP2",
+        "scientific_product_zh": "300 K 下最大化热电功率因子的化学势定位",
+        "hardware": "AMD Ryzen 7 8845H / Linux WSL2",
+        "environment_digest_sha256": "7e609c1dc9171bb354f6438e371c3d66260d38ca1efcec7c772057ec826f3790"
+      },
+      "arms": [
+        "A_shadow_ad",
+        "B_tuned_fd",
+        "C_closed_form"
+      ],
+      "all_gates_pass": true,
+      "primary_metric": {
+        "metric_id": "newton_optimum_abs_deviation",
+        "label_zh": "AD Newton 相对 window-frozen 驻点的绝对偏差",
+        "value": 5.360286881028742e-9,
+        "unit": "eta",
+        "allowed": 1e-7,
+        "lower_is_better": true,
+        "source_pointer": "/gates/G4_optimum_arm_a/measured_abs_deviation"
+      },
+      "descriptive_timings": [],
+      "timing_policy": {
+        "scored": false,
+        "paired": false,
+        "statistic": "not_exported",
+        "display_scope": "workflow iterations and derivative calls only"
+      },
+      "workflow_metrics": {
+        "shadow_ad_iterations": 7,
+        "shadow_ad_derivative_calls": 14,
+        "tuned_fd_iterations": 100,
+        "tuned_fd_converged": false,
+        "source_pointer": "/descriptive/D2_cost_of_locating_the_optimum"
+      },
+      "nonclaim_ids": [
+        "nonclaim-no-package-coverage",
+        "nonclaim-blt2-02-different-stationary-points"
+      ]
+    },
+    {
+      "run_id": "run-adbc-pmg-03",
+      "case_id": "ADBC-PMG-03",
+      "package_id": "pymatgen",
+      "status": "verified",
+      "source_id": "snapshot-adbc-pmg-03",
+      "candidate": {
+        "name": "pmg-ad",
+        "version": "30c321fac7bf",
+        "capability": "interplanar_spacing_jacobian"
+      },
+      "measured_domain": {
+        "host": "pymatgen",
+        "scientific_product_zh": "从构造衍射峰位置精修六个晶胞参数",
+        "hardware": "AMD Ryzen 7 8845H / Linux WSL2",
+        "environment_digest_sha256": "5d010ebb1ac83054e65eb5c55c4855ded4f653c72dd447f597cb29db9df90cf3"
+      },
+      "arms": [
+        "A_shadow_ad",
+        "B_tuned_fd",
+        "C_theory_closed_form"
+      ],
+      "all_gates_pass": true,
+      "primary_metric": {
+        "metric_id": "cell_recovery_max_angle_deviation",
+        "label_zh": "精修晶胞角度的最大绝对偏差",
+        "value": 1.4210854715202004e-14,
+        "unit": "degree",
+        "allowed": 1e-12,
+        "lower_is_better": true,
+        "source_pointer": "/gates/G4_recovery/max_angle_deviation_degrees"
+      },
+      "descriptive_timings": [
+        {
+          "arm": "A_shadow_ad",
+          "median_seconds": 0.12821846899987577,
+          "repetitions": 7,
+          "source_pointer": "/timing_refinement/arms/A_shadow_ad/median_seconds"
+        },
+        {
+          "arm": "B_tuned_fd",
+          "median_seconds": 0.2987342530004753,
+          "repetitions": 7,
+          "source_pointer": "/timing_refinement/arms/B_tuned_fd/median_seconds"
+        },
+        {
+          "arm": "C_theory_closed_form",
+          "median_seconds": 0.03935630699925241,
+          "repetitions": 7,
+          "source_pointer": "/timing_refinement/arms/C_theory_closed_form/median_seconds"
+        }
+      ],
+      "timing_policy": {
+        "scored": false,
+        "paired": true,
+        "statistic": "median",
+        "display_scope": "same six-parameter refinement workflow only"
+      },
+      "workflow_metrics": {
+        "parameters": 6,
+        "iterations_per_arm": 5,
+        "all_arms_converged": true,
+        "source_pointer": "/gates/G4_recovery"
+      },
+      "nonclaim_ids": [
+        "nonclaim-no-speed-extrapolation",
+        "nonclaim-no-package-coverage",
+        "nonclaim-pmg-03-not-rietveld"
+      ]
+    },
+    {
+      "run_id": "run-adbc-quspin-02",
+      "case_id": "ADBC-QUSPIN-02",
+      "package_id": "quspin",
+      "status": "verified",
+      "source_id": "snapshot-adbc-quspin-02",
+      "supporting_source_ids": [
+        "snapshot-adbc-quspin-02-historical"
+      ],
+      "candidate": {
+        "name": "quspin-ad",
+        "version": "5d88f7c1874d",
+        "capability": "pulse_control_gradient"
+      },
+      "measured_domain": {
+        "host": "QuSpin",
+        "scientific_product_zh": "P=4…256 时间片、L=5/6 的脉冲控制梯度标度",
+        "hardware": "AMD Ryzen 7 8845H / Linux WSL2",
+        "environment_digest_sha256": "e9003c1e26503e16903f94c45e94b81774dedaf6f6bb69ca0b25f96459ae0068"
+      },
+      "arms": [
+        "A_shadow_ad",
+        "B_tuned_fd",
+        "C_exact_grape"
+      ],
+      "all_gates_pass": true,
+      "primary_metric": {
+        "metric_id": "gradient_vs_exact_grape_max_abs_deviation",
+        "label_zh": "相对精确 GRAPE 梯度的最大绝对偏差",
+        "value": 6.179196043731849e-12,
+        "unit": "dimensionless",
+        "allowed": 4.421511128390815e-11,
+        "lower_is_better": true,
+        "source_pointer": "/gates/G1_ad_vs_exact_grape/measured_abs_deviation"
+      },
+      "descriptive_timings": [
+        {
+          "arm": "A_shadow_ad",
+          "median_seconds": 0.2112658959995315,
+          "repetitions": 7,
+          "source_pointer": "/timing/1/arms/A_shadow_ad/median_seconds",
+          "note_zh": "u_mod, P=32"
+        },
+        {
+          "arm": "B_tuned_fd",
+          "median_seconds": 0.24424477000138722,
+          "repetitions": 7,
+          "source_pointer": "/timing/1/arms/B_tuned_fd/median_seconds",
+          "note_zh": "u_mod, P=32"
+        },
+        {
+          "arm": "C_exact_grape",
+          "median_seconds": 0.0077293579997785855,
+          "repetitions": 7,
+          "source_pointer": "/timing/1/arms/C_exact_grape/median_seconds",
+          "note_zh": "u_mod, P=32"
+        }
+      ],
+      "timing_policy": {
+        "scored": false,
+        "paired": true,
+        "statistic": "median",
+        "display_scope": "same control u_mod at P=32 only"
+      },
+      "structural_metrics": {
+        "shadow_ad_normalised_exponents": [
+          0.02823124727706086,
+          0.11445626673693739
+        ],
+        "tuned_fd_normalised_exponents": [
+          0.9575674305349221,
+          1.0057806920554884
+        ],
+        "source_pointer": "/gates/G3_scaling_exponent"
+      },
+      "nonclaim_ids": [
+        "nonclaim-no-speed-extrapolation",
+        "nonclaim-no-package-coverage",
+        "nonclaim-quspin02-scaling-boundary"
+      ]
+    }
+  ]
+}

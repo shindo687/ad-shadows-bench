@@ -1,0 +1,105 @@
+{
+  "schema_version": "web-benchmark-manifest-v0",
+  "release_id": "ad-shadows-web-demo-v0-20260825",
+  "status": "reviewable_draft",
+  "language": "zh-CN",
+  "source_data_commit": "5f8950a6e6ac8145498fb87c8a42375f9da0bf4e",
+  "governing_contract": "MatrixLab:docs/contracts/AD_BENCH_CHARTER_V0.md",
+  "resources": [
+    {
+      "resource_id": "schema",
+      "path": "web-demo-v0.schema.json",
+      "media_type": "application/schema+json"
+    },
+    {
+      "resource_id": "packages",
+      "path": "packages.json",
+      "media_type": "application/json",
+      "record_count": 5
+    },
+    {
+      "resource_id": "runs",
+      "path": "runs.json",
+      "media_type": "application/json",
+      "record_count": 7
+    },
+    {
+      "resource_id": "claims",
+      "path": "claims.json",
+      "media_type": "application/json",
+      "record_count": 21
+    },
+    {
+      "resource_id": "nonclaims",
+      "path": "nonclaims.json",
+      "media_type": "application/json",
+      "record_count": 10
+    },
+    {
+      "resource_id": "utility_overview_csv",
+      "path": "tables/utility-overview.csv",
+      "media_type": "text/csv",
+      "record_count": 7
+    },
+    {
+      "resource_id": "quspin_p_scaling_csv",
+      "path": "tables/quspin-p-scaling.csv",
+      "media_type": "text/csv",
+      "record_count": 14
+    },
+    {
+      "resource_id": "figure_specs",
+      "path": "figures-specs/figure-specs.json",
+      "media_type": "application/json",
+      "record_count": 4
+    },
+    {
+      "resource_id": "provenance",
+      "path": "provenance.json",
+      "media_type": "application/json",
+      "record_count": 9
+    },
+    {
+      "resource_id": "handoff",
+      "path": "HANDOFF.md",
+      "media_type": "text/markdown"
+    }
+  ],
+  "taxonomies": {
+    "surfaces": [
+      "engineering",
+      "examiner",
+      "utility"
+    ],
+    "claim_classes": [
+      "measured",
+      "projected",
+      "structural",
+      "workflow"
+    ]
+  },
+  "counts": {
+    "packages": 5,
+    "public_verified_packages": 4,
+    "review_pending_packages": 1,
+    "verified_runs": 7,
+    "verified_claims": 21,
+    "published_projected_claims": 0
+  },
+  "public_headline_policy": {
+    "eligible_package_ids": [
+      "boltztrap2",
+      "fipy",
+      "pymatgen",
+      "quspin"
+    ],
+    "excluded_package_ids": [
+      "autodock-vina"
+    ],
+    "rule_zh": "只有 utility=verified 且 headline_eligible=true 的包可进入公开头条；工程或 examiner 状态不得由 utility 反推。"
+  },
+  "projection_policy": {
+    "published": false,
+    "rule_zh": "v0 不发布投影数值；未来 projected 必须单独标识，不能伪装成 measured。"
+  }
+}

@@ -1,0 +1,390 @@
+{
+  "schema_version": "web-benchmark-claims-v0",
+  "source_data_commit": "5f8950a6e6ac8145498fb87c8a42375f9da0bf4e",
+  "category_definitions": {
+    "measured": "冻结快照中直接记录的数值、窗口或判定，只绑定原实测域。",
+    "projected": "由模型或外推产生、不是当前实测的数值；v0 不发布此类数值。",
+    "structural": "由问题结构、编译分析或计数器直接支持的规模/组成事实。",
+    "workflow": "案例完成的科学工作流与产物，不扩大为包级覆盖或接受结论。"
+  },
+  "projection_policy": {
+    "published_projected_claim_count": 0,
+    "rule_zh": "投影必须单独标记 projected，不能复用 measured 的颜色、徽标或 headline；v0 选择不发布投影。"
+  },
+  "records": [
+    {
+      "claim_id": "claim-blt2-first-order",
+      "package_id": "boltztrap2",
+      "run_id": "run-adbc-blt2-01",
+      "class": "measured",
+      "status": "verified",
+      "headline_eligible": true,
+      "text_zh": "shadow AD 速度相对宿主解析速度的最大绝对偏差为 5.218048215738236×10⁻¹⁵ Ha·bohr，门限为 4.160314237760974×10⁻¹⁴。",
+      "value": 5.218048215738236e-15,
+      "unit": "Ha·bohr",
+      "source": {
+        "source_id": "snapshot-adbc-blt2-01",
+        "json_pointer": "/gates/G1_first_order/measured_abs_deviation"
+      },
+      "nonclaim_ids": [
+        "nonclaim-no-speed-extrapolation"
+      ]
+    },
+    {
+      "claim_id": "claim-blt2-structure",
+      "package_id": "boltztrap2",
+      "run_id": "run-adbc-blt2-01",
+      "class": "structural",
+      "status": "verified",
+      "headline_eligible": false,
+      "text_zh": "冻结宿主使用 56 个不可约 k 点。",
+      "source": {
+        "source_id": "snapshot-adbc-blt2-01",
+        "json_pointer": "/host/n_irreducible_k"
+      },
+      "nonclaim_ids": [
+        "nonclaim-no-package-coverage"
+      ]
+    },
+    {
+      "claim_id": "claim-blt2-workflow",
+      "package_id": "boltztrap2",
+      "run_id": "run-adbc-blt2-01",
+      "class": "workflow",
+      "status": "verified",
+      "headline_eligible": true,
+      "text_zh": "同一案例产物包含冻结 k 点上的能带速度与曲率，五个正确性门全部通过。",
+      "source": {
+        "source_id": "snapshot-adbc-blt2-01",
+        "json_pointer": "/gates/all_gates_pass"
+      },
+      "nonclaim_ids": [
+        "nonclaim-no-package-coverage"
+      ]
+    },
+    {
+      "claim_id": "claim-fipy-recovery",
+      "package_id": "fipy",
+      "run_id": "run-adbc-fipy-01",
+      "class": "measured",
+      "status": "verified",
+      "headline_eligible": true,
+      "text_zh": "反演恢复形状在尺度商中的最大绝对偏差为 4.11191577454062×10⁻⁷，门限为 1.4423412590281788×10⁻⁵。",
+      "value": 4.11191577454062e-7,
+      "unit": "dimensionless",
+      "source": {
+        "source_id": "snapshot-adbc-fipy-01",
+        "json_pointer": "/verdicts/G4_recovery_in_scale_quotient/measured_abs_deviation"
+      },
+      "nonclaim_ids": [
+        "nonclaim-fipy-identifiability"
+      ]
+    },
+    {
+      "claim_id": "claim-fipy-structure",
+      "package_id": "fipy",
+      "run_id": "run-adbc-fipy-01",
+      "class": "structural",
+      "status": "verified",
+      "headline_eligible": true,
+      "text_zh": "在 N=4…64 的实测区间内，编译后 AD 梯度 FLOP 指数为 −1.7624434965488635×10⁻⁵，有限差分宿主求解次数指数为 1.0000000000000004。",
+      "values": {
+        "shadow_ad_compiled_flops_exponent": -1.7624434965488635e-5,
+        "tuned_fd_host_solve_exponent": 1.0000000000000004
+      },
+      "source": {
+        "source_id": "snapshot-adbc-fipy-01",
+        "json_pointer": "/scaling_exponents/scorable_structural"
+      },
+      "nonclaim_ids": [
+        "nonclaim-no-speed-extrapolation"
+      ]
+    },
+    {
+      "claim_id": "claim-fipy-workflow",
+      "package_id": "fipy",
+      "run_id": "run-adbc-fipy-01",
+      "class": "workflow",
+      "status": "verified",
+      "headline_eligible": true,
+      "text_zh": "在 64 单元非均匀网格上完成分块扩散系数的尺度商反演，并通过恢复门。",
+      "source": {
+        "source_id": "snapshot-adbc-fipy-01",
+        "json_pointer": "/verdicts/G4_recovery_in_scale_quotient/pass"
+      },
+      "nonclaim_ids": [
+        "nonclaim-fipy-identifiability",
+        "nonclaim-no-package-coverage"
+      ]
+    },
+    {
+      "claim_id": "claim-pmg-force",
+      "package_id": "pymatgen",
+      "run_id": "run-adbc-pmg-01",
+      "class": "measured",
+      "status": "verified",
+      "headline_eligible": true,
+      "text_zh": "shadow AD 力相对宿主解析力的逐分量最大绝对偏差为 3.608224830031759×10⁻¹⁵ eV/Å，门限为 2.6529674967602855×10⁻¹⁴。",
+      "value": 3.608224830031759e-15,
+      "unit": "eV/angstrom",
+      "source": {
+        "source_id": "snapshot-adbc-pmg-01",
+        "json_pointer": "/gates/G1_force_vs_host_analytic/measured_abs_deviation"
+      },
+      "nonclaim_ids": [
+        "nonclaim-pmg-constructed-cell"
+      ]
+    },
+    {
+      "claim_id": "claim-pmg-structure",
+      "package_id": "pymatgen",
+      "run_id": "run-adbc-pmg-01",
+      "class": "structural",
+      "status": "verified",
+      "headline_eligible": false,
+      "text_zh": "冻结问题的微分参数数目为 24。",
+      "source": {
+        "source_id": "snapshot-adbc-pmg-01",
+        "json_pointer": "/timing/parameter_count"
+      },
+      "nonclaim_ids": [
+        "nonclaim-no-package-coverage"
+      ]
+    },
+    {
+      "claim_id": "claim-pmg-workflow",
+      "package_id": "pymatgen",
+      "run_id": "run-adbc-pmg-01",
+      "class": "workflow",
+      "status": "verified",
+      "headline_eligible": true,
+      "text_zh": "在构造的畸变 Na4Cl4 周期胞上，将 Ewald 总能量梯度化为完整力矩阵，全部门通过。",
+      "source": {
+        "source_id": "snapshot-adbc-pmg-01",
+        "json_pointer": "/gates/all_gates_pass"
+      },
+      "nonclaim_ids": [
+        "nonclaim-pmg-constructed-cell"
+      ]
+    },
+    {
+      "claim_id": "claim-quspin-hf",
+      "package_id": "quspin",
+      "run_id": "run-adbc-quspin-01",
+      "class": "measured",
+      "status": "verified",
+      "headline_eligible": true,
+      "text_zh": "基态能量导数相对 Hellmann–Feynman 解析恒等式的最大绝对偏差为 1.9895196601282805×10⁻¹³ J，门限为 9.440756568175959×10⁻¹²。",
+      "value": 1.9895196601282805e-13,
+      "unit": "J",
+      "source": {
+        "source_id": "snapshot-adbc-quspin-01",
+        "json_pointer": "/gates/G1_hellmann_feynman/measured_abs_deviation"
+      },
+      "nonclaim_ids": [
+        "nonclaim-quspin-no-thermodynamic-limit"
+      ]
+    },
+    {
+      "claim_id": "claim-quspin-structure",
+      "package_id": "quspin",
+      "run_id": "run-adbc-quspin-01",
+      "class": "structural",
+      "status": "verified",
+      "headline_eligible": false,
+      "text_zh": "冻结问题的 Hilbert 空间维数 Ns=1024。",
+      "source": {
+        "source_id": "snapshot-adbc-quspin-01",
+        "json_pointer": "/host/ns"
+      },
+      "nonclaim_ids": [
+        "nonclaim-quspin-no-thermodynamic-limit"
+      ]
+    },
+    {
+      "claim_id": "claim-quspin-workflow",
+      "package_id": "quspin",
+      "run_id": "run-adbc-quspin-01",
+      "class": "workflow",
+      "status": "verified",
+      "headline_eligible": true,
+      "text_zh": "有限尺寸周期横场 Ising 谱导数通过值一致性、解析导数、能隙可分辨性与迹恒等式门。",
+      "source": {
+        "source_id": "snapshot-adbc-quspin-01",
+        "json_pointer": "/gates/all_gates_pass"
+      },
+      "nonclaim_ids": [
+        "nonclaim-no-package-coverage",
+        "nonclaim-quspin-no-thermodynamic-limit"
+      ]
+    },
+    {
+      "claim_id": "claim-blt2-02-optimum",
+      "package_id": "boltztrap2",
+      "run_id": "run-adbc-blt2-02",
+      "class": "measured",
+      "status": "verified",
+      "headline_eligible": true,
+      "text_zh": "AD Newton 定位 window-frozen 驻点的绝对偏差为 5.360286881028742×10⁻⁹，门限为 1×10⁻⁷。",
+      "value": 5.360286881028742e-9,
+      "unit": "eta",
+      "source": {
+        "source_id": "snapshot-adbc-blt2-02",
+        "json_pointer": "/gates/G4_optimum_arm_a/measured_abs_deviation"
+      },
+      "nonclaim_ids": [
+        "nonclaim-blt2-02-different-stationary-points"
+      ]
+    },
+    {
+      "claim_id": "claim-blt2-02-iterations",
+      "package_id": "boltztrap2",
+      "run_id": "run-adbc-blt2-02",
+      "class": "structural",
+      "status": "verified",
+      "headline_eligible": true,
+      "text_zh": "同一迭代上限合同下，AD Newton 7 次迭代收敛；tuned-FD Newton 运行到 100 次上限且未收敛。",
+      "values": {
+        "shadow_ad_iterations": 7,
+        "tuned_fd_iterations": 100,
+        "tuned_fd_converged": false
+      },
+      "source": {
+        "source_id": "snapshot-adbc-blt2-02",
+        "json_pointer": "/descriptive/D2_cost_of_locating_the_optimum"
+      },
+      "nonclaim_ids": [
+        "nonclaim-blt2-02-different-stationary-points"
+      ]
+    },
+    {
+      "claim_id": "claim-blt2-02-workflow",
+      "package_id": "boltztrap2",
+      "run_id": "run-adbc-blt2-02",
+      "class": "workflow",
+      "status": "verified",
+      "headline_eligible": true,
+      "text_zh": "化学势优化工作流在各自诚实参考与窗口下通过全部门；有限差分未收敛事实保留在 verdict 中。",
+      "source": {
+        "source_id": "snapshot-adbc-blt2-02",
+        "json_pointer": "/verdict/all_gates_pass"
+      },
+      "nonclaim_ids": [
+        "nonclaim-blt2-02-different-stationary-points"
+      ]
+    },
+    {
+      "claim_id": "claim-pmg-03-recovery",
+      "package_id": "pymatgen",
+      "run_id": "run-adbc-pmg-03",
+      "class": "measured",
+      "status": "verified",
+      "headline_eligible": true,
+      "text_zh": "六参数晶胞精修的最大角度偏差为 1.4210854715202004×10⁻¹⁴ degree，门限为 1×10⁻¹²。",
+      "value": 1.4210854715202004e-14,
+      "unit": "degree",
+      "source": {
+        "source_id": "snapshot-adbc-pmg-03",
+        "json_pointer": "/gates/G4_recovery/max_angle_deviation_degrees"
+      },
+      "nonclaim_ids": [
+        "nonclaim-pmg-03-not-rietveld"
+      ]
+    },
+    {
+      "claim_id": "claim-pmg-03-iterations",
+      "package_id": "pymatgen",
+      "run_id": "run-adbc-pmg-03",
+      "class": "structural",
+      "status": "verified",
+      "headline_eligible": false,
+      "text_zh": "三条 Jacobian 路线均在 5 次 Gauss–Newton 迭代内收敛。",
+      "source": {
+        "source_id": "snapshot-adbc-pmg-03",
+        "json_pointer": "/gates/G4_recovery/iterations_per_arm"
+      },
+      "nonclaim_ids": [
+        "nonclaim-pmg-03-not-rietveld"
+      ]
+    },
+    {
+      "claim_id": "claim-pmg-03-workflow",
+      "package_id": "pymatgen",
+      "run_id": "run-adbc-pmg-03",
+      "class": "workflow",
+      "status": "verified",
+      "headline_eligible": true,
+      "text_zh": "从同一冻结起点用峰位置完成六参数晶胞精修，三条路线全部收敛并恢复构造晶胞。",
+      "source": {
+        "source_id": "snapshot-adbc-pmg-03",
+        "json_pointer": "/gates/G4_recovery/all_arms_converged"
+      },
+      "nonclaim_ids": [
+        "nonclaim-pmg-03-not-rietveld"
+      ]
+    },
+    {
+      "claim_id": "claim-quspin-02-gradient",
+      "package_id": "quspin",
+      "run_id": "run-adbc-quspin-02",
+      "class": "measured",
+      "status": "verified",
+      "headline_eligible": true,
+      "text_zh": "脉冲控制梯度相对精确 GRAPE 的最大绝对偏差为 6.179196043731849×10⁻¹²，门限为 4.421511128390815×10⁻¹¹。",
+      "value": 6.179196043731849e-12,
+      "unit": "dimensionless",
+      "source": {
+        "source_id": "snapshot-adbc-quspin-02",
+        "json_pointer": "/gates/G1_ad_vs_exact_grape/measured_abs_deviation"
+      },
+      "nonclaim_ids": [
+        "nonclaim-quspin02-scaling-boundary"
+      ]
+    },
+    {
+      "claim_id": "claim-quspin-02-scaling",
+      "package_id": "quspin",
+      "run_id": "run-adbc-quspin-02",
+      "class": "structural",
+      "status": "verified",
+      "headline_eligible": true,
+      "text_zh": "L=5/6 两个尺寸上，AD 归一化梯度成本指数为 0.0282/0.1145，tuned-FD 为 0.9576/1.0058。",
+      "values": {
+        "shadow_ad_normalised_exponents": [
+          0.02823124727706086,
+          0.11445626673693739
+        ],
+        "tuned_fd_normalised_exponents": [
+          0.9575674305349221,
+          1.0057806920554884
+        ]
+      },
+      "source": {
+        "source_id": "snapshot-adbc-quspin-02",
+        "json_pointer": "/gates/G3_scaling_exponent"
+      },
+      "nonclaim_ids": [
+        "nonclaim-quspin02-scaling-boundary",
+        "nonclaim-no-speed-extrapolation"
+      ]
+    },
+    {
+      "claim_id": "claim-quspin-02-workflow",
+      "package_id": "quspin",
+      "run_id": "run-adbc-quspin-02",
+      "class": "workflow",
+      "status": "verified",
+      "headline_eligible": false,
+      "text_zh": "以 AD 梯度驱动的冻结 L-BFGS-B 工作流在 80 次迭代记录点达到 0.9688564361050742 保真度；该曲线为描述性结果。",
+      "value": 0.9688564361050742,
+      "unit": "fidelity",
+      "source": {
+        "source_id": "snapshot-adbc-quspin-02",
+        "json_pointer": "/descriptive/D4_workflow/record/5/fidelity"
+      },
+      "nonclaim_ids": [
+        "nonclaim-quspin02-scaling-boundary"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "schema_version": "web-benchmark-figure-specs-v0",
+  "records": [
+    {
+      "figure_id": "fig-utility-gate-fraction",
+      "title_zh": "四个冻结案例的主门占用比例",
+      "kind": "horizontal_bar",
+      "data_resource": "tables/utility-overview.csv",
+      "x": "gate_fraction",
+      "y": "display_name",
+      "scale": "linear",
+      "reference_lines": [
+        {
+          "x": 1.0,
+          "label_zh": "门限"
+        }
+      ],
+      "caption_zh": "主门实测偏差/允许偏差；低于 1 表示通过。不同案例的物理量不同，只比较门内余量，不作包排名。",
+      "required_badges": [
+        "measured",
+        "utility_verified"
+      ],
+      "prohibited_copy": [
+        "accuracy ranking",
+        "overall winner"
+      ]
+    },
+    {
+      "figure_id": "fig-quspin-p-scaling-main",
+      "title_zh": "QuSpin 脉冲控制梯度相对一次值求解的 P 标度",
+      "kind": "two_panel_log_line",
+      "data_resource": "tables/quspin-p-scaling.csv",
+      "primary_source_id": "snapshot-adbc-quspin-02",
+      "facet": "L",
+      "x": "P",
+      "series": [
+        "shadow_ad_normalised_cost",
+        "tuned_fd_normalised_cost",
+        "exact_grape_normalised_cost"
+      ],
+      "scale": "log-log",
+      "caption_zh": "P=4…256、L=5/6。AD 与精确 GRAPE 曲线为完整梯度直接计时；FD 在 P≤16 直接计完整梯度，P>16 计同构的 16 个分量后按 P/16 结构缩放，必须用虚线或不同 marker。拟合的计分量是归一化成本指数，不是跨硬件速度。",
+      "style_rules": {
+        "measured_full_gradient": "solid line and filled marker",
+        "structural_scaled_from_16_components": "dashed line and open marker"
+      },
+      "fit_annotations": {
+        "L5_shadow_ad": 0.02823124727706086,
+        "L6_shadow_ad": 0.11445626673693739,
+        "L5_tuned_fd": 0.9575674305349221,
+        "L6_tuned_fd": 1.0057806920554884
+      },
+      "required_badges": [
+        "structural",
+        "measured_domain_only",
+        "fd_scaled_points_explicit"
+      ],
+      "prohibited_copy": [
+        "all points directly timed in full",
+        "cross-hardware projection",
+        "overall package ranking"
+      ]
+    },
+    {
+      "figure_id": "fig-descriptive-timing-facets",
+      "title_zh": "同案例三路线描述性时间",
+      "kind": "faceted_grouped_bar",
+      "data_resource": "tables/utility-overview.csv",
+      "facet": "case_id",
+      "series": [
+        "shadow_ad_median_seconds",
+        "tuned_fd_median_seconds",
+        "analytic_median_seconds"
+      ],
+      "scale": "log",
+      "caption_zh": "仅允许在每个 case facet 内阅读；速度不计分，也不能跨案例、硬件或规模比较。FiPy 没有解析臂。",
+      "required_badges": [
+        "measured",
+        "descriptive_not_scored"
+      ],
+      "prohibited_copy": [
+        "cross-package speedup",
+        "AD always faster"
+      ]
+    },
+    {
+      "figure_id": "fig-surface-status-cards",
+      "title_zh": "工程、examiner 与 utility 三状态卡片",
+      "kind": "status_card_grid",
+      "data_resource": "packages.json",
+      "fields": [
+        "surface_states.engineering.state",
+        "surface_states.examiner.state",
+        "surface_states.utility.state"
+      ],
+      "caption_zh": "三条状态独立渲染；AutoDock Vina 必须显示 review_pending/provisional，且隐藏 headline 与数值槽位。",
+      "required_badges": [
+        "state_explicit"
+      ],
+      "prohibited_copy": [
+        "acceptance inferred from utility",
+        "Vina verified"
+      ]
+    }
+  ]
+}

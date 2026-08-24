@@ -1,0 +1,186 @@
+{
+  "schema_version": "web-benchmark-packages-v0",
+  "source_data_commit": "5f8950a6e6ac8145498fb87c8a42375f9da0bf4e",
+  "records": [
+    {
+      "package_id": "boltztrap2",
+      "display_name": "BoltzTraP2",
+      "candidate_name": "blt2-ad",
+      "card_status": "public_verified",
+      "headline_eligible": true,
+      "case_ids": [
+        "ADBC-BLT2-01",
+        "ADBC-BLT2-02"
+      ],
+      "surface_states": {
+        "engineering": {
+          "state": "not_claimed",
+          "summary_zh": "该数据包不据此声明包级工程验收。",
+          "evidence_ids": []
+        },
+        "examiner": {
+          "state": "not_claimed",
+          "summary_zh": "公开效用快照不等同于 private examiner 结论。",
+          "evidence_ids": []
+        },
+        "utility": {
+          "state": "verified",
+          "summary_zh": "冻结 ADBC 快照在指定能带导数案例上全部门通过。",
+          "evidence_ids": [
+            "run-adbc-blt2-01",
+            "run-adbc-blt2-02"
+          ]
+        }
+      },
+      "card_copy_zh": "同一冻结产物上比较 shadow AD、调优有限差分与宿主解析速度/曲率。",
+      "nonclaim_ids": [
+        "nonclaim-no-acceptance-inference",
+        "nonclaim-no-speed-extrapolation",
+        "nonclaim-no-package-coverage"
+      ]
+    },
+    {
+      "package_id": "fipy",
+      "display_name": "FiPy",
+      "candidate_name": "fipy-ad",
+      "card_status": "public_verified",
+      "headline_eligible": true,
+      "case_ids": [
+        "ADBC-FIPY-01"
+      ],
+      "surface_states": {
+        "engineering": {
+          "state": "not_claimed",
+          "summary_zh": "该数据包不据此声明包级工程验收。",
+          "evidence_ids": []
+        },
+        "examiner": {
+          "state": "not_claimed",
+          "summary_zh": "公开效用快照不等同于 private examiner 结论。",
+          "evidence_ids": []
+        },
+        "utility": {
+          "state": "verified",
+          "summary_zh": "冻结 ADBC 快照在反演扩散系数案例上全部门通过。",
+          "evidence_ids": [
+            "run-adbc-fipy-01"
+          ]
+        }
+      },
+      "card_copy_zh": "在 64 单元非均匀网格上反演分块扩散系数，并实测参数数目轴。",
+      "nonclaim_ids": [
+        "nonclaim-no-acceptance-inference",
+        "nonclaim-no-speed-extrapolation",
+        "nonclaim-no-package-coverage",
+        "nonclaim-fipy-identifiability"
+      ]
+    },
+    {
+      "package_id": "pymatgen",
+      "display_name": "pymatgen",
+      "candidate_name": "pmg-ad",
+      "card_status": "public_verified",
+      "headline_eligible": true,
+      "case_ids": [
+        "ADBC-PMG-01",
+        "ADBC-PMG-03"
+      ],
+      "surface_states": {
+        "engineering": {
+          "state": "not_claimed",
+          "summary_zh": "该数据包不据此声明包级工程验收。",
+          "evidence_ids": []
+        },
+        "examiner": {
+          "state": "not_claimed",
+          "summary_zh": "公开效用快照不等同于 private examiner 结论。",
+          "evidence_ids": []
+        },
+        "utility": {
+          "state": "verified",
+          "summary_zh": "冻结 ADBC 快照在周期静电力案例上全部门通过。",
+          "evidence_ids": [
+            "run-adbc-pmg-01",
+            "run-adbc-pmg-03"
+          ]
+        }
+      },
+      "card_copy_zh": "对 24 个笛卡尔坐标求 Ewald 能量梯度，并与宿主解析力逐分量核验。",
+      "nonclaim_ids": [
+        "nonclaim-no-acceptance-inference",
+        "nonclaim-no-speed-extrapolation",
+        "nonclaim-no-package-coverage",
+        "nonclaim-pmg-constructed-cell"
+      ]
+    },
+    {
+      "package_id": "quspin",
+      "display_name": "QuSpin",
+      "candidate_name": "quspin-ad",
+      "card_status": "public_verified",
+      "headline_eligible": true,
+      "case_ids": [
+        "ADBC-QUSPIN-01",
+        "ADBC-QUSPIN-02"
+      ],
+      "surface_states": {
+        "engineering": {
+          "state": "not_claimed",
+          "summary_zh": "该数据包不据此声明包级工程验收。",
+          "evidence_ids": []
+        },
+        "examiner": {
+          "state": "not_claimed",
+          "summary_zh": "没有读取或推断 custody/private examiner 结论。",
+          "evidence_ids": []
+        },
+        "utility": {
+          "state": "verified",
+          "summary_zh": "冻结 ADBC 快照在有限尺寸横场 Ising 谱导数案例上全部门通过。",
+          "evidence_ids": [
+            "run-adbc-quspin-01",
+            "run-adbc-quspin-02"
+          ]
+        }
+      },
+      "card_copy_zh": "在 1024 维有限体系上，以 Hellmann–Feynman 恒等式核验基态能量导数。",
+      "nonclaim_ids": [
+        "nonclaim-no-acceptance-inference",
+        "nonclaim-no-speed-extrapolation",
+        "nonclaim-no-package-coverage",
+        "nonclaim-quspin-no-thermodynamic-limit",
+        "nonclaim-quspin02-scaling-boundary"
+      ]
+    },
+    {
+      "package_id": "autodock-vina",
+      "display_name": "AutoDock Vina",
+      "candidate_name": null,
+      "card_status": "review_pending",
+      "headline_eligible": false,
+      "case_ids": [],
+      "surface_states": {
+        "engineering": {
+          "state": "review_pending",
+          "summary_zh": "工程材料仍待独立复核，本数据包不作接受结论。",
+          "evidence_ids": []
+        },
+        "examiner": {
+          "state": "not_claimed",
+          "summary_zh": "未提供可公开绑定的 examiner 结论。",
+          "evidence_ids": []
+        },
+        "utility": {
+          "state": "provisional",
+          "summary_zh": "仅预留网页卡片；没有纳入冻结 utility run 或公开数值。",
+          "evidence_ids": []
+        }
+      },
+      "card_copy_zh": "待复核案例：仅展示“资料审查中”，不得进入公开头条、排名或汇总数值。",
+      "nonclaim_ids": [
+        "nonclaim-vina-provisional-only",
+        "nonclaim-no-acceptance-inference"
+      ]
+    }
+  ]
+}
