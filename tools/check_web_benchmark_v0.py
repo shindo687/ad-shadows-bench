@@ -21,6 +21,38 @@ SURFACES = {"engineering", "examiner", "utility"}
 SURFACE_STATES = {"verified", "review_pending", "provisional", "not_claimed"}
 PUBLIC_PACKAGES = {"boltztrap2", "fipy", "pymatgen", "quspin"}
 VINA_PACKAGE = "autodock-vina"
+TRUSTED_UNIT_NORMALIZATIONS = {
+    "fipy-scale-quotient-shape-dimensionless-v0": {
+        "source_id": "snapshot-adbc-fipy-01",
+        "json_pointer": "/D4_recovery_fd_driven/recovered_shape",
+        "source_value_sha256": "7f1b5d54674e244542905e985289f23782497af0285ae1223b4ead20b2269705",
+        "public_unit": "dimensionless",
+    },
+    "quspin-energy-over-field-j-v0": {
+        "source_id": "snapshot-adbc-quspin-01",
+        "json_pointer": "/host/units/dE0~1dh",
+        "source_value_sha256": "b7a8486703fa5a2a452676f549592d7338f996a3d51ea2fde66f237b74d37967",
+        "public_unit": "J",
+    },
+    "blt2-reduced-chemical-potential-eta-v0": {
+        "source_id": "snapshot-adbc-blt2-02",
+        "json_pointer": "/configuration/sub_configuration_O/eta_search_bracket",
+        "source_value_sha256": "158b04943644f9cb71be2289c118008547d325dbe701e470cb83c2e0311afa8c",
+        "public_unit": "eta",
+    },
+    "pmg-cell-angle-degree-v0": {
+        "source_id": "snapshot-adbc-pmg-03",
+        "json_pointer": "/host/units/cell",
+        "source_value_sha256": "4fa4bd6d3e42ba537ba8b7325a108bba19519520d5a4650e0ef2dabf0c1f9e92",
+        "public_unit": "degree",
+    },
+    "quspin-infidelity-gradient-dimensionless-v0": {
+        "source_id": "snapshot-adbc-quspin-02",
+        "json_pointer": "/host/objective",
+        "source_value_sha256": "12b032fc9a1c5dd3d9ecf81cbcbc2b50a74d75cbb352c87e81ed73362d834ffd",
+        "public_unit": "dimensionless",
+    },
+}
 SCHEMA_DOCUMENT_KEYS = (
     "packages",
     "runs",
@@ -44,6 +76,17 @@ def sha256(path: Path) -> str:
         for chunk in iter(lambda: handle.read(1024 * 1024), b""):
             digest.update(chunk)
     return digest.hexdigest()
+
+
+def canonical_value_sha256(value: Any) -> str:
+    encoded = json.dumps(
+        value,
+        sort_keys=True,
+        separators=(",", ":"),
+        ensure_ascii=False,
+        allow_nan=False,
+    ).encode("utf-8")
+    return hashlib.sha256(encoded).hexdigest()
 
 
 def json_pointer(payload: Any, pointer: str) -> Any:
@@ -124,12 +167,31 @@ def _validate_field_binding(
     if binding["mode"] == "exact":
         assert_numeric_equal(actual, expected, context)
     elif binding["mode"] == "declared_unit":
-        if binding["normalized_value"] != expected:
+        normalization_id = binding["normalization_id"]
+        authority = TRUSTED_UNIT_NORMALIZATIONS.get(normalization_id)
+        if authority is None:
             raise AssertionError(
-                f"{context}: normalized unit {binding['normalized_value']} != {expected}"
+                f"{context}: unknown trusted unit normalization {normalization_id}"
             )
-        if actual is None:
-            raise AssertionError(f"{context}: declared-unit source is null")
+        authority_identity = (authority["source_id"], authority["json_pointer"])
+        binding_identity = (binding["source_id"], binding["json_pointer"])
+        if binding_identity != authority_identity:
+            raise AssertionError(
+                f"{context}: normalization {normalization_id} is not authoritative for {binding_identity}"
+            )
+        actual_hash = canonical_value_sha256(actual)
+        if actual_hash != authority["source_value_sha256"]:
+            raise AssertionError(
+                f"{context}: frozen source value does not match normalization authority"
+            )
+        if expected != authority["public_unit"]:
+            raise AssertionError(
+                f"{context}: public unit {expected} != trusted {authority['public_unit']}"
+            )
+        if binding["normalized_value"] != authority["public_unit"]:
+            raise AssertionError(
+                f"{context}: bundle normalized value does not match trusted authority"
+            )
     else:
         raise AssertionError(f"{context}: unsupported binding mode {binding['mode']}")
 

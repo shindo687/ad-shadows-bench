@@ -14,6 +14,9 @@
 `web-demo-v0.schema.json` 是 checker 实际执行的严格多文档 schema。每个 run 的主值、门限、单位，
 每条 timing 的中位数与重复次数，以及 claims 中的复合 `values` 都有独立字段级 source binding；
 verified claim 必须绑定其 run 的 primary source，historical source 只能出现在 supporting 列表。
+`declared_unit` 的公开单位由 checker 内受信任的 normalization authority 决定，bundle 自报的
+`normalized_value` 只做一致性检查；例如 PMG-03 的冻结源值 `angstrom/degrees` 在该指标上只能归一为
+`degree`，不能由 bundle 改写成 `angstrom`。
 
 网页第一屏只允许使用 manifest 的 `public_headline_policy.eligible_package_ids`。四个公开包包含七张
 独立 case 卡，可显示 `utility=verified`；engineering 与 examiner 仍显示 `not_claimed`。AutoDock Vina 必须显示为

@@ -97,6 +97,17 @@ def test_primary_metric_rejects_wrong_threshold_mutation() -> None:
         validate({"runs": runs})
 
 
+def test_declared_unit_rejects_joint_bundle_authority_mutation() -> None:
+    runs = copy.deepcopy(_load("runs.json"))
+    run = next(row for row in runs["records"] if row["run_id"] == "run-adbc-pmg-03")
+    binding = run["primary_metric"]["source_bindings"]["unit"]
+    run["primary_metric"]["unit"] = "angstrom"
+    binding["normalized_value"] = "angstrom"
+    binding["normalization_id"] = "pmg-cell-length-angstrom-v0"
+    with pytest.raises(AssertionError, match="unknown trusted unit normalization"):
+        validate({"runs": runs})
+
+
 def test_timing_rejects_wrong_repetition_mutation() -> None:
     runs = copy.deepcopy(_load("runs.json"))
     run = next(row for row in runs["records"] if row["run_id"] == "run-adbc-pmg-03")

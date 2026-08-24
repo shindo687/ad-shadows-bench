@@ -115,7 +115,7 @@
         "source_bindings": {
           "value": {"source_id": "snapshot-adbc-fipy-01", "json_pointer": "/verdicts/G4_recovery_in_scale_quotient/measured_abs_deviation", "mode": "exact"},
           "allowed": {"source_id": "snapshot-adbc-fipy-01", "json_pointer": "/verdicts/G4_recovery_in_scale_quotient/allowed", "mode": "exact"},
-          "unit": {"source_id": "snapshot-adbc-fipy-01", "json_pointer": "/D4_recovery_fd_driven/recovered_shape", "mode": "declared_unit", "normalized_value": "dimensionless"}
+          "unit": {"source_id": "snapshot-adbc-fipy-01", "json_pointer": "/D4_recovery_fd_driven/recovered_shape", "mode": "declared_unit", "normalization_id": "fipy-scale-quotient-shape-dimensionless-v0", "normalized_value": "dimensionless"}
         }
       },
       "descriptive_timings": [
@@ -269,7 +269,7 @@
         "source_bindings": {
           "value": {"source_id": "snapshot-adbc-quspin-01", "json_pointer": "/gates/G1_hellmann_feynman/measured_abs_deviation", "mode": "exact"},
           "allowed": {"source_id": "snapshot-adbc-quspin-01", "json_pointer": "/gates/G1_hellmann_feynman/allowed", "mode": "exact"},
-          "unit": {"source_id": "snapshot-adbc-quspin-01", "json_pointer": "/host/units/dE0~1dh", "mode": "declared_unit", "normalized_value": "J"}
+          "unit": {"source_id": "snapshot-adbc-quspin-01", "json_pointer": "/host/units/dE0~1dh", "mode": "declared_unit", "normalization_id": "quspin-energy-over-field-j-v0", "normalized_value": "J"}
         }
       },
       "descriptive_timings": [
@@ -353,7 +353,7 @@
         "source_bindings": {
           "value": {"source_id": "snapshot-adbc-blt2-02", "json_pointer": "/gates/G4_optimum_arm_a/measured_abs_deviation", "mode": "exact"},
           "allowed": {"source_id": "snapshot-adbc-blt2-02", "json_pointer": "/gates/G4_optimum_arm_a/allowed", "mode": "exact"},
-          "unit": {"source_id": "snapshot-adbc-blt2-02", "json_pointer": "/configuration/sub_configuration_O/eta_search_bracket", "mode": "declared_unit", "normalized_value": "eta"}
+          "unit": {"source_id": "snapshot-adbc-blt2-02", "json_pointer": "/configuration/sub_configuration_O/eta_search_bracket", "mode": "declared_unit", "normalization_id": "blt2-reduced-chemical-potential-eta-v0", "normalized_value": "eta"}
         }
       },
       "descriptive_timings": [],
@@ -409,7 +409,7 @@
         "source_bindings": {
           "value": {"source_id": "snapshot-adbc-pmg-03", "json_pointer": "/gates/G4_recovery/max_angle_deviation_degrees", "mode": "exact"},
           "allowed": {"source_id": "snapshot-adbc-pmg-03", "json_pointer": "/gates/G4_recovery/allowed_angle_degrees", "mode": "exact"},
-          "unit": {"source_id": "snapshot-adbc-pmg-03", "json_pointer": "/host/units/cell", "mode": "declared_unit", "normalized_value": "degree"}
+          "unit": {"source_id": "snapshot-adbc-pmg-03", "json_pointer": "/host/units/cell", "mode": "declared_unit", "normalization_id": "pmg-cell-angle-degree-v0", "normalized_value": "degree"}
         }
       },
       "descriptive_timings": [
@@ -499,7 +499,7 @@
         "source_bindings": {
           "value": {"source_id": "snapshot-adbc-quspin-02", "json_pointer": "/gates/G1_ad_vs_exact_grape/measured_abs_deviation", "mode": "exact"},
           "allowed": {"source_id": "snapshot-adbc-quspin-02", "json_pointer": "/gates/G1_ad_vs_exact_grape/allowed", "mode": "exact"},
-          "unit": {"source_id": "snapshot-adbc-quspin-02", "json_pointer": "/host/objective", "mode": "declared_unit", "normalized_value": "dimensionless"}
+          "unit": {"source_id": "snapshot-adbc-quspin-02", "json_pointer": "/host/objective", "mode": "declared_unit", "normalization_id": "quspin-infidelity-gradient-dimensionless-v0", "normalized_value": "dimensionless"}
         }
       },
       "descriptive_timings": [

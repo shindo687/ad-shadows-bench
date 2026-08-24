@@ -36,11 +36,12 @@
         "source_id": {"$ref": "#/$defs/nonempty_string"},
         "json_pointer": {"type": "string", "pattern": "^/"},
         "mode": {"enum": ["exact", "declared_unit"]},
+        "normalization_id": {"$ref": "#/$defs/nonempty_string"},
         "normalized_value": {"$ref": "#/$defs/nonempty_string"}
       },
       "allOf": [
-        {"if": {"properties": {"mode": {"const": "declared_unit"}}}, "then": {"required": ["normalized_value"]}},
-        {"if": {"properties": {"mode": {"const": "exact"}}}, "then": {"not": {"required": ["normalized_value"]}}}
+        {"if": {"properties": {"mode": {"const": "declared_unit"}}}, "then": {"required": ["normalization_id", "normalized_value"]}},
+        {"if": {"properties": {"mode": {"const": "exact"}}}, "then": {"not": {"anyOf": [{"required": ["normalization_id"]}, {"required": ["normalized_value"]}]}}}
       ],
       "additionalProperties": false
     },
