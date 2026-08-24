@@ -29,8 +29,39 @@ def _task_orchestrator_stop_policy() -> dict[str, str]:
         condition = cells[0].strip("`")
         action = cells[1].strip("`")
         if action in {"CONTINUE_AUTHOR_REVIEW", "BLOCK"}:
+            if condition in policy:
+                raise AssertionError(f"duplicate stop-policy condition: {condition}")
             policy[condition] = action
     return policy
+
+
+def _classify_task_orchestrator_case(case: dict[str, bool | str]) -> str:
+    if case.get("authority_conflict"):
+        return "authority_conflict"
+    if case.get("missing_permission"):
+        return "missing_permission"
+    if case.get("shared_public_contract_defect"):
+        return "shared_public_contract_defect"
+    if case.get("required_public_runtime_unavailable_after_safe_alternatives"):
+        return "required_public_source_or_runtime_unavailable"
+    if not case.get("scientific_objectives_jointly_satisfiable", True):
+        return "scientific_objective_conflict"
+    if (
+        case.get("accepted_or_issued_lifecycle_authority")
+        and case.get("scientific_semantic_revision_required")
+    ):
+        return "accepted_or_issued_lifecycle_semantic_revision"
+    if (
+        case.get("science_preserving_mechanics_rebind")
+        and case.get("protected_science_unchanged")
+        and case.get("fresh_preservation_review_required")
+    ):
+        return "science_preserving_mechanics_rebind"
+    if case.get("reviewer_must_fix"):
+        return "reviewer_must_fix"
+    if case.get("pre_freeze") and case.get("scientifically_admissible"):
+        return "pre_freeze_admissible_science_choice"
+    raise AssertionError(f"unclassified task-orchestrator case: {case}")
 
 
 def _forward_decision(fixture: dict) -> str:
@@ -141,34 +172,63 @@ class TaskOrchestratorControls(unittest.TestCase):
         cases = (
             (
                 "pre-freeze analytic extension",
-                "pre_freeze_admissible_science_choice",
+                {"pre_freeze": True, "scientifically_admissible": True},
                 "CONTINUE_AUTHOR_REVIEW",
             ),
             (
                 "pre-freeze evidence-consistent complex semantics",
-                "pre_freeze_admissible_science_choice",
+                {"pre_freeze": True, "scientifically_admissible": True},
                 "CONTINUE_AUTHOR_REVIEW",
             ),
             (
                 "governing objectives cannot be jointly satisfied",
-                "scientific_objective_conflict",
+                {"scientific_objectives_jointly_satisfiable": False},
                 "BLOCK",
             ),
             (
                 "issued task semantics require revision",
-                "accepted_or_issued_authority_revision",
+                {
+                    "accepted_or_issued_lifecycle_authority": True,
+                    "scientific_semantic_revision_required": True,
+                },
                 "BLOCK",
             ),
             (
                 "required runtime unavailable after safe alternatives",
-                "required_public_source_or_runtime_unavailable",
+                {"required_public_runtime_unavailable_after_safe_alternatives": True},
                 "BLOCK",
             ),
+            (
+                "ordinary read-only reviewer must-fix successor",
+                {"reviewer_must_fix": True},
+                "CONTINUE_AUTHOR_REVIEW",
+            ),
+            (
+                "science-preserving mechanics rebind",
+                {
+                    "accepted_or_issued_lifecycle_authority": True,
+                    "science_preserving_mechanics_rebind": True,
+                    "protected_science_unchanged": True,
+                    "fresh_preservation_review_required": True,
+                },
+                "CONTINUE_AUTHOR_REVIEW",
+            ),
         )
-        for case_id, condition_id, expected in cases:
+        for case_id, case, expected in cases:
             with self.subTest(case_id=case_id):
+                condition_id = _classify_task_orchestrator_case(case)
                 self.assertEqual(policy.get(condition_id), expected)
-        self.assertEqual(policy.get("reviewer_must_fix"), "CONTINUE_AUTHOR_REVIEW")
+
+    def test_stop_policy_rejects_duplicate_condition_rows(self):
+        path = SKILL_ROOT / "references/task-orchestrator.md"
+        text = path.read_text(encoding="utf-8")
+        rows = [
+            line for line in text.splitlines()
+            if line.startswith("| `")
+            and ("CONTINUE_AUTHOR_REVIEW" in line or "BLOCK" in line)
+        ]
+        condition_ids = [row.split("`")[1] for row in rows]
+        self.assertEqual(len(condition_ids), len(set(condition_ids)))
 
 
 class UniverseAdequacyControls(unittest.TestCase):

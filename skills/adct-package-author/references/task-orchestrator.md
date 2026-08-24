@@ -64,9 +64,10 @@ Use this stop policy; ordinary evidence production stays inside the loop:
 |---|---|
 | `pre_freeze_admissible_science_choice` | `CONTINUE_AUTHOR_REVIEW` |
 | `reviewer_must_fix` | `CONTINUE_AUTHOR_REVIEW` |
+| `science_preserving_mechanics_rebind` | `CONTINUE_AUTHOR_REVIEW` |
 | `authority_conflict` | `BLOCK` |
 | `scientific_objective_conflict` | `BLOCK` |
-| `accepted_or_issued_authority_revision` | `BLOCK` |
+| `accepted_or_issued_lifecycle_semantic_revision` | `BLOCK` |
 | `missing_permission` | `BLOCK` |
 | `shared_public_contract_defect` | `BLOCK` |
 | `required_public_source_or_runtime_unavailable` | `BLOCK` |
@@ -87,12 +88,15 @@ Use this stop policy; ordinary evidence production stays inside the loop:
    a successor, and receives a fresh rereview. A Reviewer finding is not a
    terminal condition. Stop only when the evidence proves no admissible design
    satisfies the governing scientific objectives, when an independently
-   accepted or issued lifecycle authority would need semantic revision, when
-   permission is missing, when a shared public contract defect must be repaired
-   outside this task, or when a required public source or runtime remains
-   unavailable after safe in-scope alternatives are exhausted. Read-only review
-   subject immutability is not a terminal condition: an ordinary `MUST_FIX`
-   creates a new Author successor and fresh Reviewer subject.
+   accepted or issued lifecycle authority would need scientific-semantic
+   revision, when permission is missing, when a shared public contract defect
+   must be repaired outside this task, or when a required public source or
+   runtime remains unavailable after safe in-scope alternatives are exhausted.
+   Read-only review subject immutability is not a terminal condition: an
+   ordinary `MUST_FIX` creates a new Author successor and fresh Reviewer
+   subject. A science-preserving mechanics rebind is also nonterminal when the
+   protected science bytes and normalized authority remain unchanged and it
+   receives the required fresh preservation review.
 6. The loop ends only at an independent `ACCEPT` of the exact successor or one
    of those explicit blocked states. The parent never grants ACCEPT, downgrades
    `MUST_FIX`, or treats green Author checks as review.
