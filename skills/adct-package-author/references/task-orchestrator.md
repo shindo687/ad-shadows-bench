@@ -43,6 +43,21 @@ insufficient. Candidate-facing normative files, including task prose, Candidate
 prompt, source boundary, fixtures, product plans, and sanity, must be exact
 committed bytes in the transitive manifest and agree with machine authority.
 
+Before lifecycle freeze, the parent also dispatches three focused scientific-
+authority pressures; they operate on the existing public Task evidence and do
+not create another role or schema. For each direct host operation, the Reviewer
+compares the pinned host value, an independent mathematical witness, and the
+Task reference on the same public input and rejects a Task-generated formula as
+the sole oracle. For every variable output topology, the Reviewer changes the
+accepted prepared model and checks that value, JVP, VJP, and cotangent shapes
+are derived from that model; fixture length is an instance only. For every
+composed operation, the Reviewer holds the public inputs plus prepared
+constants fixed and mutates reachable undeclared state: those declared data
+must uniquely determine the output. If any mutation changes the output, or any
+of the three witnesses disagrees under the public precision policy, the Task
+cannot freeze and returns to ordinary Author repair. The Candidate does not
+choose between conflicting authorities.
+
 The Author also freezes route-neutral consumer outcomes: the primary research
 ecosystem, at least one existing scientific workflow and its code-preservation
 expectation, the agent-facing uniform Python adapter, named derivative

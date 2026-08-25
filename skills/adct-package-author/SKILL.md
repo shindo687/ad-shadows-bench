@@ -129,6 +129,45 @@ An entry is a stable differentiable scientific semantic contract and a
 host-domain research-user API operation. It is not required to mirror one
 upstream Python callable.
 
+### Close scientific authority before freeze
+
+Apply three non-substitutable gates to every affected executable semantic
+partition. These are evidence requirements on the existing Task records, not a
+new schema or execution language.
+
+1. **Direct host value authority.** For every direct host operation, replay the
+   same legal public input through the pinned host value, an independent
+   mathematical witness, and the Task reference. They must name the same
+   operation, inputs, output topology, packing, units, and public precision
+   policy, and the three results must agree under that policy. The independent
+   witness may be a primary formula, invariant, independently implemented
+   discretization, or other non-circular public calculation; it cannot be
+   obtained by replaying the Task reference itself. A Task-generated formula
+   cannot be the sole oracle. Equivalent aliases may share one witness only
+   when the frozen grouping evidence proves that they own the same value map.
+
+2. **Prepared-derived topology.** Freeze the derivation that maps the accepted
+   prepared model plus current public inputs to the output topology. The value,
+   JVP, VJP, and cotangent shapes, segments, axes, and packing follow that
+   derivation; a fixture length is one legal instance and cannot define the
+   general contract. When topology can vary, public pressure uses another legal
+   prepared model to show that the derivation, sanity, fixture projection, and
+   product plans stay relational rather than copying the first observed shape.
+
+3. **Composed-input determinacy.** A composed operation's public inputs plus
+   prepared constants must uniquely determine its output. Before freeze, hold
+   all declared data fixed and vary each reachable undeclared state that could
+   affect the result. If the output changes, the Task cannot freeze that
+   operation until it exposes the missing state, freezes a canonical derivation,
+   splits or narrows the entry, or records a reviewed gap. Host caches and
+   permissive defaults do not make an under-specified operation deterministic.
+
+Failure of any gate is an ordinary pre-freeze `MUST_FIX`, not an instruction
+for the Candidate to guess or silently repair Task semantics. Apply the checks
+per scientific partition, not per raw public name, and reuse evidence only
+through independently attackable non-circular equivalence. Do not build a
+generic oracle registry, topology DSL, or state model for these gates.
+
 ### Converge provisional entries with public workflows
 
 Treat the first interface audit as a provisional entry set and run a bounded

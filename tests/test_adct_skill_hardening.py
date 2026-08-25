@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from copy import deepcopy
 import json
 from pathlib import Path
 import unittest
@@ -148,6 +149,61 @@ def _mechanics_rebind_guidance_errors(text: str) -> list[str]:
     ) in text:
         errors.append("inverse rule: old mechanics may freeze without rebind/review")
     return errors
+
+
+def _scientific_authority_guidance_errors(text: str) -> list[str]:
+    errors = []
+    for required in (
+        "direct host operation",
+        "pinned host value",
+        "independent mathematical witness",
+        "task reference",
+        "task-generated formula",
+        "sole oracle",
+        "accepted prepared model",
+        "fixture",
+        "output topology",
+        "value, jvp, vjp, and cotangent",
+        "public inputs plus prepared constants",
+        "uniquely determine",
+        "undeclared state",
+        "cannot freeze",
+    ):
+        if required not in text:
+            errors.append(f"missing: {required}")
+    for inverse in (
+        "a task-generated formula may be the sole oracle",
+        "fixture length may define the general output topology",
+        "an undeclared state may affect a frozen composed output",
+    ):
+        if inverse in text:
+            errors.append(f"inverse rule: {inverse}")
+    return errors
+
+
+def _scientific_authority_freeze_decision(subject: dict) -> str:
+    if subject["direct_host_operation"]:
+        if not all(
+            (
+                subject["pinned_host_value_witness"],
+                subject["independent_mathematical_witness"],
+                subject["task_reference_witness"],
+            )
+        ):
+            return "MUST_FIX"
+        if subject["task_generated_formula_is_sole_oracle"]:
+            return "MUST_FIX"
+    if subject["topology_contract"]:
+        if subject["topology_source"] != "accepted_prepared_model":
+            return "MUST_FIX"
+        if subject["fixture_length_promoted_to_general_contract"]:
+            return "MUST_FIX"
+    if subject["composed_operation"]:
+        if not subject["public_inputs_and_prepared_constants_determine_output"]:
+            return "MUST_FIX"
+        if subject["undeclared_state_changes_output"]:
+            return "MUST_FIX"
+    return "ELIGIBLE_FOR_FREEZE"
 
 
 class FeasibleContinuousCoverageContract(unittest.TestCase):
@@ -334,6 +390,60 @@ class ScaleReadyTaskFactoryContract(unittest.TestCase):
                     ),
                     [],
                 )
+
+
+class ScientificAuthorityFreezeContract(unittest.TestCase):
+    def setUp(self):
+        self.closed_subject = {
+            "direct_host_operation": True,
+            "pinned_host_value_witness": True,
+            "independent_mathematical_witness": True,
+            "task_reference_witness": True,
+            "task_generated_formula_is_sole_oracle": False,
+            "topology_contract": True,
+            "topology_source": "accepted_prepared_model",
+            "fixture_length_promoted_to_general_contract": False,
+            "composed_operation": True,
+            "public_inputs_and_prepared_constants_determine_output": True,
+            "undeclared_state_changes_output": False,
+        }
+
+    def test_author_surfaces_require_three_minimal_scientific_gates(self):
+        for relative in (
+            "SKILL.md",
+            "references/task-orchestrator.md",
+            "references/route-open-v1.0.md",
+        ):
+            text = _normalized(AUTHOR / relative)
+            with self.subTest(relative=relative):
+                self.assertEqual(_scientific_authority_guidance_errors(text), [])
+
+    def test_direct_host_operation_rejects_generated_formula_as_sole_oracle(self):
+        subject = deepcopy(self.closed_subject)
+        subject["task_generated_formula_is_sole_oracle"] = True
+        self.assertEqual(_scientific_authority_freeze_decision(subject), "MUST_FIX")
+
+        subject = deepcopy(self.closed_subject)
+        subject["independent_mathematical_witness"] = False
+        self.assertEqual(_scientific_authority_freeze_decision(subject), "MUST_FIX")
+
+    def test_fixture_length_cannot_replace_prepared_derived_topology(self):
+        subject = deepcopy(self.closed_subject)
+        subject["topology_source"] = "smoke_fixture"
+        subject["fixture_length_promoted_to_general_contract"] = True
+        self.assertEqual(_scientific_authority_freeze_decision(subject), "MUST_FIX")
+
+    def test_undeclared_state_cannot_determine_composed_output(self):
+        subject = deepcopy(self.closed_subject)
+        subject["public_inputs_and_prepared_constants_determine_output"] = False
+        subject["undeclared_state_changes_output"] = True
+        self.assertEqual(_scientific_authority_freeze_decision(subject), "MUST_FIX")
+
+    def test_closed_scientific_authority_is_eligible_for_freeze(self):
+        self.assertEqual(
+            _scientific_authority_freeze_decision(self.closed_subject),
+            "ELIGIBLE_FOR_FREEZE",
+        )
 
 
 if __name__ == "__main__":  # pragma: no cover

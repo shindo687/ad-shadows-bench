@@ -486,3 +486,28 @@ movement retained only as secondary engineering diagnostics. They do not select
 a Candidate mechanism. This author subject is not
 independently reviewed or accepted. It changes no task schema, route, issued
 Task, Candidate, Examiner, attempt, register record, or scientific scope.
+
+## 2026-08-25 scientific-authority freeze hotfix
+
+Two real pre-freeze failures exposed one shared scientific-authority gap: a
+Task could freeze a generated value formula without an independent host/math
+cross-check, or promote one smoke fixture's observed shape to a general
+topology contract. The same gap allowed a composed operation to depend on
+undeclared state. This narrow Author subject adds three evidence gates to the
+existing Task records and Reviewer loop; it adds no schema, DSL, role, service,
+Task instance, Candidate, or Examiner surface.
+
+| Scientific-authority hotfix surface | SHA-256 |
+|-|-|
+| `skills/adct-package-author/SKILL.md` | `d3fabdbb289dd94c6de673364f16538eab612134f54adfe12fbc497720b6f684` |
+| `skills/adct-package-author/references/route-open-v1.0.md` | `6fa38f521e73a939657f1b92cb6e9d0c1ae9330fa87a4708fb84c2dbe94c082e` |
+| `skills/adct-package-author/references/task-orchestrator.md` | `baad7c9e0d4a9f9b093c5551e9698d1a5e31531e1fe0e4085bb6675ae1193475` |
+| `tests/test_adct_skill_hardening.py` | `3be3b92013803d9927e951f40f1e3f37592f395e0a269b902b3d4528d8647672` |
+
+The RED contract test failed against the prior skill. The GREEN pressure cases
+reject a Task-generated sole oracle or missing independent mathematical
+witness, fixture-fixed topology in place of prepared-derived topology, and a
+composed output changed by undeclared state; one fully closed subject remains
+eligible for freeze. These tests establish shared Author/Reviewer discipline
+only. They do not repair or accept any issued Task, Candidate, Examiner,
+official final, package, or scientific result.

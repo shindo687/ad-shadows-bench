@@ -9,6 +9,20 @@ science-preserving mechanics rebind and obtain a fresh preservation review.
 If protected science bytes and normalized authority are unchanged, this does
 not repeat the accepted scientific review; it closes lifecycle mechanics only.
 
+Scientific authority closes before lifecycle authority. For every direct host
+operation, the Author supplies agreement among the pinned host value, an
+independent mathematical witness, and the Task reference on the same public
+input, topology, packing, units, and precision policy. A Task-generated formula
+cannot be the sole oracle. For variable output topology, the accepted prepared
+model determines the value, JVP, VJP, and cotangent shapes and packing; fixture
+length is only one instance. For a composed operation, its public inputs plus
+prepared constants must uniquely determine the output, including under a
+focused mutation of reachable undeclared state. If any witness disagrees, a
+fixture constant is promoted to a general shape rule, or undeclared state
+changes the result, the Task cannot freeze. Repair the existing Task records;
+do not add a general oracle registry, topology DSL, state model, or Candidate
+mechanism requirement.
+
 Require a review-authorized scope freeze, a distinct ready child, and an
 external issuance receipt. Preserve normalized scope/dispositions,
 entries/products/WRTs, workflow graph/bindings, route policy, domains, fixture
