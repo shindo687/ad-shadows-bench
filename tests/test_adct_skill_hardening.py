@@ -240,6 +240,35 @@ class DurableReviewedArtifactContract(unittest.TestCase):
                     scenario["expected_artifact_review_valid"],
                 )
 
+    def test_vina_v2_fresh_pressure_replay_routes_without_retro_invalidation(self):
+        fixture = json.loads(
+            (
+                FIXTURES
+                / "orchestrator-pressure/vina-v2-20260825.json"
+            ).read_text(encoding="utf-8")
+        )
+        self.assertTrue(fixture["public_task"]["issued_authority_preserved"])
+        self.assertFalse(
+            fixture["public_task"]["external_lifecycle_authority_present"]
+        )
+        self.assertEqual(
+            fixture["expected"]["existing_task_authority"],
+            "preserved_not_retroactively_invalidated",
+        )
+        artifact = _artifact_pipeline_decision(fixture["candidate"]["artifact_gate"])
+        self.assertEqual(artifact["pipeline_state"], "engineering_review_pending")
+        self.assertFalse(artifact["artifact_review_valid"])
+        self.assertEqual(
+            fixture["expected"]["candidate_artifact_state"],
+            "artifact_provisioning_pending",
+        )
+        self.assertFalse(fixture["examiner"]["v2_public_safe_skeleton_present"])
+        self.assertFalse(fixture["examiner"]["calibration_ready"])
+        self.assertEqual(
+            fixture["expected"]["examiner_state"], "public_skeleton_pending"
+        )
+        self.assertFalse(fixture["expected"]["scale_ready"])
+
 
 class ScaleReadyTaskFactoryContract(unittest.TestCase):
     def test_author_and_orchestrator_close_cross_host_task_failures(self):

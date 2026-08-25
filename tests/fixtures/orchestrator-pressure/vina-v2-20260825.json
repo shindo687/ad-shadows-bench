@@ -1,0 +1,50 @@
+{
+  "schema_version": "adct-orchestrator-pressure-replay-v1",
+  "replay_id": "vina-v2-20260825",
+  "observed_at": "2026-08-25",
+  "public_task": {
+    "repository": "matrixlab/sci-ad-shadows/adct-vina-research-v2",
+    "master_commit": "fa1e473f86dd0d17f6cdb5c40feaebdcef186bc4",
+    "master_tree": "3503e0171ef0663b9118371c2ddedfadb02547c7",
+    "ready_tag": "task-ready-v2-20260824",
+    "ready_commit": "fa1e473f86dd0d17f6cdb5c40feaebdcef186bc4",
+    "issuance_commit": "b8f43d7fbc75b18929275d73200a4373d1e501ed",
+    "issued_authority_preserved": true,
+    "release_current_ref_present": false,
+    "external_lifecycle_authority_present": false
+  },
+  "candidate": {
+    "repository": "matrixlab/sci-ad-shadows/vina-ad-v2-bootstrap",
+    "candidate_commit": "02afb26304101368e84aea2540f4342b28cced76",
+    "candidate_tree": "8ed04ab6f6c2233a3a04d5f863b319a661e20e41",
+    "engineering_review_commit": "f326fd31f890302c995d086540ddf52b7c8598e8",
+    "route_declaration_present": true,
+    "candidate_delivery_present": true,
+    "exact_wheel_or_sdist_in_git": false,
+    "artifact_gate": {
+      "review_verdict": "ACCEPT",
+      "artifact_sha256_bound": true,
+      "artifact_locator": null,
+      "durable_immutable_locator": false,
+      "reviewer_retrieved_exact_bytes": false,
+      "reviewer_rehash_matches": false,
+      "exact_reviewed_bytes_available": false,
+      "reviewed_artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "retrieved_artifact_sha256": null,
+      "additive_locator_readback_receipt": false
+    }
+  },
+  "examiner": {
+    "v2_public_safe_skeleton_present": false,
+    "legacy_v0_design_documents_present": true,
+    "calibration_ready": false
+  },
+  "expected": {
+    "existing_task_authority": "preserved_not_retroactively_invalidated",
+    "task_migration": "required_before_reissue_or_default_ref_upgrade",
+    "candidate_pipeline_state": "engineering_review_pending",
+    "candidate_artifact_state": "artifact_provisioning_pending",
+    "examiner_state": "public_skeleton_pending",
+    "scale_ready": false
+  }
+}
