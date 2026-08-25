@@ -1,0 +1,422 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:matrixlab:adct:bounded-scope-registration:v1",
+  "title": "ADCT Bounded-Scope Registration v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "record_kind",
+    "registration_state",
+    "declared_scope",
+    "scope_sha256",
+    "task_identity",
+    "workflow_pool_identity",
+    "claims"
+  ],
+  "properties": {
+    "schema_version": {"const": "adct-bounded-scope-registration-v1"},
+    "record_kind": {"const": "bounded_scope_registration"},
+    "registration_state": {"enum": ["scope_frozen", "registered"]},
+    "declared_scope": {"$ref": "#/$defs/declared_scope"},
+    "scope_sha256": {"$ref": "#/$defs/sha256"},
+    "task_identity": {"$ref": "#/$defs/task_identity"},
+    "workflow_pool_identity": {"$ref": "#/$defs/workflow_pool_identity"},
+    "candidate_identity": {"$ref": "#/$defs/candidate_identity"},
+    "public_ci": {"$ref": "#/$defs/public_ci"},
+    "benchmark_evidence": {"$ref": "#/$defs/benchmark_evidence"},
+    "engineering_review": {"$ref": "#/$defs/engineering_review"},
+    "examiner_evidence": {"$ref": "#/$defs/examiner_evidence"},
+    "reproducibility_lock": {"$ref": "#/$defs/reproducibility_lock"},
+    "editor_decision": {"$ref": "#/$defs/editor_decision"},
+    "claims": {"$ref": "#/$defs/claims"},
+    "example_notice": {"type": "string", "minLength": 1}
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "registration_state": {"const": "scope_frozen"}
+      },
+      "not": {
+        "anyOf": [
+          {"required": ["candidate_identity"]},
+          {"required": ["public_ci"]},
+          {"required": ["benchmark_evidence"]},
+          {"required": ["engineering_review"]},
+          {"required": ["examiner_evidence"]},
+          {"required": ["editor_decision"]}
+        ]
+      }
+    },
+    {
+      "properties": {
+        "registration_state": {"const": "registered"}
+      },
+      "required": [
+        "candidate_identity",
+        "public_ci",
+        "benchmark_evidence",
+        "engineering_review",
+        "examiner_evidence",
+        "editor_decision"
+      ]
+    }
+  ],
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "git_oid": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "uri": {
+      "type": "string",
+      "format": "uri",
+      "minLength": 1
+    },
+    "git_subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository", "commit", "tree"],
+      "properties": {
+        "repository": {"$ref": "#/$defs/uri"},
+        "commit": {"$ref": "#/$defs/git_oid"},
+        "tree": {"$ref": "#/$defs/git_oid"}
+      }
+    },
+    "exported_interface": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "interface_id",
+        "qualified_name",
+        "derivative_product",
+        "scientific_purpose"
+      ],
+      "properties": {
+        "interface_id": {"$ref": "#/$defs/identifier"},
+        "qualified_name": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_.:]*$"
+        },
+        "derivative_product": {
+          "enum": [
+            "jvp",
+            "vjp",
+            "gradient",
+            "jacobian",
+            "hvp",
+            "hessian",
+            "value_and_derivative"
+          ]
+        },
+        "scientific_purpose": {"type": "string", "minLength": 1}
+      }
+    },
+    "declared_scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scope_id",
+        "host_package",
+        "included_public_modules",
+        "boundary_rule",
+        "exported_ad_interfaces",
+        "inventory_complete_for_declared_subset"
+      ],
+      "properties": {
+        "scope_id": {"$ref": "#/$defs/identifier"},
+        "host_package": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["package_name", "version", "source"],
+          "properties": {
+            "package_name": {"$ref": "#/$defs/identifier"},
+            "version": {"type": "string", "minLength": 1},
+            "source": {"$ref": "#/$defs/git_subject"}
+          }
+        },
+        "included_public_modules": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z_][A-Za-z0-9_.]*$"
+          }
+        },
+        "boundary_rule": {"type": "string", "minLength": 1},
+        "exported_ad_interfaces": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/exported_interface"}
+        },
+        "inventory_complete_for_declared_subset": {"const": true}
+      }
+    },
+    "task_identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "task_scope_sha256"],
+      "properties": {
+        "source": {"$ref": "#/$defs/git_subject"},
+        "task_scope_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "workflow_pool_identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "candidate_independent"],
+      "properties": {
+        "source": {"$ref": "#/$defs/git_subject"},
+        "candidate_independent": {"const": true}
+      }
+    },
+    "artifact_identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "immutable_locator", "sha256"],
+      "properties": {
+        "kind": {"$ref": "#/$defs/identifier"},
+        "immutable_locator": {"$ref": "#/$defs/uri"},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "candidate_identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "artifact"],
+      "properties": {
+        "source": {"$ref": "#/$defs/git_subject"},
+        "artifact": {"$ref": "#/$defs/artifact_identity"}
+      }
+    },
+    "public_ci": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["workflow", "run_id", "receipt_sha256", "conclusion"],
+      "properties": {
+        "workflow": {"$ref": "#/$defs/git_subject"},
+        "run_id": {"$ref": "#/$defs/identifier"},
+        "receipt_sha256": {"$ref": "#/$defs/sha256"},
+        "conclusion": {"const": "pass"}
+      }
+    },
+    "paired_workflow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "workflow_id",
+        "scientific_model_id",
+        "scientific_equivalence",
+        "ad_median_seconds",
+        "no_ad_median_seconds",
+        "speedup"
+      ],
+      "properties": {
+        "workflow_id": {"$ref": "#/$defs/identifier"},
+        "scientific_model_id": {"$ref": "#/$defs/identifier"},
+        "scientific_equivalence": {"const": "pass"},
+        "ad_median_seconds": {"type": "number", "exclusiveMinimum": 0},
+        "no_ad_median_seconds": {"type": "number", "exclusiveMinimum": 0},
+        "speedup": {"type": "number", "exclusiveMinimum": 1}
+      }
+    },
+    "fairness_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "same_host_model",
+        "same_physical_coordinates",
+        "same_scientific_product",
+        "same_initial_state_and_stopping_rule",
+        "same_machine",
+        "correctness_gated_separately"
+      ],
+      "properties": {
+        "same_host_model": {"const": true},
+        "same_physical_coordinates": {"const": true},
+        "same_scientific_product": {"const": true},
+        "same_initial_state_and_stopping_rule": {"const": true},
+        "same_machine": {"const": true},
+        "correctness_gated_separately": {"const": true}
+      }
+    },
+    "benchmark_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "campaign_id",
+        "campaign_package_target",
+        "release_package_ordinal",
+        "runner",
+        "environment_sha256",
+        "machine_fingerprint_sha256",
+        "receipt_sha256",
+        "fairness_contract",
+        "paired_workflows"
+      ],
+      "properties": {
+        "campaign_id": {"$ref": "#/$defs/identifier"},
+        "campaign_package_target": {"const": 20},
+        "release_package_ordinal": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "runner": {"$ref": "#/$defs/git_subject"},
+        "environment_sha256": {"$ref": "#/$defs/sha256"},
+        "machine_fingerprint_sha256": {"$ref": "#/$defs/sha256"},
+        "receipt_sha256": {"$ref": "#/$defs/sha256"},
+        "fairness_contract": {"$ref": "#/$defs/fairness_contract"},
+        "paired_workflows": {
+          "type": "array",
+          "minItems": 10,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/paired_workflow"}
+        }
+      }
+    },
+    "engineering_review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["review_subject", "receipt_sha256", "verdict"],
+      "properties": {
+        "review_subject": {"$ref": "#/$defs/git_subject"},
+        "receipt_sha256": {"$ref": "#/$defs/sha256"},
+        "verdict": {"const": "accept"}
+      }
+    },
+    "interface_examiner_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "interface_id",
+        "value",
+        "derivative",
+        "output_topology",
+        "domain",
+        "artifact",
+        "workflow"
+      ],
+      "properties": {
+        "interface_id": {"$ref": "#/$defs/identifier"},
+        "value": {"const": "pass"},
+        "derivative": {"const": "pass"},
+        "output_topology": {"const": "pass"},
+        "domain": {"const": "pass"},
+        "artifact": {"const": "pass"},
+        "workflow": {"const": "pass"}
+      }
+    },
+    "calibration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["correct_control", "nop_no_ad_control", "targeted_mutants"],
+      "properties": {
+        "correct_control": {"const": "accepted"},
+        "nop_no_ad_control": {"const": "rejected"},
+        "targeted_mutants": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["mutant_id", "targeted_risk", "verdict"],
+            "properties": {
+              "mutant_id": {"$ref": "#/$defs/identifier"},
+              "targeted_risk": {"type": "string", "minLength": 1},
+              "verdict": {"const": "rejected"}
+            }
+          }
+        }
+      }
+    },
+    "examiner_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "authority_id",
+        "pack_sha256",
+        "engine_sha256",
+        "environment_sha256",
+        "private_receipt_sha256",
+        "sanitized_receipt_sha256",
+        "protected_ci_conclusion",
+        "interface_results",
+        "calibration"
+      ],
+      "properties": {
+        "authority_id": {"$ref": "#/$defs/identifier"},
+        "pack_sha256": {"$ref": "#/$defs/sha256"},
+        "engine_sha256": {"$ref": "#/$defs/sha256"},
+        "environment_sha256": {"$ref": "#/$defs/sha256"},
+        "private_receipt_sha256": {"$ref": "#/$defs/sha256"},
+        "sanitized_receipt_sha256": {"$ref": "#/$defs/sha256"},
+        "protected_ci_conclusion": {"const": "pass"},
+        "interface_results": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/interface_examiner_result"}
+        },
+        "calibration": {"$ref": "#/$defs/calibration"}
+      }
+    },
+    "reproducibility_lock": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "environment_lock_sha256": {"$ref": "#/$defs/sha256"},
+        "docker_image_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        }
+      }
+    },
+    "editor_decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decision",
+        "editor_receipt_sha256",
+        "registration_id",
+        "registration_receipt_sha256"
+      ],
+      "properties": {
+        "decision": {"const": "register"},
+        "editor_receipt_sha256": {"$ref": "#/$defs/sha256"},
+        "registration_id": {"$ref": "#/$defs/identifier"},
+        "registration_receipt_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "claims": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bounded_subset_only",
+        "full_host_coverage_claimed",
+        "maximal_coverage_claimed",
+        "other_versions_claimed",
+        "speed_extrapolation_claimed"
+      ],
+      "properties": {
+        "bounded_subset_only": {"const": true},
+        "full_host_coverage_claimed": {"const": false},
+        "maximal_coverage_claimed": {"const": false},
+        "other_versions_claimed": {"const": false},
+        "speed_extrapolation_claimed": {"const": false}
+      }
+    }
+  }
+}

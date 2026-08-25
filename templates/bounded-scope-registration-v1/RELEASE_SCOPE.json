@@ -1,0 +1,254 @@
+{
+  "schema_version": "adct-bounded-scope-registration-v1",
+  "record_kind": "bounded_scope_registration",
+  "registration_state": "registered",
+  "declared_scope": {
+    "scope_id": "example-linear-response-subset-v1",
+    "host_package": {
+      "package_name": "example-host",
+      "version": "1.2.3",
+      "source": {
+        "repository": "https://example.invalid/example-host.git",
+        "commit": "1111111111111111111111111111111111111111",
+        "tree": "2222222222222222222222222222222222222222"
+      }
+    },
+    "included_public_modules": [
+      "example_host.ad.linear_response"
+    ],
+    "boundary_rule": "Only public AD exports of example_host.ad.linear_response are in scope.",
+    "exported_ad_interfaces": [
+      {
+        "interface_id": "susceptibility-gradient",
+        "qualified_name": "example_host.ad.linear_response.susceptibility_gradient",
+        "derivative_product": "gradient",
+        "scientific_purpose": "Differentiate a scalar response with respect to physical controls."
+      },
+      {
+        "interface_id": "response-jvp",
+        "qualified_name": "example_host.ad.linear_response.response_jvp",
+        "derivative_product": "jvp",
+        "scientific_purpose": "Propagate a physical tangent through the response map."
+      }
+    ],
+    "inventory_complete_for_declared_subset": true
+  },
+  "scope_sha256": "5cff09ac26af76de61855e647e42dada1f7d3204af690065491729e7a69c4bcb",
+  "task_identity": {
+    "source": {
+      "repository": "https://example.invalid/example-task.git",
+      "commit": "4444444444444444444444444444444444444444",
+      "tree": "5555555555555555555555555555555555555555"
+    },
+    "task_scope_sha256": "6666666666666666666666666666666666666666666666666666666666666666"
+  },
+  "workflow_pool_identity": {
+    "source": {
+      "repository": "https://example.invalid/example-workflow-pool.git",
+      "commit": "dddddddddddddddddddddddddddddddddddddddd",
+      "tree": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+    },
+    "candidate_independent": true
+  },
+  "candidate_identity": {
+    "source": {
+      "repository": "https://example.invalid/example-candidate.git",
+      "commit": "7777777777777777777777777777777777777777",
+      "tree": "8888888888888888888888888888888888888888"
+    },
+    "artifact": {
+      "kind": "wheel",
+      "immutable_locator": "https://example.invalid/artifacts/example-candidate-1.0.0.whl",
+      "sha256": "9999999999999999999999999999999999999999999999999999999999999999"
+    }
+  },
+  "public_ci": {
+    "workflow": {
+      "repository": "https://example.invalid/example-public-ci.git",
+      "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "tree": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "run_id": "public-run-42",
+    "receipt_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "conclusion": "pass"
+  },
+  "benchmark_evidence": {
+    "campaign_id": "public-ad-campaign-v1",
+    "campaign_package_target": 20,
+    "release_package_ordinal": 1,
+    "runner": {
+      "repository": "https://example.invalid/example-paired-runner.git",
+      "commit": "1234512345123451234512345123451234512345",
+      "tree": "6789067890678906789067890678906789067890"
+    },
+    "environment_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "machine_fingerprint_sha256": "fedcbafedcbafedcbafedcbafedcbafedcbafedcbafedcbafedcbafedcbafedc",
+    "receipt_sha256": "00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff",
+    "fairness_contract": {
+      "same_host_model": true,
+      "same_physical_coordinates": true,
+      "same_scientific_product": true,
+      "same_initial_state_and_stopping_rule": true,
+      "same_machine": true,
+      "correctness_gated_separately": true
+    },
+    "paired_workflows": [
+      {
+        "workflow_id": "workflow-01",
+        "scientific_model_id": "model-01",
+        "scientific_equivalence": "pass",
+        "ad_median_seconds": 1.0,
+        "no_ad_median_seconds": 2.0,
+        "speedup": 2.0
+      },
+      {
+        "workflow_id": "workflow-02",
+        "scientific_model_id": "model-02",
+        "scientific_equivalence": "pass",
+        "ad_median_seconds": 2.0,
+        "no_ad_median_seconds": 3.0,
+        "speedup": 1.5
+      },
+      {
+        "workflow_id": "workflow-03",
+        "scientific_model_id": "model-03",
+        "scientific_equivalence": "pass",
+        "ad_median_seconds": 1.5,
+        "no_ad_median_seconds": 2.25,
+        "speedup": 1.5
+      },
+      {
+        "workflow_id": "workflow-04",
+        "scientific_model_id": "model-04",
+        "scientific_equivalence": "pass",
+        "ad_median_seconds": 4.0,
+        "no_ad_median_seconds": 5.0,
+        "speedup": 1.25
+      },
+      {
+        "workflow_id": "workflow-05",
+        "scientific_model_id": "model-05",
+        "scientific_equivalence": "pass",
+        "ad_median_seconds": 0.5,
+        "no_ad_median_seconds": 1.0,
+        "speedup": 2.0
+      },
+      {
+        "workflow_id": "workflow-06",
+        "scientific_model_id": "model-06",
+        "scientific_equivalence": "pass",
+        "ad_median_seconds": 3.0,
+        "no_ad_median_seconds": 4.5,
+        "speedup": 1.5
+      },
+      {
+        "workflow_id": "workflow-07",
+        "scientific_model_id": "model-07",
+        "scientific_equivalence": "pass",
+        "ad_median_seconds": 2.5,
+        "no_ad_median_seconds": 5.0,
+        "speedup": 2.0
+      },
+      {
+        "workflow_id": "workflow-08",
+        "scientific_model_id": "model-08",
+        "scientific_equivalence": "pass",
+        "ad_median_seconds": 1.25,
+        "no_ad_median_seconds": 2.5,
+        "speedup": 2.0
+      },
+      {
+        "workflow_id": "workflow-09",
+        "scientific_model_id": "model-09",
+        "scientific_equivalence": "pass",
+        "ad_median_seconds": 5.0,
+        "no_ad_median_seconds": 7.5,
+        "speedup": 1.5
+      },
+      {
+        "workflow_id": "workflow-10",
+        "scientific_model_id": "model-10",
+        "scientific_equivalence": "pass",
+        "ad_median_seconds": 6.0,
+        "no_ad_median_seconds": 9.0,
+        "speedup": 1.5
+      }
+    ]
+  },
+  "engineering_review": {
+    "review_subject": {
+      "repository": "https://example.invalid/example-engineering-review.git",
+      "commit": "abcdefabcdefabcdefabcdefabcdefabcdefabcd",
+      "tree": "0123401234012340123401234012340123401234"
+    },
+    "receipt_sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "verdict": "accept"
+  },
+  "examiner_evidence": {
+    "authority_id": "example-lean-examiner-v1",
+    "pack_sha256": "111122223333444455556666777788889999aaaabbbbccccddddeeeeffff0000",
+    "engine_sha256": "22223333444455556666777788889999aaaabbbbccccddddeeeeffff00001111",
+    "environment_sha256": "3333444455556666777788889999aaaabbbbccccddddeeeeffff000011112222",
+    "private_receipt_sha256": "55556666777788889999aaaabbbbccccddddeeeeffff00001111222233334444",
+    "sanitized_receipt_sha256": "444455556666777788889999aaaabbbbccccddddeeeeffff0000111122223333",
+    "protected_ci_conclusion": "pass",
+    "interface_results": [
+      {
+        "interface_id": "susceptibility-gradient",
+        "value": "pass",
+        "derivative": "pass",
+        "output_topology": "pass",
+        "domain": "pass",
+        "artifact": "pass",
+        "workflow": "pass"
+      },
+      {
+        "interface_id": "response-jvp",
+        "value": "pass",
+        "derivative": "pass",
+        "output_topology": "pass",
+        "domain": "pass",
+        "artifact": "pass",
+        "workflow": "pass"
+      }
+    ],
+    "calibration": {
+      "correct_control": "accepted",
+      "nop_no_ad_control": "rejected",
+      "targeted_mutants": [
+        {
+          "mutant_id": "mutant-wrong-derivative",
+          "targeted_risk": "Incorrect derivative sign",
+          "verdict": "rejected"
+        },
+        {
+          "mutant_id": "mutant-wrong-shape",
+          "targeted_risk": "Incorrect output topology",
+          "verdict": "rejected"
+        },
+        {
+          "mutant_id": "mutant-domain-fallback",
+          "targeted_risk": "Invalid-domain fallback accepted as AD",
+          "verdict": "rejected"
+        }
+      ]
+    }
+  },
+  "reproducibility_lock": {
+    "environment_lock_sha256": "1357913579135791357913579135791357913579135791357913579135791357"
+  },
+  "editor_decision": {
+    "decision": "register",
+    "editor_receipt_sha256": "2468024680246802468024680246802468024680246802468024680246802468",
+    "registration_id": "example-bounded-registration-0001",
+    "registration_receipt_sha256": "369cf0369cf0369cf0369cf0369cf0369cf0369cf0369cf0369cf0369cf0369c"
+  },
+  "claims": {
+    "bounded_subset_only": true,
+    "full_host_coverage_claimed": false,
+    "maximal_coverage_claimed": false,
+    "other_versions_claimed": false,
+    "speed_extrapolation_claimed": false
+  },
+  "example_notice": "Fictional illustrative values only; this file is not registration evidence."
+}
