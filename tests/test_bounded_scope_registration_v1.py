@@ -10,6 +10,7 @@ import math
 from pathlib import Path
 import statistics
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -22,6 +23,7 @@ CONTRACT = REPOSITORY / "docs/BOUNDED_SCOPE_REGISTRATION_V1.md"
 TEMPLATE = REPOSITORY / "templates/bounded-scope-registration-v1"
 SCHEMA_PATH = TEMPLATE / "release-scope-registration-v1.schema.json"
 EXAMPLE_PATH = TEMPLATE / "RELEASE_SCOPE.json"
+RECEIPT_MANIFEST_PATH = TEMPLATE / "PUBLIC_RECEIPTS.json"
 RELEASE_SKILL = REPOSITORY / "skills/adct-bounded-release-orchestrator/SKILL.md"
 EXAMINER_SKILL = REPOSITORY / "skills/adct-lean-release-examiner/SKILL.md"
 VALIDATOR_PATH = REPOSITORY / "tools/verify_bounded_scope_registration_v1.py"
@@ -37,6 +39,10 @@ def _schema() -> dict:
 
 def _example() -> dict:
     return json.loads(EXAMPLE_PATH.read_text(encoding="utf-8"))
+
+
+def _receipt_manifest() -> dict:
+    return json.loads(RECEIPT_MANIFEST_PATH.read_text(encoding="utf-8"))
 
 
 def _validation_errors(record: dict) -> list:
@@ -129,6 +135,8 @@ class BoundedSkillContracts(unittest.TestCase):
             "verify_bounded_scope_registration_v1.py",
             "candidate_tuple_sha256",
             "release_tuple_sha256",
+            "--receipt-manifest",
+            "materialized public receipts",
         ):
             with self.subTest(required=required):
                 self.assertIn(required, text)
@@ -156,6 +164,8 @@ class BoundedSkillContracts(unittest.TestCase):
             "fail closed",
             "release_tuple_sha256",
             "must differ",
+            "--receipt-manifest",
+            "materialized public receipts",
         ):
             with self.subTest(required=required):
                 self.assertIn(required, text)
@@ -177,7 +187,11 @@ class ReleaseScopeMachineContract(unittest.TestCase):
     def test_template_folder_is_compact_and_example_validates(self):
         self.assertEqual(
             {path.name for path in TEMPLATE.iterdir()},
-            {"release-scope-registration-v1.schema.json", "RELEASE_SCOPE.json"},
+            {
+                "release-scope-registration-v1.schema.json",
+                "RELEASE_SCOPE.json",
+                "PUBLIC_RECEIPTS.json",
+            },
         )
         schema = _schema()
         Draft202012Validator.check_schema(schema)
@@ -485,6 +499,11 @@ class ReleaseScopeMachineContract(unittest.TestCase):
             "candidate_tuple_sha256",
             "release_tuple_sha256",
             "private and sanitized examiner receipt digests must differ",
+            "repository canonical schema",
+            "materialized public receipt manifest",
+            "private examiner receipt remains digest-only",
+            "sanitized receipt binds its private digest",
+            "does not create multi-seal custody",
         ):
             with self.subTest(required=required):
                 self.assertIn(required, text)
@@ -493,7 +512,13 @@ class ReleaseScopeMachineContract(unittest.TestCase):
 class StrictSemanticValidatorContract(unittest.TestCase):
     def test_checked_in_registered_example_passes_strict_validator(self):
         validator = _semantic_validator()
-        self.assertEqual(validator.verify_record(_example()), [])
+        self.assertEqual(
+            validator.verify_record(_example(), _receipt_manifest()), []
+        )
+
+    def test_registered_validation_requires_materialized_public_receipts(self):
+        validator = _semantic_validator()
+        self.assertTrue(validator.verify_record(_example()))
 
     def test_strict_loader_rejects_duplicate_keys_and_nonfinite_constants(self):
         validator = _semantic_validator()
@@ -523,6 +548,7 @@ class StrictSemanticValidatorContract(unittest.TestCase):
 
     def test_reviewer_identity_and_numeric_attacks_fail(self):
         validator = _semantic_validator()
+        receipt_manifest = _receipt_manifest()
         attacks = {}
 
         missing_examiner = _example()
@@ -618,10 +644,13 @@ class StrictSemanticValidatorContract(unittest.TestCase):
 
         for name, record in attacks.items():
             with self.subTest(name=name):
-                self.assertTrue(validator.verify_record(record), name)
+                self.assertTrue(
+                    validator.verify_record(record, receipt_manifest), name
+                )
 
     def test_every_downstream_tuple_binding_is_checked(self):
         validator = _semantic_validator()
+        receipt_manifest = _receipt_manifest()
         bindings = (
             ("public_ci", "candidate_tuple_sha256"),
             ("benchmark_evidence", "release_tuple_sha256"),
@@ -633,13 +662,151 @@ class StrictSemanticValidatorContract(unittest.TestCase):
             record = _example()
             record[section][field] = "f" * 64
             with self.subTest(section=section):
-                self.assertTrue(validator.verify_record(record))
+                self.assertTrue(validator.verify_record(record, receipt_manifest))
 
         for field in ("candidate_tuple_sha256", "release_tuple_sha256"):
             record = _example()
             record[field] = "e" * 64
             with self.subTest(field=field):
-                self.assertTrue(validator.verify_record(record))
+                self.assertTrue(validator.verify_record(record, receipt_manifest))
+
+    def test_stale_public_receipts_fail_after_record_side_rekey(self):
+        validator = _semantic_validator()
+        receipt_manifest = _receipt_manifest()
+
+        rekeys = {}
+        scope_rekey = _example()
+        scope_rekey["scope_definition_source_identity"]["commit"] = "a" * 40
+        rekeys["scope"] = scope_rekey
+
+        candidate_rekey = _example()
+        candidate_rekey["candidate_identity"]["artifact"]["sha256"] = "b" * 64
+        rekeys["candidate"] = candidate_rekey
+
+        pool_rekey = _example()
+        pool_rekey["workflow_pool_identity"]["source"]["commit"] = "c" * 40
+        rekeys["pool"] = pool_rekey
+
+        for name, record in rekeys.items():
+            candidate_tuple = validator.candidate_tuple_sha256(record)
+            record["candidate_tuple_sha256"] = candidate_tuple
+            record["public_ci"]["candidate_tuple_sha256"] = candidate_tuple
+            release_tuple = validator.release_tuple_sha256(record)
+            record["release_tuple_sha256"] = release_tuple
+            for section in (
+                "benchmark_evidence",
+                "engineering_review",
+                "examiner_evidence",
+                "editor_decision",
+            ):
+                record[section]["release_tuple_sha256"] = release_tuple
+            with self.subTest(name=name):
+                errors = validator.verify_record(record, receipt_manifest)
+                self.assertTrue(errors)
+                self.assertTrue(any("receipt" in error for error in errors))
+
+    def test_materialized_receipt_hashes_conclusions_and_examiner_authority_are_checked(self):
+        validator = _semantic_validator()
+        record = _example()
+        manifest = _receipt_manifest()
+        receipts = manifest["receipts"]
+        self.assertEqual(
+            set(receipts),
+            {
+                "public_ci",
+                "benchmark",
+                "engineering_review",
+                "examiner_sanitized",
+                "editor_registration",
+            },
+        )
+        recorded_digests = {
+            "public_ci": record["public_ci"]["receipt_sha256"],
+            "benchmark": record["benchmark_evidence"]["receipt_sha256"],
+            "engineering_review": record["engineering_review"]["receipt_sha256"],
+            "examiner_sanitized": record["examiner_evidence"][
+                "sanitized_receipt_sha256"
+            ],
+            "editor_registration": record["editor_decision"][
+                "registration_receipt_sha256"
+            ],
+        }
+        for kind, receipt in receipts.items():
+            with self.subTest(kind=kind):
+                self.assertEqual(
+                    validator.canonical_sha256(receipt), recorded_digests[kind]
+                )
+
+        bad_conclusion = deepcopy(manifest)
+        bad_conclusion["receipts"]["public_ci"]["conclusion"] = "fail"
+        bad_record = deepcopy(record)
+        bad_record["public_ci"]["receipt_sha256"] = validator.canonical_sha256(
+            bad_conclusion["receipts"]["public_ci"]
+        )
+        self.assertTrue(validator.verify_record(bad_record, bad_conclusion))
+
+        bad_private_binding = deepcopy(manifest)
+        bad_private_binding["receipts"]["examiner_sanitized"][
+            "private_receipt_sha256"
+        ] = "d" * 64
+        bad_record = deepcopy(record)
+        bad_record["examiner_evidence"][
+            "sanitized_receipt_sha256"
+        ] = validator.canonical_sha256(
+            bad_private_binding["receipts"]["examiner_sanitized"]
+        )
+        self.assertTrue(validator.verify_record(bad_record, bad_private_binding))
+
+        bad_authority = deepcopy(manifest)
+        bad_authority["receipts"]["examiner_sanitized"]["examiner_authority"][
+            "authority_id"
+        ] = "different-examiner"
+        bad_record = deepcopy(record)
+        bad_record["examiner_evidence"][
+            "sanitized_receipt_sha256"
+        ] = validator.canonical_sha256(
+            bad_authority["receipts"]["examiner_sanitized"]
+        )
+        self.assertTrue(validator.verify_record(bad_record, bad_authority))
+
+    def test_cli_rejects_permissive_schema_override_and_accepts_canonical_schema(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            permissive = Path(temporary) / "permissive.schema.json"
+            permissive.write_text(
+                '{"$schema":"https://json-schema.org/draft/2020-12/schema"}',
+                encoding="utf-8",
+            )
+            rejected = subprocess.run(
+                [
+                    sys.executable,
+                    str(VALIDATOR_PATH),
+                    str(EXAMPLE_PATH),
+                    "--receipt-manifest",
+                    str(RECEIPT_MANIFEST_PATH),
+                    "--schema",
+                    str(permissive),
+                ],
+                cwd=REPOSITORY,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+        self.assertNotEqual(rejected.returncode, 0)
+
+        accepted = subprocess.run(
+            [
+                sys.executable,
+                str(VALIDATOR_PATH),
+                str(EXAMPLE_PATH),
+                "--receipt-manifest",
+                str(RECEIPT_MANIFEST_PATH),
+            ],
+            cwd=REPOSITORY,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(accepted.returncode, 0, accepted.stderr)
 
 
 if __name__ == "__main__":  # pragma: no cover

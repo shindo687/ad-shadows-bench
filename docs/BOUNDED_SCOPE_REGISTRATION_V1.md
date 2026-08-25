@@ -25,7 +25,8 @@ or maximum and contributes no core registration field.
 The machine contract is
 [`release-scope-registration-v1.schema.json`](../templates/bounded-scope-registration-v1/release-scope-registration-v1.schema.json).
 [`RELEASE_SCOPE.json`](../templates/bounded-scope-registration-v1/RELEASE_SCOPE.json)
-contains fictional example data, not registration evidence.
+and [`PUBLIC_RECEIPTS.json`](../templates/bounded-scope-registration-v1/PUBLIC_RECEIPTS.json)
+contain fictional example data, not registration evidence.
 
 ## 2. Scope selection and freeze
 
@@ -212,8 +213,10 @@ web-benchmark scoring.
 
 JSON Schema validation is necessary but not sufficient. Editor/register runs
 [`tools/verify_bounded_scope_registration_v1.py`](../tools/verify_bounded_scope_registration_v1.py)
-on the exact record. The tool strictly parses JSON, rejects duplicate JSON keys
-and non-finite constants, revalidates the schema, and then checks the semantic
+on the exact record and a materialized public receipt manifest. The tool always
+loads the repository canonical schema; callers cannot supply a permissive schema
+override. It strictly parses the record, manifest, and canonical schema, rejects
+duplicate JSON keys and non-finite constants, and then checks the semantic
 cross-field invariants.
 
 The validator recomputes the declared-scope digest; rejects duplicate interface,
@@ -235,6 +238,15 @@ Public CI binds `candidate_tuple_sha256`. Benchmark, Engineering Review,
 Examiner, and Editor receipts each bind `release_tuple_sha256`. Tuple fields are
 forbidden at `scope_frozen`; they become mandatory in a registered record. Any
 mismatch fails closed.
+
+Registered validation rehashes five materialized public receipts: public CI,
+benchmark, Engineering Review, sanitized Examiner, and Editor/register. Each
+digest is over the envelope's canonical JSON bytes. Each envelope must match
+its recorded digest, exact tuple binding, and required
+pass/accept/register conclusion. The sanitized receipt binds its private digest
+and the exact Examiner authority. The private Examiner receipt remains
+digest-only and is not placed in the public manifest. This materialization does
+not create multi-seal custody.
 
 ## 10. Registration record and nonclaims
 

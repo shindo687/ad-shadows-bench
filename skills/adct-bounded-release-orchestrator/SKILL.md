@@ -73,7 +73,14 @@ workflows and public CI remain visible.
 `release_tuple_sha256` adds the frozen workflow pool. Public CI binds the
 candidate tuple; benchmark and Engineering Review bind the release tuple. The
 later Examiner and Editor bind that same release tuple. Editor/register must run
-`tools/verify_bounded_scope_registration_v1.py` on the final record.
+the validator on the final record plus materialized public receipts:
+
+```text
+python tools/verify_bounded_scope_registration_v1.py RELEASE_SCOPE.json \
+  --receipt-manifest PUBLIC_RECEIPTS.json
+```
+
+The repository canonical schema is fixed; no schema override is accepted.
 
 ## Output
 

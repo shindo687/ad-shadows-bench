@@ -60,7 +60,10 @@ Never repair a completed run in place.
 
 Only a full pass emits register-ready receipts for the Editor/register state
 transition. Editor/register runs `tools/verify_bounded_scope_registration_v1.py`
-on the final record. Do not register, edit Candidate bytes, rerun performance,
-or claim full-host coverage. No official-attempt ledger, multi-seal custody,
-exhaustive host universe, maximal-coverage proof, or Docker attestation chain is
-required; an environment or Docker lock may support reproducibility.
+with `--receipt-manifest` on the final record and materialized public receipts.
+The private Examiner receipt remains digest-only; the sanitized receipt is
+materialized publicly and binds the private digest plus exact Examiner authority.
+Do not register, edit Candidate bytes, rerun performance, or claim full-host
+coverage. No official-attempt ledger, multi-seal custody, exhaustive host
+universe, maximal-coverage proof, or Docker attestation chain is required; an
+environment or Docker lock may support reproducibility.

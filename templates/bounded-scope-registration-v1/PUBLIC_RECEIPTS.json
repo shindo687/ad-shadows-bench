@@ -1,0 +1,52 @@
+{
+  "schema_version": "adct-bounded-public-receipt-manifest-v1",
+  "receipts": {
+    "public_ci": {
+      "schema_version": "adct-bounded-public-receipt-envelope-v1",
+      "receipt_kind": "public_ci",
+      "tuple_sha256": "27d1acac36d2c6f157080a3477ecaabbd841e0fcbe3aed8d9e98d8808b5084f2",
+      "conclusion": "pass",
+      "run_id": "public-run-42"
+    },
+    "benchmark": {
+      "schema_version": "adct-bounded-public-receipt-envelope-v1",
+      "receipt_kind": "benchmark",
+      "tuple_sha256": "4ed1a7e039fd6eba1ce4b111294bca7db78a8213e7ed270d30061450c3f84e42",
+      "conclusion": "pass",
+      "workflow_count": 10
+    },
+    "engineering_review": {
+      "schema_version": "adct-bounded-public-receipt-envelope-v1",
+      "receipt_kind": "engineering_review",
+      "tuple_sha256": "4ed1a7e039fd6eba1ce4b111294bca7db78a8213e7ed270d30061450c3f84e42",
+      "conclusion": "accept"
+    },
+    "examiner_sanitized": {
+      "schema_version": "adct-bounded-public-receipt-envelope-v1",
+      "receipt_kind": "examiner_sanitized",
+      "tuple_sha256": "4ed1a7e039fd6eba1ce4b111294bca7db78a8213e7ed270d30061450c3f84e42",
+      "conclusion": "pass",
+      "private_receipt_sha256": "55556666777788889999aaaabbbbccccddddeeeeffff00001111222233334444",
+      "examiner_authority": {
+        "authority_id": "example-lean-examiner-v1",
+        "pack_sha256": "111122223333444455556666777788889999aaaabbbbccccddddeeeeffff0000",
+        "engine_sha256": "22223333444455556666777788889999aaaabbbbccccddddeeeeffff00001111",
+        "environment_sha256": "3333444455556666777788889999aaaabbbbccccddddeeeeffff000011112222"
+      }
+    },
+    "editor_registration": {
+      "schema_version": "adct-bounded-public-receipt-envelope-v1",
+      "receipt_kind": "editor_registration",
+      "tuple_sha256": "4ed1a7e039fd6eba1ce4b111294bca7db78a8213e7ed270d30061450c3f84e42",
+      "conclusion": "register",
+      "registration_id": "example-bounded-registration-0001",
+      "editor_receipt_sha256": "2468024680246802468024680246802468024680246802468024680246802468",
+      "evidence_receipt_sha256s": {
+        "public_ci": "b9ae74fc6374ab328621c1499d8a0c9b760644a0a002974c15a3f17cf170dc50",
+        "benchmark": "4c6d914a14ac2868edab12e1e9f4a2cd318d8b1839aa263c2895da05e0515fb2",
+        "engineering_review": "6c7abb74c5f49ca6468f87f13f7d21b4540fc317199f51b62480f9597fec2947",
+        "examiner_sanitized": "ce10a694c9f2934a357fe7e2462e250bd8a7cdcbb3a57387d8ed94ac8e342c37"
+      }
+    }
+  }
+}
