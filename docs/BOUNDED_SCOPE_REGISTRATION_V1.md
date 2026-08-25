@@ -35,6 +35,14 @@ Lean Problem Repo with `authority_role=candidate_independent_problem_repo`. It i
 never the Candidate repository or a benchmark result branch. Its commit/tree and
 declared-scope digest are the public problem authority.
 
+Every registered repository identity uses one canonical HTTPS repository URI:
+lowercase scheme and host; no userinfo, query, or fragment; explicit ports
+(including `:443`) are rejected; paths have no repeated slash, trailing slash,
+dot segments, or percent-encoded aliases; and the repository path must end in
+`.git`. Path names otherwise remain flexible and case-preserving. The validator
+rejects noncanonical spellings before comparing canonical identities. It uses no
+network lookup.
+
 Scope selection does not come from a workflow pool alone. It combines a bounded
 host API and scientific-semantic audit; independent value, derivative, domain,
 and output-topology oracles; implementation-feasibility prototypes; scientific

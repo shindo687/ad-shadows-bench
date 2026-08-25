@@ -8,9 +8,11 @@ import hashlib
 import json
 import math
 from pathlib import Path
+import re
 import statistics
 import sys
 from typing import Any
+from urllib.parse import urlsplit
 
 from jsonschema import Draft202012Validator, FormatChecker
 
@@ -60,6 +62,64 @@ def canonical_json_bytes(value: Any) -> bytes:
 
 def canonical_sha256(value: Any) -> str:
     return hashlib.sha256(canonical_json_bytes(value)).hexdigest()
+
+
+def canonical_repository_uri_errors(value: Any) -> list[str]:
+    """Return reasons a public Git repository URI is not in canonical form."""
+
+    if not isinstance(value, str):
+        return ["value is not a string"]
+    errors: list[str] = []
+    if not value.startswith("https://"):
+        errors.append("scheme must be lowercase https")
+    try:
+        parts = urlsplit(value)
+    except ValueError as exc:
+        return [f"URI cannot be parsed: {exc}"]
+    if parts.scheme != "https":
+        errors.append("scheme must be https")
+    if parts.username is not None or parts.password is not None:
+        errors.append("userinfo is forbidden")
+    try:
+        port = parts.port
+    except ValueError:
+        port = None
+        errors.append("port is invalid")
+    if port is not None or ":" in parts.netloc:
+        errors.append("explicit ports are forbidden")
+    hostname = parts.hostname
+    if hostname is None:
+        errors.append("host is missing")
+    else:
+        if parts.netloc != hostname or hostname != hostname.lower():
+            errors.append("host must be lowercase canonical text")
+        labels = hostname.split(".")
+        if any(
+            not label
+            or not re.fullmatch(r"[a-z0-9-]+", label)
+            or label.startswith("-")
+            or label.endswith("-")
+            for label in labels
+        ):
+            errors.append("host labels are invalid")
+    if parts.query or parts.fragment:
+        errors.append("query and fragment are forbidden")
+    if "%" in value:
+        errors.append("percent encoding is forbidden")
+    path = parts.path
+    if not path.startswith("/") or path.endswith("/") or "//" in path:
+        errors.append("path or trailing slash is not normalized")
+    segments = path[1:].split("/") if path.startswith("/") else []
+    if not segments or any(segment in {"", ".", ".."} for segment in segments):
+        errors.append("empty and dot segments are forbidden")
+    allowed_segment = re.compile(r"[A-Za-z0-9._~!$&'()*+,;=:@-]+")
+    if any(not allowed_segment.fullmatch(segment) for segment in segments):
+        errors.append("path contains noncanonical characters")
+    if not segments or len(segments[-1]) <= 4 or not segments[-1].endswith(".git"):
+        errors.append("repository path must end in .git")
+    if hostname is not None and value != f"https://{hostname}{path}":
+        errors.append("URI spelling is not canonical")
+    return errors
 
 
 def candidate_tuple_payload(record: dict[str, Any]) -> dict[str, Any]:
@@ -177,24 +237,56 @@ def semantic_errors(record: Any) -> list[str]:
                 f"interface {interface_id} semantics rely only on workflow seeds"
             )
 
+    repositories = {
+        "Problem Repo": (
+            scope_source.get("repository") if isinstance(scope_source, dict) else None
+        ),
+        "host package": (
+            scope.get("host_package", {}).get("source", {}).get("repository")
+            if isinstance(scope, dict)
+            else None
+        ),
+    }
+    upstream = record.get("upstream_task_identity")
+    if isinstance(upstream, dict):
+        repositories["upstream Task"] = upstream.get("source", {}).get("repository")
+    if record.get("registration_state") == "registered":
+        repositories.update(
+            {
+                "Candidate": record.get("candidate_identity", {})
+                .get("source", {})
+                .get("repository"),
+                "workflow pool": record.get("workflow_pool_identity", {})
+                .get("source", {})
+                .get("repository"),
+                "public CI": record.get("public_ci", {})
+                .get("workflow", {})
+                .get("repository"),
+                "benchmark runner": record.get("benchmark_evidence", {})
+                .get("runner", {})
+                .get("repository"),
+                "Engineering Review": record.get("engineering_review", {})
+                .get("review_subject", {})
+                .get("repository"),
+            }
+        )
+    canonical_repositories: dict[str, str] = {}
+    for label, repository in repositories.items():
+        uri_errors = canonical_repository_uri_errors(repository)
+        if uri_errors:
+            errors.append(
+                f"{label} is not a canonical public Git repository URI: "
+                + "; ".join(uri_errors)
+            )
+        elif isinstance(repository, str):
+            canonical_repositories[label] = repository
+
     if record.get("registration_state") != "registered":
         return errors
 
-    problem_repository = (
-        scope_source.get("repository") if isinstance(scope_source, dict) else None
-    )
-    repository_aliases = {
-        "Candidate": record.get("candidate_identity", {})
-        .get("source", {})
-        .get("repository"),
-        "workflow pool": record.get("workflow_pool_identity", {})
-        .get("source", {})
-        .get("repository"),
-        "benchmark runner": record.get("benchmark_evidence", {})
-        .get("runner", {})
-        .get("repository"),
-    }
-    for role, repository in repository_aliases.items():
+    problem_repository = canonical_repositories.get("Problem Repo")
+    for role in ("Candidate", "workflow pool", "benchmark runner"):
+        repository = canonical_repositories.get(role)
         if problem_repository is not None and repository == problem_repository:
             errors.append(f"Problem Repo must not alias the {role} repository")
 

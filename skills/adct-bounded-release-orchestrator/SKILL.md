@@ -21,6 +21,10 @@ repository or a benchmark result branch. An upstream strict Task is optional;
 RELEASE_SCOPE itself is the lean frozen Task otherwise. A ten-workflow pool is
 not a prerequisite to scope freeze.
 
+Use one canonical HTTPS repository URI: lowercase host, no port/userinfo/query/
+fragment, normalized non-percent-encoded path without dot segments or trailing
+slash, and the path must end in `.git`. Reject aliases; use no network lookup.
+
 Scope is not a workflow-minimal interface set and has no fixed interface count.
 The time-bounded eligibility preflight includes all interfaces that pass: host
 public numerical capability, continuous WRT, complete semantics/domain/topology,

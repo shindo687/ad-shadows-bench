@@ -88,12 +88,17 @@
       "format": "uri",
       "minLength": 1
     },
+    "canonical_git_repository_uri": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?(?:/[A-Za-z0-9._~!$&'()*+,;=:@-]+)+\\.git$"
+    },
     "git_subject": {
       "type": "object",
       "additionalProperties": false,
       "required": ["repository", "commit", "tree"],
       "properties": {
-        "repository": {"$ref": "#/$defs/uri"},
+        "repository": {"$ref": "#/$defs/canonical_git_repository_uri"},
         "commit": {"$ref": "#/$defs/git_oid"},
         "tree": {"$ref": "#/$defs/git_oid"}
       }
@@ -249,7 +254,7 @@
         "authority_role"
       ],
       "properties": {
-        "repository": {"$ref": "#/$defs/uri"},
+        "repository": {"$ref": "#/$defs/canonical_git_repository_uri"},
         "commit": {"$ref": "#/$defs/git_oid"},
         "tree": {"$ref": "#/$defs/git_oid"},
         "declared_scope_sha256": {"$ref": "#/$defs/sha256"},

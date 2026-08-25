@@ -147,6 +147,10 @@ class BoundedSkillContracts(unittest.TestCase):
             "maps accepted workflow records to exported interface ids",
             "workflow discovery is not blocked by problem repo completion",
             "final benchmark pool binds the frozen scope",
+            "canonical https repository uri",
+            "lowercase host",
+            "must end in `.git`",
+            "no network lookup",
         ):
             with self.subTest(required=required):
                 self.assertIn(required, text)
@@ -543,6 +547,15 @@ class ReleaseScopeMachineContract(unittest.TestCase):
             "maps accepted workflow records to exported interface ids",
             "workflow discovery is not blocked by problem repo completion",
             "final benchmark pool binds the frozen scope",
+            "canonical https repository uri",
+            "lowercase scheme and host",
+            "no userinfo, query, or fragment",
+            "explicit ports",
+            "trailing slash",
+            "dot segments",
+            "percent-encoded",
+            "must end in `.git`",
+            "no network lookup",
         ):
             with self.subTest(required=required):
                 self.assertIn(required, text)
@@ -775,6 +788,52 @@ class StrictSemanticValidatorContract(unittest.TestCase):
                 errors = validator.verify_record(record, manifest)
                 self.assertTrue(
                     any("problem repo" in error.lower() for error in errors), errors
+                )
+
+    def test_noncanonical_repository_uri_aliases_are_rejected(self):
+        validator = _semantic_validator()
+        manifest = _receipt_manifest()
+        record = _example()
+        canonical_repositories = (
+            record["scope_definition_source_identity"]["repository"],
+            record["declared_scope"]["host_package"]["source"]["repository"],
+            record["candidate_identity"]["source"]["repository"],
+            record["workflow_pool_identity"]["source"]["repository"],
+            record["public_ci"]["workflow"]["repository"],
+            record["benchmark_evidence"]["runner"]["repository"],
+            record["engineering_review"]["review_subject"]["repository"],
+        )
+        for repository in canonical_repositories:
+            with self.subTest(repository=repository):
+                self.assertEqual(
+                    validator.canonical_repository_uri_errors(repository), []
+                )
+
+        aliases = {
+            "host case": "https://EXAMPLE.invalid/example-scope-definition.git",
+            "scheme case": "HTTPS://example.invalid/example-scope-definition.git",
+            "http scheme": "http://example.invalid/example-scope-definition.git",
+            "default port": "https://example.invalid:443/example-scope-definition.git",
+            "userinfo": "https://user@example.invalid/example-scope-definition.git",
+            "query": "https://example.invalid/example-scope-definition.git?ref=main",
+            "fragment": "https://example.invalid/example-scope-definition.git#main",
+            "trailing slash": "https://example.invalid/example-scope-definition.git/",
+            "repeated slash": "https://example.invalid/group//example.git",
+            "dot segment": "https://example.invalid/group/../example.git",
+            "percent unreserved": "https://example.invalid/%65xample-scope-definition.git",
+            "missing git suffix": "https://example.invalid/example-scope-definition",
+        }
+        for name, repository in aliases.items():
+            attacked = _example()
+            attacked["scope_definition_source_identity"]["repository"] = repository
+            with self.subTest(name=name):
+                errors = validator.verify_record(attacked, manifest)
+                self.assertTrue(
+                    any(
+                        "canonical public git repository uri" in error.lower()
+                        for error in errors
+                    ),
+                    errors,
                 )
 
     def test_materialized_receipt_hashes_conclusions_and_examiner_authority_are_checked(self):
