@@ -23,6 +23,8 @@
     "upstream_task_identity": {"$ref": "#/$defs/upstream_task_identity"},
     "workflow_pool_identity": {"$ref": "#/$defs/workflow_pool_identity"},
     "candidate_identity": {"$ref": "#/$defs/candidate_identity"},
+    "candidate_tuple_sha256": {"$ref": "#/$defs/sha256"},
+    "release_tuple_sha256": {"$ref": "#/$defs/sha256"},
     "public_ci": {"$ref": "#/$defs/public_ci"},
     "benchmark_evidence": {"$ref": "#/$defs/benchmark_evidence"},
     "engineering_review": {"$ref": "#/$defs/engineering_review"},
@@ -40,6 +42,8 @@
       "not": {
         "anyOf": [
           {"required": ["candidate_identity"]},
+          {"required": ["candidate_tuple_sha256"]},
+          {"required": ["release_tuple_sha256"]},
           {"required": ["public_ci"]},
           {"required": ["benchmark_evidence"]},
           {"required": ["workflow_pool_identity"]},
@@ -55,7 +59,9 @@
       },
       "required": [
         "candidate_identity",
+        "candidate_tuple_sha256",
         "workflow_pool_identity",
+        "release_tuple_sha256",
         "public_ci",
         "benchmark_evidence",
         "engineering_review",
@@ -104,6 +110,8 @@
         "derivative_semantics",
         "domain_semantics",
         "output_topology",
+        "api_semantic_evidence_ref",
+        "independent_oracle_evidence_ref",
         "scientific_consumption_seed_ids"
       ],
       "properties": {
@@ -128,6 +136,11 @@
         "derivative_semantics": {"type": "string", "minLength": 1},
         "domain_semantics": {"type": "string", "minLength": 1},
         "output_topology": {"type": "string", "minLength": 1},
+        "api_semantic_evidence_ref": {"type": "string", "minLength": 1},
+        "independent_oracle_evidence_ref": {
+          "type": "string",
+          "minLength": 1
+        },
         "scientific_consumption_seed_ids": {
           "type": "array",
           "minItems": 1,
@@ -276,10 +289,17 @@
     "public_ci": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["workflow", "run_id", "receipt_sha256", "conclusion"],
+      "required": [
+        "workflow",
+        "run_id",
+        "candidate_tuple_sha256",
+        "receipt_sha256",
+        "conclusion"
+      ],
       "properties": {
         "workflow": {"$ref": "#/$defs/git_subject"},
         "run_id": {"$ref": "#/$defs/identifier"},
+        "candidate_tuple_sha256": {"$ref": "#/$defs/sha256"},
         "receipt_sha256": {"$ref": "#/$defs/sha256"},
         "conclusion": {"const": "pass"}
       }
@@ -292,6 +312,7 @@
         "scientific_model_id",
         "scientific_equivalence",
         "measurement_policy",
+        "paired_samples_seconds",
         "ad_median_seconds",
         "no_ad_median_seconds",
         "speedup"
@@ -306,29 +327,24 @@
           "minItems": 7,
           "items": {"$ref": "#/$defs/paired_sample"}
         },
-        "raw_sample_receipt_sha256": {"$ref": "#/$defs/sha256"},
         "ad_median_seconds": {"type": "number", "exclusiveMinimum": 0},
         "no_ad_median_seconds": {"type": "number", "exclusiveMinimum": 0},
         "speedup": {"type": "number", "exclusiveMinimum": 1}
-      },
-      "oneOf": [
-        {
-          "required": ["paired_samples_seconds"],
-          "not": {"required": ["raw_sample_receipt_sha256"]}
-        },
-        {
-          "required": ["raw_sample_receipt_sha256"],
-          "not": {"required": ["paired_samples_seconds"]}
-        }
-      ]
+      }
     },
     "measurement_policy": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["warmup", "paired_repetitions", "aggregation"],
+      "required": [
+        "warmup",
+        "paired_repetitions",
+        "pair_order",
+        "aggregation"
+      ],
       "properties": {
         "warmup": {"const": "both_arms_before_measurement"},
         "paired_repetitions": {"type": "integer", "minimum": 7},
+        "pair_order": {"const": ["ad_seconds", "no_ad_seconds"]},
         "aggregation": {"const": "median"}
       }
     },
@@ -367,6 +383,7 @@
       "additionalProperties": false,
       "required": [
         "runner",
+        "release_tuple_sha256",
         "environment_sha256",
         "machine_fingerprint_sha256",
         "receipt_sha256",
@@ -376,6 +393,7 @@
       "properties": {
         "campaign_id": {"$ref": "#/$defs/identifier"},
         "runner": {"$ref": "#/$defs/git_subject"},
+        "release_tuple_sha256": {"$ref": "#/$defs/sha256"},
         "environment_sha256": {"$ref": "#/$defs/sha256"},
         "machine_fingerprint_sha256": {"$ref": "#/$defs/sha256"},
         "receipt_sha256": {"$ref": "#/$defs/sha256"},
@@ -391,9 +409,15 @@
     "engineering_review": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["review_subject", "receipt_sha256", "verdict"],
+      "required": [
+        "review_subject",
+        "release_tuple_sha256",
+        "receipt_sha256",
+        "verdict"
+      ],
       "properties": {
         "review_subject": {"$ref": "#/$defs/git_subject"},
+        "release_tuple_sha256": {"$ref": "#/$defs/sha256"},
         "receipt_sha256": {"$ref": "#/$defs/sha256"},
         "verdict": {"const": "accept"}
       }
@@ -453,6 +477,7 @@
         "pack_sha256",
         "engine_sha256",
         "environment_sha256",
+        "release_tuple_sha256",
         "private_receipt_sha256",
         "sanitized_receipt_sha256",
         "protected_ci_conclusion",
@@ -464,6 +489,7 @@
         "pack_sha256": {"$ref": "#/$defs/sha256"},
         "engine_sha256": {"$ref": "#/$defs/sha256"},
         "environment_sha256": {"$ref": "#/$defs/sha256"},
+        "release_tuple_sha256": {"$ref": "#/$defs/sha256"},
         "private_receipt_sha256": {"$ref": "#/$defs/sha256"},
         "sanitized_receipt_sha256": {"$ref": "#/$defs/sha256"},
         "protected_ci_conclusion": {"const": "pass"},
@@ -493,12 +519,14 @@
       "additionalProperties": false,
       "required": [
         "decision",
+        "release_tuple_sha256",
         "editor_receipt_sha256",
         "registration_id",
         "registration_receipt_sha256"
       ],
       "properties": {
         "decision": {"const": "register"},
+        "release_tuple_sha256": {"$ref": "#/$defs/sha256"},
         "editor_receipt_sha256": {"$ref": "#/$defs/sha256"},
         "registration_id": {"$ref": "#/$defs/identifier"},
         "registration_receipt_sha256": {"$ref": "#/$defs/sha256"}

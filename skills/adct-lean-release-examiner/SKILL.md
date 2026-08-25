@@ -47,7 +47,8 @@ occurs outside the Candidate process.
 5. Freeze a private receipt with case-level evidence and a sanitized public
    receipt with exact identities, per-interface category verdicts, calibration
    verdicts, counts, and bounded nonclaims. Hidden fixtures, values, tolerances,
-   mutant implementations, and private locators stay private.
+   mutant implementations, and private locators stay private. Both receipts bind
+   `release_tuple_sha256`, and their digests must differ.
 
 ## Defects and output
 
@@ -58,7 +59,8 @@ affected bytes change, and requires fresh protected review and calibration.
 Never repair a completed run in place.
 
 Only a full pass emits register-ready receipts for the Editor/register state
-transition. Do not register, edit Candidate bytes, rerun performance, or claim
-full-host coverage. No official-attempt ledger, multi-seal custody, exhaustive
-host universe, maximal-coverage proof, or Docker attestation chain is required;
-an environment or Docker lock may support reproducibility.
+transition. Editor/register runs `tools/verify_bounded_scope_registration_v1.py`
+on the final record. Do not register, edit Candidate bytes, rerun performance,
+or claim full-host coverage. No official-attempt ledger, multi-seal custody,
+exhaustive host universe, maximal-coverage proof, or Docker attestation chain is
+required; an environment or Docker lock may support reproducibility.

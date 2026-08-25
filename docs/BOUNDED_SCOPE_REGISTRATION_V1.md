@@ -70,6 +70,11 @@ removing, or semantically changing an interface in the subset invalidates the
 freeze and returns the lane to exploration. This contract requires neither an
 exhaustive host universe outside the subset nor maximal host coverage.
 
+Every interface also carries its own API/semantic evidence reference and an
+independent oracle reference. Its consumption-seed references must resolve to at
+least one use case or direct capability case. Workflow seeds may supplement that
+evidence but cannot define interface semantics alone.
+
 ## 3. Collaborator contribution
 
 A workflow collaborator hands the orchestrator one candidate-independent entry
@@ -189,10 +194,12 @@ pinned host model, physical
 coordinates, scientific product, initial state, stopping rule, and machine.
 Scientific equivalence is gated independently. Each workflow binds a minimal
 measurement policy with at least seven warmed paired repetitions and median
-aggregation. It includes either the positive paired samples or a raw-sample
-receipt SHA-256. When a digest is used, the Editor retrieves and rehashes that
-receipt. The medians and speedup are recomputable from the bound samples; the
-declared repetition count must equal the sample count.
+aggregation. Registered evidence contains inline ordered paired samples; digest-
+only raw timing evidence is insufficient. Every pair is normatively
+`[ad_seconds, no_ad_seconds]`, matching the machine `pair_order` value
+`["ad_seconds", "no_ad_seconds"]`. All values are positive and finite. The
+medians and speedup are recomputable from the inline samples; the declared
+repetition count must equal the sample count.
 
 For every workflow, strict `speedup = no_ad_time / ad_time > 1`. A median across
 workflows above one cannot rescue an individual workflow at or below one. The
@@ -201,13 +208,42 @@ artifact, pool, runner commit/tree, environment, and machine. This gate applies
 only to this bounded public campaign; it does not alter existing AD-BENCH or
 web-benchmark scoring.
 
-## 9. Registration record and nonclaims
+## 9. Strict semantic verification and tuple binding
+
+JSON Schema validation is necessary but not sufficient. Editor/register runs
+[`tools/verify_bounded_scope_registration_v1.py`](../tools/verify_bounded_scope_registration_v1.py)
+on the exact record. The tool strictly parses JSON, rejects duplicate JSON keys
+and non-finite constants, revalidates the schema, and then checks the semantic
+cross-field invariants.
+
+The validator recomputes the declared-scope digest; rejects duplicate interface,
+consumption-seed, workflow, Examiner-interface, and mutant IDs; requires exact
+declared/Examiner interface-set equality; checks per-interface independent
+semantic evidence and a non-workflow-only scientific consumption case;
+recomputes sample counts, medians, and speedups. Private and sanitized Examiner
+receipt digests must differ.
+
+Two canonical tuples bind downstream evidence:
+
+- `candidate_tuple_sha256` is the SHA-256 of the canonical object containing
+  `scope_definition_source_identity`, optional `upstream_task_identity`, and
+  `candidate_identity` (including the exact artifact);
+- `release_tuple_sha256` is the SHA-256 of the canonical object containing
+  `candidate_tuple_sha256` and `workflow_pool_identity`.
+
+Public CI binds `candidate_tuple_sha256`. Benchmark, Engineering Review,
+Examiner, and Editor receipts each bind `release_tuple_sha256`. Tuple fields are
+forbidden at `scope_frozen`; they become mandatory in a registered record. Any
+mismatch fails closed.
+
+## 10. Registration record and nonclaims
 
 The final `RELEASE_SCOPE.json` binds exact scope-definition source, optional
 upstream Task, Candidate artifact, public CI, collaborator pool, benchmark,
 Engineering Review, Examiner, and Editor/register identities. The Editor
 recomputes identity equality, interface-set equality, workflow-ID uniqueness,
-medians, and speedup ratios rather than trusting prose.
+medians, speedup ratios, canonical tuples, and every downstream binding rather
+than trusting prose. A schema-only pass cannot authorize registration.
 
 Registration means only that the declared subset of that exact release
 satisfied this contract. It makes no full-host, maximal-coverage, other-version,

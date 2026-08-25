@@ -4,11 +4,13 @@ from __future__ import annotations
 
 from copy import deepcopy
 import hashlib
+import importlib.util
 import json
 import math
 from pathlib import Path
 import statistics
 import subprocess
+import tempfile
 import unittest
 
 from jsonschema import Draft202012Validator, FormatChecker
@@ -22,6 +24,7 @@ SCHEMA_PATH = TEMPLATE / "release-scope-registration-v1.schema.json"
 EXAMPLE_PATH = TEMPLATE / "RELEASE_SCOPE.json"
 RELEASE_SKILL = REPOSITORY / "skills/adct-bounded-release-orchestrator/SKILL.md"
 EXAMINER_SKILL = REPOSITORY / "skills/adct-lean-release-examiner/SKILL.md"
+VALIDATOR_PATH = REPOSITORY / "tools/verify_bounded_scope_registration_v1.py"
 
 
 def _normalized(path: Path) -> str:
@@ -42,6 +45,17 @@ def _validation_errors(record: dict) -> list:
             _schema(), format_checker=FormatChecker()
         ).iter_errors(record)
     )
+
+
+def _semantic_validator():
+    spec = importlib.util.spec_from_file_location(
+        "_bounded_scope_registration_v1_validator", VALIDATOR_PATH
+    )
+    if spec is None or spec.loader is None:
+        raise RuntimeError("cannot load bounded-scope semantic validator")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 class FrozenLegacySurfaces(unittest.TestCase):
@@ -106,13 +120,15 @@ class BoundedSkillContracts(unittest.TestCase):
             "release_scope itself is the lean frozen task",
             "upstream strict task is optional",
             "seven warmed paired repetitions",
-            "raw-sample",
             "parallel",
             "not a prerequisite to scope freeze",
             "candidate construction may start",
             "freeze the candidate-independent workflow pool",
             "do not invalidate scope",
             "needed interface or semantic change",
+            "verify_bounded_scope_registration_v1.py",
+            "candidate_tuple_sha256",
+            "release_tuple_sha256",
         ):
             with self.subTest(required=required):
                 self.assertIn(required, text)
@@ -138,6 +154,8 @@ class BoundedSkillContracts(unittest.TestCase):
             "sanitized public receipt",
             "register-ready",
             "fail closed",
+            "release_tuple_sha256",
+            "must differ",
         ):
             with self.subTest(required=required):
                 self.assertIn(required, text)
@@ -180,15 +198,23 @@ class ReleaseScopeMachineContract(unittest.TestCase):
         frozen["registration_state"] = "scope_frozen"
         self.assertEqual(_validation_errors(frozen), [])
 
-        frozen["candidate_identity"] = deepcopy(registered["candidate_identity"])
-        self.assertTrue(_validation_errors(frozen))
+        candidate_at_scope_freeze = deepcopy(frozen)
+        candidate_at_scope_freeze["candidate_identity"] = deepcopy(
+            registered["candidate_identity"]
+        )
+        self.assertTrue(_validation_errors(candidate_at_scope_freeze))
 
         pool_at_scope_freeze = deepcopy(frozen)
-        pool_at_scope_freeze.pop("candidate_identity")
         pool_at_scope_freeze["workflow_pool_identity"] = deepcopy(
             registered["workflow_pool_identity"]
         )
         self.assertTrue(_validation_errors(pool_at_scope_freeze))
+
+        for field in ("candidate_tuple_sha256", "release_tuple_sha256"):
+            tuple_at_scope_freeze = deepcopy(frozen)
+            tuple_at_scope_freeze[field] = registered[field]
+            with self.subTest(field=field):
+                self.assertTrue(_validation_errors(tuple_at_scope_freeze))
 
         missing_registered_pool = deepcopy(registered)
         missing_registered_pool.pop("workflow_pool_identity")
@@ -218,6 +244,8 @@ class ReleaseScopeMachineContract(unittest.TestCase):
                     "derivative_semantics",
                     "domain_semantics",
                     "output_topology",
+                    "api_semantic_evidence_ref",
+                    "independent_oracle_evidence_ref",
                     "scientific_consumption_seed_ids",
                 }.issubset(interface)
             )
@@ -309,6 +337,7 @@ class ReleaseScopeMachineContract(unittest.TestCase):
             policy = workflow["measurement_policy"]
             self.assertEqual(policy["warmup"], "both_arms_before_measurement")
             self.assertGreaterEqual(policy["paired_repetitions"], 7)
+            self.assertEqual(policy["pair_order"], ["ad_seconds", "no_ad_seconds"])
             self.assertEqual(policy["aggregation"], "median")
             samples = workflow["paired_samples_seconds"]
             self.assertEqual(len(samples), policy["paired_repetitions"])
@@ -358,6 +387,12 @@ class ReleaseScopeMachineContract(unittest.TestCase):
         ].pop()
         mutations["six paired samples"] = six_samples
 
+        reversed_pair_order = _example()
+        reversed_pair_order["benchmark_evidence"]["paired_workflows"][0][
+            "measurement_policy"
+        ]["pair_order"] = ["no_ad_seconds", "ad_seconds"]
+        mutations["reversed pair ordering"] = reversed_pair_order
+
         no_sample_evidence = _example()
         no_sample_evidence["benchmark_evidence"]["paired_workflows"][0].pop(
             "paired_samples_seconds"
@@ -375,6 +410,12 @@ class ReleaseScopeMachineContract(unittest.TestCase):
             "scientific_consumption"
         )
         mutations["missing scientific consumption case"] = missing_consumption_case
+
+        missing_interface_evidence = _example()
+        missing_interface_evidence["declared_scope"]["exported_ad_interfaces"][
+            0
+        ].pop("api_semantic_evidence_ref")
+        mutations["missing per-interface API evidence"] = missing_interface_evidence
 
         missing_private_receipt = _example()
         missing_private_receipt["examiner_evidence"].pop("private_receipt_sha256")
@@ -401,12 +442,12 @@ class ReleaseScopeMachineContract(unittest.TestCase):
             with self.subTest(name=name):
                 self.assertTrue(_validation_errors(record))
 
-    def test_raw_sample_receipt_digest_is_valid_alternative_to_inline_samples(self):
+    def test_raw_sample_receipt_digest_cannot_replace_inline_registered_samples(self):
         record = _example()
         workflow = record["benchmark_evidence"]["paired_workflows"][0]
         workflow.pop("paired_samples_seconds")
         workflow["raw_sample_receipt_sha256"] = "b" * 64
-        self.assertEqual(_validation_errors(record), [])
+        self.assertTrue(_validation_errors(record))
 
     def test_contract_defines_fail_closed_transition_and_contributor_handoff(self):
         text = _normalized(CONTRACT)
@@ -437,9 +478,168 @@ class ReleaseScopeMachineContract(unittest.TestCase):
             "needed interface or semantic change",
             "scientific consumption case",
             "full workflow or direct capability case",
+            "verify_bounded_scope_registration_v1.py",
+            "duplicate json keys",
+            "inline ordered paired samples",
+            "[ad_seconds, no_ad_seconds]",
+            "candidate_tuple_sha256",
+            "release_tuple_sha256",
+            "private and sanitized examiner receipt digests must differ",
         ):
             with self.subTest(required=required):
                 self.assertIn(required, text)
+
+
+class StrictSemanticValidatorContract(unittest.TestCase):
+    def test_checked_in_registered_example_passes_strict_validator(self):
+        validator = _semantic_validator()
+        self.assertEqual(validator.verify_record(_example()), [])
+
+    def test_strict_loader_rejects_duplicate_keys_and_nonfinite_constants(self):
+        validator = _semantic_validator()
+        cases = {
+            "duplicate": '{"schema_version":"x","schema_version":"y"}',
+            "nan": '{"value":NaN}',
+            "infinity": '{"value":Infinity}',
+        }
+        with tempfile.TemporaryDirectory() as temporary:
+            for name, payload in cases.items():
+                path = Path(temporary) / f"{name}.json"
+                path.write_text(payload, encoding="utf-8")
+                with self.subTest(name=name), self.assertRaises(ValueError):
+                    validator.load_json_strict(path)
+
+    def test_canonical_candidate_and_release_tuples_recompute(self):
+        validator = _semantic_validator()
+        record = _example()
+        self.assertEqual(
+            record["candidate_tuple_sha256"],
+            validator.candidate_tuple_sha256(record),
+        )
+        self.assertEqual(
+            record["release_tuple_sha256"],
+            validator.release_tuple_sha256(record),
+        )
+
+    def test_reviewer_identity_and_numeric_attacks_fail(self):
+        validator = _semantic_validator()
+        attacks = {}
+
+        missing_examiner = _example()
+        missing_examiner["examiner_evidence"]["interface_results"].pop()
+        attacks["missing examiner interface"] = missing_examiner
+
+        extra_examiner = _example()
+        extra_result = deepcopy(
+            extra_examiner["examiner_evidence"]["interface_results"][0]
+        )
+        extra_result["interface_id"] = "extra-interface"
+        extra_examiner["examiner_evidence"]["interface_results"].append(extra_result)
+        attacks["extra examiner interface"] = extra_examiner
+
+        duplicate_declared = _example()
+        duplicate_interface = deepcopy(
+            duplicate_declared["declared_scope"]["exported_ad_interfaces"][0]
+        )
+        duplicate_interface["qualified_name"] += "_duplicate"
+        duplicate_declared["declared_scope"]["exported_ad_interfaces"].append(
+            duplicate_interface
+        )
+        attacks["duplicate declared interface id"] = duplicate_declared
+
+        duplicate_workflow = _example()
+        repeated_workflow = deepcopy(
+            duplicate_workflow["benchmark_evidence"]["paired_workflows"][0]
+        )
+        repeated_workflow["scientific_model_id"] = "different-model"
+        duplicate_workflow["benchmark_evidence"]["paired_workflows"].append(
+            repeated_workflow
+        )
+        attacks["duplicate workflow id"] = duplicate_workflow
+
+        duplicate_mutant = _example()
+        mutants = duplicate_mutant["examiner_evidence"]["calibration"][
+            "targeted_mutants"
+        ]
+        mutants[1]["mutant_id"] = mutants[0]["mutant_id"]
+        attacks["duplicate mutant id"] = duplicate_mutant
+
+        wrong_scope_digest = _example()
+        wrong_scope_digest["scope_definition_source_identity"][
+            "declared_scope_sha256"
+        ] = "0" * 64
+        attacks["wrong scope digest"] = wrong_scope_digest
+
+        wrong_ad_median = _example()
+        wrong_ad_median["benchmark_evidence"]["paired_workflows"][0][
+            "ad_median_seconds"
+        ] *= 1.1
+        attacks["wrong AD median"] = wrong_ad_median
+
+        wrong_no_ad_median = _example()
+        wrong_no_ad_median["benchmark_evidence"]["paired_workflows"][0][
+            "no_ad_median_seconds"
+        ] *= 1.1
+        attacks["wrong no-AD median"] = wrong_no_ad_median
+
+        wrong_speedup = _example()
+        wrong_speedup["benchmark_evidence"]["paired_workflows"][0][
+            "speedup"
+        ] *= 1.1
+        attacks["wrong speedup"] = wrong_speedup
+
+        wrong_sample_count = _example()
+        wrong_sample_count["benchmark_evidence"]["paired_workflows"][0][
+            "measurement_policy"
+        ]["paired_repetitions"] = 8
+        attacks["sample count mismatch"] = wrong_sample_count
+
+        workflow_only_semantics = _example()
+        selection = workflow_only_semantics["declared_scope"][
+            "scope_selection_evidence"
+        ]
+        selection["scientific_consumption_seeds"].append(
+            {
+                "seed_id": "workflow-only-seed",
+                "kind": "workflow",
+                "reference": "evidence/workflow-only.md",
+            }
+        )
+        workflow_only_semantics["declared_scope"]["exported_ad_interfaces"][0][
+            "scientific_consumption_seed_ids"
+        ] = ["workflow-only-seed"]
+        attacks["workflow-only semantic evidence"] = workflow_only_semantics
+
+        identical_receipts = _example()
+        identical_receipts["examiner_evidence"]["sanitized_receipt_sha256"] = (
+            identical_receipts["examiner_evidence"]["private_receipt_sha256"]
+        )
+        attacks["identical private and sanitized receipts"] = identical_receipts
+
+        for name, record in attacks.items():
+            with self.subTest(name=name):
+                self.assertTrue(validator.verify_record(record), name)
+
+    def test_every_downstream_tuple_binding_is_checked(self):
+        validator = _semantic_validator()
+        bindings = (
+            ("public_ci", "candidate_tuple_sha256"),
+            ("benchmark_evidence", "release_tuple_sha256"),
+            ("engineering_review", "release_tuple_sha256"),
+            ("examiner_evidence", "release_tuple_sha256"),
+            ("editor_decision", "release_tuple_sha256"),
+        )
+        for section, field in bindings:
+            record = _example()
+            record[section][field] = "f" * 64
+            with self.subTest(section=section):
+                self.assertTrue(validator.verify_record(record))
+
+        for field in ("candidate_tuple_sha256", "release_tuple_sha256"):
+            record = _example()
+            record[field] = "e" * 64
+            with self.subTest(field=field):
+                self.assertTrue(validator.verify_record(record))
 
 
 if __name__ == "__main__":  # pragma: no cover

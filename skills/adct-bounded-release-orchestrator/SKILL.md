@@ -36,7 +36,8 @@ workflows and public CI remain visible.
    projection binding the scope-definition repository/commit/tree, declared
    scope digest, complete exported-interface semantics, lightweight scientific
    consumption seeds, and optional upstream strict Task. Public re-exports count.
-   `workflow_pool_identity` is forbidden here.
+   `workflow_pool_identity` is forbidden here. Run
+   `tools/verify_bounded_scope_registration_v1.py` on the frozen projection.
 3. **Start parallel lanes.** Candidate construction may start after scope freeze.
    In parallel, collaborators author candidate-independent workflows. If fewer
    than ten runnable workflows exist, spawn a separate workflow author. The
@@ -54,11 +55,12 @@ workflows and public CI remain visible.
    exploration.
 7. **Run the paired campaign gate.** On a dedicated runner, execute at least ten
    distinct same-model AD versus no-AD scientific workflows. For each, bind at
-   least seven warmed paired repetitions, median aggregation, and either inline
-   samples or a raw-sample receipt digest. Recompute both medians and speedup,
-   gate scientific equivalence separately, and require `speedup > 1` for every
-   workflow. Bind exact pool, runner, environment, machine, artifact, and receipt
-   identities. Campaign size is context, never a register cap or ordinal.
+   least seven warmed paired repetitions and inline ordered samples. Every pair
+   is `[ad_seconds, no_ad_seconds]`; digest-only timing evidence is insufficient.
+   Recompute both medians and speedup, gate scientific equivalence separately,
+   and require `speedup > 1` for every workflow. Bind exact pool, runner,
+   environment, machine, artifact, and receipt identities. Campaign size is
+   context, never a register cap or ordinal.
 8. **Delegate fresh Engineering Review.** Give a fresh Engineering Reviewer the
    frozen public tuple without Candidate reasoning. Require independent rebuild,
    durable-byte rehash, scope-fidelity and fairness attacks, and a closed
@@ -66,6 +68,12 @@ workflows and public CI remain visible.
 9. On review pass, hand the exact tuple to `adct-lean-release-examiner`. On any
    missing identity, mismatch, or non-pass verdict, fail closed. Editor/register
    occurs only after protected Examiner evidence and is outside this skill.
+
+`candidate_tuple_sha256` binds the frozen scope and exact Candidate artifact.
+`release_tuple_sha256` adds the frozen workflow pool. Public CI binds the
+candidate tuple; benchmark and Engineering Review bind the release tuple. The
+later Examiner and Editor bind that same release tuple. Editor/register must run
+`tools/verify_bounded_scope_registration_v1.py` on the final record.
 
 ## Output
 
