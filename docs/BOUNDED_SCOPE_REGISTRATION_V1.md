@@ -150,6 +150,11 @@ same-model AD/no-AD workflows. The orchestrator freezes the candidate-independen
 workflow pool only after at least ten runnable workflows exist and before paired
 benchmark execution.
 
+The Problem Repo and workflow-pool source must use distinct canonical
+repository identities before any Candidate timing. Moving accepted workflow
+bytes into a dedicated pool repository creates a new pool identity and requires
+fresh pool review; it does not authorize reusing a failed release tuple.
+
 Workflow pool changes do not invalidate scope when exported interface semantics
 remain unchanged. A workflow that reveals a needed interface or semantic change
 returns the scope lane to exploration and invalidates downstream Candidate

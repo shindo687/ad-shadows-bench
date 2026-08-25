@@ -62,23 +62,22 @@ The Candidate author cannot access protected tests or Examiner material.
    a minimal public host runtime probe. If LKM is unavailable or returns no
    result, record that status and continue with direct public search. There is
    no query quota, and this path adds no new workflow schema or DSL.
-4. **Build once.** Build and optimize one final Candidate artifact. Bind its
-   source commit/tree, durable immutable locator, and digest. Changed bytes form
-   a new identity.
-5. **Run public CI.** Test install/import, declared surface, packaging, public
-   correctness, and workflow execution on the exact artifact. Failure cannot be
-   waived.
+4. **Build once.** Build one final Candidate artifact; bind source commit/tree,
+   durable locator, and digest. Changed bytes form a new identity.
+5. **Run public CI.** Test the exact artifact's install/import, surface,
+   packaging, public correctness, and workflow execution. Failure cannot be waived.
 6. **Freeze the candidate-independent workflow pool.** Require at least ten
    runnable paired workflows. Workflow-only changes do not invalidate scope;
    a workflow revealing a needed interface or semantic change returns to
    exploration. The final benchmark pool binds the frozen scope through
-   `release_tuple_sha256`.
+   `release_tuple_sha256`. Problem Repo and pool source must have distinct
+   canonical repository identities before any Candidate timing.
 7. **Run the paired gate.** Each same-model workflow has at least seven warmed
    paired repetitions and inline `[ad_seconds, no_ad_seconds]` samples. Recompute
    medians and require scientific equivalence plus `speedup > 1` for every case.
-8. **Delegate fresh Engineering Review.** The fresh Engineering Reviewer gets
-   the frozen public tuple without Candidate reasoning and independently
-   rebuilds, rehashes, and attacks scope fidelity and benchmark fairness.
+8. **Delegate fresh Engineering Review.** Without Candidate reasoning, the
+   fresh Engineering Reviewer rebuilds and attacks the frozen tuple's fidelity
+   and fairness.
 9. On review pass, hand the exact tuple to `adct-lean-release-examiner`. Missing
    evidence, mismatch, or non-pass must fail closed. Editor/register is later.
 
