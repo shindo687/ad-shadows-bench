@@ -26,10 +26,16 @@ fragment, normalized non-percent-encoded path without dot segments or trailing
 slash, and the path must end in `.git`. Reject aliases; use no network lookup.
 
 Scope is not a workflow-minimal interface set and has no fixed interface count.
-The time-bounded eligibility preflight includes all interfaces that pass: host
-public numerical capability, continuous WRT, complete semantics/domain/topology,
-executable value, independent oracle, feasible AD route, and scientific use or
-capability seed. Give deferred items concise reasons; no maximal coverage proof.
+Use an evidence-budgeted eligibility preflight: give every relevant public
+numerical interface family an inventory and host-value first pass, then include
+all interfaces that pass host numerical capability, continuous WRT, complete
+semantics/domain/topology, executable value, independent oracle, feasible AD
+route, and scientific use or capability seed. The budget bounds investigation,
+not eligibility or scientific value. Budget exhaustion alone records an
+unresolved item as `deferred` or `feasibility_unknown`, never `out_of_scope`;
+only affirmative semantic or scientific evidence supports `out_of_scope`.
+Later scope versions may promote deferred items. Give every disposition a
+concise reason; no maximal coverage proof.
 
 The Candidate author cannot access protected tests, held-out truth, controls,
 mutants, private receipts, or Examiner logs.

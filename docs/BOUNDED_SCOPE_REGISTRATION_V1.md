@@ -50,12 +50,19 @@ value and use-case seeds; and any existing workflows that are already available.
 Existing workflows are optional at this stage.
 
 The objective is not a workflow-minimal interface set, and there is no fixed
-interface count. A time-bounded eligibility preflight includes all interfaces
-that pass: host public numerical capability; a continuous WRT; complete value,
-derivative, domain, and topology semantics; executable value behavior; an
-independent oracle; a feasible AD route; and a scientific use or direct-
-capability seed. Deferred or out-of-scope items need only concise reasons; this
-is no maximal coverage proof.
+interface count. An evidence-budgeted eligibility preflight gives every
+relevant public numerical interface family an inventory and host-value first
+pass, then includes all interfaces that pass: host public numerical capability;
+a continuous WRT; complete value, derivative, domain, and topology semantics;
+executable value behavior; an independent oracle; a feasible AD route; and a
+scientific use or direct-capability seed.
+
+The budget bounds investigation, not eligibility or scientific value. Budget
+exhaustion alone records an unresolved item as `deferred` or
+`feasibility_unknown`, never `out_of_scope`; only affirmative semantic or
+scientific evidence supports `out_of_scope`. A later scope version may promote
+deferred items. Both dispositions need concise reasons. This is no maximal
+coverage proof.
 
 Exploration and prototypes happen before scope freeze. They may screen public
 interfaces, routes, workflows, and likely performance, but they are not release
