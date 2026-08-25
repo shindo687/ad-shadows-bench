@@ -7,6 +7,7 @@ import hashlib
 import json
 import math
 from pathlib import Path
+import statistics
 import subprocess
 import unittest
 
@@ -102,6 +103,10 @@ class BoundedSkillContracts(unittest.TestCase):
             "protected tests",
             "editor/register",
             "fail closed",
+            "release_scope itself is the lean frozen task",
+            "upstream strict task is optional",
+            "seven warmed paired repetitions",
+            "raw-sample",
         ):
             with self.subTest(required=required):
                 self.assertIn(required, text)
@@ -160,8 +165,7 @@ class ReleaseScopeMachineContract(unittest.TestCase):
                 "schema_version",
                 "record_kind",
                 "declared_scope",
-                "scope_sha256",
-                "task_identity",
+                "scope_definition_source_identity",
                 "workflow_pool_identity",
                 "claims",
             )
@@ -177,6 +181,39 @@ class ReleaseScopeMachineContract(unittest.TestCase):
         missing_pool.pop("workflow_pool_identity")
         self.assertTrue(_validation_errors(missing_pool))
 
+    def test_scope_source_is_mandatory_and_strict_task_is_optional(self):
+        record = _example()
+        self.assertNotIn("upstream_task_identity", record)
+        source = record["scope_definition_source_identity"]
+        self.assertEqual(
+            set(source),
+            {"repository", "commit", "tree", "declared_scope_sha256"},
+        )
+
+        with_task = deepcopy(record)
+        with_task["upstream_task_identity"] = {
+            "source": {
+                "repository": "https://example.invalid/optional-strict-task.git",
+                "commit": "0123401234012340123401234012340123401234",
+                "tree": "1234512345123451234512345123451234512345",
+            },
+            "task_scope_sha256": "a" * 64,
+        }
+        self.assertEqual(_validation_errors(with_task), [])
+
+        missing_source = deepcopy(record)
+        missing_source.pop("scope_definition_source_identity")
+        self.assertTrue(_validation_errors(missing_source))
+
+    def test_registration_is_open_ended_not_coupled_to_campaign_size(self):
+        record = _example()
+        benchmark = record["benchmark_evidence"]
+        self.assertNotIn("campaign_package_target", benchmark)
+        self.assertNotIn("release_package_ordinal", benchmark)
+        properties = _schema()["$defs"]["benchmark_evidence"]["properties"]
+        self.assertNotIn("campaign_package_target", properties)
+        self.assertNotIn("release_package_ordinal", properties)
+
     def test_example_has_exact_interface_equality_and_campaign_gate(self):
         record = _example()
         canonical_scope = json.dumps(
@@ -186,7 +223,8 @@ class ReleaseScopeMachineContract(unittest.TestCase):
             separators=(",", ":"),
         ).encode("utf-8")
         self.assertEqual(
-            record["scope_sha256"], hashlib.sha256(canonical_scope).hexdigest()
+            record["scope_definition_source_identity"]["declared_scope_sha256"],
+            hashlib.sha256(canonical_scope).hexdigest(),
         )
         self.assertRegex(
             record["examiner_evidence"]["private_receipt_sha256"],
@@ -206,9 +244,27 @@ class ReleaseScopeMachineContract(unittest.TestCase):
         workflow_ids = [item["workflow_id"] for item in workflows]
         self.assertGreaterEqual(len(workflows), 10)
         self.assertEqual(len(workflow_ids), len(set(workflow_ids)))
-        self.assertEqual(record["benchmark_evidence"]["campaign_package_target"], 20)
         for workflow in workflows:
             self.assertEqual(workflow["scientific_equivalence"], "pass")
+            policy = workflow["measurement_policy"]
+            self.assertEqual(policy["warmup"], "both_arms_before_measurement")
+            self.assertGreaterEqual(policy["paired_repetitions"], 7)
+            self.assertEqual(policy["aggregation"], "median")
+            samples = workflow["paired_samples_seconds"]
+            self.assertEqual(len(samples), policy["paired_repetitions"])
+            ad_samples = [pair[0] for pair in samples]
+            no_ad_samples = [pair[1] for pair in samples]
+            self.assertTrue(
+                math.isclose(
+                    workflow["ad_median_seconds"], statistics.median(ad_samples)
+                )
+            )
+            self.assertTrue(
+                math.isclose(
+                    workflow["no_ad_median_seconds"],
+                    statistics.median(no_ad_samples),
+                )
+            )
             self.assertGreater(workflow["speedup"], 1)
             self.assertTrue(
                 math.isclose(
@@ -229,6 +285,24 @@ class ReleaseScopeMachineContract(unittest.TestCase):
         unit_speedup = _example()
         unit_speedup["benchmark_evidence"]["paired_workflows"][0]["speedup"] = 1
         mutations["speedup equal to one"] = unit_speedup
+
+        six_repetitions = _example()
+        six_repetitions["benchmark_evidence"]["paired_workflows"][0][
+            "measurement_policy"
+        ]["paired_repetitions"] = 6
+        mutations["six repetition policy"] = six_repetitions
+
+        six_samples = _example()
+        six_samples["benchmark_evidence"]["paired_workflows"][0][
+            "paired_samples_seconds"
+        ].pop()
+        mutations["six paired samples"] = six_samples
+
+        no_sample_evidence = _example()
+        no_sample_evidence["benchmark_evidence"]["paired_workflows"][0].pop(
+            "paired_samples_seconds"
+        )
+        mutations["missing raw timing evidence"] = no_sample_evidence
 
         incomplete_interface = _example()
         incomplete_interface["examiner_evidence"]["interface_results"][0].pop(
@@ -261,6 +335,13 @@ class ReleaseScopeMachineContract(unittest.TestCase):
             with self.subTest(name=name):
                 self.assertTrue(_validation_errors(record))
 
+    def test_raw_sample_receipt_digest_is_valid_alternative_to_inline_samples(self):
+        record = _example()
+        workflow = record["benchmark_evidence"]["paired_workflows"][0]
+        workflow.pop("paired_samples_seconds")
+        workflow["raw_sample_receipt_sha256"] = "b" * 64
+        self.assertEqual(_validation_errors(record), [])
+
     def test_contract_defines_fail_closed_transition_and_contributor_handoff(self):
         text = _normalized(CONTRACT)
         for required in (
@@ -278,6 +359,10 @@ class ReleaseScopeMachineContract(unittest.TestCase):
             "does not replace",
             "no official-attempt ledger",
             "docker attestation chain",
+            "open-ended",
+            "release_scope itself is the lean frozen task",
+            "seven warmed paired repetitions",
+            "medians and speedup are recomputable",
         ):
             with self.subTest(required=required):
                 self.assertIn(required, text)

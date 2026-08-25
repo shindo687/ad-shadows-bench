@@ -18,12 +18,13 @@ runner owns timing evidence.
 
 ## Intake and isolation
 
-Require exact scope/Task, Candidate commit/tree, durable artifact bytes and
-digest, public-CI receipt, independent workflow-pool and benchmark identities,
-and accepted fresh Engineering Review receipt. Reject intake on any mismatch or
-unreadable byte. Candidate authors and their processes cannot access protected
-tests, held-out cases, expected values, thresholds, controls, mutants, private
-receipts, or controller logs. Comparison occurs outside the Candidate process.
+Require the exact scope-definition source and optional upstream Task, Candidate
+commit/tree, durable artifact bytes and digest, public-CI receipt, independent
+workflow-pool and benchmark identities, and accepted fresh Engineering Review
+receipt. Reject intake on any mismatch or unreadable byte. Candidate authors and
+their processes cannot access protected tests, held-out cases, expected values,
+thresholds, controls, mutants, private receipts, or controller logs. Comparison
+occurs outside the Candidate process.
 
 ## Protected CI workflow
 

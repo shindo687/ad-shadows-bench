@@ -9,8 +9,7 @@
     "record_kind",
     "registration_state",
     "declared_scope",
-    "scope_sha256",
-    "task_identity",
+    "scope_definition_source_identity",
     "workflow_pool_identity",
     "claims"
   ],
@@ -19,8 +18,10 @@
     "record_kind": {"const": "bounded_scope_registration"},
     "registration_state": {"enum": ["scope_frozen", "registered"]},
     "declared_scope": {"$ref": "#/$defs/declared_scope"},
-    "scope_sha256": {"$ref": "#/$defs/sha256"},
-    "task_identity": {"$ref": "#/$defs/task_identity"},
+    "scope_definition_source_identity": {
+      "$ref": "#/$defs/scope_definition_source_identity"
+    },
+    "upstream_task_identity": {"$ref": "#/$defs/upstream_task_identity"},
     "workflow_pool_identity": {"$ref": "#/$defs/workflow_pool_identity"},
     "candidate_identity": {"$ref": "#/$defs/candidate_identity"},
     "public_ci": {"$ref": "#/$defs/public_ci"},
@@ -161,7 +162,18 @@
         "inventory_complete_for_declared_subset": {"const": true}
       }
     },
-    "task_identity": {
+    "scope_definition_source_identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository", "commit", "tree", "declared_scope_sha256"],
+      "properties": {
+        "repository": {"$ref": "#/$defs/uri"},
+        "commit": {"$ref": "#/$defs/git_oid"},
+        "tree": {"$ref": "#/$defs/git_oid"},
+        "declared_scope_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "upstream_task_identity": {
       "type": "object",
       "additionalProperties": false,
       "required": ["source", "task_scope_sha256"],
@@ -216,6 +228,7 @@
         "workflow_id",
         "scientific_model_id",
         "scientific_equivalence",
+        "measurement_policy",
         "ad_median_seconds",
         "no_ad_median_seconds",
         "speedup"
@@ -224,10 +237,47 @@
         "workflow_id": {"$ref": "#/$defs/identifier"},
         "scientific_model_id": {"$ref": "#/$defs/identifier"},
         "scientific_equivalence": {"const": "pass"},
+        "measurement_policy": {"$ref": "#/$defs/measurement_policy"},
+        "paired_samples_seconds": {
+          "type": "array",
+          "minItems": 7,
+          "items": {"$ref": "#/$defs/paired_sample"}
+        },
+        "raw_sample_receipt_sha256": {"$ref": "#/$defs/sha256"},
         "ad_median_seconds": {"type": "number", "exclusiveMinimum": 0},
         "no_ad_median_seconds": {"type": "number", "exclusiveMinimum": 0},
         "speedup": {"type": "number", "exclusiveMinimum": 1}
+      },
+      "oneOf": [
+        {
+          "required": ["paired_samples_seconds"],
+          "not": {"required": ["raw_sample_receipt_sha256"]}
+        },
+        {
+          "required": ["raw_sample_receipt_sha256"],
+          "not": {"required": ["paired_samples_seconds"]}
+        }
+      ]
+    },
+    "measurement_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["warmup", "paired_repetitions", "aggregation"],
+      "properties": {
+        "warmup": {"const": "both_arms_before_measurement"},
+        "paired_repetitions": {"type": "integer", "minimum": 7},
+        "aggregation": {"const": "median"}
       }
+    },
+    "paired_sample": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "prefixItems": [
+        {"type": "number", "exclusiveMinimum": 0},
+        {"type": "number", "exclusiveMinimum": 0}
+      ],
+      "items": false
     },
     "fairness_contract": {
       "type": "object",
@@ -253,9 +303,6 @@
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "campaign_id",
-        "campaign_package_target",
-        "release_package_ordinal",
         "runner",
         "environment_sha256",
         "machine_fingerprint_sha256",
@@ -265,12 +312,6 @@
       ],
       "properties": {
         "campaign_id": {"$ref": "#/$defs/identifier"},
-        "campaign_package_target": {"const": 20},
-        "release_package_ordinal": {
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 20
-        },
         "runner": {"$ref": "#/$defs/git_subject"},
         "environment_sha256": {"$ref": "#/$defs/sha256"},
         "machine_fingerprint_sha256": {"$ref": "#/$defs/sha256"},

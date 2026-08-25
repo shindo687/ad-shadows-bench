@@ -33,14 +33,11 @@
     ],
     "inventory_complete_for_declared_subset": true
   },
-  "scope_sha256": "5cff09ac26af76de61855e647e42dada1f7d3204af690065491729e7a69c4bcb",
-  "task_identity": {
-    "source": {
-      "repository": "https://example.invalid/example-task.git",
-      "commit": "4444444444444444444444444444444444444444",
-      "tree": "5555555555555555555555555555555555555555"
-    },
-    "task_scope_sha256": "6666666666666666666666666666666666666666666666666666666666666666"
+  "scope_definition_source_identity": {
+    "repository": "https://example.invalid/example-scope-definition.git",
+    "commit": "4444444444444444444444444444444444444444",
+    "tree": "5555555555555555555555555555555555555555",
+    "declared_scope_sha256": "5cff09ac26af76de61855e647e42dada1f7d3204af690065491729e7a69c4bcb"
   },
   "workflow_pool_identity": {
     "source": {
@@ -74,8 +71,6 @@
   },
   "benchmark_evidence": {
     "campaign_id": "public-ad-campaign-v1",
-    "campaign_package_target": 20,
-    "release_package_ordinal": 1,
     "runner": {
       "repository": "https://example.invalid/example-paired-runner.git",
       "commit": "1234512345123451234512345123451234512345",
@@ -97,6 +92,20 @@
         "workflow_id": "workflow-01",
         "scientific_model_id": "model-01",
         "scientific_equivalence": "pass",
+        "measurement_policy": {
+          "warmup": "both_arms_before_measurement",
+          "paired_repetitions": 7,
+          "aggregation": "median"
+        },
+        "paired_samples_seconds": [
+          [0.97, 1.94],
+          [0.98, 1.96],
+          [0.99, 1.98],
+          [1.0, 2.0],
+          [1.01, 2.02],
+          [1.02, 2.04],
+          [1.03, 2.06]
+        ],
         "ad_median_seconds": 1.0,
         "no_ad_median_seconds": 2.0,
         "speedup": 2.0
@@ -105,6 +114,20 @@
         "workflow_id": "workflow-02",
         "scientific_model_id": "model-02",
         "scientific_equivalence": "pass",
+        "measurement_policy": {
+          "warmup": "both_arms_before_measurement",
+          "paired_repetitions": 7,
+          "aggregation": "median"
+        },
+        "paired_samples_seconds": [
+          [1.94, 2.91],
+          [1.96, 2.94],
+          [1.98, 2.97],
+          [2.0, 3.0],
+          [2.02, 3.03],
+          [2.04, 3.06],
+          [2.06, 3.09]
+        ],
         "ad_median_seconds": 2.0,
         "no_ad_median_seconds": 3.0,
         "speedup": 1.5
@@ -113,6 +136,20 @@
         "workflow_id": "workflow-03",
         "scientific_model_id": "model-03",
         "scientific_equivalence": "pass",
+        "measurement_policy": {
+          "warmup": "both_arms_before_measurement",
+          "paired_repetitions": 7,
+          "aggregation": "median"
+        },
+        "paired_samples_seconds": [
+          [1.455, 2.1825],
+          [1.47, 2.205],
+          [1.485, 2.2275],
+          [1.5, 2.25],
+          [1.515, 2.2725],
+          [1.53, 2.295],
+          [1.545, 2.3175]
+        ],
         "ad_median_seconds": 1.5,
         "no_ad_median_seconds": 2.25,
         "speedup": 1.5
@@ -121,6 +158,20 @@
         "workflow_id": "workflow-04",
         "scientific_model_id": "model-04",
         "scientific_equivalence": "pass",
+        "measurement_policy": {
+          "warmup": "both_arms_before_measurement",
+          "paired_repetitions": 7,
+          "aggregation": "median"
+        },
+        "paired_samples_seconds": [
+          [3.88, 4.85],
+          [3.92, 4.9],
+          [3.96, 4.95],
+          [4.0, 5.0],
+          [4.04, 5.05],
+          [4.08, 5.1],
+          [4.12, 5.15]
+        ],
         "ad_median_seconds": 4.0,
         "no_ad_median_seconds": 5.0,
         "speedup": 1.25
@@ -129,6 +180,20 @@
         "workflow_id": "workflow-05",
         "scientific_model_id": "model-05",
         "scientific_equivalence": "pass",
+        "measurement_policy": {
+          "warmup": "both_arms_before_measurement",
+          "paired_repetitions": 7,
+          "aggregation": "median"
+        },
+        "paired_samples_seconds": [
+          [0.485, 0.97],
+          [0.49, 0.98],
+          [0.495, 0.99],
+          [0.5, 1.0],
+          [0.505, 1.01],
+          [0.51, 1.02],
+          [0.515, 1.03]
+        ],
         "ad_median_seconds": 0.5,
         "no_ad_median_seconds": 1.0,
         "speedup": 2.0
@@ -137,6 +202,20 @@
         "workflow_id": "workflow-06",
         "scientific_model_id": "model-06",
         "scientific_equivalence": "pass",
+        "measurement_policy": {
+          "warmup": "both_arms_before_measurement",
+          "paired_repetitions": 7,
+          "aggregation": "median"
+        },
+        "paired_samples_seconds": [
+          [2.91, 4.365],
+          [2.94, 4.41],
+          [2.97, 4.455],
+          [3.0, 4.5],
+          [3.03, 4.545],
+          [3.06, 4.59],
+          [3.09, 4.635]
+        ],
         "ad_median_seconds": 3.0,
         "no_ad_median_seconds": 4.5,
         "speedup": 1.5
@@ -145,6 +224,20 @@
         "workflow_id": "workflow-07",
         "scientific_model_id": "model-07",
         "scientific_equivalence": "pass",
+        "measurement_policy": {
+          "warmup": "both_arms_before_measurement",
+          "paired_repetitions": 7,
+          "aggregation": "median"
+        },
+        "paired_samples_seconds": [
+          [2.425, 4.85],
+          [2.45, 4.9],
+          [2.475, 4.95],
+          [2.5, 5.0],
+          [2.525, 5.05],
+          [2.55, 5.1],
+          [2.575, 5.15]
+        ],
         "ad_median_seconds": 2.5,
         "no_ad_median_seconds": 5.0,
         "speedup": 2.0
@@ -153,6 +246,20 @@
         "workflow_id": "workflow-08",
         "scientific_model_id": "model-08",
         "scientific_equivalence": "pass",
+        "measurement_policy": {
+          "warmup": "both_arms_before_measurement",
+          "paired_repetitions": 7,
+          "aggregation": "median"
+        },
+        "paired_samples_seconds": [
+          [1.2125, 2.425],
+          [1.225, 2.45],
+          [1.2375, 2.475],
+          [1.25, 2.5],
+          [1.2625, 2.525],
+          [1.275, 2.55],
+          [1.2875, 2.575]
+        ],
         "ad_median_seconds": 1.25,
         "no_ad_median_seconds": 2.5,
         "speedup": 2.0
@@ -161,6 +268,20 @@
         "workflow_id": "workflow-09",
         "scientific_model_id": "model-09",
         "scientific_equivalence": "pass",
+        "measurement_policy": {
+          "warmup": "both_arms_before_measurement",
+          "paired_repetitions": 7,
+          "aggregation": "median"
+        },
+        "paired_samples_seconds": [
+          [4.85, 7.275],
+          [4.9, 7.35],
+          [4.95, 7.425],
+          [5.0, 7.5],
+          [5.05, 7.575],
+          [5.1, 7.65],
+          [5.15, 7.725]
+        ],
         "ad_median_seconds": 5.0,
         "no_ad_median_seconds": 7.5,
         "speedup": 1.5
@@ -169,6 +290,20 @@
         "workflow_id": "workflow-10",
         "scientific_model_id": "model-10",
         "scientific_equivalence": "pass",
+        "measurement_policy": {
+          "warmup": "both_arms_before_measurement",
+          "paired_repetitions": 7,
+          "aggregation": "median"
+        },
+        "paired_samples_seconds": [
+          [5.82, 8.73],
+          [5.88, 8.82],
+          [5.94, 8.91],
+          [6.0, 9.0],
+          [6.06, 9.09],
+          [6.12, 9.18],
+          [6.18, 9.27]
+        ],
         "ad_median_seconds": 6.0,
         "no_ad_median_seconds": 9.0,
         "speedup": 1.5

@@ -18,6 +18,10 @@ every exported AD interface in that subset is enumerated, correct, and
 independently verified. Interfaces outside the subset carry no claim. A record
 must state `full_host_coverage_claimed=false`.
 
+The official register is open-ended. The currently planned 20-package public
+campaign is contextual and non-normative: it sets no register quota, ordinal,
+or maximum and contributes no core registration field.
+
 The machine contract is
 [`release-scope-registration-v1.schema.json`](../templates/bounded-scope-registration-v1/release-scope-registration-v1.schema.json).
 [`RELEASE_SCOPE.json`](../templates/bounded-scope-registration-v1/RELEASE_SCOPE.json)
@@ -41,17 +45,20 @@ Scope freeze binds:
 
 - the exact host repository, commit, tree, package version, and included public
   modules or namespaces;
-- the exact Task repository, commit, tree, and Task scope digest;
+- the exact scope-definition source repository, commit, and tree;
 - the exact candidate-independent workflow-pool repository, commit, and tree;
 - an explicit subset boundary rule;
-- the complete inventory of exported AD interfaces in the subset; and
-- the SHA-256 of the UTF-8 RFC 8785 JSON-canonicalized `declared_scope` object.
+- the complete inventory of exported AD interfaces in the subset;
+- the SHA-256 of the UTF-8 RFC 8785 JSON-canonicalized `declared_scope` object;
+  and
+- when one exists, the optional upstream strict Task identity.
 
 The orchestrator materializes these fields as a schema-valid `scope_frozen`
 `RELEASE_SCOPE` projection. Later successor records may append downstream
-evidence, but `declared_scope`, its digest, and the Task identity must remain
-unchanged. A `scope_frozen` projection containing Candidate or later-stage
-evidence is invalid.
+evidence, but `declared_scope`, its digest, and the scope-definition source must
+remain unchanged. RELEASE_SCOPE itself is the lean frozen Task for a package
+without an upstream full ADCT Task. A `scope_frozen` projection containing
+Candidate or later-stage evidence is invalid.
 
 Public re-exports count. Each exported interface has a stable interface ID,
 qualified public name, derivative product, and scientific purpose. Adding,
@@ -74,7 +81,7 @@ register releases.
 
 | Contributor | Responsibility | Handoff |
 |-|-|-|
-| Release orchestrator | Curate the independent pool; explore/prototype; freeze scope; build and optimize one final Candidate artifact; run public CI and paired benchmarks | Exact scope, Task, candidate/artifact, CI, pool, runner, and benchmark identities |
+| Release orchestrator | Curate the independent pool; explore/prototype; freeze scope; build and optimize one final Candidate artifact; run public CI and paired benchmarks | Exact scope-definition source, optional upstream Task, candidate/artifact, CI, pool, runner, and benchmark identities |
 | Fresh Engineering Reviewer | Rebuild and independently review the exact final artifact and public evidence | Accepted or rejected engineering receipt; no Candidate edits |
 | Lean Examiner | In protected CI, calibrate and verify every frozen interface using held-out cases | Private receipt plus sanitized public receipt; no hidden truth to the Candidate author |
 | Editor | Verify identity and interface-set equality and decide `register` or `reject` | Decision bound to the exact evidence tuple |
@@ -91,7 +98,7 @@ Only these forward transitions are valid:
 
 | From | Required event | To |
 |-|-|-|
-| `exploring` | Independent workflow pool and interface inventory are sufficient; exact Task and scope freeze | `scope_frozen` |
+| `exploring` | Independent workflow pool and interface inventory are sufficient; exact scope-definition source freezes | `scope_frozen` |
 | `scope_frozen` | One final Candidate artifact freezes | `candidate_artifact_frozen` |
 | `candidate_artifact_frozen` | Public CI passes the exact artifact | `public_ci_passed` |
 | `public_ci_passed` | Dedicated runner passes every paired workflow gate | `benchmark_passed` |
@@ -106,7 +113,8 @@ artifact leaves the release unregistered.
 
 A Candidate change creates a new candidate/artifact identity and requires fresh
 public CI, paired benchmark, Engineering Review, protected examination, and
-Editor decision. A scope, Task, or frozen pool change returns to `exploring`.
+Editor decision. A scope-definition source, optional upstream Task, or frozen
+pool change returns to `exploring`.
 An Examiner defect requires a new Examiner identity and calibration; a benchmark
 defect requires a new benchmark identity. Failed or partial evidence is never
 repaired in place or converted to pass by changing expected results.
@@ -119,11 +127,11 @@ and packaging on those exact bytes. Self-tests and public CI are diagnostic,
 not independent acceptance.
 
 After public CI and the paired benchmark close, a fresh Engineering Reviewer
-receives the frozen scope, Task, Candidate source, exact artifact, public-CI
-receipt, workflow pool, and benchmark receipt, but not Candidate reasoning. The
-Reviewer independently rebuilds shipped forms, rehashes the durable artifact,
-checks scope fidelity and benchmark fairness, and emits a closed receipt. The
-orchestrator cannot grant engineering acceptance.
+receives the frozen scope-definition source, optional upstream Task, Candidate
+source, exact artifact, public-CI receipt, workflow pool, and benchmark receipt,
+but not Candidate reasoning. The Reviewer independently rebuilds shipped forms,
+rehashes the durable artifact, checks scope fidelity and benchmark fairness, and
+emits a closed receipt. The orchestrator cannot grant engineering acceptance.
 
 ## 7. Protected Lean Examiner
 
@@ -148,29 +156,36 @@ control is rejected, and exactly three targeted mutants are each rejected. The
 mutants target risks in the frozen subset; they are not an exhaustive mutation
 campaign. The Examiner emits a private receipt and a sanitized public receipt.
 
-## 8. Public 20-package campaign benchmark
+## 8. Current public campaign benchmark
 
 Performance runs on a dedicated paired runner, separate from the protected
-correctness Examiner. For admission to the public 20-package campaign, each
-bounded release supplies at least ten distinct scientific workflows. Every
-workflow compares AD and no-AD arms with the same pinned host model, physical
+correctness Examiner. The current campaign plans to study 20 packages, but that
+number is descriptive metadata, not a registration limit. For admission to the
+current public campaign, each bounded release supplies at least ten distinct
+scientific workflows. Every workflow compares AD and no-AD arms with the same
+pinned host model, physical
 coordinates, scientific product, initial state, stopping rule, and machine.
-Scientific equivalence is gated independently. Timings are positive and follow
-the frozen repeated-measurement policy.
+Scientific equivalence is gated independently. Each workflow binds a minimal
+measurement policy with at least seven warmed paired repetitions and median
+aggregation. It includes either the positive paired samples or a raw-sample
+receipt SHA-256. When a digest is used, the Editor retrieves and rehashes that
+receipt. The medians and speedup are recomputable from the bound samples; the
+declared repetition count must equal the sample count.
 
 For every workflow, strict `speedup = no_ad_time / ad_time > 1`. A median across
 workflows above one cannot rescue an individual workflow at or below one. The
-receipt binds exact scope, Task, candidate artifact, pool, runner commit/tree,
-environment, and machine. This gate applies only to this bounded public
-campaign; it does not alter existing AD-BENCH or web-benchmark scoring.
+receipt binds exact scope-definition source, optional upstream Task, candidate
+artifact, pool, runner commit/tree, environment, and machine. This gate applies
+only to this bounded public campaign; it does not alter existing AD-BENCH or
+web-benchmark scoring.
 
 ## 9. Registration record and nonclaims
 
-The final `RELEASE_SCOPE.json` binds exact scope, Task, Candidate artifact,
-public CI, collaborator pool, benchmark, Engineering Review, Examiner, and
-Editor/register identities. The Editor recomputes identity equality,
-interface-set equality, workflow-ID uniqueness, and the speedup ratios rather
-than trusting prose.
+The final `RELEASE_SCOPE.json` binds exact scope-definition source, optional
+upstream Task, Candidate artifact, public CI, collaborator pool, benchmark,
+Engineering Review, Examiner, and Editor/register identities. The Editor
+recomputes identity equality, interface-set equality, workflow-ID uniqueness,
+medians, and speedup ratios rather than trusting prose.
 
 Registration means only that the declared subset of that exact release
 satisfied this contract. It makes no full-host, maximal-coverage, other-version,
