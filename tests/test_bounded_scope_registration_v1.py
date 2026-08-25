@@ -615,6 +615,7 @@ class StrictSemanticValidatorContract(unittest.TestCase):
             "duplicate": '{"schema_version":"x","schema_version":"y"}',
             "nan": '{"value":NaN}',
             "infinity": '{"value":Infinity}',
+            "overflow": '{"value":1e999}',
         }
         with tempfile.TemporaryDirectory() as temporary:
             for name, payload in cases.items():

@@ -38,13 +38,21 @@ def _reject_nonfinite_constant(value: str) -> None:
     raise ValueError(f"non-finite JSON constant: {value}")
 
 
+def _parse_finite_float(value: str) -> float:
+    parsed = float(value)
+    if not math.isfinite(parsed):
+        raise ValueError(f"JSON number overflows finite range: {value}")
+    return parsed
+
+
 def load_json_strict(path: str | Path) -> Any:
-    """Load JSON while rejecting duplicate keys and NaN/Infinity extensions."""
+    """Load JSON while rejecting duplicates and every non-finite number."""
 
     return json.loads(
         Path(path).read_text(encoding="utf-8"),
         object_pairs_hook=_reject_duplicate_keys,
         parse_constant=_reject_nonfinite_constant,
+        parse_float=_parse_finite_float,
     )
 
 
