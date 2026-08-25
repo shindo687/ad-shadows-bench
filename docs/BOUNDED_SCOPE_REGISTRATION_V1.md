@@ -30,11 +30,24 @@ contain fictional example data, not registration evidence.
 
 ## 2. Scope selection and freeze
 
+`scope_definition_source_identity` names a candidate-independent per-package
+Lean Problem Repo with `authority_role=candidate_independent_problem_repo`. It is
+never the Candidate repository or a benchmark result branch. Its commit/tree and
+declared-scope digest are the public problem authority.
+
 Scope selection does not come from a workflow pool alone. It combines a bounded
 host API and scientific-semantic audit; independent value, derivative, domain,
 and output-topology oracles; implementation-feasibility prototypes; scientific
 value and use-case seeds; and any existing workflows that are already available.
 Existing workflows are optional at this stage.
+
+The objective is not a workflow-minimal interface set, and there is no fixed
+interface count. A time-bounded eligibility preflight includes all interfaces
+that pass: host public numerical capability; a continuous WRT; complete value,
+derivative, domain, and topology semantics; executable value behavior; an
+independent oracle; a feasible AD route; and a scientific use or direct-
+capability seed. Deferred or out-of-scope items need only concise reasons; this
+is no maximal coverage proof.
 
 Exploration and prototypes happen before scope freeze. They may screen public
 interfaces, routes, workflows, and likely performance, but they are not release
@@ -77,6 +90,12 @@ least one use case or direct capability case. Workflow seeds may supplement that
 evidence but cannot define interface semantics alone.
 
 ## 3. Collaborator contribution
+
+Workflow collaborators may start before final scope using pinned host callables
+and capability seeds without release interface IDs. Workflow discovery is not
+blocked by Problem Repo completion. After scope freeze, the orchestrator maps
+accepted workflow records to exported interface IDs before pool freeze. The
+final benchmark pool binds the frozen scope through `release_tuple_sha256`.
 
 A workflow collaborator hands the orchestrator one candidate-independent entry
 containing a workflow ID, pinned scientific model, AD product, no-AD method,

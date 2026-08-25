@@ -142,6 +142,8 @@ def semantic_errors(record: Any) -> list[str]:
         expected_scope_digest = canonical_sha256(scope)
         if scope_source.get("declared_scope_sha256") != expected_scope_digest:
             errors.append("declared_scope_sha256 does not match canonical declared_scope")
+        if scope_source.get("authority_role") != "candidate_independent_problem_repo":
+            errors.append("scope authority is not a candidate-independent Problem Repo")
 
     interfaces = [] if not isinstance(scope, dict) else scope.get(
         "exported_ad_interfaces", []
@@ -177,6 +179,24 @@ def semantic_errors(record: Any) -> list[str]:
 
     if record.get("registration_state") != "registered":
         return errors
+
+    problem_repository = (
+        scope_source.get("repository") if isinstance(scope_source, dict) else None
+    )
+    repository_aliases = {
+        "Candidate": record.get("candidate_identity", {})
+        .get("source", {})
+        .get("repository"),
+        "workflow pool": record.get("workflow_pool_identity", {})
+        .get("source", {})
+        .get("repository"),
+        "benchmark runner": record.get("benchmark_evidence", {})
+        .get("runner", {})
+        .get("repository"),
+    }
+    for role, repository in repository_aliases.items():
+        if problem_repository is not None and repository == problem_repository:
+            errors.append(f"Problem Repo must not alias the {role} repository")
 
     try:
         expected_candidate_tuple = candidate_tuple_sha256(record)

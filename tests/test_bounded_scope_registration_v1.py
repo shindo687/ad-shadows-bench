@@ -137,6 +137,16 @@ class BoundedSkillContracts(unittest.TestCase):
             "release_tuple_sha256",
             "--receipt-manifest",
             "materialized public receipts",
+            "candidate-independent per-package lean problem repo",
+            "not a workflow-minimal interface set",
+            "no fixed interface count",
+            "time-bounded eligibility preflight",
+            "all interfaces that pass",
+            "workflow collaborators may start before final scope",
+            "without release interface ids",
+            "maps accepted workflow records to exported interface ids",
+            "workflow discovery is not blocked by problem repo completion",
+            "final benchmark pool binds the frozen scope",
         ):
             with self.subTest(required=required):
                 self.assertIn(required, text)
@@ -283,7 +293,16 @@ class ReleaseScopeMachineContract(unittest.TestCase):
         source = record["scope_definition_source_identity"]
         self.assertEqual(
             set(source),
-            {"repository", "commit", "tree", "declared_scope_sha256"},
+            {
+                "repository",
+                "commit",
+                "tree",
+                "declared_scope_sha256",
+                "authority_role",
+            },
+        )
+        self.assertEqual(
+            source["authority_role"], "candidate_independent_problem_repo"
         )
 
         with_task = deepcopy(record)
@@ -300,6 +319,12 @@ class ReleaseScopeMachineContract(unittest.TestCase):
         missing_source = deepcopy(record)
         missing_source.pop("scope_definition_source_identity")
         self.assertTrue(_validation_errors(missing_source))
+
+        wrong_role = deepcopy(record)
+        wrong_role["scope_definition_source_identity"]["authority_role"] = (
+            "candidate_repo"
+        )
+        self.assertTrue(_validation_errors(wrong_role))
 
     def test_registration_is_open_ended_not_coupled_to_campaign_size(self):
         record = _example()
@@ -504,6 +529,20 @@ class ReleaseScopeMachineContract(unittest.TestCase):
             "private examiner receipt remains digest-only",
             "sanitized receipt binds its private digest",
             "does not create multi-seal custody",
+            "candidate-independent per-package lean problem repo",
+            "never the candidate repository",
+            "benchmark result branch",
+            "not a workflow-minimal interface set",
+            "no fixed interface count",
+            "time-bounded eligibility preflight",
+            "all interfaces that pass",
+            "concise reasons",
+            "no maximal coverage proof",
+            "workflow collaborators may start before final scope",
+            "without release interface ids",
+            "maps accepted workflow records to exported interface ids",
+            "workflow discovery is not blocked by problem repo completion",
+            "final benchmark pool binds the frozen scope",
         ):
             with self.subTest(required=required):
                 self.assertIn(required, text)
@@ -704,6 +743,39 @@ class StrictSemanticValidatorContract(unittest.TestCase):
                 errors = validator.verify_record(record, receipt_manifest)
                 self.assertTrue(errors)
                 self.assertTrue(any("receipt" in error for error in errors))
+
+    def test_problem_repo_cannot_alias_candidate_or_benchmark_repositories(self):
+        validator = _semantic_validator()
+        manifest = _receipt_manifest()
+        source_repository = _example()["scope_definition_source_identity"][
+            "repository"
+        ]
+        attacks = {}
+
+        candidate_alias = _example()
+        candidate_alias["candidate_identity"]["source"][
+            "repository"
+        ] = source_repository
+        attacks["candidate"] = candidate_alias
+
+        pool_alias = _example()
+        pool_alias["workflow_pool_identity"]["source"][
+            "repository"
+        ] = source_repository
+        attacks["workflow pool"] = pool_alias
+
+        benchmark_alias = _example()
+        benchmark_alias["benchmark_evidence"]["runner"][
+            "repository"
+        ] = source_repository
+        attacks["benchmark runner"] = benchmark_alias
+
+        for name, record in attacks.items():
+            with self.subTest(name=name):
+                errors = validator.verify_record(record, manifest)
+                self.assertTrue(
+                    any("problem repo" in error.lower() for error in errors), errors
+                )
 
     def test_materialized_receipt_hashes_conclusions_and_examiner_authority_are_checked(self):
         validator = _semantic_validator()

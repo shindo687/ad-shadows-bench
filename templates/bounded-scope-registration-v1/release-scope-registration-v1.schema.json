@@ -241,12 +241,19 @@
     "scope_definition_source_identity": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["repository", "commit", "tree", "declared_scope_sha256"],
+      "required": [
+        "repository",
+        "commit",
+        "tree",
+        "declared_scope_sha256",
+        "authority_role"
+      ],
       "properties": {
         "repository": {"$ref": "#/$defs/uri"},
         "commit": {"$ref": "#/$defs/git_oid"},
         "tree": {"$ref": "#/$defs/git_oid"},
-        "declared_scope_sha256": {"$ref": "#/$defs/sha256"}
+        "declared_scope_sha256": {"$ref": "#/$defs/sha256"},
+        "authority_role": {"const": "candidate_independent_problem_repo"}
       }
     },
     "upstream_task_identity": {

@@ -8,85 +8,73 @@ description: Use when a scientific AD package may qualify a declared host subset
 ## Purpose
 
 Produce one engineering-accepted bounded Candidate tuple while an independent
-collaborator workflow lane builds its later pool. This path is additive and does
-not replace route-open or full-package qualification. Follow
+collaborator workflow lane builds the later pool. This additive path does not
+replace route-open or full-package qualification. Follow
 [`docs/BOUNDED_SCOPE_REGISTRATION_V1.md`](../../docs/BOUNDED_SCOPE_REGISTRATION_V1.md)
-and its `RELEASE_SCOPE` schema; do not import or update strict-skill state.
+without importing strict-skill state.
 
-## Inputs and role boundary
+## Authority and scope
 
-Start from an exact scope-definition source identity. Select scope from a bounded
-host API/scientific-semantic audit, independent oracle/domain/output-topology
-evidence, feasibility prototypes, scientific-value/use-case seeds, and optional
-existing workflows. A complete ten-workflow pool is not a prerequisite to scope
-freeze. An upstream strict Task is optional. RELEASE_SCOPE itself is the lean
-frozen Task when no full Task exists.
+Start from a candidate-independent per-package Lean Problem Repo with
+`authority_role=candidate_independent_problem_repo`, never the Candidate
+repository or a benchmark result branch. An upstream strict Task is optional;
+RELEASE_SCOPE itself is the lean frozen Task otherwise. A ten-workflow pool is
+not a prerequisite to scope freeze.
 
-Keep the Candidate author away from protected tests, held-out truth,
-calibration controls, mutants, private receipts, and Examiner logs. Public
-workflows and public CI remain visible.
+Scope is not a workflow-minimal interface set and has no fixed interface count.
+The time-bounded eligibility preflight includes all interfaces that pass: host
+public numerical capability, continuous WRT, complete semantics/domain/topology,
+executable value, independent oracle, feasible AD route, and scientific use or
+capability seed. Give deferred items concise reasons; no maximal coverage proof.
+
+The Candidate author cannot access protected tests, held-out truth, controls,
+mutants, private receipts, or Examiner logs.
 
 ## Workflow
 
-1. **Explore and prototype.** Screen public interfaces against the host audit,
-   independent oracles, domains, topology, feasibility, value seeds, and any
-   optional workflows. Record gaps. Prototype bytes and timings are not release
-   evidence.
-2. **Freeze `RELEASE_SCOPE`.** Materialize a schema-valid `scope_frozen`
-   projection binding the scope-definition repository/commit/tree, declared
-   scope digest, complete exported-interface semantics, lightweight scientific
-   consumption seeds, and optional upstream strict Task. Public re-exports count.
-   `workflow_pool_identity` is forbidden here. Run
-   `tools/verify_bounded_scope_registration_v1.py` on the frozen projection.
-3. **Start parallel lanes.** Candidate construction may start after scope freeze.
-   In parallel, collaborators author candidate-independent workflows. If fewer
-   than ten runnable workflows exist, spawn a separate workflow author. The
-   workflow author cannot edit Candidate bytes or grant acceptance.
-4. **Build once.** Build and optimize one final Candidate artifact. Bind source
-   commit/tree and a durable immutable artifact locator and digest. A byte change
-   creates a new Candidate identity.
+1. **Explore and prototype.** Screen public interfaces using the host audit,
+   independent oracles, feasibility, value seeds, and optional workflows.
+   Prototype bytes and timings are not release evidence.
+2. **Freeze RELEASE_SCOPE.** Bind the Problem Repo commit/tree, scope digest,
+   complete exported-interface semantics, consumption seeds, and optional Task.
+   `workflow_pool_identity` is forbidden. Run
+   `tools/verify_bounded_scope_registration_v1.py` on this projection.
+3. **Start parallel lanes.** Candidate construction may start after scope
+   freeze. Workflow collaborators may start before final scope from pinned host
+   callables and capability seeds without release interface IDs; workflow
+   discovery is not blocked by Problem Repo completion. After freeze, the
+   orchestrator maps accepted workflow records to exported interface IDs. Spawn
+   a separate workflow author when fewer than ten runnable workflows exist.
+4. **Build once.** Build and optimize one final Candidate artifact. Bind its
+   source commit/tree, durable immutable locator, and digest. Changed bytes form
+   a new identity.
 5. **Run public CI.** Test install/import, declared surface, packaging, public
-   correctness, and workflow executability on the exact artifact. Failure
-   routes to a new artifact; it cannot be waived.
-6. **Freeze the candidate-independent workflow pool.** Freeze its exact identity
-   only after it contains at least ten runnable paired workflows. Workflow-pool
-   changes do not invalidate scope when exported interface semantics stay fixed;
+   correctness, and workflow execution on the exact artifact. Failure cannot be
+   waived.
+6. **Freeze the candidate-independent workflow pool.** Require at least ten
+   runnable paired workflows. Workflow-only changes do not invalidate scope;
    a workflow revealing a needed interface or semantic change returns to
-   exploration.
-7. **Run the paired campaign gate.** On a dedicated runner, execute at least ten
-   distinct same-model AD versus no-AD scientific workflows. For each, bind at
-   least seven warmed paired repetitions and inline ordered samples. Every pair
-   is `[ad_seconds, no_ad_seconds]`; digest-only timing evidence is insufficient.
-   Recompute both medians and speedup, gate scientific equivalence separately,
-   and require `speedup > 1` for every workflow. Bind exact pool, runner,
-   environment, machine, artifact, and receipt identities. Campaign size is
-   context, never a register cap or ordinal.
-8. **Delegate fresh Engineering Review.** Give a fresh Engineering Reviewer the
-   frozen public tuple without Candidate reasoning. Require independent rebuild,
-   durable-byte rehash, scope-fidelity and fairness attacks, and a closed
-   receipt. The orchestrator and Candidate author cannot accept their work.
-9. On review pass, hand the exact tuple to `adct-lean-release-examiner`. On any
-   missing identity, mismatch, or non-pass verdict, fail closed. Editor/register
-   occurs only after protected Examiner evidence and is outside this skill.
+   exploration. The final benchmark pool binds the frozen scope through
+   `release_tuple_sha256`.
+7. **Run the paired gate.** Each same-model workflow has at least seven warmed
+   paired repetitions and inline `[ad_seconds, no_ad_seconds]` samples. Recompute
+   medians and require scientific equivalence plus `speedup > 1` for every case.
+8. **Delegate fresh Engineering Review.** The fresh Engineering Reviewer gets
+   the frozen public tuple without Candidate reasoning and independently
+   rebuilds, rehashes, and attacks scope fidelity and benchmark fairness.
+9. On review pass, hand the exact tuple to `adct-lean-release-examiner`. Missing
+   evidence, mismatch, or non-pass must fail closed. Editor/register is later.
 
-`candidate_tuple_sha256` binds the frozen scope and exact Candidate artifact.
-`release_tuple_sha256` adds the frozen workflow pool. Public CI binds the
-candidate tuple; benchmark and Engineering Review bind the release tuple. The
-later Examiner and Editor bind that same release tuple. Editor/register must run
-the validator on the final record plus materialized public receipts:
+`candidate_tuple_sha256` binds scope plus Candidate artifact;
+`release_tuple_sha256` adds the pool. Public CI binds the Candidate tuple; later
+public evidence binds the release tuple. Editor/register validates the final
+record and materialized public receipts with the fixed canonical schema:
 
 ```text
 python tools/verify_bounded_scope_registration_v1.py RELEASE_SCOPE.json \
   --receipt-manifest PUBLIC_RECEIPTS.json
 ```
 
-The repository canonical schema is fixed; no schema override is accepted.
-
-## Output
-
-Return exact scope-definition source, optional upstream Task, Candidate source
-and artifact, public-CI, pool, benchmark, and Engineering Review identities plus
-explicit bounded nonclaims.
-Do not claim Examiner pass, registration, full-host coverage, or acceptance by
-an external reviewer. No attempt ledger, multi-seal custody, maximal-coverage
-proof, or Docker attestation chain is required; an environment lock is optional.
+Do not claim Examiner pass, registration, full-host coverage, or external
+acceptance. No attempt ledger, multi-seal custody, maximal-coverage proof, or
+Docker attestation chain is required.
