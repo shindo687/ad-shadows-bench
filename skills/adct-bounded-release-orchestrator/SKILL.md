@@ -7,48 +7,48 @@ description: Use when a scientific AD package may qualify a declared host subset
 
 ## Purpose
 
-Produce one engineering-accepted bounded Candidate tuple while an independent
-collaborator workflow lane builds the later pool. This additive path does not
-replace route-open or full-package qualification. Follow
+Produce one bounded Candidate tuple beside a collaborator workflow lane. This
+additive path does not replace route-open or full-package qualification. Follow
 [`docs/BOUNDED_SCOPE_REGISTRATION_V1.md`](../../docs/BOUNDED_SCOPE_REGISTRATION_V1.md)
-without importing strict-skill state.
+without strict-skill state.
 
 ## Authority and scope
 
-Start from a candidate-independent per-package Lean Problem Repo with
-`authority_role=candidate_independent_problem_repo`, never the Candidate
-repository or a benchmark result branch. An upstream strict Task is optional;
-RELEASE_SCOPE itself is the lean frozen Task otherwise. A ten-workflow pool is
+Start from a candidate-independent per-package Lean Problem Repo, never the
+Candidate repository or a benchmark result branch. An upstream strict Task is
+optional; RELEASE_SCOPE itself is the lean frozen Task. A ten-workflow pool is
 not a prerequisite to scope freeze.
 
-Use one canonical HTTPS repository URI: lowercase host, no port/userinfo/query/
-fragment, normalized non-percent-encoded path without dot segments or trailing
-slash, and the path must end in `.git`. Reject aliases; use no network lookup.
+Use one canonical HTTPS repository URI: lowercase host, no aliases or port,
+userinfo, query, fragment, dot segments, trailing slash, or percent encoding;
+the path must end in `.git`. Use no network lookup.
 
 Scope is not a workflow-minimal interface set and has no fixed interface count.
-Use an evidence-budgeted eligibility preflight: give every relevant public
-numerical interface family an inventory and host-value first pass, then include
-all interfaces that pass host numerical capability, continuous WRT, complete
-semantics/domain/topology, executable value, independent oracle, feasible AD
-route, and scientific use or capability seed. The budget bounds investigation,
-not eligibility or scientific value. Budget exhaustion alone records an
-unresolved item as `deferred` or `feasibility_unknown`, never `out_of_scope`;
-only affirmative semantic or scientific evidence supports `out_of_scope`.
-Later scope versions may promote deferred items. Give every disposition a
-concise reason; no maximal coverage proof.
+An evidence-budgeted eligibility preflight inventories every relevant public
+numerical family and runs a host-value first pass. Include all interfaces that
+pass capability, continuous-WRT, semantics/domain/topology, value, oracle, route,
+and scientific-use checks. Budget bounds investigation, not eligibility; budget
+exhaustion alone means `deferred` or `feasibility_unknown`, never `out_of_scope`.
+Only affirmative evidence supports `out_of_scope`. Later versions may promote
+deferrals; give concise reasons. No maximal coverage proof.
 
-The Candidate author cannot access protected tests, held-out truth, controls,
-mutants, private receipts, or Examiner logs.
+Before Candidate construction, a fresh read-only Reviewer assesses **scientific
+scope adequacy**: reconstruct the host-wide denominator; identify primary
+scientific capability families; challenge high-impact continuous deferrals;
+detect aliases and facades. Return `MUST_EXPAND` for an omitted feasible core
+family and `MUST_FIX` for wrong semantics/evidence. No fixed coverage ratio,
+interface count, or maximal coverage proof.
+
+The Candidate author cannot access protected tests or Examiner material.
 
 ## Workflow
 
-1. **Explore and prototype.** Screen public interfaces using the host audit,
-   independent oracles, feasibility, value seeds, and optional workflows.
-   Prototype bytes and timings are not release evidence.
-2. **Freeze RELEASE_SCOPE.** Bind the Problem Repo commit/tree, scope digest,
-   complete exported-interface semantics, consumption seeds, and optional Task.
-   `workflow_pool_identity` is forbidden. Run
-   `tools/verify_bounded_scope_registration_v1.py` on this projection.
+1. **Explore and prototype.** Screen interfaces, oracles, feasibility, seeds,
+   and optional workflows. Prototypes are not release evidence.
+2. **Freeze and review RELEASE_SCOPE.** Bind Problem Repo commit/tree, scope
+   digest, interface semantics, seeds, and optional Task.
+   `workflow_pool_identity` is forbidden. Run the verifier below, then require
+   scope-review `ACCEPT`; `MUST_FIX` or `MUST_EXPAND` returns to exploration.
 3. **Start parallel lanes.** Candidate construction may start after scope
    freeze. Workflow collaborators may start before final scope from pinned host
    callables and capability seeds without release interface IDs; workflow

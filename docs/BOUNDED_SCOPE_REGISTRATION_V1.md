@@ -64,6 +64,19 @@ scientific evidence supports `out_of_scope`. A later scope version may promote
 deferred items. Both dispositions need concise reasons. This is no maximal
 coverage proof.
 
+Before Candidate construction, a fresh read-only scope Reviewer assesses
+**scientific scope adequacy**. The Reviewer reconstructs a bounded host-wide
+denominator from the pinned official source, documentation, and runtime
+inventory; identifies the primary scientific capability families; challenges
+high-impact continuous families left deferred; and checks that aliases and
+facades do not inflate the included capability count. A high-impact deferral
+needs direct evidence, a bounded feasibility prototype, or a concrete revisit
+trigger. If a core feasible family is omitted, the verdict is `MUST_EXPAND`; an
+incorrect semantic or evidence binding is `MUST_FIX`. `ACCEPT` requires neither
+a fixed interface count nor a fixed coverage ratio and remains no maximal
+coverage proof. This review adds no schema, receipt type, or new pipeline role;
+it is the fresh review inside the scope-authoring loop.
+
 Exploration and prototypes happen before scope freeze. They may screen public
 interfaces, routes, workflows, and likely performance, but they are not release
 artifacts and cannot establish registration.

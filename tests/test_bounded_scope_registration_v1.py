@@ -166,6 +166,21 @@ class BoundedSkillContracts(unittest.TestCase):
                 self.assertIn(required, text)
         self.assertNotIn("matrixlab/lcm", text)
 
+    def test_fresh_reviewer_must_assess_scientific_scope_adequacy(self):
+        combined = _normalized(RELEASE_SKILL) + " " + _normalized(CONTRACT)
+        for required in (
+            "scientific scope adequacy",
+            "primary scientific capability families",
+            "host-wide denominator",
+            "high-impact continuous",
+            "aliases and facades",
+            "must_expand",
+            "no fixed coverage ratio",
+            "no maximal coverage proof",
+        ):
+            with self.subTest(required=required):
+                self.assertIn(required, combined)
+
     def test_lean_examiner_closes_every_interface_and_calibration(self):
         text = _normalized(EXAMINER_SKILL)
         for required in (
