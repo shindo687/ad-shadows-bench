@@ -55,6 +55,13 @@ mutants, private receipts, or Examiner logs.
    discovery is not blocked by Problem Repo completion. After freeze, the
    orchestrator maps accepted workflow records to exported interface IDs. Spawn
    a separate workflow author when fewer than ten runnable workflows exist.
+   Discover from official examples and documentation, then direct papers and
+   author code. When that coverage is sparse and `bohrium-lkm` is available,
+   use it as noncanonical discovery; MatrixLab/LCM is optional enrichment.
+   Confirm each retained workflow through a direct paper or official source and
+   a minimal public host runtime probe. If LKM is unavailable or returns no
+   result, record that status and continue with direct public search. There is
+   no query quota, and this path adds no new workflow schema or DSL.
 4. **Build once.** Build and optimize one final Candidate artifact. Bind its
    source commit/tree, durable immutable locator, and digest. Changed bytes form
    a new identity.

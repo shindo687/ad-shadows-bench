@@ -112,6 +112,15 @@ blocked by Problem Repo completion. After scope freeze, the orchestrator maps
 accepted workflow records to exported interface IDs before pool freeze. The
 final benchmark pool binds the frozen scope through `release_tuple_sha256`.
 
+Discovery starts with official examples and documentation, then direct papers
+and author code. When that coverage is sparse and `bohrium-lkm` is available,
+it is a noncanonical discovery source; MatrixLab/LCM is optional enrichment.
+Every retained workflow still requires a direct paper or official source and a
+minimal public host runtime probe. If LKM is unavailable or returns no result,
+the contributor records that status and continues with direct public search;
+neither scope nor Candidate work is blocked. There is no query quota, and this
+contract introduces no new workflow schema or DSL.
+
 A workflow collaborator hands the orchestrator one candidate-independent entry
 containing a workflow ID, pinned scientific model, AD product, no-AD method,
 scientific-equivalence gate, parameter domain, paired-run policy, and provenance.
