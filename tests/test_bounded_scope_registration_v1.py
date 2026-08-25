@@ -182,9 +182,17 @@ class BoundedSkillContracts(unittest.TestCase):
                 self.assertIn(required, combined)
 
     def test_problem_and_workflow_pool_repositories_are_distinct_before_timing(self):
-        combined = _normalized(RELEASE_SKILL) + " " + _normalized(CONTRACT)
-        self.assertIn("distinct canonical repository identities", combined)
-        self.assertIn("before any candidate timing", combined)
+        skill = _normalized(RELEASE_SKILL)
+        contract = _normalized(CONTRACT)
+        for text in (skill, contract):
+            self.assertIn("distinct canonical repository identities", text)
+            self.assertIn("before any candidate timing", text)
+        for required in (
+            "creates a new pool identity",
+            "requires fresh pool review",
+            "failed release tuple",
+        ):
+            self.assertIn(required, contract)
 
     def test_lean_examiner_closes_every_interface_and_calibration(self):
         text = _normalized(EXAMINER_SKILL)
