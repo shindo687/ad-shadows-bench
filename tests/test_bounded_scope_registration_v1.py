@@ -164,6 +164,7 @@ class BoundedSkillContracts(unittest.TestCase):
         ):
             with self.subTest(required=required):
                 self.assertIn(required, text)
+        self.assertNotIn("matrixlab/lcm", text)
 
     def test_lean_examiner_closes_every_interface_and_calibration(self):
         text = _normalized(EXAMINER_SKILL)
@@ -579,6 +580,7 @@ class ReleaseScopeMachineContract(unittest.TestCase):
         ):
             with self.subTest(required=required):
                 self.assertIn(required, text)
+        self.assertNotIn("matrixlab/lcm", text)
 
 
 class StrictSemanticValidatorContract(unittest.TestCase):

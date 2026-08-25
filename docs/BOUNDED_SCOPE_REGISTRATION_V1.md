@@ -114,7 +114,7 @@ final benchmark pool binds the frozen scope through `release_tuple_sha256`.
 
 Discovery starts with official examples and documentation, then direct papers
 and author code. When that coverage is sparse and `bohrium-lkm` is available,
-it is a noncanonical discovery source; MatrixLab/LCM is optional enrichment.
+it is a noncanonical discovery source.
 Every retained workflow still requires a direct paper or official source and a
 minimal public host runtime probe. If LKM is unavailable or returns no result,
 the contributor records that status and continues with direct public search;

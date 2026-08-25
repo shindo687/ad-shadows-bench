@@ -57,7 +57,7 @@ mutants, private receipts, or Examiner logs.
    a separate workflow author when fewer than ten runnable workflows exist.
    Discover from official examples and documentation, then direct papers and
    author code. When that coverage is sparse and `bohrium-lkm` is available,
-   use it as noncanonical discovery; MatrixLab/LCM is optional enrichment.
+   use it as noncanonical discovery.
    Confirm each retained workflow through a direct paper or official source and
    a minimal public host runtime probe. If LKM is unavailable or returns no
    result, record that status and continue with direct public search. There is
