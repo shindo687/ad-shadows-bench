@@ -43,6 +43,13 @@ different digest cannot satisfy the old artifact identity. The same bytes may
 be reprovisioned through an additive locator/readback receipt; changed bytes
 invalidate artifact review.
 
+Artifact provisioning is a first-class pipeline state. When review has closed
+the Candidate but exact shipped bytes lack a durable locator,
+engineering_accepted remains withheld until fresh remote readback closes. An
+additive artifact-locator commit does not replace Candidate identity or its
+Engineering Review; it carries only exact bytes, delivery metadata, and a
+reviewed readback receipt bound to the unchanged Candidate tuple.
+
 Use only these outcomes:
 
 - `ACCEPT`: derive `engineering_accepted` for the exact candidate only after the

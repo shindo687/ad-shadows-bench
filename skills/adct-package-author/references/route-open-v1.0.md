@@ -15,6 +15,23 @@ entries/products/WRTs, workflow graph/bindings, route policy, domains, fixture
 and source-input identities, and L3 dispositions. Candidate start never opens
 official final.
 
+Lifecycle mechanics are explicit and phase-aware. The same deterministic
+projection must recognize the exact author-draft, freeze, and ready phases; it
+must not force every input back to draft. At each phase, a materializer replay
+of the committed public inputs is byte-identical and Git-clean. Any helper,
+sanity check, manifest, or checksum that changes under its own fresh replay is
+a mechanics defect and returns to Author repair plus fresh preservation review.
+
+Exact lifecycle identity is supplied by an issuer-owned external lifecycle
+authority outside every Task subject tree. It binds the author, freeze, and
+ready commit/tree/sole-parent triples without embedding a commit's own identity
+inside its tree. A fresh remote clone must validate the authority even when
+superseded objects are absent: canonical superseded hashes are rejected before
+Git resolution and, when the objects exist, again after resolution. After
+issuance, a `release/current` branch may point directly at the exact ready
+commit and serve as the default browsing ref; review, issuance, and historical
+refs remain separate evidence and are not merged into the Task tree.
+
 The external receipt, not frozen task source, records the exact ready identity.
 Issue only after `verify_issuance_v1.py` resolves the local Git commit objects,
 trees, sole-parent author→freeze→ready relation, and the canonical committed

@@ -54,6 +54,10 @@ Hidden cases, values, tolerances, mutants, and full receipts remain in custody.
    `EXAMINER_EVIDENCE_READY`. Peer Reviewer, Editor, and registration are outside
    this Orchestrator.
 
+Without custody, Builder may freeze only a public-safe skeleton. It remains
+`calibration_ready=false` with `EXAMINER_ARTIFACT_NOT_PROVISIONED`; it is useful
+for coverage and leakage review but cannot be promoted to calibration.
+
 ## Repair and stop decisions
 
 - `TASK_DEFECT`: the issued contract cannot represent a required scientific

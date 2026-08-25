@@ -38,6 +38,13 @@ different digest cannot satisfy the old artifact identity. The same bytes may
 be reprovisioned with an additive locator/readback receipt; changed bytes
 invalidate artifact review.
 
+Artifact provisioning is a first-class pipeline state. If the review result is
+otherwise acceptable but the immutable locator is absent or unreadable,
+engineering_accepted remains withheld. A later additive artifact-locator
+commit does not replace Candidate identity, source review, or artifact digest;
+it must bind and expose the same bytes, then receive its own fresh remote
+readback receipt before the existing Candidate tuple can advance.
+
 ## Invalidation
 
 | Change | Required action |

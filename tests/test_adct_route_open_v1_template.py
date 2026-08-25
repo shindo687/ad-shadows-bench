@@ -227,8 +227,8 @@ class VersionAndDocumentationControls(unittest.TestCase):
 
     def test_candidate_pipeline_skill_is_integrated_byte_for_byte(self):
         expected = {
-            "SKILL.md": "fe345ddb2cd6e6e270fafb5975ff1d992ae221505566b0be499227bb8528a631",
-            "references/contracts.md": "3050b0c98f56e087f4fc66abd9f0cf46c8ced6dd623e4e60a0012c10ec2dbbc0",
+            "SKILL.md": "04191034158464e2900cfc286f11630b6c322e8c7258979ed9c554f51d9e37be",
+            "references/contracts.md": "5d60d81fe9ceac9ad021035b2e3a4d8dc6cb4d76b63207fff75c69769ed6a213",
             "agents/openai.yaml": "e7990e48d3482132ab6ad8f02d3a8375bece28647ee002597e88d2a926221042",
         }
         root = REPOSITORY / "skills/adct-candidate-pipeline"

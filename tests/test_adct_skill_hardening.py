@@ -61,6 +61,9 @@ def _artifact_guidance_errors(text: str) -> list[str]:
         "different digest cannot satisfy the old artifact identity",
         "additive locator/readback receipt",
         "changed bytes invalidate artifact review",
+        "artifact provisioning is a first-class pipeline state",
+        "engineering_accepted remains withheld",
+        "artifact-locator commit does not replace candidate identity",
     ):
         if required not in text:
             errors.append(f"missing: {required}")

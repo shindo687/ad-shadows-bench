@@ -147,6 +147,27 @@ class VersionRoutingControls(unittest.TestCase):
 
 
 class TaskOrchestratorControls(unittest.TestCase):
+    def test_v1_lifecycle_is_phase_aware_and_fresh_remote_portable(self):
+        text = " ".join(
+            (
+                _normalized(SKILL_ROOT / "references/task-orchestrator.md"),
+                _normalized(SKILL_ROOT / "references/route-open-v1.0.md"),
+            )
+        )
+        for required in (
+            "author-draft, freeze, and ready",
+            "phase-aware lifecycle projection",
+            "materializer replay",
+            "byte-identical and git-clean",
+            "issuer-owned external lifecycle authority",
+            "outside every task subject tree",
+            "fresh remote clone",
+            "superseded objects are absent",
+            "release/current",
+        ):
+            with self.subTest(required=required):
+                self.assertIn(required, text)
+
     def test_one_parent_author_reviewer_loop_is_role_separated(self):
         path = SKILL_ROOT / "references/task-orchestrator.md"
         self.assertTrue(path.is_file())

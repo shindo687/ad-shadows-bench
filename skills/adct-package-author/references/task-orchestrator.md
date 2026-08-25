@@ -128,6 +128,14 @@ protected science bytes and normalized authority are unchanged, this does not
 repeat the accepted scientific review; it is a lifecycle/mechanics migration,
 not a new science-authoring round.
 
+The parent also pressure-tests lifecycle portability before issuance. It
+requires a phase-aware lifecycle projection over author-draft, freeze, and
+ready, a byte-identical and Git-clean materializer replay, and an issuer-owned
+external lifecycle authority outside every Task subject tree. The final check
+must run from a fresh remote clone where superseded objects are absent as well
+as from a repository where those objects resolve. Once issued, `release/current`
+may be the default browsing ref only when it points to the exact ready commit.
+
 The same reviewer identity may rereview, but each rereview starts fresh from
 the new exact subject and reruns affected evidence. The prior writable Author
 worktree is never the Reviewer subject.

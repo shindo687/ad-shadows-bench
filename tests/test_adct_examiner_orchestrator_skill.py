@@ -209,6 +209,22 @@ class ExaminerOrchestratorSkillContract(unittest.TestCase):
         self.assertIn("named custody locator is not access authority", combined)
         self.assertIn("must not be followed", combined)
 
+    def test_public_skeleton_receipts_and_locks_are_schema_first(self):
+        combined = _normalized(EXAMINER / "SKILL.md") + " " + _normalized(
+            EXAMINER / "references/contracts.md"
+        )
+        for required in (
+            "public-safe skeleton",
+            "calibration_ready=false",
+            "schema-first",
+            "exact allowlist",
+            "unknown top-level and nested fields",
+            "candidate, custody, hidden, tolerance, or log markers",
+            "examiner_artifact_not_provisioned",
+        ):
+            with self.subTest(required=required):
+                self.assertIn(required, combined)
+
 
 if __name__ == "__main__":  # pragma: no cover
     unittest.main()

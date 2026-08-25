@@ -62,6 +62,16 @@ closed checklist, but not Builder reasoning. It independently checks pack/Task
 set equality, oracle independence, evaluator sensitivity, operation binding,
 sandbox separation, negative cases, and sanitized receipt leakage.
 
+A public-safe skeleton produced before custody remains
+`calibration_ready=false` with `EXAMINER_ARTIFACT_NOT_PROVISIONED`. Every public
+lock and sanitized receipt is schema-first: the runner executes the exact JSON
+Schema before semantic checks. Public maps use an exact allowlist, schemas
+reject unknown top-level and nested fields, and public projections reject
+Candidate, custody, hidden, tolerance, or log markers even when their values
+are empty, zero, or otherwise harmless. A public-skeleton review can close only
+mechanics and leakage boundaries; it cannot return calibration or Examiner
+acceptance.
+
 Controls-only calibration uses a correct engineering control, no-AD/NOP, and a
 minimal targeted-error set spanning applicable G0/L1/L2/L3/L4 categories. The
 real Candidate remains inaccessible. Repeatable provisioning checks occur before
