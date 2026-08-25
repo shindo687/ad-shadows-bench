@@ -107,6 +107,12 @@ class BoundedSkillContracts(unittest.TestCase):
             "upstream strict task is optional",
             "seven warmed paired repetitions",
             "raw-sample",
+            "parallel",
+            "not a prerequisite to scope freeze",
+            "candidate construction may start",
+            "freeze the candidate-independent workflow pool",
+            "do not invalidate scope",
+            "needed interface or semantic change",
         ):
             with self.subTest(required=required):
                 self.assertIn(required, text)
@@ -122,6 +128,8 @@ class BoundedSkillContracts(unittest.TestCase):
             "domain",
             "artifact",
             "workflow",
+            "scientific consumption case",
+            "full workflow or direct capability case",
             "correct control",
             "nop/no-ad",
             "exactly three targeted mutants",
@@ -166,7 +174,6 @@ class ReleaseScopeMachineContract(unittest.TestCase):
                 "record_kind",
                 "declared_scope",
                 "scope_definition_source_identity",
-                "workflow_pool_identity",
                 "claims",
             )
         }
@@ -176,10 +183,57 @@ class ReleaseScopeMachineContract(unittest.TestCase):
         frozen["candidate_identity"] = deepcopy(registered["candidate_identity"])
         self.assertTrue(_validation_errors(frozen))
 
-        missing_pool = deepcopy(frozen)
-        missing_pool.pop("candidate_identity")
-        missing_pool.pop("workflow_pool_identity")
-        self.assertTrue(_validation_errors(missing_pool))
+        pool_at_scope_freeze = deepcopy(frozen)
+        pool_at_scope_freeze.pop("candidate_identity")
+        pool_at_scope_freeze["workflow_pool_identity"] = deepcopy(
+            registered["workflow_pool_identity"]
+        )
+        self.assertTrue(_validation_errors(pool_at_scope_freeze))
+
+        missing_registered_pool = deepcopy(registered)
+        missing_registered_pool.pop("workflow_pool_identity")
+        self.assertTrue(_validation_errors(missing_registered_pool))
+
+    def test_scope_freeze_has_complete_interface_semantics_and_lightweight_seeds(self):
+        scope = _example()["declared_scope"]
+        evidence = scope["scope_selection_evidence"]
+        self.assertEqual(
+            set(evidence),
+            {
+                "host_api_semantic_audit_ref",
+                "independent_oracle_domain_topology_ref",
+                "implementation_feasibility_ref",
+                "scientific_consumption_seeds",
+            },
+        )
+        seeds = evidence["scientific_consumption_seeds"]
+        seed_ids = {seed["seed_id"] for seed in seeds}
+        self.assertTrue(seed_ids)
+        self.assertTrue(any(seed["kind"] != "workflow" for seed in seeds))
+
+        for interface in scope["exported_ad_interfaces"]:
+            self.assertTrue(
+                {
+                    "value_semantics",
+                    "derivative_semantics",
+                    "domain_semantics",
+                    "output_topology",
+                    "scientific_consumption_seed_ids",
+                }.issubset(interface)
+            )
+            self.assertTrue(set(interface["scientific_consumption_seed_ids"]) <= seed_ids)
+
+        missing_semantics = _example()
+        missing_semantics["declared_scope"]["exported_ad_interfaces"][0].pop(
+            "domain_semantics"
+        )
+        self.assertTrue(_validation_errors(missing_semantics))
+
+        missing_seeds = _example()
+        missing_seeds["declared_scope"]["scope_selection_evidence"].pop(
+            "scientific_consumption_seeds"
+        )
+        self.assertTrue(_validation_errors(missing_seeds))
 
     def test_scope_source_is_mandatory_and_strict_task_is_optional(self):
         record = _example()
@@ -239,6 +293,12 @@ class ReleaseScopeMachineContract(unittest.TestCase):
             for item in record["examiner_evidence"]["interface_results"]
         }
         self.assertEqual(declared, examined)
+        self.assertTrue(
+            all(
+                item["scientific_consumption"] == "pass"
+                for item in record["examiner_evidence"]["interface_results"]
+            )
+        )
 
         workflows = record["benchmark_evidence"]["paired_workflows"]
         workflow_ids = [item["workflow_id"] for item in workflows]
@@ -310,6 +370,12 @@ class ReleaseScopeMachineContract(unittest.TestCase):
         )
         mutations["missing examiner category"] = incomplete_interface
 
+        missing_consumption_case = _example()
+        missing_consumption_case["examiner_evidence"]["interface_results"][0].pop(
+            "scientific_consumption"
+        )
+        mutations["missing scientific consumption case"] = missing_consumption_case
+
         missing_private_receipt = _example()
         missing_private_receipt["examiner_evidence"].pop("private_receipt_sha256")
         mutations["missing private receipt identity"] = missing_private_receipt
@@ -363,6 +429,14 @@ class ReleaseScopeMachineContract(unittest.TestCase):
             "release_scope itself is the lean frozen task",
             "seven warmed paired repetitions",
             "medians and speedup are recomputable",
+            "parallel lanes",
+            "not require ten executable workflows",
+            "candidate construction may start",
+            "workflow_pool_identity is forbidden",
+            "workflow pool changes do not invalidate scope",
+            "needed interface or semantic change",
+            "scientific consumption case",
+            "full workflow or direct capability case",
         ):
             with self.subTest(required=required):
                 self.assertIn(required, text)

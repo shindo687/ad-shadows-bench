@@ -27,28 +27,30 @@ The machine contract is
 [`RELEASE_SCOPE.json`](../templates/bounded-scope-registration-v1/RELEASE_SCOPE.json)
 contains fictional example data, not registration evidence.
 
-## 2. Candidate-independent workflow pool and scope freeze
+## 2. Scope selection and freeze
 
-The release orchestrator starts from a candidate-independent collaborator
-workflow and benchmark pool: scientific workflows, same-model no-AD arms,
-fairness rules, and expected scientific products are authored without access to
-the Candidate implementation or its observed outputs. When fewer than ten
-eligible workflows exist, a separate workflow author expands the pool before
-scope freeze.
+Scope selection does not come from a workflow pool alone. It combines a bounded
+host API and scientific-semantic audit; independent value, derivative, domain,
+and output-topology oracles; implementation-feasibility prototypes; scientific
+value and use-case seeds; and any existing workflows that are already available.
+Existing workflows are optional at this stage.
 
 Exploration and prototypes happen before scope freeze. They may screen public
 interfaces, routes, workflows, and likely performance, but they are not release
-artifacts and cannot establish registration. The pool may inform scope choice;
-it must not be retrofitted to a Candidate result.
+artifacts and cannot establish registration.
 
 Scope freeze binds:
 
 - the exact host repository, commit, tree, package version, and included public
   modules or namespaces;
 - the exact scope-definition source repository, commit, and tree;
-- the exact candidate-independent workflow-pool repository, commit, and tree;
 - an explicit subset boundary rule;
-- the complete inventory of exported AD interfaces in the subset;
+- the complete inventory and value, derivative, domain, output-topology, and
+  scientific-consumption semantics of every exported AD interface in the subset;
+- lightweight workflow, use-case, or direct-capability consumption seed
+  references for every interface;
+- evidence references for the host audit, independent oracle/domain/topology
+  plan, and feasibility prototypes;
 - the SHA-256 of the UTF-8 RFC 8785 JSON-canonicalized `declared_scope` object;
   and
 - when one exists, the optional upstream strict Task identity.
@@ -58,7 +60,9 @@ The orchestrator materializes these fields as a schema-valid `scope_frozen`
 evidence, but `declared_scope`, its digest, and the scope-definition source must
 remain unchanged. RELEASE_SCOPE itself is the lean frozen Task for a package
 without an upstream full ADCT Task. A `scope_frozen` projection containing
-Candidate or later-stage evidence is invalid.
+Candidate or later-stage evidence is invalid. It does not require ten executable
+workflows. workflow_pool_identity is forbidden at `scope_frozen` and required
+only in the final registered record.
 
 Public re-exports count. Each exported interface has a stable interface ID,
 qualified public name, derivative product, and scientific purpose. Adding,
@@ -77,11 +81,23 @@ repair, or reject the entry; accepted entries freeze with the workflow pool.
 Contributors do not freeze scope, accept engineering, examine correctness, or
 register releases.
 
+After scope freeze, Candidate construction and collaborator workflow authoring
+run as parallel lanes. Candidate construction may start immediately from the
+frozen interface semantics. Collaborators continue building independent
+same-model AD/no-AD workflows. The orchestrator freezes the candidate-independent
+workflow pool only after at least ten runnable workflows exist and before paired
+benchmark execution.
+
+Workflow pool changes do not invalidate scope when exported interface semantics
+remain unchanged. A workflow that reveals a needed interface or semantic change
+returns the scope lane to exploration and invalidates downstream Candidate
+evidence.
+
 ## 4. Roles and handoffs
 
 | Contributor | Responsibility | Handoff |
 |-|-|-|
-| Release orchestrator | Curate the independent pool; explore/prototype; freeze scope; build and optimize one final Candidate artifact; run public CI and paired benchmarks | Exact scope-definition source, optional upstream Task, candidate/artifact, CI, pool, runner, and benchmark identities |
+| Release orchestrator | Audit and freeze scope; coordinate parallel Candidate and workflow lanes; freeze the later independent pool; run public CI and paired benchmarks | Exact scope-definition source, optional upstream Task, candidate/artifact, CI, pool, runner, and benchmark identities |
 | Fresh Engineering Reviewer | Rebuild and independently review the exact final artifact and public evidence | Accepted or rejected engineering receipt; no Candidate edits |
 | Lean Examiner | In protected CI, calibrate and verify every frozen interface using held-out cases | Private receipt plus sanitized public receipt; no hidden truth to the Candidate author |
 | Editor | Verify identity and interface-set equality and decide `register` or `reject` | Decision bound to the exact evidence tuple |
@@ -94,14 +110,17 @@ process.
 
 ## 5. Fail-closed lifecycle
 
-Only these forward transitions are valid:
+The Candidate and workflow branches are parallel lanes. Only these forward
+transitions are valid:
 
 | From | Required event | To |
 |-|-|-|
-| `exploring` | Independent workflow pool and interface inventory are sufficient; exact scope-definition source freezes | `scope_frozen` |
+| `exploring` | Interface semantics, selection evidence, and lightweight consumption seeds are complete; exact scope-definition source freezes | `scope_frozen` |
 | `scope_frozen` | One final Candidate artifact freezes | `candidate_artifact_frozen` |
+| `scope_frozen` | Independent collaborators continue authoring runnable paired workflows | `workflow_authoring` |
 | `candidate_artifact_frozen` | Public CI passes the exact artifact | `public_ci_passed` |
-| `public_ci_passed` | Dedicated runner passes every paired workflow gate | `benchmark_passed` |
+| `workflow_authoring` | At least ten runnable workflows freeze under one exact pool identity | `workflow_pool_frozen` |
+| `public_ci_passed` + `workflow_pool_frozen` | Dedicated runner passes every paired workflow gate | `benchmark_passed` |
 | `benchmark_passed` | Fresh Engineering Reviewer accepts exact source, artifact, CI, and benchmark evidence | `engineering_review_passed` |
 | `engineering_review_passed` | Protected-CI Lean Examiner passes calibration and every interface | `protected_examiner_passed` |
 | `protected_examiner_passed` | Editor verifies all identities and bounded nonclaims | `editor_accepted` |
@@ -113,8 +132,10 @@ artifact leaves the release unregistered.
 
 A Candidate change creates a new candidate/artifact identity and requires fresh
 public CI, paired benchmark, Engineering Review, protected examination, and
-Editor decision. A scope-definition source, optional upstream Task, or frozen
-pool change returns to `exploring`.
+Editor decision. A scope-definition source, optional upstream Task, or exported
+interface semantic change returns to `exploring`. A workflow-only pool change
+restarts the workflow/benchmark lane without invalidating scope or a semantically
+unchanged Candidate.
 An Examiner defect requires a new Examiner identity and calibration; a benchmark
 defect requires a new benchmark identity. Failed or partial evidence is never
 repaired in place or converted to pass by changing expected results.
@@ -144,7 +165,8 @@ and include held-out cases for:
 - output topology: type, dtype, shape, structure, and finiteness;
 - valid and invalid domain behavior;
 - the built artifact and public import/call path; and
-- at least one real scientific workflow consuming the interface.
+- at least one scientific consumption case: a full workflow or direct capability
+  case consuming the interface.
 
 Every check must pass. Representative sampling cannot stand in for an exported
 interface. Correctness stays in the Examiner; timing cannot compensate for a

@@ -22,22 +22,53 @@
         "interface_id": "susceptibility-gradient",
         "qualified_name": "example_host.ad.linear_response.susceptibility_gradient",
         "derivative_product": "gradient",
-        "scientific_purpose": "Differentiate a scalar response with respect to physical controls."
+        "scientific_purpose": "Differentiate a scalar response with respect to physical controls.",
+        "value_semantics": "Returns the scalar susceptibility for the prepared physical model.",
+        "derivative_semantics": "Returns the gradient with respect to the declared physical-control vector.",
+        "domain_semantics": "Finite real controls inside the prepared model's declared response domain.",
+        "output_topology": "Scalar float64 value plus a finite float64 gradient matching the control-vector shape.",
+        "scientific_consumption_seed_ids": [
+          "response-inference-use-case"
+        ]
       },
       {
         "interface_id": "response-jvp",
         "qualified_name": "example_host.ad.linear_response.response_jvp",
         "derivative_product": "jvp",
-        "scientific_purpose": "Propagate a physical tangent through the response map."
+        "scientific_purpose": "Propagate a physical tangent through the response map.",
+        "value_semantics": "Returns the prepared response vector and its directional variation.",
+        "derivative_semantics": "The JVP is linear in the declared tangent and differentiates the public response map.",
+        "domain_semantics": "Finite model controls and a tangent with the same declared control topology.",
+        "output_topology": "Two finite float64 vectors with the prepared response topology.",
+        "scientific_consumption_seed_ids": [
+          "response-jvp-capability-case"
+        ]
       }
     ],
+    "scope_selection_evidence": {
+      "host_api_semantic_audit_ref": "evidence/host-api-semantic-audit.json",
+      "independent_oracle_domain_topology_ref": "evidence/oracle-domain-topology-plan.json",
+      "implementation_feasibility_ref": "evidence/feasibility-prototype-receipt.json",
+      "scientific_consumption_seeds": [
+        {
+          "seed_id": "response-inference-use-case",
+          "kind": "use_case",
+          "reference": "evidence/seeds/response-inference.md"
+        },
+        {
+          "seed_id": "response-jvp-capability-case",
+          "kind": "direct_capability_case",
+          "reference": "evidence/seeds/response-jvp-capability.md"
+        }
+      ]
+    },
     "inventory_complete_for_declared_subset": true
   },
   "scope_definition_source_identity": {
     "repository": "https://example.invalid/example-scope-definition.git",
     "commit": "4444444444444444444444444444444444444444",
     "tree": "5555555555555555555555555555555555555555",
-    "declared_scope_sha256": "5cff09ac26af76de61855e647e42dada1f7d3204af690065491729e7a69c4bcb"
+    "declared_scope_sha256": "1f101ebfbe6dfd9184220eccbff9d08ccfac96a22a2363f76044e2691f783ba2"
   },
   "workflow_pool_identity": {
     "source": {
@@ -335,7 +366,7 @@
         "output_topology": "pass",
         "domain": "pass",
         "artifact": "pass",
-        "workflow": "pass"
+        "scientific_consumption": "pass"
       },
       {
         "interface_id": "response-jvp",
@@ -344,7 +375,7 @@
         "output_topology": "pass",
         "domain": "pass",
         "artifact": "pass",
-        "workflow": "pass"
+        "scientific_consumption": "pass"
       }
     ],
     "calibration": {

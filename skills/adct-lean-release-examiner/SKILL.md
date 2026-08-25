@@ -30,8 +30,9 @@ occurs outside the Candidate process.
 
 1. Build the smallest Candidate-free Examiner pack whose interface inventory
    exactly equals the frozen scope inventory. For every exported AD interface,
-   include held-out value, derivative, output topology, domain, artifact, and
-   scientific workflow cases. Output topology covers type, dtype, shape,
+   include held-out value, derivative, output topology, domain, artifact, and at
+   least one scientific consumption case. A consumption case may be a full
+   workflow or direct capability case. Output topology covers type, dtype, shape,
    structure, and finiteness. Sampling some interfaces cannot qualify the set.
 2. Freeze pack, engine, environment, and sanitized-projection identities. A
    fresh protected reviewer attacks interface-set equality, oracle independence,

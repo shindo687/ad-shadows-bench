@@ -10,7 +10,6 @@
     "registration_state",
     "declared_scope",
     "scope_definition_source_identity",
-    "workflow_pool_identity",
     "claims"
   ],
   "properties": {
@@ -43,6 +42,7 @@
           {"required": ["candidate_identity"]},
           {"required": ["public_ci"]},
           {"required": ["benchmark_evidence"]},
+          {"required": ["workflow_pool_identity"]},
           {"required": ["engineering_review"]},
           {"required": ["examiner_evidence"]},
           {"required": ["editor_decision"]}
@@ -55,6 +55,7 @@
       },
       "required": [
         "candidate_identity",
+        "workflow_pool_identity",
         "public_ci",
         "benchmark_evidence",
         "engineering_review",
@@ -98,7 +99,12 @@
         "interface_id",
         "qualified_name",
         "derivative_product",
-        "scientific_purpose"
+        "scientific_purpose",
+        "value_semantics",
+        "derivative_semantics",
+        "domain_semantics",
+        "output_topology",
+        "scientific_consumption_seed_ids"
       ],
       "properties": {
         "interface_id": {"$ref": "#/$defs/identifier"},
@@ -117,7 +123,17 @@
             "value_and_derivative"
           ]
         },
-        "scientific_purpose": {"type": "string", "minLength": 1}
+        "scientific_purpose": {"type": "string", "minLength": 1},
+        "value_semantics": {"type": "string", "minLength": 1},
+        "derivative_semantics": {"type": "string", "minLength": 1},
+        "domain_semantics": {"type": "string", "minLength": 1},
+        "output_topology": {"type": "string", "minLength": 1},
+        "scientific_consumption_seed_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/identifier"}
+        }
       }
     },
     "declared_scope": {
@@ -129,6 +145,7 @@
         "included_public_modules",
         "boundary_rule",
         "exported_ad_interfaces",
+        "scope_selection_evidence",
         "inventory_complete_for_declared_subset"
       ],
       "properties": {
@@ -159,7 +176,53 @@
           "uniqueItems": true,
           "items": {"$ref": "#/$defs/exported_interface"}
         },
+        "scope_selection_evidence": {
+          "$ref": "#/$defs/scope_selection_evidence"
+        },
         "inventory_complete_for_declared_subset": {"const": true}
+      }
+    },
+    "scope_selection_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "host_api_semantic_audit_ref",
+        "independent_oracle_domain_topology_ref",
+        "implementation_feasibility_ref",
+        "scientific_consumption_seeds"
+      ],
+      "properties": {
+        "host_api_semantic_audit_ref": {"type": "string", "minLength": 1},
+        "independent_oracle_domain_topology_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "implementation_feasibility_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scientific_consumption_seeds": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/scientific_consumption_seed"}
+        },
+        "existing_workflow_refs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "scientific_consumption_seed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["seed_id", "kind", "reference"],
+      "properties": {
+        "seed_id": {"$ref": "#/$defs/identifier"},
+        "kind": {"enum": ["use_case", "direct_capability_case", "workflow"]},
+        "reference": {"type": "string", "minLength": 1}
       }
     },
     "scope_definition_source_identity": {
@@ -345,7 +408,7 @@
         "output_topology",
         "domain",
         "artifact",
-        "workflow"
+        "scientific_consumption"
       ],
       "properties": {
         "interface_id": {"$ref": "#/$defs/identifier"},
@@ -354,7 +417,7 @@
         "output_topology": {"const": "pass"},
         "domain": {"const": "pass"},
         "artifact": {"const": "pass"},
-        "workflow": {"const": "pass"}
+        "scientific_consumption": {"const": "pass"}
       }
     },
     "calibration": {
