@@ -17,7 +17,14 @@ CONTRACT = REPOSITORY / "docs/BOUNDED_SCOPE_REGISTRATION_V1_1.md"
 CLASSIFIER_PATH = REPOSITORY / "tools/classify_bounded_registration_v1_1.py"
 FIXTURE_PATH = REPOSITORY / "tests/fixtures/bounded-registration-v1-1/decision-cases.json"
 REVIEWER_SKILL = REPOSITORY / "skills/adct-registration-reviewer/SKILL.md"
-EXAMINER_SKILL = REPOSITORY / "skills/adct-lean-release-examiner/SKILL.md"
+EXAMINER_SKILL = REPOSITORY / "skills/adct-lean-release-examiner-v1-1/SKILL.md"
+ORCHESTRATOR_SKILL = (
+    REPOSITORY / "skills/adct-bounded-release-orchestrator-v1-1/SKILL.md"
+)
+CANDIDATE_SKILL = REPOSITORY / "skills/adct-candidate-pipeline-v1-1/SKILL.md"
+PRESSURE_EVIDENCE = (
+    REPOSITORY / "evidence/probes/2026-08-26-adct-v1-1-thin-contract-red.md"
+)
 
 
 def _load_classifier():
@@ -45,6 +52,142 @@ def _receipt_bytes(receipt: dict, *, indent: int | None = None) -> bytes:
 
 
 class BoundedRegistrationV11Contract(unittest.TestCase):
+    def test_v11_guidance_is_bound_to_real_kwant_phonopy_and_receipt_reds(self):
+        evidence = PRESSURE_EVIDENCE.read_text(encoding="utf-8").lower()
+        for required in (
+            "d6853d8499ecbc61d990b662256be05020dba848",
+            "f10c8e3f8297c50eab75195c06573376867a0a38",
+            "task semantics did not freeze executable python signatures",
+            "17b3237e1c5e57993cbc5c2b8bacc27de7f26180",
+            "babd70cf4996861d60a444d875fe6361c9f72a2d",
+            "7*3*3",
+            "scope_status=draft",
+            "task_examiner_tuple_sha256",
+            "candidate_tuple_sha256",
+            "no generic host-science classifier",
+        ):
+            with self.subTest(required=required):
+                self.assertIn(required, evidence)
+
+    def test_v11_uses_separate_minimal_successor_skills(self):
+        for path in (ORCHESTRATOR_SKILL, CANDIDATE_SKILL, EXAMINER_SKILL):
+            with self.subTest(skill=path.parent.name):
+                self.assertTrue(path.is_file())
+                source = path.read_text(encoding="utf-8")
+                self.assertIn(f"name: {path.parent.name}", source)
+                self.assertLessEqual(len(source.split()), 700)
+        for path in (ORCHESTRATOR_SKILL, EXAMINER_SKILL):
+            with self.subTest(self_contained=path.parent.name):
+                self.assertEqual({item.name for item in path.parent.iterdir()}, {"SKILL.md"})
+
+    def test_v11_freezes_a_thin_executable_consumer_contract(self):
+        contract = " ".join(CONTRACT.read_text(encoding="utf-8").split()).lower()
+        orchestrator = " ".join(
+            ORCHESTRATOR_SKILL.read_text(encoding="utf-8").split()
+        ).lower()
+        candidate = " ".join(
+            CANDIDATE_SKILL.read_text(encoding="utf-8").split()
+        ).lower()
+        examiner = " ".join(
+            EXAMINER_SKILL.read_text(encoding="utf-8").split()
+        ).lower()
+
+        for text in (contract, orchestrator):
+            for required in (
+                "task-owned executable consumer harness",
+                "entry ids",
+                "required products",
+                "wrt order",
+                "output shape/dtype",
+                "public error categories",
+                "protocol presence alone is insufficient",
+                "clean baseline",
+                "expected finding code",
+                "recompute the numeric predicate",
+            ):
+                with self.subTest(surface="task", required=required):
+                    self.assertIn(required, text)
+
+        for required in (
+            "final artifact",
+            "actual calls",
+            "task-owned executable consumer harness",
+            "uniform python facade",
+            "primary-ecosystem research api",
+        ):
+            with self.subTest(surface="candidate", required=required):
+                self.assertIn(required, candidate)
+
+        self.assertIn("reuse the task-owned executable consumer contract", examiner)
+        self.assertIn("does not redefine the public api", examiner)
+
+    def test_v11_prepared_cardinality_and_task_intake_are_not_fixture_bound(self):
+        contract = " ".join(CONTRACT.read_text(encoding="utf-8").split()).lower()
+        orchestrator = " ".join(
+            ORCHESTRATOR_SKILL.read_text(encoding="utf-8").split()
+        ).lower()
+        candidate = " ".join(
+            CANDIDATE_SKILL.read_text(encoding="utf-8").split()
+        ).lower()
+
+        for text in (contract, orchestrator):
+            for required in (
+                "fixed within one prepared state",
+                "may vary across prepared states",
+                "public fixture is one legal instance",
+                "scientific invariant",
+                "shape, dtype, topology, and mapping consistency",
+            ):
+                with self.subTest(surface="task", required=required):
+                    self.assertIn(required, text)
+
+        for required in (
+            "`scope_frozen=true`",
+            "`task_ready=true`",
+            "`candidate_may_start=true`",
+            "draft author commit",
+            "reject intake",
+        ):
+            with self.subTest(surface="candidate", required=required):
+                self.assertIn(required, candidate)
+
+    def test_v11_orchestrator_runs_candidate_and_examiner_phase_a_in_parallel(self):
+        source = ORCHESTRATOR_SKILL.read_text(encoding="utf-8")
+        self.assertIn("## v1.1 workflow", source)
+        successor = source.split("## v1.1 workflow", 1)[1]
+        for required in (
+            "adct-candidate-pipeline-v1-1",
+            "adct-lean-release-examiner-v1-1",
+            "prepare_and_calibrate",
+            "qualify_candidate",
+            "in parallel",
+            "utility",
+            "non-gating",
+            "Registration Reviewer",
+            "Editor",
+        ):
+            self.assertIn(required, successor)
+        self.assertNotIn("speedup > 1", successor)
+        self.assertTrue(CANDIDATE_SKILL.is_file())
+
+    def test_v11_examiner_has_candidate_free_phase_a_and_joined_phase_b(self):
+        examiner = " ".join(EXAMINER_SKILL.read_text(encoding="utf-8").split())
+        for required in (
+            "`prepare_and_calibrate`",
+            "candidate-free phase a",
+            "does not require candidate",
+            "`qualify_candidate`",
+            "engineering `accept`",
+            "calibration `pass`",
+            "same calibrated examiner",
+        ):
+            self.assertIn(required, examiner.lower())
+        normalized = examiner.lower()
+        self.assertIn("phase a receipt binds `task_examiner_tuple_sha256`", normalized)
+        self.assertIn("phase b receipt binds `candidate_tuple_sha256`", normalized)
+        self.assertIn("calibration receipt digest", normalized)
+        self.assertNotIn("both receipts bind `candidate_tuple_sha256`", normalized)
+
     def test_additive_contract_and_role_boundaries_are_explicit(self):
         contract = " ".join(CONTRACT.read_text(encoding="utf-8").split()).lower()
         reviewer = " ".join(REVIEWER_SKILL.read_text(encoding="utf-8").split()).lower()
@@ -75,9 +218,10 @@ class BoundedRegistrationV11Contract(unittest.TestCase):
         self.assertIn("orchestrator-search-contract-v1.md", reviewer_source)
 
         examiner = " ".join(EXAMINER_SKILL.read_text(encoding="utf-8").split()).lower()
-        self.assertIn("both v1.1 receipts bind `candidate_tuple_sha256`", examiner)
-        self.assertIn("for v1 only, editor/register runs", examiner)
-        self.assertIn("for v1.1, hand", examiner)
+        self.assertIn("phase a receipt binds `task_examiner_tuple_sha256`", examiner)
+        self.assertIn("phase b receipt binds `candidate_tuple_sha256`", examiner)
+        self.assertIn("one registration reviewer", examiner)
+        self.assertIn("independent editor", examiner)
 
     def test_decisions_separate_nonpositive_utility_from_core_registration(self):
         classifier = _load_classifier()
@@ -204,6 +348,29 @@ class BoundedRegistrationV11Contract(unittest.TestCase):
         result = classifier.classify(mismatch)
         self.assertEqual(result["verdict"], "REJECT")
         self.assertTrue(result["core_evidence_binding"]["blockers"])
+
+    def test_phase_b_is_bound_to_the_exact_phase_a_calibration_authority(self):
+        classifier = _load_classifier()
+        base = _cases()["kwant_core_pass_slow_utility"]
+        bindings = base["core"]["receipt_bindings"]
+        for required in (
+            "phase_a_task_examiner_tuple_sha256",
+            "phase_b_task_examiner_tuple_sha256",
+            "phase_a_calibration_receipt_sha256",
+            "phase_b_calibration_receipt_sha256",
+        ):
+            self.assertIn(required, bindings)
+
+        for field in (
+            "phase_b_task_examiner_tuple_sha256",
+            "phase_b_calibration_receipt_sha256",
+        ):
+            with self.subTest(field=field):
+                decision = json.loads(json.dumps(base))
+                decision["core"]["receipt_bindings"][field] = "0" * 64
+                result = classifier.classify(decision)
+                self.assertEqual(result["verdict"], "REJECT")
+                self.assertTrue(result["core_evidence_binding"]["blockers"])
 
     def test_invalid_boolean_and_nonpositive_speedup_stay_nonpositive_or_incomplete(self):
         classifier = _load_classifier()

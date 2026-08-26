@@ -103,6 +103,38 @@ def _performance_preflight_guidance_errors(text: str) -> list[str]:
     return errors
 
 
+def _candidate_readme_guidance_errors(text: str) -> list[str]:
+    errors = []
+    for required in (
+        "human-readable readme",
+        "scientific purpose",
+        "installation",
+        "clean install",
+        "quickstart",
+        "primary ecosystem",
+        "uniform python facade",
+        "exact task scope",
+        "capability table",
+        "optimizer or downstream consumer",
+        "limitations and nonclaims",
+        "independent receipt",
+        "author diagnostic",
+        "negative performance",
+        "hidden examiner",
+        "must_fix_narrow",
+    ):
+        if required not in text:
+            errors.append(f"missing: {required}")
+    for inverse in (
+        "candidate self-tests establish acceptance",
+        "hide negative performance",
+        "readme may use private examiner values",
+    ):
+        if inverse in text:
+            errors.append(f"inverse rule: {inverse}")
+    return errors
+
+
 def _artifact_pipeline_decision(scenario: dict) -> dict:
     locator = scenario.get("artifact_locator")
     durable_outside_tmp = bool(
@@ -338,6 +370,20 @@ class CandidatePerformancePreflightContract(unittest.TestCase):
         text = _normalized(PIPELINE_V11 / "SKILL.md")
         inverse = text + " every workflow must exceed 1x; slow workflows may be deleted."
         self.assertNotEqual(_performance_preflight_guidance_errors(inverse), [])
+
+    def test_candidate_readme_is_a_research_user_and_agent_surface(self):
+        for relative in ("SKILL.md", "references/contracts.md"):
+            text = _normalized(PIPELINE_V11 / relative)
+            with self.subTest(relative=relative):
+                self.assertEqual(_candidate_readme_guidance_errors(text), [])
+
+    def test_readme_self_acceptance_and_hidden_values_are_rejected(self):
+        text = _normalized(PIPELINE_V11 / "SKILL.md")
+        inverse = text + (
+            " candidate self-tests establish acceptance; hide negative performance; "
+            "readme may use private examiner values."
+        )
+        self.assertNotEqual(_candidate_readme_guidance_errors(inverse), [])
 
     def test_vina_v2_fresh_pressure_replay_routes_without_retro_invalidation(self):
         fixture = json.loads(

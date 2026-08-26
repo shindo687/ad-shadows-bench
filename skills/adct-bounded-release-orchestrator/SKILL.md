@@ -7,15 +7,13 @@ description: Use when a scientific AD package may qualify a declared host subset
 
 ## Purpose
 
-Produce a bounded Candidate beside a collaborator workflow without replacing
-route-open or full-package qualification. Follow
+Produce a bounded Candidate beside a collaborator workflow. This path does not
+replace route-open or full-package qualification. Follow
 [`docs/BOUNDED_SCOPE_REGISTRATION_V1.md`](../../docs/BOUNDED_SCOPE_REGISTRATION_V1.md)
 without strict-skill state.
 
 **REQUIRED SEARCH CONTRACT:** Use
 [`orchestrator-search-contract-v1.md`](../../templates/orchestrator-search-contract-v1.md).
-
-v1.1 uses `docs/BOUNDED_SCOPE_REGISTRATION_V1_1.md`.
 
 ## Authority and scope
 
@@ -24,7 +22,7 @@ Candidate repository or a benchmark result branch. An upstream strict Task is
 optional; RELEASE_SCOPE itself is the lean frozen Task. A ten-workflow pool is
 not a prerequisite to scope freeze.
 
-Use a canonical HTTPS repository URI: lowercase host, no aliases or port,
+Use one canonical HTTPS repository URI: lowercase host, no aliases or port,
 userinfo, query, fragment, dot segments, trailing slash, or percent encoding;
 the path must end in `.git`. Use no network lookup.
 

@@ -40,7 +40,33 @@ recomputable medians, and explicit `[ad_seconds, no_ad_seconds]` ordering when
 those measurements are available. A missing or partial measurement is reported
 as incomplete rather than converted into a pass.
 
-## 3. One reviewer and independent editor
+## 3. Thin executable Task waist
+
+Before scope `ACCEPT`, the Problem/Task ships one **Task-owned executable
+consumer harness**. It freezes exact entry IDs, required products, WRT order,
+output shape/dtype, and public error categories, then makes actual public calls
+through the primary-ecosystem research API and uniform Python facade. Protocol
+presence alone is insufficient. This is a bounded call contract, not a second
+scientific implementation, workflow benchmark, route selector, or exhaustive
+host-API mirror.
+
+Topology and cardinality are fixed within one prepared state but may vary
+across prepared states. A public fixture is one legal instance, not the whole
+legal domain, unless exact identity or cardinality is a directly evidenced
+scientific invariant. Prepared input validation checks shape, dtype, topology,
+and mapping consistency; it does not require equality to one fixture merely
+because that fixture supplied public evidence.
+
+The public Task verifier requires a clean baseline before mutations, requires
+each mutation to reach its expected finding code, and must recompute the
+numeric predicate behind every public numerical conclusion it accepts rather
+than trusting a stored status. These checks remain much smaller than full
+workflow, utility, or protected Examiner execution.
+The exact Kwant, Phonopy, and receipt-identity REDs that motivated this waist
+are recorded in
+[`2026-08-26-adct-v1-1-thin-contract-red.md`](../evidence/probes/2026-08-26-adct-v1-1-thin-contract-red.md).
+
+## 4. One reviewer and independent editor
 
 One Registration Reviewer emits one verdict, `ACCEPT` or `REJECT`, with exactly
 two concise sections: `core_evidence_binding` and `claim_boundary`. The
@@ -58,11 +84,14 @@ interface-set mismatch, license/provenance defect, or a canonical claim not
 supported by bound evidence. A legitimate correctness blocker remains strict;
 a slower utility workflow alone is not one.
 
-For v1.1, public CI, Engineering, and both Lean Examiner receipts bind the same
-`candidate_tuple_sha256`, which covers bounded Problem/Task authority and the
-exact Candidate artifact. The Reviewer records those equal tuple values plus
-the public-CI, Engineering, sanitized Examiner, and artifact digests. No
-workflow-pool identity enters this core tuple.
+Candidate-free Phase A receipts bind `task_examiner_tuple_sha256`, covering the
+frozen Task/scope, pinned host, and calibrated Examiner authority without a
+Candidate. The Phase B correctness receipt cites that calibration receipt
+digest and binds `candidate_tuple_sha256`, covering Task/scope plus the exact
+Candidate artifact. Public CI, Engineering, and sanitized Phase B receipts must
+carry the same Candidate tuple. The Registration Reviewer checks those equal
+values and the Phase-B-to-calibration binding. No workflow-pool identity enters
+either core tuple.
 
 The Editor is independent, consumes the closed Reviewer receipt and exact
 upstream receipt bindings. Its dispatch receives the Reviewer receipt's
@@ -72,7 +101,7 @@ byte change. The Editor reruns nothing and either appends a v1.1
 only the declared bounded subset and exact artifact. Utility claims are made
 only from the append-only utility decision.
 
-## 4. Minimal decision receipt
+## 5. Minimal decision receipt
 
 `tools/classify_bounded_registration_v1_1.py` classifies the compact
 `adct-bounded-registration-v1.1-decision` example format under

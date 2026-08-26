@@ -35,6 +35,23 @@ public sources, installable forms, scientific API/facade, products, workflows,
 route constraints, tests, licences, and nonclaims. Include the Task's
 **scientific efficiency objective**.
 
+Require a **human-readable README** stating the **scientific purpose**, host
+dependency and **installation**, **primary ecosystem**, **uniform Python
+facade**, and a **capability table** derived from the **exact Task scope**. Its
+copyable **quickstart** runs from a **clean install**; separate examples cover
+the host-native surface and an **optimizer or downstream consumer**. The README
+states **limitations and nonclaims**, distinguishes every **author diagnostic**
+from an **independent receipt**, retains **negative performance**, and contains
+no **hidden Examiner** values. Public CI executes the quickstart and checks the
+capability table against the artifact manifest. Missing or misleading content
+is `MUST_FIX_NARROW`; Candidate self-tests do not establish acceptance.
+
+Intake requires an exact issued authority with literal `scope_frozen=true`,
+`task_ready=true`, and `candidate_may_start=true`; reject a draft author commit
+or scope-digest mismatch before building. Public CI runs the Task-owned
+executable consumer harness against the final artifact and makes actual calls
+through both the primary-ecosystem research API and uniform Python facade.
+
 After the **first end-to-end correct** implementation and **before freezing**,
 the Solver compares each primary consumer class or **representative workflow**
 against a baseline doing the **same scientific work**. It retains **warmed**
@@ -55,6 +72,11 @@ public diagnostic evidence. Require independent rebuild/readback, scientific
 and engineering attacks, one closed verdict, and no Candidate edit. The
 Reviewer checks comparison fidelity but does not turn the diagnostic into
 utility acceptance or impose a universal speed threshold.
+
+The Reviewer also installs the exact artifact, executes the README quickstart,
+checks its capability table against the exact Task/artifact interface sets, and
+rejects self-acceptance, omitted limitations, cherry-picked performance, or
+private Examiner disclosure as `MUST_FIX_NARROW`.
 
 ## Invalidation
 

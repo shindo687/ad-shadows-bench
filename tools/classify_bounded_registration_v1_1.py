@@ -251,6 +251,10 @@ def _receipt_bindings_pass(value: Any) -> bool:
         "public_ci_candidate_tuple_sha256",
         "engineering_candidate_tuple_sha256",
         "examiner_candidate_tuple_sha256",
+        "phase_a_task_examiner_tuple_sha256",
+        "phase_b_task_examiner_tuple_sha256",
+        "phase_a_calibration_receipt_sha256",
+        "phase_b_calibration_receipt_sha256",
         "public_ci_receipt_sha256",
         "engineering_review_receipt_sha256",
         "examiner_receipt_sha256",
@@ -262,7 +266,7 @@ def _receipt_bindings_pass(value: Any) -> bool:
     ):
         return False
     candidate_tuple = value["candidate_tuple_sha256"]
-    return all(
+    candidate_binding = all(
         value[field] == candidate_tuple
         for field in (
             "public_ci_candidate_tuple_sha256",
@@ -270,6 +274,13 @@ def _receipt_bindings_pass(value: Any) -> bool:
             "examiner_candidate_tuple_sha256",
         )
     )
+    calibration_binding = (
+        value["phase_a_task_examiner_tuple_sha256"]
+        == value["phase_b_task_examiner_tuple_sha256"]
+        and value["phase_a_calibration_receipt_sha256"]
+        == value["phase_b_calibration_receipt_sha256"]
+    )
+    return candidate_binding and calibration_binding
 
 
 def _core_binding(core: Any) -> dict[str, Any]:
