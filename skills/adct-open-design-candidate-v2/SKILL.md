@@ -7,15 +7,15 @@ description: Use when an interface-free research AD problem brief needs a Candid
 
 ## Outcome and terms
 
-Build an installable AD package. AD means automatic differentiation;
+Build an AD package. AD means automatic differentiation;
 ADCT names this release workflow. The brief owns research outcomes/boundaries;
 Solver owns API, architecture, route, and scope.
 
 - **Host:** pinned original research software.
 - **Problem Brief:** authority for mission, users, constraints, and claims.
-- **Candidate:** installable AD package built by Solver.
-- **Current user workflows:** known languages, objects, data, and downstream
-  use; context, not an implementation constraint.
+- **Candidate:** AD package built by Solver.
+- **Current user workflows:** languages, objects, data, and downstream use;
+  context, not an implementation constraint.
 - **Route:** the real derivative implementation method.
 - **Candidate freeze:** the immutable API/artifact/claim identity;
   changed bytes create a new Candidate identity.
@@ -27,16 +27,17 @@ Solver owns API, architecture, route, and scope.
 1. Bind the Problem Brief, Host, current users/workflows, evidence, and delivery
    constraints. A legacy Task or interface ledger is discovery evidence, not a
    contract; it does not make every historical row a completion requirement.
-2. Use Bohrium LKM to discover research and optimizer workflows.
+2. Use Bohrium LKM to discover research workflows.
    Verify design claims against a primary source, official Host material, and
    a Host probe. LKM failure is nonblocking.
-3. Identify recurring domain objects, parameters, observables, boundaries, and
+3. Identify domain objects, parameters, observables, boundaries, and
    consumers. Prototype workflows before design. Problem Brief seeds are
    starting points; continue discovery and may expand, combine, or replace them
    when verified alternatives better serve the mission.
-4. Design the smallest coherent API that solves the brief and generalizes.
-   Choose any language/architecture for the best research, efficiency, and
-   usability result. Provide a Python optimizer/research-Agent
+4. Design a coherent, reusable API covering verified research needs. Avoid
+   case-specific functions, but do not shrink capabilities to minimize API size.
+   Choose any language/architecture for research value, efficiency, and
+   usability. Provide a Python optimizer/research-Agent
    handoff; outside Python it is secondary translation, not the main product.
 5. Select products/routes from input/output dimensions and consumer needs. Use
    JVP, VJP/gradient, Jacobian, or HVP/second-order capability when valuable and
@@ -54,17 +55,17 @@ Freeze exact source, artifact bytes, environment, public tests/examples, and:
 
 - `README.md`: installation, quickstart, optimizer example, limits, and claims;
 - `DESIGN.md`: verified research evidence and abstraction rationale;
-- `capabilities.json`: actual AD surface, differentiable quantities, products,
+- `capabilities.json`: AD surface, differentiable quantities, products,
   domains, routes, Host dependence, and unsupported boundaries.
 
-These are the standard decision records. Do not
+These are the decision records. Do not
 add a parallel Task/freeze ledger or Solver-authored acceptance. An external
 benchmark Adapter may call the public API but cannot determine package design.
 
 ## Fresh Engineering Reviewer
 
 Review the frozen Candidate read-only, without Solver reasoning or hidden
-Examiner material. Rebuild and rehash it; run the public API, examples, and
+Examiner material. Rebuild and rehash it; run public API, examples, and
 optimizer handoff; attack numerical truth, route/fallback honesty, provenance,
 API coherence, dependencies, licenses, scope, and claims.
 

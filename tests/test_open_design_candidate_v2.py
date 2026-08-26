@@ -40,6 +40,9 @@ def test_open_design_candidate_skill_contract():
         assert term in text
     assert "do not require all derivative products" in text
     assert "Primary ecosystem:" not in text
+    assert "coherent, reusable API" in text
+    assert "do not shrink" in text
+    assert "smallest coherent API" not in text
 
     forbidden = (
         "scope_frozen=true",
