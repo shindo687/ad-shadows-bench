@@ -1,6 +1,6 @@
 # Open-design Candidate v2 RED evidence
 
-Three fresh no-skill scenarios tested an interface-free scientific brief under
+Three fresh no-skill scenarios tested an interface-free research brief under
 deadline, legacy-Task, and missing-owner pressure.
 
 ## Observed baseline behavior
@@ -18,13 +18,13 @@ deadline, legacy-Task, and missing-owner pressure.
 
 ## Minimal guidance required
 
-- The scientific brief freezes outcomes and boundaries, not a preimplementation
+- The research brief freezes outcomes and boundaries, not a preimplementation
   API. Interface design converges through host probes, workflow prototypes, and
   implementation; it freezes only with the Candidate artifact.
 - A legacy Task/interface ledger is discovery evidence, not authority for an
   open-design release.
 - Normal interface, route, and bounded-release choices are Solver-owned. Ask the
-  owner only for contradictory scientific goals, missing authority, or a true
+  owner only for contradictory research goals, missing authority, or a true
   scope expansion.
 - LKM remains encouraged discovery with primary-source and host verification;
   the skill need not prescribe a query count or a research bureaucracy.

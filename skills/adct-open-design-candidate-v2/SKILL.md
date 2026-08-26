@@ -1,75 +1,72 @@
 ---
 name: adct-open-design-candidate-v2
-description: Use when an interface-free scientific AD problem brief needs a Candidate package or a fresh Engineering Review.
+description: Use when an interface-free research AD problem brief needs a Candidate package or a fresh Engineering Review.
 ---
 
 # ADCT Open-Design Candidate v2
 
-## Outcome
+## Outcome and terms
 
-Build one useful installable AD package. The brief owns research outcomes and
-boundaries; the Solver owns API, architecture, route, and release surface.
-Candidate freeze is the first interface authority.
+Build one useful installable AD package. AD means automatic differentiation;
+ADCT is the project name for this release workflow. The brief owns research
+outcomes and boundaries; the Solver owns API, architecture, route, and scope.
+
+- **Host:** the original research software and pinned version.
+- **Problem Brief:** the authority for mission, users, constraints, and claims.
+- **Candidate:** the installable AD package built by the Solver.
+- **Primary ecosystem:** the language, objects, and workflows Host users employ.
+- **Route:** the real derivative implementation method.
+- **Candidate freeze:** the immutable API/artifact/claim identity;
+  changed bytes create a new Candidate identity.
+- **Adapter:** data conversion, batching, shape/dtype/device normalization, and
+  error translation; never domain computation or public API.
 
 ## Solver
 
-1. Bind the exact brief, pinned host, primary ecosystem, evidence, and delivery
-   constraints. Treat a legacy Task or interface ledger as discovery evidence,
-   never as an implicit contract. It creates no coverage denominator or duty to
-   disposition every historical row; inspect only evidence relevant to the
-   emerging scientific design.
+1. Bind the exact Problem Brief, Host, primary ecosystem, evidence, and delivery
+   constraints. A legacy Task or interface ledger is discovery evidence, not a
+   contract; it does not make every historical row a completion requirement.
 2. Use Bohrium LKM when available to discover research and optimizer workflows.
-   Verify material design claims against a primary source, official host
-   material, and a minimal host probe. LKM failure does not block local work.
-3. Identify recurring scientific objects, continuous parameters, observables,
-   nonsmooth boundaries, and downstream consumers. Prototype representative
-   workflows before settling the public design.
+   Verify design claims against a primary source, official Host material, and
+   one Host probe. LKM failure does not block local work.
+3. Identify recurring domain objects, continuous parameters, observables,
+   nonsmooth boundaries, and consumers. Prototype representative workflows
+   before settling the public design.
 4. Design the smallest coherent primary-ecosystem API that solves the brief and
-   generalizes beyond one example. Provide a thin Python optimizer/agent handoff;
-   do not force the scientific API into a cross-package function list.
-5. Choose routes by measured scientific and engineering fit. No silent
-   finite-difference or host fallback may be called AD.
-6. Implement and test host-value meaning, derivatives, domains, clean install,
-   examples, and at least one end-to-end scientific consumer. Profile the same
-   scientific work against an honest no-AD path; retain negative results.
+   generalizes beyond one example. Provide a Python optimizer/research-Agent
+   handoff. Outside Python it is secondary translation, not the main product.
+   Do not force the API into a cross-package function list.
+5. Choose routes by measured research and engineering fit. No silent
+   finite-difference or Host fallback may be called AD.
+6. Test Host-value meaning, derivatives, domains, clean install, examples, and
+   one end-to-end consumer. Compare the same work with an honest no-AD path and
+   retain negative results.
 
-Normal interface, route, and bounded-release decisions belong to the Solver.
-Ask the owner only when the brief is contradictory, required authority is
-missing, or progress needs a real expansion of the stated scientific mission.
+Normal design and bounded-release choices belong to the Solver. Ask the owner
+only for contradictory goals, missing authority, or expansion of the mission.
 
 ## Candidate freeze
 
-Freeze exact source, artifact bytes, environment, and:
+Freeze exact source, artifact bytes, environment, public tests/examples, and:
 
-- `README.md`: installation, primary ecosystem, quickstart, optimizer example,
-  limitations, and claims;
-- `DESIGN.md`: verified research evidence and why the chosen abstractions serve
-  the workflows;
-- `capabilities.json`: the actual public AD surface, differentiable quantities,
-  products, domains, routes, host dependence, and unsupported boundaries;
-- public tests and examples that call the final artifact.
+- `README.md`: installation, quickstart, optimizer example, limits, and claims;
+- `DESIGN.md`: verified research evidence and abstraction rationale;
+- `capabilities.json`: actual AD surface, differentiable quantities, products,
+  domains, routes, Host dependence, and unsupported boundaries.
 
-Use these documents as the governance surface beside ordinary package files.
-Do not create a parallel Task contract, freeze ledger, or self-review authority.
-
-A thin external benchmark adapter may translate neutral scientific cases to the
-public API. It must not reimplement science or determine package design.
+These are the standard decision records beside ordinary package files. Do not
+add a parallel Task/freeze ledger or Solver-authored acceptance. An external
+benchmark Adapter may call the public API but cannot determine package design.
 
 ## Fresh Engineering Reviewer
 
 Review the frozen Candidate read-only, without Solver reasoning or hidden
 Examiner material. Rebuild and rehash it; run the public API, examples, and
-optimizer handoff; attack scientific truth, domains, route/fallback honesty,
-dependencies, licenses, provenance, API coherence, and claims. Reject a trivial
-release, one-off benchmark APIs, or unsupported claims.
+optimizer handoff; attack numerical truth, route/fallback honesty, provenance,
+API coherence, dependencies, licenses, scope, and claims.
 
-Return exactly one of:
-
-- `ACCEPT`: correct, coherent bounded scientific package;
-- `MUST_FIX`: trusted lineage with repairable findings;
-- `RESTART`: implementation or provenance is untrustworthy;
-- `INSUFFICIENT_SCIENTIFIC_SCOPE`: correct pieces do not form the brief's
-  meaningful research capability.
-
-Engineering acceptance does not imply public benchmark, hidden Examiner,
-utility, registration, or full-host acceptance.
+Return `ACCEPT`, `MUST_FIX`, `RESTART`, or
+`INSUFFICIENT_RESEARCH_SCOPE`. The last means correct fragments do not form
+the brief's meaningful research capability; it does not impose an entry quota.
+Engineering acceptance does not imply benchmark, Examiner, utility,
+registration, or full-Host acceptance.

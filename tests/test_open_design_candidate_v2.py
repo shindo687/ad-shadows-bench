@@ -9,6 +9,8 @@ def test_open_design_candidate_skill_contract():
     text = SKILL.read_text(encoding="utf-8")
 
     assert "name: adct-open-design-candidate-v2" in text
+    assert "research AD problem brief" in text
+    assert "scientific" not in text.lower()
     assert "Bohrium LKM" in text
     assert "primary source" in text
     assert "Candidate freeze" in text
@@ -17,14 +19,30 @@ def test_open_design_candidate_skill_contract():
     assert "Engineering Reviewer" in text
     assert "legacy Task" in text
     assert "owner" in text
-    assert "no coverage denominator" in text
-    assert "governance surface" in text
+    assert "does not make every historical row a completion requirement" in text
+    assert "automatic differentiation" in text
+    assert "ADCT is the project name" in text
+    assert "data conversion" in text
+    assert "new Candidate identity" in text
+    for term in (
+        "Host:",
+        "Problem Brief:",
+        "Candidate:",
+        "Primary ecosystem:",
+        "Route:",
+        "Candidate freeze:",
+        "Adapter:",
+    ):
+        assert term in text
 
     forbidden = (
         "scope_frozen=true",
         "candidate_may_start=true",
         "freeze exact entry IDs",
         "fixed interface quota",
+        "governance surface",
+        "self-review authority",
+        "coverage denominator",
     )
     assert not any(term in text for term in forbidden)
 
