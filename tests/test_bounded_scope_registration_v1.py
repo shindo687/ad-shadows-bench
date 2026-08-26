@@ -65,9 +65,8 @@ def _semantic_validator():
 
 
 class FrozenLegacySurfaces(unittest.TestCase):
-    def test_existing_adct_skills_are_byte_identical_to_parent(self):
+    def test_candidate_and_examiner_skills_are_byte_identical_to_parent(self):
         protected = (
-            "skills/adct-package-author",
             "skills/adct-candidate-pipeline",
             "skills/adct-examiner-orchestrator",
         )

@@ -1,12 +1,16 @@
 # Agent Instructions — ad-shadows-bench
 
-本仓是五个 AD 外挂包的跨包效用基准（同时是 AD 包构建题的验收套件 L2 层）。在本仓工作的
-agent 会话必须先读：
+本仓保存 Candidate 无关的科研 workflow pool、成对效用 benchmark 和 AD 包管线的公开 skill。
+会话只读取派单中明确指定的本仓文件、相关 `skills/<name>/SKILL.md`，以及精确给出的外部输入。
+缺失的历史文档、相邻仓库或参考实现不是隐含依赖，也不得通过扩大文件系统搜索来寻找。
 
-1. `MatrixLab:docs/contracts/AD_BENCH_CHARTER_V0.md`（治理合同：domain-first 规格、公平合同、
-   正确性计分速度只描述、接口中立条款、append 纪律）
-2. `MatrixLab:docs/guides/EXTRACTION_PROTOCOL_V0.md`（出处：四元 provenance，paper_id 连接键）
-3. 格式参照 `../thouless-benchmark`（本地克隆）
+## 搜索边界
+
+- `allowed_search_roots` 默认只有派单中给出的 **exact repository or worktree path**；附加工件目录也必须给出解析后的精确绝对路径。
+- `optional_ephemeral_root` 仅在 Orchestrator 已创建并显式给出某个单次任务目录时存在，例如精确的 `/tmp/adct-review-a17c/`；它不表示 `/tmp` 或通配的 job-id。
+- Do not search `/`、`/home`、`/mnt/data`、`/tmp` 或这些目录的其他子树来猜测缺失输入，也不得对它们运行无界 `rg`/`find`。
+- 指定路径不存在时，**report the missing path** 并 fail closed；不得自行寻找同名历史副本。
+- 只有派单明确要求且精确路径已验证存在时，才可读取相邻参考仓库；不存在默认参考仓库。
 
 ## 硬规则
 

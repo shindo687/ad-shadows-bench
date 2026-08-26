@@ -47,8 +47,8 @@ Start from the **host-wide public numerical capability universe**: all public
 numerical modules, documented numerical methods, and stable scientific
 operations composed from them at the pin. A selected module may organize work
 but cannot define the denominator. State the exclusions and classification unit.
-LKM/LCM is discovery only; canonical scope evidence is pinned primary source,
-official documentation, and executable public host evidence.
+Bohrium LKM is discovery only; canonical scope evidence is pinned primary
+source, official documentation, and executable public host evidence.
 
 Before grouping, produce an exact version-bound ledger of public qualified
 symbols and methods with their public source or documentation references. For a
@@ -173,13 +173,12 @@ generic oracle registry, topology DSL, or state model for these gates.
 Treat the first interface audit as a provisional entry set and run a bounded
 convergence with public research workflows before freezing either side. For
 each nontrivial workflow discovery, use the available `bohrium-lkm` skill as
-the default noncanonical discovery source. MatrixLab/LCM is optional
-enrichment. Neither source is scientific authority. Confirm every retained
-workflow through a direct paper or official source and a minimal public host
-runtime probe of the relevant operation before recording it as task evidence.
-When LKM is unavailable or LKM returns no result, record that status, rationale,
-and the `matrixlab_lcm` or `direct_public_search` fallback; direct canonical
-evidence and the host probe remain mandatory.
+the default noncanonical discovery source. It is not scientific authority.
+Confirm every retained workflow through a direct paper or official source and
+a minimal public host runtime probe of the relevant operation before recording
+it as task evidence. When LKM is unavailable or LKM returns no result, record
+that status and rationale, then use the `direct_public_search` fallback; direct
+canonical evidence and the host probe remain mandatory.
 
 Audit the workflow's operations against the interface-group ledger. Any newly
 exposed in-scope continuous operation must reopen the entry audit: bind it to

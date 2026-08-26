@@ -511,3 +511,25 @@ composed output changed by undeclared state; one fully closed subject remains
 eligible for freeze. These tests establish shared Author/Reviewer discipline
 only. They do not repair or accept any issued Task, Candidate, Examiner,
 official final, package, or scientific result.
+
+## 2026-08-26 discovery-source and search-root successor
+
+A live orchestration failure showed agents following stale external-contract
+pointers and widening filesystem searches to locate them. This narrow successor
+removes MatrixLab/LCM from the active Package Author discovery path, retains
+Bohrium LKM only as noncanonical discovery, and makes direct public search the
+recorded fallback. Repository instructions now admit only exact dispatched
+roots and an explicitly created `optional_ephemeral_root`; a missing path must
+fail closed rather than trigger searches of broad filesystem parents.
+
+| Current bounded-search surface | SHA-256 |
+|-|-|
+| `AGENTS.md` | `c138b9a3b370346a6030a7f6209090ba2c41e67103cfa540ca6508e38f624cb0` |
+| `skills/adct-package-author/SKILL.md` | `85fe5daf6df99e22395345b2233d53bfa0d274bb8e485cf597a6bd63173af911` |
+| `skills/adct-package-author/references/route-open-v1.0.md` | `35310ff69c3bedb1086a0eefa5ed4cb436b3423edf2476896a969c8990c35e41` |
+| `tests/test_adct_package_author_skill_v1.py` | `3a4dc6332d004b8af0bd8891089f38af85760c687df0b4aff09afa9b004c6b38` |
+| `tests/test_bounded_scope_registration_v1.py` | `64f7b8bc3feaf40908cc2825b7490613d40f80504d295a0e3f2ed7ddc5186660` |
+
+This changes no Task instance, Candidate, Examiner, benchmark result, official
+final, registration, or scientific acceptance. The dedicated MatrixLab client
+skill may remain installed for unrelated work; it is not an ADCT dependency.

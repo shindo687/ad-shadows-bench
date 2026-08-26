@@ -327,7 +327,7 @@ class UniverseAdequacyControls(unittest.TestCase):
             "discrete or nonsmooth",
             "no api quota",
             "symbols are not entries",
-            "lkm/lcm is discovery only",
+            "bohrium lkm is discovery only",
         ):
             with self.subTest(required=required):
                 self.assertIn(required, skill)
@@ -338,7 +338,7 @@ class UniverseAdequacyControls(unittest.TestCase):
             "provisional entries",
             "bounded convergence",
             "bohrium-lkm",
-            "matrixlab/lcm",
+            "direct_public_search",
             "direct paper or official source",
             "minimal public host runtime probe",
             "lkm is unavailable",
@@ -350,6 +350,23 @@ class UniverseAdequacyControls(unittest.TestCase):
         ):
             with self.subTest(required=required):
                 self.assertIn(required, skill)
+        self.assertNotIn("matrixlab/lcm", skill)
+        self.assertNotIn("matrixlab_lcm", skill)
+
+    def test_repository_instructions_fail_closed_on_search_roots(self):
+        instructions = _normalized(REPOSITORY / "AGENTS.md")
+        for required in (
+            "exact repository or worktree path",
+            "optional_ephemeral_root",
+            "do not search",
+            "/mnt/data",
+            "/home",
+            "/tmp",
+            "report the missing path",
+        ):
+            with self.subTest(required=required):
+                self.assertIn(required, instructions)
+        self.assertNotIn("matrixlab:", instructions)
 
     def test_task_ready_requires_fixture_derivative_domain_witness(self):
         skill = _normalized(SKILL_ROOT / "SKILL.md")

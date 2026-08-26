@@ -88,7 +88,7 @@ from exact reviewed-author scope, route policy, public sanity, and
 `REVIEW_LEDGER.json` bytes. Git closure records those author-content digests;
 the validator reloads and validates the author files, requires author-to-freeze
 ledger byte equality, and requires equal normalized author, freeze, and ready
-authority. LKM/LCM may suggest workflows but is not canonical evidence.
+authority. Bohrium LKM may suggest workflows but is not canonical evidence.
 
 Each scope workflow has exactly one ordered review-ledger evidence row. It
 records the noncanonical Bohrium-LKM status and fallback, nonempty direct paper
