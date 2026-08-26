@@ -22,6 +22,8 @@ def test_lean_examiner_skill_contract():
     assert "performance" in text
     assert "current user workflow" in text
     assert "primary ecosystem" not in text
+    assert "Engineering Review may run in parallel" in text
+    assert "Engineering `ACCEPT`" not in text
 
     for forbidden in (
         "operation set",

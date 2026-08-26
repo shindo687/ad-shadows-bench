@@ -37,10 +37,10 @@ were prepared. It makes no Candidate claim.
 
 ## `qualify_candidate`
 
-Consume exact frozen Candidate bytes, `capabilities.json`, public artifact
-tests, and Engineering `ACCEPT`. Add a thin Adapter after freeze. Follow the
-current user workflow: invoke the native package directly and test the secondary
-Python handoff separately where claimed.
+Consume exact frozen Candidate bytes, `capabilities.json`, and public artifact
+tests. Engineering Review may run in parallel; its verdict joins later and does
+not define Examiner truth. Add a thin Adapter after freeze. Follow the current user workflow: invoke the native package directly and test the secondary Python
+handoff separately where claimed.
 
 Run clean processes with the least isolation that protects custody; disable
 network or use a container only when the threat or environment requires it.
