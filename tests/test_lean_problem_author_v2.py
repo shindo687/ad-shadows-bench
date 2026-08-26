@@ -26,6 +26,7 @@ def test_lean_problem_author_skill_contract():
     assert "Host-only evidence" in text
     assert "does not require" in text
     assert "Solver must invent the research mission" in text
+    assert "<software>-ad-problem" in text
     assert "actionable constraints" not in text
     assert "absence of implementation or benchmark claims" not in text
 

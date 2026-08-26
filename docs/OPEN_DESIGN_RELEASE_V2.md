@@ -64,6 +64,19 @@ no interface denominator. Ordinary interface and route choices do not require
 owner approval. Escalate only contradictory goals, missing authority, or a real
 expansion of the research mission.
 
+## Repository identities
+
+Use stable, unversioned repository names:
+
+- `<software>-ad-problem` for the four-file Problem Brief;
+- `<software>-ad-package` for the Solver-owned AD package.
+
+Do not put workflow generations or provisional labels such as `-v1`, `-v2`,
+`-bootstrap`, or `-research-vN` in new repository names. Pipeline/schema
+versions belong in committed metadata and receipts. Package versioning and the
+installed/imported package name remain Solver-owned and follow the package's
+normal release conventions.
+
 ## Candidate freeze
 
 Before freeze, interfaces and route prototypes are provisional. Candidate

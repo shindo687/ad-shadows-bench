@@ -14,7 +14,8 @@ software.
 
 ## Author
 
-1. Instantiate `templates/open-design-problem-v2` without adding governance
+1. Work in the stable `<software>-ad-problem` repository. Instantiate
+   `templates/open-design-problem-v2` without adding governance
    files. Its four files are `README.md`, `README.en.md`, `problem.toml`, and
    `evidence/sources.md`. README.md is normative; English is its synchronized
    non-normative translation.

@@ -30,6 +30,9 @@ def test_open_release_orchestrator_skill_contract():
     assert "utility never blocks correctness registration" in text
     assert "affected identity" in text
     assert "ordinary design" in text.lower()
+    assert "<software>-ad-problem" in text
+    assert "<software>-ad-package" in text
+    assert "record workflow/schema versions in committed metadata" in text
 
     for forbidden in (
         "candidate_may_start",

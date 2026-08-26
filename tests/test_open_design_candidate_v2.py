@@ -43,6 +43,7 @@ def test_open_design_candidate_skill_contract():
     assert "coherent, reusable API" in text
     assert "do not shrink" in text
     assert "smallest coherent API" not in text
+    assert "<software>-ad-package" in text
 
     forbidden = (
         "scope_frozen=true",
