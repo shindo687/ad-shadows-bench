@@ -18,6 +18,19 @@ designing its API or rerunning public utility work.
 - **Adapter:** data/batch/shape/dtype/device and error translation only; it may
   not compute domain results, repair outputs, or define Candidate API.
 
+## Authority and runtime preflight
+
+The Orchestrator must pre-provision exact Candidate-independent Problem, Host,
+policy, and public-evidence inputs as declared roots with commit/tree or digest
+identities. The Examiner verifies those roots are present, clean, and scoped;
+it must not search parent directories, other jobs, logs, memory, or the wider
+filesystem to discover missing authority. Missing or contaminated input stops
+preparation before hidden truth is created.
+
+Freeze verification must be read-only. A read-only verifier writes scratch and
+reports outside the immutable bundle; it never creates a temporary directory,
+cache, lock, or receipt inside frozen truth merely to verify it.
+
 ## `prepare_hidden_cases`
 
 Consume the exact `problem_ready` brief, pinned Host, and public evidence—no
@@ -52,9 +65,18 @@ Sample every major claimed capability family plus an end-to-end workflow by
 risk. Public tests, Engineering Review, and Public Benchmark remain responsible
 for the complete declared API; hidden sampling checks generalization.
 
+Before the first Candidate process, run a non-consuming runtime preflight that
+preserves the original wheel filename, installs or unpacks the exact artifact,
+and checks declared dependency import plus required dynamic-loader, BLAS, device,
+and shared-library availability in the same isolated view. This preflight may
+not import Candidate code or see hidden case values. Only a passing runtime and
+isolation preflight may start Candidate execution.
+
 Candidate execution cannot read custody. Adapter or environment failure is not
-a Candidate numerical failure. Do not change hidden truth after observing the
-Candidate; an Examiner defect creates a new affected identity and fresh check.
+a Candidate failure. Preserve the failed receipt, correct the
+Examiner/environment under a new affected identity, and run a fresh check only
+under the attempt policy; never rewrite the old verdict or expected truth.
+Do not change hidden truth after observing the Candidate.
 
 ## Results
 
