@@ -7,14 +7,14 @@ description: Use when an interface-free research AD problem brief needs a Candid
 
 ## Outcome and terms
 
-Build one useful installable AD package. AD means automatic differentiation;
-ADCT is the project name for this release workflow. The brief owns research
-outcomes and boundaries; the Solver owns API, architecture, route, and scope.
+Build a useful installable AD package. AD means automatic differentiation;
+ADCT names this release workflow. The brief owns research outcomes/boundaries;
+Solver owns API, architecture, route, and scope.
 
-- **Host:** the original research software and pinned version.
-- **Problem Brief:** the authority for mission, users, constraints, and claims.
-- **Candidate:** the installable AD package built by the Solver.
-- **Primary ecosystem:** the language, objects, and workflows Host users employ.
+- **Host:** pinned original research software.
+- **Problem Brief:** authority for mission, users, constraints, and claims.
+- **Candidate:** installable AD package built by Solver.
+- **Primary ecosystem:** Host users' normal language, objects, and workflows.
 - **Route:** the real derivative implementation method.
 - **Candidate freeze:** the immutable API/artifact/claim identity;
   changed bytes create a new Candidate identity.
@@ -26,23 +26,24 @@ outcomes and boundaries; the Solver owns API, architecture, route, and scope.
 1. Bind the exact Problem Brief, Host, primary ecosystem, evidence, and delivery
    constraints. A legacy Task or interface ledger is discovery evidence, not a
    contract; it does not make every historical row a completion requirement.
-2. Use Bohrium LKM when available to discover research and optimizer workflows.
+2. Use Bohrium LKM to discover research and optimizer workflows.
    Verify design claims against a primary source, official Host material, and
    one Host probe. LKM failure does not block local work.
 3. Identify recurring domain objects, continuous parameters, observables,
    nonsmooth boundaries, and consumers. Prototype representative workflows
-   before settling the public design.
+   before settling the public design. Problem Brief seeds are starting points;
+   continue discovery and may expand, combine, or replace them with verified
+   workflows that better serve the mission.
 4. Design the smallest coherent primary-ecosystem API that solves the brief and
    generalizes beyond one example. Provide a Python optimizer/research-Agent
    handoff. Outside Python it is secondary translation, not the main product.
    Do not force the API into a cross-package function list.
 5. Choose routes by measured research and engineering fit. No silent
    finite-difference or Host fallback may be called AD.
-6. Test Host-value meaning, derivatives, domains, clean install, examples, and
-   one end-to-end consumer. Compare the same work with an honest no-AD path and
-   retain negative results.
+6. Test Host values, derivatives, domains, clean install, examples, and one
+   end-to-end consumer. Compare honest no-AD work; retain negative results.
 
-Normal design and bounded-release choices belong to the Solver. Ask the owner
+Normal design/release choices belong to Solver. Ask the owner
 only for contradictory goals, missing authority, or expansion of the mission.
 
 ## Candidate freeze

@@ -28,8 +28,11 @@ software.
 4. In evidence, cite official Host material and primary papers. Bohrium LKM may
    discover additional questions and workflows, but material claims require a
    primary source or official Host support. Record Host replay, independent
-   checks, and no-AD/scaling ideas when available, not as mandatory ledgers.
-5. Label adaptations honestly. An incomplete workflow pool, missing LKM, or
+   checks, and no-AD/scaling ideas when available. Evidence is navigation and provenance, not acceptance.
+5. Label adaptations honestly. Workflow seeds are starting points, not required cases.
+   The Solver must continue discovery and may expand, combine, or replace
+   seeds when verified research better serves the mission. An incomplete workflow
+   pool, missing LKM, or
    unfinished benchmark does not block a coherent brief; it narrows evidence
    and future claims.
 

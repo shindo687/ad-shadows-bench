@@ -73,6 +73,10 @@ def test_lean_problem_template_is_small_bilingual_and_parseable():
     assert "规范性任务权威" in zh
     assert "non-normative synchronized translation" in en
     assert "If the files diverge, README.md governs" in en
+    assert "不是必须实现的 cases" in zh
+    assert "not required cases" in en
+    assert "继续发现" in zh
+    assert "continue discovery" in en
 
 
 def test_template_does_not_predefine_candidate_interface():

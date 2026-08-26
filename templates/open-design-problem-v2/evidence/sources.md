@@ -1,6 +1,7 @@
 # Discovery sources
 
-Evidence supports the brief but does not prescribe Candidate interfaces.
+Evidence is navigation and provenance. It supports the brief but neither
+prescribes Candidate interfaces nor creates acceptance cases.
 
 ## Official host material
 

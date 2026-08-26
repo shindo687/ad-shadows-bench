@@ -27,8 +27,9 @@ predefined API.
 
 List a small number of paper, official-example, or real-research seeds. For each,
 record provenance, host execution, inputs/outputs, why AD helps, and whether it
-is a reproduction or compact adaptation. Seeds guide discovery; they are not an
-interface denominator.
+is a reproduction or compact adaptation. Seeds guide discovery. They are not required cases or an interface denominator. The Solver must continue discovery and
+may expand, combine, or replace seeds after source verification, explaining the
+decision in `DESIGN.md`.
 
 ## Capability and efficiency direction
 

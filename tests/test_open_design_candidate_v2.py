@@ -21,9 +21,11 @@ def test_open_design_candidate_skill_contract():
     assert "owner" in text
     assert "does not make every historical row a completion requirement" in text
     assert "automatic differentiation" in text
-    assert "ADCT is the project name" in text
+    assert "ADCT names this release workflow" in text
     assert "data conversion" in text
     assert "new Candidate identity" in text
+    assert "expand, combine, or replace" in text
+    assert "Problem Brief seeds" in text
     for term in (
         "Host:",
         "Problem Brief:",

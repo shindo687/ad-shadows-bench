@@ -16,6 +16,9 @@ def test_lean_problem_author_skill_contract():
     assert "Fresh Problem Reviewer" in text
     assert "README.md is normative" in text
     assert "four files" in text
+    assert "starting points, not required cases" in text
+    assert "continue discovery" in text
+    assert "navigation and provenance, not acceptance" in text
 
     for forbidden in (
         "RELEASE_SCOPE",
