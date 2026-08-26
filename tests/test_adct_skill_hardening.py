@@ -11,6 +11,7 @@ import unittest
 REPOSITORY = Path(__file__).parents[1]
 AUTHOR = REPOSITORY / "skills/adct-package-author"
 PIPELINE = REPOSITORY / "skills/adct-candidate-pipeline"
+PIPELINE_V11 = REPOSITORY / "skills/adct-candidate-pipeline-v1-1"
 FIXTURES = REPOSITORY / "tests/fixtures"
 
 
@@ -70,6 +71,67 @@ def _artifact_guidance_errors(text: str) -> list[str]:
             errors.append(f"missing: {required}")
     if "digest-only evidence is sufficient" in text:
         errors.append("inverse digest-only rule")
+    return errors
+
+
+def _performance_preflight_guidance_errors(text: str) -> list[str]:
+    errors = []
+    for required in (
+        "scientific efficiency objective",
+        "first end-to-end correct",
+        "before freezing",
+        "representative workflow",
+        "same scientific work",
+        "warmed",
+        "cold",
+        "host evaluation",
+        "profile and repair",
+        "do not delete",
+        "utility non-pass",
+        "performance alone does not withhold engineering acceptance",
+        "not an official benchmark",
+    ):
+        if required not in text:
+            errors.append(f"missing: {required}")
+    for inverse in (
+        "every workflow must exceed 1x",
+        "performance may compensate for incorrect values",
+        "slow workflows may be deleted",
+    ):
+        if inverse in text:
+            errors.append(f"inverse rule: {inverse}")
+    return errors
+
+
+def _candidate_readme_guidance_errors(text: str) -> list[str]:
+    errors = []
+    for required in (
+        "human-readable readme",
+        "scientific purpose",
+        "installation",
+        "clean install",
+        "quickstart",
+        "primary ecosystem",
+        "uniform python facade",
+        "exact task scope",
+        "capability table",
+        "optimizer or downstream consumer",
+        "limitations and nonclaims",
+        "independent receipt",
+        "author diagnostic",
+        "negative performance",
+        "hidden examiner",
+        "must_fix_narrow",
+    ):
+        if required not in text:
+            errors.append(f"missing: {required}")
+    for inverse in (
+        "candidate self-tests establish acceptance",
+        "hide negative performance",
+        "readme may use private examiner values",
+    ):
+        if inverse in text:
+            errors.append(f"inverse rule: {inverse}")
     return errors
 
 
@@ -295,6 +357,33 @@ class DurableReviewedArtifactContract(unittest.TestCase):
                     decision["artifact_review_valid"],
                     scenario["expected_artifact_review_valid"],
                 )
+
+
+class CandidatePerformancePreflightContract(unittest.TestCase):
+    def test_solver_sees_early_research_efficiency_preflight(self):
+        for relative in ("SKILL.md", "references/contracts.md"):
+            text = _normalized(PIPELINE_V11 / relative)
+            with self.subTest(relative=relative):
+                self.assertEqual(_performance_preflight_guidance_errors(text), [])
+
+    def test_universal_speed_gate_and_workflow_deletion_are_rejected(self):
+        text = _normalized(PIPELINE_V11 / "SKILL.md")
+        inverse = text + " every workflow must exceed 1x; slow workflows may be deleted."
+        self.assertNotEqual(_performance_preflight_guidance_errors(inverse), [])
+
+    def test_candidate_readme_is_a_research_user_and_agent_surface(self):
+        for relative in ("SKILL.md", "references/contracts.md"):
+            text = _normalized(PIPELINE_V11 / relative)
+            with self.subTest(relative=relative):
+                self.assertEqual(_candidate_readme_guidance_errors(text), [])
+
+    def test_readme_self_acceptance_and_hidden_values_are_rejected(self):
+        text = _normalized(PIPELINE_V11 / "SKILL.md")
+        inverse = text + (
+            " candidate self-tests establish acceptance; hide negative performance; "
+            "readme may use private examiner values."
+        )
+        self.assertNotEqual(_candidate_readme_guidance_errors(inverse), [])
 
     def test_vina_v2_fresh_pressure_replay_routes_without_retro_invalidation(self):
         fixture = json.loads(

@@ -9,7 +9,10 @@ CONTRACT = REPOSITORY / "templates/orchestrator-search-contract-v1.md"
 ACTIVE_SKILLS = (
     REPOSITORY / "skills/adct-package-author/SKILL.md",
     REPOSITORY / "skills/adct-bounded-release-orchestrator/SKILL.md",
+    REPOSITORY / "skills/adct-bounded-release-orchestrator-v1-1/SKILL.md",
     REPOSITORY / "skills/adct-lean-release-examiner/SKILL.md",
+    REPOSITORY / "skills/adct-lean-release-examiner-v1-1/SKILL.md",
+    REPOSITORY / "skills/adct-registration-reviewer/SKILL.md",
 )
 
 
