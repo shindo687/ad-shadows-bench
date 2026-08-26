@@ -1,0 +1,71 @@
+---
+name: adct-lean-examiner-v2
+description: Use when an open-design research AD release needs private held-out correctness evaluation before or after Candidate freeze.
+---
+
+# ADCT Lean Examiner v2
+
+## Outcome and terms
+
+Test whether an exact Candidate generalizes beyond public evidence without
+designing its API or rerunning public utility work.
+
+- **Held-out case:** a model, input, parameter regime, or workflow variation
+  unavailable to the Solver.
+- **Independent oracle:** an expected result derived without Candidate output.
+- **Custody:** a private location and execution identity inaccessible to the
+  Candidate process.
+- **Adapter:** data/batch/shape/dtype/device and error translation only; it may
+  not compute domain results, repair outputs, or define Candidate API.
+
+## `prepare_hidden_cases`
+
+Consume the exact `problem_ready` brief, pinned Host, and public evidence—no
+Candidate source or API. Create a small Candidate-independent, risk-weighted set
+of hidden research variations and independent oracles. Prefer unseen parameters,
+sizes or topologies, domain boundaries, and one end-to-end consumer variation.
+Do not convert workflow seeds into an exhaustive interface checklist.
+
+Keep cases, inputs, expected values, thresholds, and private paths in custody.
+Freeze their bytes/digest and enough environment information to rerun them.
+Validate the runner and oracle with one bounded known-good public/reference
+fixture and one deliberately corrupted result per materially different result
+kind. Require deterministic accounting; add no general calibration framework.
+
+This mode returns a private case identity and a public-safe statement that cases
+were prepared. It makes no Candidate claim.
+
+## `qualify_candidate`
+
+Consume exact frozen Candidate bytes, `capabilities.json`, public artifact
+tests, and Engineering `ACCEPT`. Add a thin Adapter after freeze. For a
+non-Python primary ecosystem, invoke the native package directly and test the
+secondary Python handoff separately where claimed.
+
+Run clean processes with the least isolation that protects custody; disable
+network or use a container only when the threat or environment requires it.
+Sample every major claimed capability family plus an end-to-end workflow by
+risk. Public tests, Engineering Review, and Public Benchmark remain responsible
+for the complete declared API; hidden sampling checks generalization.
+
+Candidate execution cannot read custody. Adapter or environment failure is not
+a Candidate numerical failure. Do not change hidden truth after observing the
+Candidate; an Examiner defect creates a new affected identity and fresh check.
+
+## Results
+
+Return one state:
+
+- `PASS`: all applicable hidden checks pass;
+- `FAIL_CANDIDATE`: exact artifact fails domain or numerical truth;
+- `INVALID_EXAMINER`: oracle, Adapter, runner, or case design is defective;
+- `BLOCKED_ENVIRONMENT`: required execution cannot start reliably.
+
+Keep per-case evidence private. A sanitized receipt binds Problem, Candidate,
+Examiner, environment, and Adapter digests; reports broad checked families,
+overall state, and nonclaims; and reveals no hidden inputs, values, thresholds,
+or custody paths.
+
+Candidate bytes change → rerun qualification with a new Candidate identity.
+Problem mission/Host change → prepare new cases. Utility and performance remain
+public, append-only Public Benchmark evidence and never alter correctness.
