@@ -9,9 +9,6 @@ revision = "replace-with-exact-commit-or-release"
 version = "replace-me"
 license = "replace-me"
 
-[ecosystem]
-primary = "replace-with-julia-python-cpp-or-cli"
-
 [delivery]
 installable_package = true
 python_optimizer_handoff = true

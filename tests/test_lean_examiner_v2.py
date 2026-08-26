@@ -20,6 +20,8 @@ def test_lean_examiner_skill_contract():
     assert "BLOCKED_ENVIRONMENT" in text
     assert "sanitized receipt" in text
     assert "performance" in text
+    assert "current user workflow" in text
+    assert "primary ecosystem" not in text
 
     for forbidden in (
         "operation set",

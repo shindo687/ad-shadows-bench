@@ -30,12 +30,16 @@ def test_open_design_candidate_skill_contract():
         "Host:",
         "Problem Brief:",
         "Candidate:",
-        "Primary ecosystem:",
         "Route:",
         "Candidate freeze:",
         "Adapter:",
+        "Current user workflows:",
     ):
         assert term in text
+    for term in ("input/output dimensions", "JVP", "VJP", "HVP", "second-order"):
+        assert term in text
+    assert "do not require all derivative products" in text
+    assert "Primary ecosystem:" not in text
 
     forbidden = (
         "scope_frozen=true",

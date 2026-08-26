@@ -19,13 +19,22 @@ def test_lean_problem_author_skill_contract():
     assert "starting points, not required cases" in text
     assert "continue discovery" in text
     assert "navigation and provenance, not acceptance" in text
+    assert "current users and workflows" in text
+    assert "implementation language" in text
+    assert "explicit hard boundaries" in text
+    assert "unverified Candidate" in text
+    assert "Host-only evidence" in text
+    assert "does not require" in text
+    assert "Solver must invent the research mission" in text
+    assert "actionable constraints" not in text
+    assert "absence of implementation or benchmark claims" not in text
 
     for forbidden in (
         "RELEASE_SCOPE",
         "entry IDs",
         "WRT order",
         "derivative-product obligations",
-        "require a complete workflow pool",
+        "must require a complete workflow pool",
         "closed JSON schema",
     ):
         assert forbidden not in text

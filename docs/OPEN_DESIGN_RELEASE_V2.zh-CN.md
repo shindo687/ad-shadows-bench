@@ -19,7 +19,8 @@
 - **Host**：固定版本的原始研究软件。
 - **Problem Brief**：研究目标与边界权威，不是 API 规格。
 - **Candidate**：Solver 构建的可安装 AD 软件包。
-- **Primary ecosystem**：Host 用户日常使用的语言、对象和工作流。
+- **当前用户与工作流背景**：已知语言、对象、数据和下游使用方式；用于帮助
+  设计，不约束实现语言或架构。
 - **Route**：真正计算导数的实现方法。
 - **Candidate freeze**：第一次同时绑定 API、制品字节、环境和声明；字节改变
   会形成新的 Candidate identity 和新的冻结记录。
@@ -49,7 +50,7 @@
 ## 轻量研究任务书
 
 双语模板只有 `README.md`、`README.en.md`、`problem.toml` 和
-`evidence/sources.md`。任务书说明研究目标、主要用户和生态、值得求导的
+`evidence/sources.md`。任务书说明研究目标、当前用户与工作流、值得求导的
 连续量、workflow seeds、能力/效率方向、最低交付、约束和非目标。
 
 旧 Task、API inventory 或 workflow pool 只能作为发现证据，不形成接口
@@ -69,8 +70,8 @@
 形成有意义研究能力的碎片可以被 Engineering Reviewer 判定为范围不足。负
 性能结果必须保留，不能支持正向效率宣传。
 
-如果 Python 不是 primary ecosystem，Python optimizer/研究 Agent handoff 是
-原生产品外的一层调用翻译，不要求用 Python 重写 Host 研究逻辑。
+如果当前 Host 用户并不主要使用 Python，Python optimizer/研究 Agent handoff
+是原生产品外的一层调用翻译，不要求用 Python 重写 Host 研究逻辑。
 
 ## 状态流
 

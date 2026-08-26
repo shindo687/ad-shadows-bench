@@ -20,7 +20,8 @@ actual interface with one Candidate artifact.
 - **Host** is the original pinned research software.
 - **Problem Brief** is the mission and boundary authority, not an API spec.
 - **Candidate** is the installable AD package built by the Solver.
-- **Primary ecosystem** is the language, objects, and workflows Host users use.
+- **Current user workflows** describe known languages, objects, data, and
+  downstream use. They inform design but do not constrain implementation.
 - **Route** is the real derivative implementation method.
 - **Candidate freeze** first binds API, artifact bytes, environment, and claims;
   changed bytes create a new Candidate identity and freeze.
@@ -55,7 +56,7 @@ actual interface with one Candidate artifact.
 
 The bilingual template contains only `README.md`, `README.en.md`,
 `problem.toml`, and `evidence/sources.md`. It states research outcomes,
-primary users and ecosystem, continuous quantities of interest, workflow seeds,
+current users/workflows, continuous quantities of interest, workflow seeds,
 utility direction, delivery requirements, constraints, and non-goals.
 
 A legacy Task, API inventory, or workflow pool may inform discovery but creates
@@ -79,9 +80,9 @@ API. Correct fragments without meaningful research utility may be rejected as
 insufficient scope; the Engineering Reviewer owns that qualitative judgment.
 Performance regressions remain visible and cannot support a positive claim.
 
-When Python is not the primary ecosystem, the required Python optimizer/research-
-Agent handoff is a secondary translation around the native product, not a demand
-to implement Host research logic in Python.
+When current Host users do not work primarily in Python, the required Python
+optimizer/research-Agent handoff is secondary translation around the native
+product, not a demand to implement Host research logic in Python.
 
 ## Evaluation and state
 

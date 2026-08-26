@@ -10,12 +10,16 @@ Explain what the host software enables and which inference, sensitivity,
 inverse-design, optimization, uncertainty, or new research capability AD should
 make possible.
 
-## Primary users and ecosystem
+## Current users and workflows
 
 - Primary users:
-- Primary ecosystem (the language, objects, and workflows Host users employ):
+- Current languages, objects, data, and workflows:
 - Host objects or workflows worth preserving:
 - Agent/optimizer consumption:
+
+This context helps the Solver assess usability, migration, copying, and startup
+cost. It does not constrain implementation language, core architecture, or main
+API; Julia, Python, C++, Rust, or mixed designs remain open.
 
 ## Research quantities and outcomes
 
@@ -40,7 +44,7 @@ infeasible capability. Benchmarking determines observed results.
 ## Minimum delivery
 
 - Installable research package;
-- natural primary-ecosystem API;
+- coherent API suited to research use;
 - thin Python optimizer/agent handoff;
 - value and AD correctness for every claimed public capability;
 - human README, end-to-end research example, and honest limitations.

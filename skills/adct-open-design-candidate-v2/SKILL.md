@@ -7,14 +7,15 @@ description: Use when an interface-free research AD problem brief needs a Candid
 
 ## Outcome and terms
 
-Build a useful installable AD package. AD means automatic differentiation;
+Build an installable AD package. AD means automatic differentiation;
 ADCT names this release workflow. The brief owns research outcomes/boundaries;
 Solver owns API, architecture, route, and scope.
 
 - **Host:** pinned original research software.
 - **Problem Brief:** authority for mission, users, constraints, and claims.
 - **Candidate:** installable AD package built by Solver.
-- **Primary ecosystem:** Host users' normal language, objects, and workflows.
+- **Current user workflows:** known languages, objects, data, and downstream
+  use; context, not an implementation constraint.
 - **Route:** the real derivative implementation method.
 - **Candidate freeze:** the immutable API/artifact/claim identity;
   changed bytes create a new Candidate identity.
@@ -23,27 +24,28 @@ Solver owns API, architecture, route, and scope.
 
 ## Solver
 
-1. Bind the exact Problem Brief, Host, primary ecosystem, evidence, and delivery
+1. Bind the Problem Brief, Host, current users/workflows, evidence, and delivery
    constraints. A legacy Task or interface ledger is discovery evidence, not a
    contract; it does not make every historical row a completion requirement.
 2. Use Bohrium LKM to discover research and optimizer workflows.
    Verify design claims against a primary source, official Host material, and
-   one Host probe. LKM failure does not block local work.
-3. Identify recurring domain objects, continuous parameters, observables,
-   nonsmooth boundaries, and consumers. Prototype representative workflows
-   before settling the public design. Problem Brief seeds are starting points;
-   continue discovery and may expand, combine, or replace them with verified
-   workflows that better serve the mission.
-4. Design the smallest coherent primary-ecosystem API that solves the brief and
-   generalizes beyond one example. Provide a Python optimizer/research-Agent
-   handoff. Outside Python it is secondary translation, not the main product.
-   Do not force the API into a cross-package function list.
-5. Choose routes by measured research and engineering fit. No silent
-   finite-difference or Host fallback may be called AD.
+   a Host probe. LKM failure is nonblocking.
+3. Identify recurring domain objects, parameters, observables, boundaries, and
+   consumers. Prototype workflows before design. Problem Brief seeds are
+   starting points; continue discovery and may expand, combine, or replace them
+   when verified alternatives better serve the mission.
+4. Design the smallest coherent API that solves the brief and generalizes.
+   Choose any language/architecture for the best research, efficiency, and
+   usability result. Provide a Python optimizer/research-Agent
+   handoff; outside Python it is secondary translation, not the main product.
+5. Select products/routes from input/output dimensions and consumer needs. Use
+   JVP, VJP/gradient, Jacobian, or HVP/second-order capability when valuable and
+   testable; do not require all derivative products.
+   No silent finite-difference or Host fallback may be called AD.
 6. Test Host values, derivatives, domains, clean install, examples, and one
    end-to-end consumer. Compare honest no-AD work; retain negative results.
 
-Normal design/release choices belong to Solver. Ask the owner
+Solver owns normal design/release choices. Ask the owner
 only for contradictory goals, missing authority, or expansion of the mission.
 
 ## Candidate freeze
@@ -55,7 +57,7 @@ Freeze exact source, artifact bytes, environment, public tests/examples, and:
 - `capabilities.json`: actual AD surface, differentiable quantities, products,
   domains, routes, Host dependence, and unsupported boundaries.
 
-These are the standard decision records beside ordinary package files. Do not
+These are the standard decision records. Do not
 add a parallel Task/freeze ledger or Solver-authored acceptance. An external
 benchmark Adapter may call the public API but cannot determine package design.
 

@@ -19,12 +19,13 @@ software.
    `evidence/sources.md`. README.md is normative; English is its synchronized
    non-normative translation.
 2. In `problem.toml`, record only problem identity, exact Host source/version and
-   license, primary ecosystem, and minimal delivery flags.
-3. In the brief, explain primary users, research mission, why AD matters,
+   license, and minimal delivery flags.
+3. In the brief, explain current users and workflows, research mission, why AD matters,
    continuous quantities and observables of interest, representative workflow
    seeds, utility direction, constraints, minimum delivery, and non-goals.
    Describe outcomes in domain language; do not design names, signatures,
-   parameter packing, derivative call layout, routes, or package architecture.
+   parameter packing, derivative call layout, routes, implementation language,
+   or package architecture. Existing usage is design context, not a constraint.
 4. In evidence, cite official Host material and primary papers. Bohrium LKM may
    discover additional questions and workflows, but material claims require a
    primary source or official Host support. Record Host replay, independent
@@ -48,10 +49,14 @@ mission expansion.
 
 ## Fresh Problem Reviewer
 
-Review the exact four-file commit read-only. Check bilingual precedence and
-meaning, Host pin, research value, evidence honesty, actionable constraints,
-interface neutrality, and absence of implementation or benchmark claims. Reject
-a disguised API contract or a vague brief that cannot support a useful package.
+Review the exact four-file commit read-only. Check bilingual precedence, Host
+identity, coherent mission, current-user context, explicit hard boundaries,
+traceable motivation, and interface neutrality. Label existing Host-only evidence.
+Reject contradictions, missing Host authority, unsupported motivation, a
+disguised API contract, unverified Candidate/performance/Benchmark/acceptance
+claims, or ambiguity so severe that the Solver must invent the research mission.
+Problem Review does not require a complete workflow pool, Host replay, oracle,
+performance result, hidden case, or Candidate API.
 
 Return `ACCEPT` (`problem_ready`), `MUST_FIX`, or `BLOCKED_INPUT`. Problem Review
 does not accept a Candidate, benchmark, Examiner, utility result, or registration.

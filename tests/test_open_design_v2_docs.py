@@ -22,6 +22,7 @@ def test_open_design_v2_normative_and_chinese_docs():
         "Editor",
         "Bohrium LKM",
         "## Terms",
+        "Current user workflows",
     ):
         assert term in en
 
@@ -39,6 +40,9 @@ def test_open_design_v2_normative_and_chinese_docs():
     assert "public_correctness_fail" in en
     assert "benchmark_fail" not in en
     assert "new Candidate identity" in en
+    assert "Primary ecosystem" not in en
+    assert "primary ecosystem" not in en
+    assert "primary ecosystem" not in zh
     assert "engineering_accepted | must_fix | restart" in zh
     assert "registration_review -> registered | rejected" in zh
 
@@ -60,15 +64,15 @@ def test_lean_problem_template_is_small_bilingual_and_parseable():
     assert problem["schema_version"] == "adct-open-design-problem-v2"
     assert problem["host"]["repository"]
     assert problem["host"]["revision"]
-    assert problem["ecosystem"]["primary"]
+    assert "ecosystem" not in problem
     assert problem["delivery"]["installable_package"] is True
     assert problem["delivery"]["python_optimizer_handoff"] is True
 
     zh = (TEMPLATE / "README.md").read_text(encoding="utf-8")
     en = (TEMPLATE / "README.en.md").read_text(encoding="utf-8")
-    for term in ("研究目标", "主要用户", "workflow seeds", "最低交付", "非目标"):
+    for term in ("研究目标", "当前用户与工作流背景", "workflow seeds", "最低交付", "非目标"):
         assert term in zh
-    for term in ("Research mission", "Primary users", "Workflow seeds", "Minimum delivery", "Non-goals"):
+    for term in ("Research mission", "Current users and workflows", "Workflow seeds", "Minimum delivery", "Non-goals"):
         assert term in en
     assert "规范性任务权威" in zh
     assert "non-normative synchronized translation" in en
