@@ -1,0 +1,21 @@
+format_version = 1
+name = "{{SOFTWARE}} automatic-differentiation package"
+
+[documents]
+task = "README.md"
+translation = "README.en.md"
+references = "REFERENCES.md"
+
+[original_software]
+name = "{{SOFTWARE}}"
+version = "{{VERSION}}"
+repository = "{{REPOSITORY}}"
+revision = "{{REVISION}}"
+license = "{{LICENSE}}"
+
+[required_delivery]
+installable_package = true
+python_interface = true
+human_readable_documentation = true
+correctness_tests = true
+reproducible_example = true
