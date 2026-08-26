@@ -35,10 +35,11 @@ installed/imported name.
    - public contributors grow Host workflows, independent oracles, no-AD
      baselines, scaling plans, and benchmark cases without Candidate API.
 3. `candidate_frozen` binds exact source, artifact, environment, README,
-   DESIGN, capabilities, public tests, and examples. Candidate interface
-   authority begins here.
+   DEVELOPMENT, public tests, and examples. Candidate interface authority
+   begins here; optional Candidate-authored machine metadata is not acceptance.
 4. Run in parallel against that identity:
-   - fresh Engineering Review;
+   - fresh Engineering Review, which independently emits a Candidate-bound
+     `SURFACE_INVENTORY.json` before its final verdict;
    - Public Benchmark correctness through a thin post-freeze Adapter;
    - Lean Examiner `qualify_candidate`.
 5. Join only when the same Candidate has `engineering_accepted`,

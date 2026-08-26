@@ -49,8 +49,8 @@
 
 ## 轻量研究任务书
 
-双语模板只有 `README.md`、`README.en.md`、`problem.toml` 和
-`evidence/sources.md`。任务书说明研究目标、当前用户与工作流、值得求导的
+双语模板只有 `README.md`、`README.en.md`、`REFERENCES.md` 和
+`problem.toml`。任务书说明研究目标、当前用户与工作流、值得求导的
 连续量、workflow seeds、能力/效率方向、最低交付、约束和非目标。
 
 旧 Task、API inventory 或 workflow pool 只能作为发现证据，不形成接口
@@ -74,8 +74,12 @@
 测试和示例，以及：
 
 - 面向用户的 `README.md`；
-- 说明研究证据与接口设计关系的 `DESIGN.md`；
-- 如实记录发布接口、导数量、domain、route 和限制的 `capabilities.json`。
+- `DEVELOPMENT.md`：记录 Host/API 与研究调研、原型和设计理由、实际发布
+  接口、导数量、domain、route、Host 依赖、测试/集成映射和限制。
+
+README 与 DEVELOPMENT 是规范文档对；源码、制品和测试仍是可执行事实。
+DEVELOPMENT 可以链接可选辅助设计文档。Candidate 自己生成的机器能力元数据
+是可选产品元数据，不是冻结门槛，也不是验收证据。
 
 所有对外声明的 AD 接口都必须正确，但不要求覆盖原软件全部 API。正确却不
 形成有意义研究能力的碎片可以被 Engineering Reviewer 判定为范围不足。负
@@ -98,6 +102,13 @@ candidate_frozen -> examiner_pass | candidate_fail | examiner_invalid
 Review、公开正确性基准和隐藏质检可在 Candidate 冻结后并行。研究 workflow
 与 Utility 证据可在注册前后继续追加，不是正确性注册的硬门槛；正确性注册
 不自动产生加速、scaling 或新研究范式声明。
+
+Fresh Engineering Reviewer 从冻结字节独立重建并绑定
+`SURFACE_INVENTORY.json`，记录公共接口、能力族、可微输入/产品、domain、
+route/Host 依赖、不支持边界、证据位置及差异。它只是导航证据，不定义
+Candidate API，不是 oracle 或 verdict。Examiner 与 Public Benchmark 可在其
+可用时消费；若先并行启动，则各自从冻结证据重建所需 surface，并在最终汇合
+前比较 inventory。
 
 Candidate 字节改变后要重做 Candidate-bound 的复审、基准和 Examiner；无需
 重建不依赖 Candidate 的 workflow 或隐藏研究问题。研究目标或 Host pin 改变

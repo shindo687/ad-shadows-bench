@@ -55,12 +55,15 @@ only for contradictory goals, missing authority, or expansion of the mission.
 Freeze exact source, artifact bytes, environment, public tests/examples, and:
 
 - `README.md`: installation, quickstart, optimizer example, limits, and claims;
-- `DESIGN.md`: verified research evidence and abstraction rationale;
-- `capabilities.json`: AD surface, differentiable quantities, products,
-  domains, routes, Host dependence, and unsupported boundaries.
+- `DEVELOPMENT.md`: Host/API and research audit, prototypes and design
+  rationale, public surface, differentiable quantities/products/domains/routes,
+  test and integration mapping, Host dependence, and unsupported boundaries.
 
-These are the decision records. Do not
-add a parallel Task/freeze ledger or Solver-authored acceptance. An external
+README and DEVELOPMENT are the canonical documentation pair; exact source,
+artifacts, and tests remain executable truth. DEVELOPMENT may link optional
+supporting design documents. Candidate-authored machine capability metadata is
+optional product metadata, not a freeze gate or acceptance evidence. Do not add
+a parallel Task/freeze ledger or Solver-authored acceptance. An external
 benchmark Adapter may call the public API but cannot determine package design.
 
 ## Fresh Engineering Reviewer
@@ -69,6 +72,13 @@ Review the frozen Candidate read-only, without Solver reasoning or hidden
 Examiner material. Rebuild and rehash it; run public API, examples, and
 optimizer handoff; attack numerical truth, route/fallback honesty, provenance,
 API coherence, dependencies, licenses, scope, and claims.
+
+Independently reconstruct a Candidate-bound `SURFACE_INVENTORY.json` covering
+public interfaces, capability families, active inputs/products, domains,
+routes/Host dependence, unsupported boundaries, and frozen evidence locations.
+It is navigation and discrepancy evidence, not Candidate API authority,
+an oracle, or an Engineering verdict. Compare any optional Candidate-authored
+machine metadata against it rather than trusting that metadata.
 
 Return `ACCEPT`, `MUST_FIX`, `RESTART`, or
 `INSUFFICIENT_RESEARCH_SCOPE`. The last means correct fragments do not form

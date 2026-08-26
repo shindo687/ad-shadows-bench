@@ -55,7 +55,7 @@ actual interface with one Candidate artifact.
 ## Lean Problem Brief
 
 The bilingual template contains only `README.md`, `README.en.md`,
-`problem.toml`, and `evidence/sources.md`. It states research outcomes,
+`REFERENCES.md`, and `problem.toml`. It states research outcomes,
 current users/workflows, continuous quantities of interest, workflow seeds,
 utility direction, delivery requirements, constraints, and non-goals.
 
@@ -84,9 +84,14 @@ freeze binds exact source, installable artifact, environment, public tests and
 examples, plus:
 
 - `README.md` for users;
-- `DESIGN.md` for verified research-to-interface reasoning;
-- `capabilities.json` for the actual claimed AD surface, domains, products,
-  routes, host dependence, and limitations.
+- `DEVELOPMENT.md` for Host/API and research audit, prototypes and design
+  reasoning, the actual claimed AD surface, domains, products, routes, Host
+  dependence, test/integration mapping, and limitations.
+
+README and DEVELOPMENT are the canonical documentation pair; exact source,
+artifacts, and tests remain executable truth. DEVELOPMENT may link optional
+supporting design documents. Candidate-authored machine capability metadata is
+optional and is not acceptance evidence or a freeze gate.
 
 Every released AD claim must be correct. The release need not cover every Host
 API. Correct fragments without meaningful research utility may be rejected as
@@ -115,6 +120,15 @@ engineering_accepted + public_correctness_pass + examiner_pass
 Public utility evidence is append-only and may finish before or after
 registration. Registration claims bounded correctness only; positive speedup,
 scaling, or new-capability claims require their own reviewed benchmark evidence.
+
+The fresh Engineering Reviewer independently reconstructs a Candidate-bound
+`SURFACE_INVENTORY.json` from frozen bytes and records discrepancies. It covers
+public interfaces, capability families, differentiable inputs/products,
+domains, routes/Host dependence, unsupported boundaries, and evidence
+locations. It is navigation evidence, not Candidate API authority, an oracle,
+or a verdict. Examiner and Public Benchmark may consume it when available; if
+their work starts earlier, they reconstruct the needed surface independently
+and compare inventories before the final join.
 
 Candidate changes require fresh Engineering Review and Candidate-bound
 benchmark/Examiner runs. They do not invalidate Candidate-independent workflow

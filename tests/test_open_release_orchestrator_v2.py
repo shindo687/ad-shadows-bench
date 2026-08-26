@@ -33,6 +33,10 @@ def test_open_release_orchestrator_skill_contract():
     assert "<software>-ad-problem" in text
     assert "<software>-ad-package" in text
     assert "record workflow/schema versions in committed metadata" in text
+    assert "README" in text
+    assert "DEVELOPMENT" in text
+    assert "SURFACE_INVENTORY.json" in text
+    assert "optional Candidate-authored machine metadata" in text
 
     for forbidden in (
         "candidate_may_start",

@@ -22,8 +22,13 @@ def test_lean_examiner_skill_contract():
     assert "performance" in text
     assert "current user workflow" in text
     assert "primary ecosystem" not in text
-    assert "Engineering Review may run in parallel" in text
+    assert "If Engineering Review is\nstill parallel" in text
     assert "Engineering `ACCEPT`" not in text
+    assert "README" in text
+    assert "DEVELOPMENT" in text
+    assert "SURFACE_INVENTORY.json" in text
+    assert "not an oracle or Engineering verdict" in text
+    assert "capabilities.json" not in text
 
     for forbidden in (
         "operation set",

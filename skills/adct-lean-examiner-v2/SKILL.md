@@ -37,9 +37,13 @@ were prepared. It makes no Candidate claim.
 
 ## `qualify_candidate`
 
-Consume exact frozen Candidate bytes, `capabilities.json`, and public artifact
-tests. Engineering Review may run in parallel; its verdict joins later and does
-not define Examiner truth. Add a thin Adapter after freeze. Follow the current user workflow: invoke the native package directly and test the secondary Python
+Consume exact frozen Candidate bytes, README, DEVELOPMENT, and public artifact
+tests. When an exact Candidate-bound Reviewer `SURFACE_INVENTORY.json` is
+already available, use it only as navigation and check it against Candidate
+bytes; it is not an oracle or Engineering verdict. If Engineering Review is
+still parallel, reconstruct the needed surface from frozen Candidate evidence
+and compare inventories before the final join. Add a thin Adapter after freeze.
+Follow the current user workflow: invoke the native package directly and test the secondary Python
 handoff separately where claimed.
 
 Run clean processes with the least isolation that protects custody; disable
