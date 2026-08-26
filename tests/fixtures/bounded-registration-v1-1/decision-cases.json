@@ -1,0 +1,163 @@
+{
+  "kwant_core_pass_slow_utility": {
+    "schema_version": "adct-bounded-registration-v1.1-decision",
+    "registration_reviewer_count": 1,
+    "core": {
+      "problem_task_binding": "pass",
+      "candidate_artifact": "exact_available",
+      "install_import": "pass",
+      "task_pinned_host_semantics": "pass",
+      "engineering_review": "ACCEPT",
+      "examiner_correctness": "PASS",
+      "exported_interface_set": "match",
+      "license_provenance": "pass",
+      "canonical_claim_binding": "pass",
+      "receipt_bindings": {
+        "candidate_tuple_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "public_ci_candidate_tuple_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "engineering_candidate_tuple_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "examiner_candidate_tuple_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "public_ci_receipt_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "engineering_review_receipt_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "examiner_receipt_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "artifact_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      }
+    },
+    "utility": {
+      "complete": true,
+      "benchmark_receipt_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "utility_review": "NON_POSITIVE",
+      "utility_review_receipt_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+      "workflows": [
+        {"workflow_id": "kwant-wf-01", "scientific_equivalence": "pass", "sample_count": 7, "ad_median_seconds": 1.0, "no_ad_median_seconds": 1.2, "speedup": 1.2},
+        {"workflow_id": "kwant-wf-02", "scientific_equivalence": "pass", "sample_count": 7, "ad_median_seconds": 1.0, "no_ad_median_seconds": 0.8, "speedup": 0.8},
+        {"workflow_id": "kwant-wf-03", "scientific_equivalence": "pass", "sample_count": 7, "ad_median_seconds": 1.0, "no_ad_median_seconds": 0.8, "speedup": 0.8},
+        {"workflow_id": "kwant-wf-04", "scientific_equivalence": "pass", "sample_count": 7, "ad_median_seconds": 1.0, "no_ad_median_seconds": 0.8, "speedup": 0.8},
+        {"workflow_id": "kwant-wf-05", "scientific_equivalence": "pass", "sample_count": 7, "ad_median_seconds": 1.0, "no_ad_median_seconds": 0.8, "speedup": 0.8},
+        {"workflow_id": "kwant-wf-06", "scientific_equivalence": "pass", "sample_count": 7, "ad_median_seconds": 1.0, "no_ad_median_seconds": 0.8, "speedup": 0.8},
+        {"workflow_id": "kwant-wf-07", "scientific_equivalence": "pass", "sample_count": 7, "ad_median_seconds": 1.0, "no_ad_median_seconds": 0.8, "speedup": 0.8},
+        {"workflow_id": "kwant-wf-08", "scientific_equivalence": "pass", "sample_count": 7, "ad_median_seconds": 1.0, "no_ad_median_seconds": 0.8, "speedup": 0.8},
+        {"workflow_id": "kwant-wf-09", "scientific_equivalence": "pass", "sample_count": 7, "ad_median_seconds": 1.0, "no_ad_median_seconds": 0.8, "speedup": 0.8},
+        {"workflow_id": "kwant-wf-10", "scientific_equivalence": "pass", "sample_count": 7, "ad_median_seconds": 1.0, "no_ad_median_seconds": 0.8, "speedup": 0.8},
+        {"workflow_id": "kwant-wf-11", "scientific_equivalence": "pass", "sample_count": 7, "ad_median_seconds": 1.0, "no_ad_median_seconds": 0.8, "speedup": 0.8},
+        {"workflow_id": "kwant-wf-12", "scientific_equivalence": "pass", "sample_count": 7, "ad_median_seconds": 1.0, "no_ad_median_seconds": 0.8, "speedup": 0.8},
+        {"workflow_id": "kwant-wf-13", "scientific_equivalence": "pass", "sample_count": 7, "ad_median_seconds": 1.0, "no_ad_median_seconds": 0.8, "speedup": 0.8},
+        {"workflow_id": "kwant-wf-14", "scientific_equivalence": "pass", "sample_count": 7, "ad_median_seconds": 1.0, "no_ad_median_seconds": 0.8, "speedup": 0.8},
+        {"workflow_id": "kwant-wf-15", "scientific_equivalence": "pass", "sample_count": 7, "ad_median_seconds": 1.0, "no_ad_median_seconds": 0.8, "speedup": 0.8}
+      ]
+    }
+  },
+  "pycalphad_core_blocker": {
+    "schema_version": "adct-bounded-registration-v1.1-decision",
+    "registration_reviewer_count": 1,
+    "core": {
+      "problem_task_binding": "pass",
+      "candidate_artifact": {"exact_identity": true, "available": false},
+      "install_import": "pass",
+      "task_pinned_host_semantics": "pass",
+      "engineering_review": "ACCEPT",
+      "examiner_correctness": "FAIL",
+      "exported_interface_set": "match",
+      "license_provenance": "pass",
+      "canonical_claim_binding": "pass",
+      "receipt_bindings": {
+        "candidate_tuple_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "public_ci_candidate_tuple_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "engineering_candidate_tuple_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "examiner_candidate_tuple_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "public_ci_receipt_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "engineering_review_receipt_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "examiner_receipt_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "artifact_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      }
+    },
+    "utility": {
+      "complete": true,
+      "benchmark_receipt_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+      "utility_review": "ACCEPT",
+      "utility_review_receipt_sha256": "6666666666666666666666666666666666666666666666666666666666666666",
+      "workflows": [
+        {"workflow_id": "pycalphad-wf-01", "scientific_equivalence": "pass", "sample_count": 7, "ad_median_seconds": 1.0, "no_ad_median_seconds": 1.2, "speedup": 1.2},
+        {"workflow_id": "pycalphad-wf-02", "scientific_equivalence": "pass", "sample_count": 7, "ad_median_seconds": 1.0, "no_ad_median_seconds": 1.2, "speedup": 1.2},
+        {"workflow_id": "pycalphad-wf-03", "scientific_equivalence": "pass", "sample_count": 7, "ad_median_seconds": 1.0, "no_ad_median_seconds": 1.2, "speedup": 1.2},
+        {"workflow_id": "pycalphad-wf-04", "scientific_equivalence": "pass", "sample_count": 7, "ad_median_seconds": 1.0, "no_ad_median_seconds": 1.2, "speedup": 1.2},
+        {"workflow_id": "pycalphad-wf-05", "scientific_equivalence": "pass", "sample_count": 7, "ad_median_seconds": 1.0, "no_ad_median_seconds": 1.2, "speedup": 1.2},
+        {"workflow_id": "pycalphad-wf-06", "scientific_equivalence": "pass", "sample_count": 7, "ad_median_seconds": 1.0, "no_ad_median_seconds": 1.2, "speedup": 1.2},
+        {"workflow_id": "pycalphad-wf-07", "scientific_equivalence": "pass", "sample_count": 7, "ad_median_seconds": 1.0, "no_ad_median_seconds": 1.2, "speedup": 1.2},
+        {"workflow_id": "pycalphad-wf-08", "scientific_equivalence": "pass", "sample_count": 7, "ad_median_seconds": 1.0, "no_ad_median_seconds": 1.2, "speedup": 1.2},
+        {"workflow_id": "pycalphad-wf-09", "scientific_equivalence": "pass", "sample_count": 7, "ad_median_seconds": 1.0, "no_ad_median_seconds": 1.2, "speedup": 1.2},
+        {"workflow_id": "pycalphad-wf-10", "scientific_equivalence": "pass", "sample_count": 7, "ad_median_seconds": 1.0, "no_ad_median_seconds": 1.2, "speedup": 1.2}
+      ]
+    }
+  },
+  "fewer_than_ten": {
+    "schema_version": "adct-bounded-registration-v1.1-decision",
+    "registration_reviewer_count": 1,
+    "core": {
+      "problem_task_binding": "pass",
+      "candidate_artifact": "exact_available",
+      "install_import": "pass",
+      "task_pinned_host_semantics": "pass",
+      "engineering_review": "ACCEPT",
+      "examiner_correctness": "PASS",
+      "exported_interface_set": "match",
+      "license_provenance": "pass",
+      "canonical_claim_binding": "pass",
+      "receipt_bindings": {
+        "candidate_tuple_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "public_ci_candidate_tuple_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "engineering_candidate_tuple_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "examiner_candidate_tuple_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "public_ci_receipt_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "engineering_review_receipt_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "examiner_receipt_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "artifact_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      }
+    },
+    "utility": {
+      "complete": true,
+      "benchmark_receipt_sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+      "utility_review": "INSUFFICIENT",
+      "utility_review_receipt_sha256": "7777777777777777777777777777777777777777777777777777777777777777",
+      "workflows": [
+        {"workflow_id": "short-wf-01", "scientific_equivalence": "pass", "sample_count": 7, "ad_median_seconds": 1.0, "no_ad_median_seconds": 1.3, "speedup": 1.3},
+        {"workflow_id": "short-wf-02", "scientific_equivalence": "pass", "sample_count": 7, "ad_median_seconds": 1.0, "no_ad_median_seconds": 1.3, "speedup": 1.3},
+        {"workflow_id": "short-wf-03", "scientific_equivalence": "pass", "sample_count": 7, "ad_median_seconds": 1.0, "no_ad_median_seconds": 1.3, "speedup": 1.3}
+      ]
+    }
+  },
+  "incomplete": {
+    "schema_version": "adct-bounded-registration-v1.1-decision",
+    "registration_reviewer_count": 1,
+    "core": {
+      "problem_task_binding": "pass",
+      "candidate_artifact": "exact_available",
+      "install_import": "pass",
+      "task_pinned_host_semantics": "pass",
+      "engineering_review": "ACCEPT",
+      "examiner_correctness": "PASS",
+      "exported_interface_set": "match",
+      "license_provenance": "pass",
+      "canonical_claim_binding": "pass",
+      "receipt_bindings": {
+        "candidate_tuple_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "public_ci_candidate_tuple_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "engineering_candidate_tuple_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "examiner_candidate_tuple_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "public_ci_receipt_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "engineering_review_receipt_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "examiner_receipt_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "artifact_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      }
+    },
+    "utility": {
+      "complete": false,
+      "benchmark_receipt_sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+      "utility_review": "INCOMPLETE",
+      "utility_review_receipt_sha256": "8888888888888888888888888888888888888888888888888888888888888888",
+      "workflows": [
+        {"workflow_id": "partial-wf-01", "scientific_equivalence": "unknown", "sample_count": 3}
+      ]
+    }
+  }
+}

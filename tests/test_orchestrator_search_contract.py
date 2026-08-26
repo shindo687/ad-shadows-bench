@@ -10,6 +10,7 @@ ACTIVE_SKILLS = (
     REPOSITORY / "skills/adct-package-author/SKILL.md",
     REPOSITORY / "skills/adct-bounded-release-orchestrator/SKILL.md",
     REPOSITORY / "skills/adct-lean-release-examiner/SKILL.md",
+    REPOSITORY / "skills/adct-registration-reviewer/SKILL.md",
 )
 
 

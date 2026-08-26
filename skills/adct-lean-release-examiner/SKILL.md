@@ -8,10 +8,12 @@ description: Use when an engineering-accepted bounded AD release needs independe
 ## Purpose
 
 Produce register-ready protected correctness evidence for one exact bounded
-release tuple. This path is additive and does not replace route-open or
-full-package qualification. Follow
+Candidate. This path is additive and does not replace route-open or full-package
+qualification. For v1, follow
 [`docs/BOUNDED_SCOPE_REGISTRATION_V1.md`](../../docs/BOUNDED_SCOPE_REGISTRATION_V1.md)
-and its `RELEASE_SCOPE` schema; do not import or update strict-skill state.
+and its `RELEASE_SCOPE` schema. For v1.1, follow
+[`docs/BOUNDED_SCOPE_REGISTRATION_V1_1.md`](../../docs/BOUNDED_SCOPE_REGISTRATION_V1_1.md)
+without the v1 schema. Do not import or update strict-skill state.
 
 The Examiner decides correctness, not performance. The dedicated public paired
 runner owns timing evidence.
@@ -23,12 +25,17 @@ for Builder, Reviewer, calibration, and Candidate execution dispatches.
 ## Intake and isolation
 
 Require the exact scope-definition source and optional upstream Task, Candidate
-commit/tree, durable artifact bytes and digest, public-CI receipt, independent
-workflow-pool and benchmark identities, and accepted fresh Engineering Review
-receipt. Reject intake on any mismatch or unreadable byte. Candidate authors and
-their processes cannot access protected tests, held-out cases, expected values,
+commit/tree, durable artifact bytes and digest, public-CI receipt, and accepted
+fresh Engineering Review receipt. For v1, also require independent workflow-pool
+and benchmark identities. Reject intake on any mismatch or unreadable byte.
+Candidate authors and their processes cannot access protected tests, held-out
+cases, expected values,
 thresholds, controls, mutants, private receipts, or controller logs. Comparison
 occurs outside the Candidate process.
+
+For v1.1, workflow-pool and benchmark identities are optional utility inputs
+and never gate correctness; intake instead requires the exact Candidate/public-CI
+and accepted Engineering identities.
 
 ## Protected CI workflow
 
@@ -52,7 +59,8 @@ occurs outside the Candidate process.
    receipt with exact identities, per-interface category verdicts, calibration
    verdicts, counts, and bounded nonclaims. Hidden fixtures, values, tolerances,
    mutant implementations, and private locators stay private. Both receipts bind
-   `release_tuple_sha256`, and their digests must differ.
+   `release_tuple_sha256` for v1. Both v1.1 receipts bind
+   `candidate_tuple_sha256` and the exact artifact. Their digests must differ.
 
 ## Defects and output
 
@@ -63,11 +71,26 @@ affected bytes change, and requires fresh protected review and calibration.
 Never repair a completed run in place.
 
 Only a full pass emits register-ready receipts for the Editor/register state
-transition. Editor/register runs `tools/verify_bounded_scope_registration_v1.py`
-with `--receipt-manifest` on the final record and materialized public receipts.
+transition. For v1 only, Editor/register runs
+`tools/verify_bounded_scope_registration_v1.py` with `--receipt-manifest` on the
+final record and materialized public receipts. For v1.1, hand the correctness
+`PASS` receipt to one Registration Reviewer, then its closed receipt to the
+independent v1.1 Editor.
 The private Examiner receipt remains digest-only; the sanitized receipt is
 materialized publicly and binds the private digest plus exact Examiner authority.
 Do not register, edit Candidate bytes, rerun performance, or claim full-host
 coverage. No official-attempt ledger, multi-seal custody, exhaustive host
 universe, maximal-coverage proof, or Docker attestation chain is required; an
 environment or Docker lock may support reproducibility.
+
+## v1.1 successor boundary
+
+For additive bounded registration v1.1, this Examiner remains the correctness
+authority only: its exact `Engineering ACCEPT` intake and correctness `PASS`
+receipt feed one Registration Reviewer. Utility workflow and paired benchmark
+evidence is separate, append-only, and non-gating; negative, incomplete,
+fewer-than-ten, or `speedup <= 1` utility evidence cannot support a positive
+utility claim or overturn a correctness result. Task and Candidate discovery
+expose efficiency as an early comparative objective, but the frozen
+scientific semantics have no universal per-interface speed threshold. The
+independent Editor reruns nothing. v1.1 does not modify v1.
