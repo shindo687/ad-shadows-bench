@@ -14,8 +14,11 @@ def test_open_design_candidate_skill_contract():
     assert "Bohrium LKM" in text
     assert "primary source" in text
     assert "Candidate freeze" in text
-    assert "capabilities.json" in text
-    assert "DESIGN.md" in text
+    assert "DEVELOPMENT.md" in text
+    assert "canonical documentation pair" in text
+    assert "not a freeze gate" in text
+    assert "SURFACE_INVENTORY.json" in text
+    assert "capabilities.json" not in text
     assert "Engineering Reviewer" in text
     assert "legacy Task" in text
     assert "owner" in text

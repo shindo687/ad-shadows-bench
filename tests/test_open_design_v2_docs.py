@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DOC_EN = ROOT / "docs" / "OPEN_DESIGN_RELEASE_V2.md"
 DOC_ZH = ROOT / "docs" / "OPEN_DESIGN_RELEASE_V2.zh-CN.md"
-TEMPLATE = ROOT / "templates" / "open-design-problem-v2"
+TEMPLATE = ROOT / "templates" / "open-ad-problem"
 
 
 def test_open_design_v2_normative_and_chinese_docs():
@@ -51,6 +51,12 @@ def test_open_design_v2_normative_and_chinese_docs():
     assert "<software>-ad-package" in zh
     assert "Do not put workflow generations" in en
     assert "新仓库名不写" in zh
+    assert "README and DEVELOPMENT are the canonical documentation pair" in en
+    assert "README 与 DEVELOPMENT 是规范文档对" in zh
+    assert "SURFACE_INVENTORY.json" in en
+    assert "SURFACE_INVENTORY.json" in zh
+    assert "capabilities.json" not in en
+    assert "capabilities.json" not in zh
 
 
 def test_lean_problem_template_is_small_bilingual_and_parseable():
@@ -62,31 +68,28 @@ def test_lean_problem_template_is_small_bilingual_and_parseable():
     assert relative_files == [
         "README.en.md",
         "README.md",
-        "evidence/sources.md",
+        "REFERENCES.md",
         "problem.toml",
     ]
 
     problem = tomllib.loads((TEMPLATE / "problem.toml").read_text(encoding="utf-8"))
-    assert problem["schema_version"] == "adct-open-design-problem-v2"
-    assert problem["host"]["repository"]
-    assert problem["host"]["revision"]
+    assert problem["format_version"] == 1
+    assert problem["original_software"]["repository"]
+    assert problem["original_software"]["revision"]
     assert "ecosystem" not in problem
-    assert problem["delivery"]["installable_package"] is True
-    assert problem["delivery"]["python_optimizer_handoff"] is True
+    assert problem["required_delivery"]["installable_package"] is True
+    assert problem["required_delivery"]["python_interface"] is True
 
     zh = (TEMPLATE / "README.md").read_text(encoding="utf-8")
     en = (TEMPLATE / "README.en.md").read_text(encoding="utf-8")
-    for term in ("研究目标", "当前用户与工作流背景", "workflow seeds", "最低交付", "非目标"):
+    for term in ("能力提升", "DEVELOPMENT.md", "最终成果验收", "固定的原软件"):
         assert term in zh
-    for term in ("Research mission", "Current users and workflows", "Workflow seeds", "Minimum delivery", "Non-goals"):
+    for term in ("capability improvement", "DEVELOPMENT.md", "Final acceptance", "Pinned original software"):
         assert term in en
-    assert "规范性任务权威" in zh
-    assert "non-normative synchronized translation" in en
-    assert "If the files diverge, README.md governs" in en
-    assert "不是必须实现的 cases" in zh
-    assert "not required cases" in en
-    assert "继续发现" in zh
-    assert "continue discovery" in en
+    assert "如有不一致，以本文件为准" in zh
+    assert "If they diverge, `README.md` governs" in en
+    assert "只是起点" in zh
+    assert "only a starting point" in en
 
 
 def test_template_does_not_predefine_candidate_interface():
@@ -109,7 +112,7 @@ def test_template_does_not_predefine_candidate_interface():
 def test_v2_uses_research_as_the_umbrella_term():
     english = "\n".join(
         path.read_text(encoding="utf-8")
-        for path in (DOC_EN, TEMPLATE / "README.en.md", TEMPLATE / "evidence/sources.md")
+        for path in (DOC_EN, TEMPLATE / "README.en.md", TEMPLATE / "REFERENCES.md")
     )
     chinese = "\n".join(
         path.read_text(encoding="utf-8")

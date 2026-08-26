@@ -15,9 +15,9 @@ software.
 ## Author
 
 1. Work in the stable `<software>-ad-problem` repository. Instantiate
-   `templates/open-design-problem-v2` without adding governance
+   `templates/open-ad-problem` without adding governance
    files. Its four files are `README.md`, `README.en.md`, `problem.toml`, and
-   `evidence/sources.md`. README.md is normative; English is its synchronized
+   `REFERENCES.md`. README.md is normative; English is its synchronized
    non-normative translation.
 2. In `problem.toml`, record only problem identity, exact Host source/version and
    license, and minimal delivery flags.
@@ -27,7 +27,7 @@ software.
    Describe outcomes in domain language; do not design names, signatures,
    parameter packing, derivative call layout, routes, implementation language,
    or package architecture. Existing usage is design context, not a constraint.
-4. In evidence, cite official Host material and primary papers. Bohrium LKM may
+4. In `REFERENCES.md`, cite official Host material and primary papers. Bohrium LKM may
    discover additional questions and workflows, but material claims require a
    primary source or official Host support. Record Host replay, independent
    checks, and no-AD/scaling ideas when available. Evidence is navigation and provenance, not acceptance.

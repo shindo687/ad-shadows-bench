@@ -9,7 +9,7 @@ def test_lean_problem_author_skill_contract():
     text = SKILL.read_text(encoding="utf-8")
 
     assert "name: adct-lean-problem-author-v2" in text
-    assert "open-design-problem-v2" in text
+    assert "open-ad-problem" in text
     assert "problem_ready" in text
     assert "Bohrium LKM" in text
     assert "incomplete workflow" in text
@@ -43,4 +43,4 @@ def test_lean_problem_author_skill_contract():
 
 def test_problem_author_v2_leaves_candidate_skill_and_template_available():
     assert (ROOT / "skills/adct-open-design-candidate-v2/SKILL.md").exists()
-    assert (ROOT / "templates/open-design-problem-v2/problem.toml").exists()
+    assert (ROOT / "templates/open-ad-problem/problem.toml").exists()
