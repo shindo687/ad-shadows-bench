@@ -46,3 +46,22 @@ def test_lean_examiner_keeps_public_lanes_separate():
     docs = ROOT / "docs/OPEN_DESIGN_RELEASE_V2.md"
     assert candidate.exists()
     assert docs.exists()
+
+
+def test_lean_examiner_preprovisions_authority_and_runtime_before_candidate():
+    text = " ".join(SKILL.read_text(encoding="utf-8").lower().split())
+
+    for required in (
+        "pre-provision",
+        "declared roots",
+        "must not search",
+        "read-only verifier",
+        "original wheel filename",
+        "runtime preflight",
+        "dependency import",
+        "dynamic-loader",
+        "before the first candidate process",
+        "not a candidate failure",
+        "preserve the failed receipt",
+    ):
+        assert required in text
