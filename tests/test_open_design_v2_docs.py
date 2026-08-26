@@ -45,6 +45,12 @@ def test_open_design_v2_normative_and_chinese_docs():
     assert "primary ecosystem" not in zh
     assert "engineering_accepted | must_fix | restart" in zh
     assert "registration_review -> registered | rejected" in zh
+    assert "<software>-ad-problem" in en
+    assert "<software>-ad-package" in en
+    assert "<software>-ad-problem" in zh
+    assert "<software>-ad-package" in zh
+    assert "Do not put workflow generations" in en
+    assert "新仓库名不写" in zh
 
 
 def test_lean_problem_template_is_small_bilingual_and_parseable():

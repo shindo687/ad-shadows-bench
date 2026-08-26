@@ -17,6 +17,13 @@ The orchestrator coordinates identities and states. It does not design API,
 write Candidate code, inspect custody, judge its own work, or turn workflow
 seeds into completion cases.
 
+For each new software line, use stable repositories named
+`<software>-ad-problem` and `<software>-ad-package`. Do not append pipeline
+generations or provisional labels such as `-v1`, `-v2`, `-bootstrap`, or
+`-research-vN`; record workflow/schema versions in committed metadata and
+receipts instead. The Solver still owns the package's semantic version and
+installed/imported name.
+
 ## Flow
 
 1. Problem Author and fresh Problem Reviewer produce one exact `problem_ready`

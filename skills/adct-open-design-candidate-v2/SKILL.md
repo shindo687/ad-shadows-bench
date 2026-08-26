@@ -24,7 +24,8 @@ Solver owns API, architecture, route, and scope.
 
 ## Solver
 
-1. Bind the Problem Brief, Host, current users/workflows, evidence, and delivery
+1. Work in the stable `<software>-ad-package` repository. Bind the Problem
+   Brief, Host, current users/workflows, evidence, and delivery
    constraints. A legacy Task or interface ledger is discovery evidence, not a
    contract; it does not make every historical row a completion requirement.
 2. Use Bohrium LKM to discover research workflows.
