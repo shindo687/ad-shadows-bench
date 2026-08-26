@@ -29,6 +29,9 @@ public parent and read [references/task-orchestrator.md](references/task-orchest
 That loop ends at accepted public task authority; it never absorbs Candidate or
 custody work.
 
+**REQUIRED SEARCH CONTRACT:** Before any role dispatch, instantiate
+[`orchestrator-search-contract-v1.md`](../../templates/orchestrator-search-contract-v1.md).
+
 Use only public upstream source/documentation, public fixtures, and explicitly
 approved public project evidence. Do not read or copy task-instance evaluation
 directories, reference shadow packages, core implementation worktrees, or

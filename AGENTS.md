@@ -6,6 +6,7 @@
 
 ## 搜索边界
 
+- Orchestrator 派单必须实例化 [`templates/orchestrator-search-contract-v1.md`](templates/orchestrator-search-contract-v1.md)，不得只写占位 job-id。
 - `allowed_search_roots` 默认只有派单中给出的 **exact repository or worktree path**；附加工件目录也必须给出解析后的精确绝对路径。
 - `optional_ephemeral_root` 仅在 Orchestrator 已创建并显式给出某个单次任务目录时存在，例如精确的 `/tmp/adct-review-a17c/`；它不表示 `/tmp` 或通配的 job-id。
 - Do not search `/`、`/home`、`/mnt/data`、`/tmp` 或这些目录的其他子树来猜测缺失输入，也不得对它们运行无界 `rg`/`find`。

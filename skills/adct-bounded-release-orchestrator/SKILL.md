@@ -7,10 +7,13 @@ description: Use when a scientific AD package may qualify a declared host subset
 
 ## Purpose
 
-Produce one bounded Candidate tuple beside a collaborator workflow lane. This
-additive path does not replace route-open or full-package qualification. Follow
+Produce a bounded Candidate beside a collaborator workflow. This path does not
+replace route-open or full-package qualification. Follow
 [`docs/BOUNDED_SCOPE_REGISTRATION_V1.md`](../../docs/BOUNDED_SCOPE_REGISTRATION_V1.md)
 without strict-skill state.
+
+**REQUIRED SEARCH CONTRACT:** Use
+[`orchestrator-search-contract-v1.md`](../../templates/orchestrator-search-contract-v1.md).
 
 ## Authority and scope
 

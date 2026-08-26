@@ -16,6 +16,10 @@ and its `RELEASE_SCOPE` schema; do not import or update strict-skill state.
 The Examiner decides correctness, not performance. The dedicated public paired
 runner owns timing evidence.
 
+**REQUIRED SEARCH CONTRACT:** Instantiate
+[`orchestrator-search-contract-v1.md`](../../templates/orchestrator-search-contract-v1.md)
+for Builder, Reviewer, calibration, and Candidate execution dispatches.
+
 ## Intake and isolation
 
 Require the exact scope-definition source and optional upstream Task, Candidate

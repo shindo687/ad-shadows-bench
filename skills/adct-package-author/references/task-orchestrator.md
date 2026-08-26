@@ -21,6 +21,11 @@ The parent gives the Reviewer the exact commit and tree plus the commands and
 content digests needed to reconstruct the subject. Chat summaries and branch
 names are navigation only.
 
+Every Author and Reviewer prompt instantiates the repository-level
+`templates/orchestrator-search-contract-v1.md`. Missing checkouts are cloned at
+their exact remote/ref into the job workspace or fail closed; the parent never
+asks a worker to discover them by scanning filesystem parents.
+
 The compatibility verdict field remains
 `maximal_feasible_high_value_coverage`: high value sets priority and a stronger
 no-deferral burden, never an admission filter. Every feasible nonredundant

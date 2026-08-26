@@ -533,3 +533,27 @@ fail closed rather than trigger searches of broad filesystem parents.
 This changes no Task instance, Candidate, Examiner, benchmark result, official
 final, registration, or scientific acceptance. The dedicated MatrixLab client
 skill may remain installed for unrelated work; it is not an ADCT dependency.
+
+## 2026-08-26 orchestrator dispatch search contract
+
+The preceding successor fixed repository-local instructions but did not provide
+one reusable dispatch block for empty job workspaces. This narrow follow-up
+adds that prompt contract and requires the active Task, bounded-release, and
+lean-examiner orchestrators to instantiate exact roots. Temporary roots are
+absent by default and cannot be guessed; missing inputs fail closed. Searches
+stay inside declared roots, use bounded traversal and time, and never discover
+authority from sibling run logs.
+
+| Current dispatch-search surface | SHA-256 |
+|-|-|
+| `AGENTS.md` | `3def5e7e20c1761e351839f47a31b8abc1cd383ccbf7c4955f88fd17c27cc471` |
+| `templates/orchestrator-search-contract-v1.md` | `d2ebd5722136f23d676d38e1f96faacbb32bb5b3b07a2120b7463b147d4e0e80` |
+| `skills/adct-bounded-release-orchestrator/SKILL.md` | `afc42784edd462595d867754134597ecd6473f1c148464918c7e8d18e2a545f0` |
+| `skills/adct-lean-release-examiner/SKILL.md` | `6976f3dc632a2223a1309cc7ae09244e9ea8bc08a7c306defa31d438793ba9ea` |
+| `skills/adct-package-author/SKILL.md` | `8187e2122ae54d9f98961ea6ed0a67730a6827f0526e3ec542bd751515cc6283` |
+| `skills/adct-package-author/references/task-orchestrator.md` | `8a28a7311ab3681a92b41e45c7ac5dbfd29a85a17d146631739a23a86e2208fb` |
+| `tests/test_orchestrator_search_contract.py` | `077c2206c891bb7650ca56cac85f13467923aac75f3ca88a7200bb5b22980961` |
+
+The strict historical route-open schema, frozen Task instances, Candidate,
+Examiner, workflow evidence, timing, and registration state are unchanged.
+This is prompt discipline plus regression coverage, not a sandbox or service.
