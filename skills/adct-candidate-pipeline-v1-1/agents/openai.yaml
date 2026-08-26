@@ -1,0 +1,4 @@
+interface:
+  display_name: "ADCT Candidate Pipeline v1.1"
+  short_description: "Build and profile bounded AD Candidates"
+  default_prompt: "Use $adct-candidate-pipeline-v1-1 to build and independently review this bounded scientific AD Candidate."
