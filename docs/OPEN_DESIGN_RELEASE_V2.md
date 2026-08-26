@@ -1,0 +1,117 @@
+# ADCT Open-Design Release v2
+
+Status: proposed default for new research AD packages. Existing v1/v1.1
+authorities remain immutable and usable for their exact releases.
+
+This English document is normative. The Chinese companion is a synchronized
+explanation; if they diverge, this document governs the pipeline contract.
+
+## Principle
+
+The Problem Brief defines the research mission, users, evidence, and claim
+boundaries. It does not predict the package API. The Solver researches the
+domain, designs the research product, chooses AD routes, and freezes the
+actual interface with one Candidate artifact.
+
+## Terms
+
+- **AD** means automatic differentiation. **ADCT** is the project name for this
+  release workflow, not a package API.
+- **Host** is the original pinned research software.
+- **Problem Brief** is the mission and boundary authority, not an API spec.
+- **Candidate** is the installable AD package built by the Solver.
+- **Current user workflows** describe known languages, objects, data, and
+  downstream use. They inform design but do not constrain implementation.
+- **Route** is the real derivative implementation method.
+- **Candidate freeze** first binds API, artifact bytes, environment, and claims;
+  changed bytes create a new Candidate identity and freeze.
+- **Adapter** may convert data, batch calls, normalize shape/dtype/device, and
+  translate errors. It cannot compute domain results or define the public API.
+- **Independent oracle** derives expected results without Candidate output.
+- **Held-out** means hidden model, input, or workflow variations unavailable to
+  the Solver.
+
+## Roles
+
+- **Problem Author** writes a short human-readable Problem Brief, pins the host,
+  and supplies official, paper, workflow, and no-AD evidence. It does not issue
+  entries, signatures, WRT layouts, or routes.
+- **Solver** may use Bohrium LKM to discover real research workflows, then
+  verifies material design claims against primary sources, official host
+  material, and host probes. It owns API, architecture, route, and bounded
+  release choices within the brief.
+- **Engineering Reviewer** independently reviews the exact frozen artifact,
+  domain meaning, API coherence, installability, provenance, and claims.
+- **Public Benchmark** owns reproducible research cases, independent oracles,
+  host/no-AD baselines, paired utility, and scaling evidence. A thin adapter
+  calls the Candidate public API without determining it.
+- **Lean Examiner** owns hidden research variants and independent expectations.
+  Hidden cases may be frozen before the Candidate; only the thin invocation
+  adapter is added after Candidate freeze.
+- **Registration Reviewer** binds the public review, correctness benchmark, and
+  sanitized Examiner receipts. The independent **Editor appends** the supported
+  registration record without rerunning them.
+
+## Lean Problem Brief
+
+The bilingual template contains only `README.md`, `README.en.md`,
+`problem.toml`, and `evidence/sources.md`. It states research outcomes,
+current users/workflows, continuous quantities of interest, workflow seeds,
+utility direction, delivery requirements, constraints, and non-goals.
+
+A legacy Task, API inventory, or workflow pool may inform discovery but creates
+no interface denominator. Ordinary interface and route choices do not require
+owner approval. Escalate only contradictory goals, missing authority, or a real
+expansion of the research mission.
+
+## Candidate freeze
+
+Before freeze, interfaces and route prototypes are provisional. Candidate
+freeze binds exact source, installable artifact, environment, public tests and
+examples, plus:
+
+- `README.md` for users;
+- `DESIGN.md` for verified research-to-interface reasoning;
+- `capabilities.json` for the actual claimed AD surface, domains, products,
+  routes, host dependence, and limitations.
+
+Every released AD claim must be correct. The release need not cover every Host
+API. Correct fragments without meaningful research utility may be rejected as
+insufficient scope; the Engineering Reviewer owns that qualitative judgment.
+Performance regressions remain visible and cannot support a positive claim.
+
+When current Host users do not work primarily in Python, the required Python
+optimizer/research-Agent handoff is secondary translation around the native
+product, not a demand to implement Host research logic in Python.
+
+## Evaluation and state
+
+After Candidate freeze, Engineering Review, Public Benchmark execution, and
+Lean Examiner qualification may run in parallel:
+
+```text
+problem_ready -> candidate_frozen
+candidate_frozen -> engineering_accepted | must_fix | restart
+candidate_frozen -> insufficient_research_scope
+candidate_frozen -> public_correctness_pass | public_correctness_fail
+candidate_frozen -> examiner_pass | candidate_fail | examiner_invalid
+engineering_accepted + public_correctness_pass + examiner_pass
+  -> registration_review -> registered | rejected
+```
+
+Public utility evidence is append-only and may finish before or after
+registration. Registration claims bounded correctness only; positive speedup,
+scaling, or new-capability claims require their own reviewed benchmark evidence.
+
+Candidate changes require fresh Engineering Review and Candidate-bound
+benchmark/Examiner runs. They do not invalidate Candidate-independent workflow
+or hidden-case definitions. Problem mission or host-pin changes create a new
+Problem authority.
+
+## Evidence boundary
+
+LKM is discovery, not an oracle. Papers motivate workflows but compact
+adaptations must be labeled honestly. Correctness comes from host parity,
+analytic or independently computed relations, derivative checks, invariants,
+and held-out variations. Neither public tests nor hidden tests may be copied
+into implementation logic.

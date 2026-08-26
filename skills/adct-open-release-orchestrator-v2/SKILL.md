@@ -1,0 +1,69 @@
+---
+name: adct-open-release-orchestrator-v2
+description: Use when one or more open-design research AD packages need coordinated Problem, Candidate, evaluation, and registration work.
+---
+
+# ADCT Open Release Orchestrator v2
+
+## Authority
+
+Read `docs/OPEN_DESIGN_RELEASE_V2.md`. Use
+`adct-lean-problem-author-v2`, `adct-open-design-candidate-v2`, and
+`adct-lean-examiner-v2` for their roles. Every dispatch instantiates
+`templates/orchestrator-search-contract-v1.md` with exact existing roots;
+missing inputs fail closed without wider filesystem search.
+
+The orchestrator coordinates identities and states. It does not design API,
+write Candidate code, inspect custody, judge its own work, or turn workflow
+seeds into completion cases.
+
+## Flow
+
+1. Problem Author and fresh Problem Reviewer produce one exact `problem_ready`
+   four-file commit.
+2. Start three independent lanes immediately:
+   - Solver researches, designs, implements, tests, profiles, and freezes the
+     Candidate;
+   - Lean Examiner runs `prepare_hidden_cases` in authorized custody;
+   - public contributors grow Host workflows, independent oracles, no-AD
+     baselines, scaling plans, and benchmark cases without Candidate API.
+3. `candidate_frozen` binds exact source, artifact, environment, README,
+   DESIGN, capabilities, public tests, and examples. Candidate interface
+   authority begins here.
+4. Run in parallel against that identity:
+   - fresh Engineering Review;
+   - Public Benchmark correctness through a thin post-freeze Adapter;
+   - Lean Examiner `qualify_candidate`.
+5. Join only when the same Candidate has `engineering_accepted`,
+   `public_correctness_pass`, and `examiner_pass`.
+6. One Registration Reviewer verifies exact receipt/artifact bindings, license,
+   provenance, public capability claims, and nonclaims. An independent Editor
+   appends `registered` or rejects; neither reruns upstream work.
+
+Public workflow and utility work may continue throughout. Negative, partial, or
+absent utility remains visible; utility never blocks correctness registration.
+
+## Failure routing and invalidation
+
+- incoherent mission or Host authority → Problem Author, then a new Problem
+  identity and all dependent work;
+- Candidate/API/artifact defect → Solver repair, new Candidate freeze, and fresh
+  Candidate-bound review/benchmark/qualification;
+- public case, Adapter, or oracle defect → public maintainer; preserve Candidate
+  and unrelated results;
+- hidden case, Adapter, oracle, or runner defect → Examiner owner and new
+  affected identity; preserve Candidate and public evidence;
+- missing execution environment → blocked lane, not a correctness verdict;
+- unsupported public claim → narrow the claim and repeat only claim binding when
+  executable identities are unchanged.
+
+Never restart unaffected lanes. Ordinary design, route, workflow selection, and bounded repair do not require owner decisions; escalate only contradictory
+mission, missing authority, external permission, or true mission expansion.
+
+## Scaling
+
+Repeat this same per-package state machine independently. Schedule any ready
+lane on available resources; register packages continuously rather than waiting
+for a batch. Do not add fixed interface/workflow quotas, central role cells,
+universal retry counts, or extra readiness axes. Every blocked package reports
+the exact missing input, owner, and next executable action.

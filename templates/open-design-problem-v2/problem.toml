@@ -1,0 +1,15 @@
+schema_version = "adct-open-design-problem-v2"
+problem_id = "replace-me"
+title_zh = "请填写研究任务名称"
+title_en = "Replace with the research mission title"
+
+[host]
+repository = "https://example.org/original-research-software.git"
+revision = "replace-with-exact-commit-or-release"
+version = "replace-me"
+license = "replace-me"
+
+[delivery]
+installable_package = true
+python_optimizer_handoff = true
+human_readable_readme = true
