@@ -1,0 +1,37 @@
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+SKILL = ROOT / "skills" / "adct-open-design-candidate-v2" / "SKILL.md"
+
+
+def test_open_design_candidate_skill_contract():
+    text = SKILL.read_text(encoding="utf-8")
+
+    assert "name: adct-open-design-candidate-v2" in text
+    assert "Bohrium LKM" in text
+    assert "primary source" in text
+    assert "Candidate freeze" in text
+    assert "capabilities.json" in text
+    assert "DESIGN.md" in text
+    assert "Engineering Reviewer" in text
+    assert "legacy Task" in text
+    assert "owner" in text
+    assert "no coverage denominator" in text
+    assert "governance surface" in text
+
+    forbidden = (
+        "scope_frozen=true",
+        "candidate_may_start=true",
+        "freeze exact entry IDs",
+        "fixed interface quota",
+    )
+    assert not any(term in text for term in forbidden)
+
+
+def test_open_design_candidate_does_not_modify_v1_1_skill():
+    legacy = ROOT / "skills" / "adct-candidate-pipeline-v1-1" / "SKILL.md"
+    assert legacy.exists()
+    assert "Produce one exact installable Candidate" in legacy.read_text(
+        encoding="utf-8"
+    )
