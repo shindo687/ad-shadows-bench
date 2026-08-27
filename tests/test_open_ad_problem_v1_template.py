@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 LEGACY = ROOT / "templates" / "open-ad-problem"
 V1 = ROOT / "templates" / "open-ad-problem-v1"
-V1_VALIDATOR = ROOT / "tools" / "validate_open_ad_problem_v1.py"
+V1_VALIDATOR = ROOT / "tools" / "validate_open_ad_problem.py"
 
 LEGACY_SHA256 = {
     "README.en.md": "91ee50b0a42fd7a53cc6b3cbc0091b51c472fccab7274dd8c25c823a930a36b7",
@@ -332,3 +332,37 @@ def test_v1_validator_rejects_changes_to_shared_toml_contract(tmp_path):
 
     assert result.returncode == 1
     assert "problem.toml does not semantically instantiate canonical template" in result.stderr
+
+
+def test_v1_validator_rejects_unknown_template_id(tmp_path):
+    problem = tmp_path / "problem"
+    _render_v1_problem(problem)
+    problem_toml = problem / "problem.toml"
+    problem_toml.write_text(
+        problem_toml.read_text(encoding="utf-8").replace(
+            'template_id = "open-ad-problem-v1"', 'template_id = "open-ad-problem-v9"'
+        ),
+        encoding="utf-8",
+    )
+
+    result = _run_v1_validator(problem)
+
+    assert result.returncode == 1
+    assert "not a canonical template" in result.stderr
+
+
+def test_v1_rules_are_constant_free_and_route_neutral():
+    chinese = (V1 / "README.md").read_text(encoding="utf-8")
+    english = (V1 / "README.en.md").read_text(encoding="utf-8")
+
+    zh_headings = [line for line in chinese.splitlines() if line.startswith("#")]
+    en_headings = [line for line in english.splitlines() if line.startswith("#")]
+    assert [h.count("#") for h in zh_headings] == [h.count("#") for h in en_headings]
+    assert sum(l.startswith("- ") for l in chinese.splitlines()) == sum(
+        l.startswith("- ") for l in english.splitlines()
+    )
+
+    rules = [l for l in (chinese + english).splitlines() if l.startswith("- ")]
+    assert not any(re.search(r"[0-9]", l) for l in rules)
+    for forbidden in ("float64", "DEVELOPMENT.md", "Claude", "Codex", "[floors]"):
+        assert forbidden not in chinese + english, forbidden

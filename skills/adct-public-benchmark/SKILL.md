@@ -1,33 +1,32 @@
 ---
 name: adct-public-benchmark
-description: Use when public workflows, correctness cases, or utility evidence must be built or run for an AD package.
+description: Use when public oracles, correctness cases, or utility evidence must be built or run for an AD package.
 ---
 
 # ADCT Public Benchmark
 
-## Authority
+## Inputs
 
-Build Candidate-independent workflows, Host/no-AD baselines, independent
-oracles, scaling plans, and utility cases from the exact Problem and Host.
-`Problem README.md` defines product meaning. Workflow seeds are candidates for
-evidence, not a required interface denominator.
+The exact `problem_ready` commit and pinned Host checkout; after freeze, the exact frozen Candidate artifacts and support table.
 
-After Candidate freeze, add only a thin post-freeze Adapter for data conversion,
-batching, shape/dtype/device normalization, and error translation. The Adapter
-must not compute domain results, repair Candidate output, or determine package
-design.
+## Do
 
-## Results
+- After `problem_ready`: build a Candidate-independent oracle pool per Host capability family, with Host/no-AD baselines and independent oracles. Keep it embargoed until `candidate_frozen`.
+- After freeze, before running the Candidate: instantiate public cases from the pool against the support table; mark families with no applicable case.
+- Add a thin post-freeze Adapter that only serializes data and invokes entries listed in the support table, including across languages.
+- Run cases against the exact artifacts; publish cases, baselines, and results after freeze.
+- Keep utility evidence (speed, scaling, workflow outcomes, new capabilities) append-only and separate.
 
-Run applicable public correctness cases against exact Candidate artifacts and
-produce a Candidate-bound receipt. `public_correctness_pass` requires all
-applicable correctness gates to pass; excluded or inapplicable cases retain
-reasons and do not become silent failures.
+## Anchor
 
-Keep utility evidence append-only and separate: speed, scaling, workflow
-outcomes, and new capabilities may be positive, negative, incomplete, or added
-later. Utility does not decide correctness registration and may support only
-the claims its reviewed evidence establishes.
+Problem README.md defines product meaning; the support table defines what is claimed.
 
-This role does not access custody or hidden cases, edit Candidate code, approve
-the Candidate MR, or claim Examiner or registration acceptance.
+## Do not
+
+- Publish cases or oracles before `candidate_frozen`.
+- Let the Adapter compute domain results, repair output, wrap internals, or define the API.
+- Access custody, edit Candidate code, approve the Candidate MR, or claim Examiner or registration acceptance; this role does not access custody.
+
+## Output
+
+A Candidate-bound receipt: `public_correctness_pass` only if all applicable correctness gates pass; excluded or inapplicable cases keep reasons; a coverage statement listing support-table families checked and not checked. Utility results are separate, append-only, and never decide correctness.

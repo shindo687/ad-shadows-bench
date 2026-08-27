@@ -10,12 +10,14 @@
   不可作为缺失输入时的 fallback，也不可从其中拼装新流程。
 - 每条软件线的 exact Problem Repo `README.md` 是产品要求的唯一权威。角色 skill 只规定过程、
   输入身份、输出、非声明和无效化规则；不得自行补写或覆盖产品要求。
-- Candidate 的实际公开 surface、实现边界和声明在 freeze 后由其 exact README、DEVELOPMENT、
-  source、artifacts、tests 和 examples 共同绑定。
-- Development Reviewer 只审 Development Plan，批准后角色结束；Fresh Engineering Reviewer
-  审 exact frozen Candidate，并作为 Candidate Implementation MR 的批准者。
-- Public Benchmark 与 Examiner 可和 Engineering Review 并行，但它们控制注册资格，不批准
-  Candidate MR。Registration Reviewer 与 Editor 只在三条独立证据链完成身份 join 后行动。
+- Candidate 的实际公开 surface、实现边界和声明在 freeze 后由其 exact `AUDIT.md`、支持表、
+  README、source、artifacts、tests 和 examples 共同绑定。
+- 自检（被审者以精确路径起的新鲜上下文 subagent）是 advisory；只有 Orchestrator 运行的门
+  改变状态。Scope Reviewer 默认为 Solver 自检；Engineering 门审 exact frozen Candidate，
+  并作为 Candidate Implementation MR 的批准者。
+- Public Benchmark 与 Examiner 可和 Engineering 门并行，但它们控制注册资格，不批准
+  Candidate MR；公开 oracle 在 `candidate_frozen` 前不发布。注册由 registrar 脚本在三条
+  独立证据链完成身份 join 后执行。
 
 ## 搜索边界
 

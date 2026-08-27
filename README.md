@@ -14,27 +14,32 @@ NumPy/Python 边界上的中立 adapter 调用候选包。
 
 ## 当前 AD 包发布管线
 
-新软件线采用 open-design 流程。每个 `<software>-ad-problem` 仓库的
-`README.md` 是该软件线的产品权威：说明任务目标、用户价值、交付要求与边界，但不预先
-冻结 Solver 必须采用的 API 或实现路线。Solver 先提交可审阅的 Development Plan，再实现
-独立的 `<software>-ad-package`；冻结 Candidate 随后由 Engineering Reviewer、Public
-Benchmark 和私有 Examiner 分别检查。
+新软件线采用 open-design v3 流程。每个 `<software>-ad-problem` 仓库从
+[`templates/open-ad-problem-v1/`](templates/open-ad-problem-v1/) 实例化，其 `README.md`
+是该软件线的产品权威：出题人只填宿主 pin、客观约束、狭窄非目标和发现指针，不提供
+用户故事、工作流、规模、API 或实现路线；覆盖分母由 Solver 从宿主推导的求导审计
+（`AUDIT.md`）给出。Solver 审计、切片、自检后冻结范围，实现独立的
+`<software>-ad-package` 并以支持表声明能力；冻结 Candidate 随后由 Engineering 门、
+Public Benchmark 和私有 Examiner 并行检查。
 
-本仓 [`skills/`](skills/) 只保存当前十个通用角色 skill，负责输入身份、动作边界、输出、
-非声明和状态路由，不复制各软件的产品要求。完整状态流见
-[`docs/OPEN_DESIGN_RELEASE_V2.zh-CN.md`](docs/OPEN_DESIGN_RELEASE_V2.zh-CN.md)。旧版 task、
-candidate 和 examiner skill 已原字节移入 [`archive/skills/`](archive/skills/)，仅用于解释
-其精确历史 authority，不再作为新任务入口。
+本仓 [`skills/`](skills/) 只保存当前七个轻量角色 skill（输入 / 动作 / 锚点 / 禁止 /
+输出），不复制各软件的产品要求；Problem 就绪由校验脚本判定，注册由 registrar 脚本
+执行。完整状态流见
+[`docs/OPEN_DESIGN_RELEASE_V3.zh-CN.md`](docs/OPEN_DESIGN_RELEASE_V3.zh-CN.md)。被替代的
+skill 已原字节移入 [`archive/skills/`](archive/skills/)，仅用于解释其精确历史 authority，
+不再作为新任务入口。
 
 ```text
-Problem -> Development Plan -> Candidate Implementation MR -> candidate_frozen
-candidate_frozen -> Engineering Review + Public Benchmark + Examiner
+Problem commit + validator -> problem_ready
+Solver 审计 + 切片 + scope 自检 -> scope_frozen -> 实现 + engineering 自检 -> candidate_frozen
+candidate_frozen -> Engineering 门 + Public Benchmark + Examiner
 Engineering ACCEPT + Candidate CI -> merge + merge-binding receipt
-三方同一身份闭合 + 缺陷/声明/许可检查 -> Registration Review -> Editor
+三方同一身份闭合 + 缺陷/声明/许可检查 -> registrar -> registry MR -> registered
 ```
 
-Candidate-independent workflow、Host replay、no-AD baseline 和独立 oracle 可以在
-`problem_ready` 后并行积累；公开 utility benchmark 可持续追加，不必等待一个批次全部完成。
+Candidate 无关的 oracle 池、Host replay 和 no-AD baseline 可以在 `problem_ready` 后并行
+积累，但在 `candidate_frozen` 前不发布；公开 utility benchmark 可持续追加，不必等待一个
+批次全部完成。
 
 治理合同位于 `MatrixLab:docs/contracts/AD_BENCH_CHARTER_V0.md`。本 README 是给合作者的
 入口说明；与合同冲突时以合同为准。在本仓实施变更前还应阅读 [`AGENTS.md`](AGENTS.md)。
@@ -127,6 +132,7 @@ src/ad_shadows_bench/              宿主 fixture、FD、成对测量与机器�
 results/verified/                  只增不改的 ADBC/ADCT 已验证快照
 results/schema/                    ADCT 结果快照公开 schema
 results/templates/                 不含结果事实的空快照模板
+templates/open-ad-problem-v1/      当前 Problem Repo 模板（open-design v3 流程）
 templates/adct-task-repo/          可复用的 ADCT 公开题仓模板
 evidence/inputs/                   冻结输入副本
 evidence/probes/                   作者探针与独立复核回执

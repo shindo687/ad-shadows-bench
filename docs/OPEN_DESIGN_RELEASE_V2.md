@@ -1,7 +1,9 @@
 # ADCT Open-Design Release
 
-Status: current governance for new research AD packages. Historical v1, v1.1,
-and v2 skill authorities remain valid only for their exact releases under
+Status: superseded by `OPEN_DESIGN_RELEASE_V3.md` on 2026-08-28. Retained only
+to interpret releases bound to this exact document and the
+`archive/skills/*-open-design-v2/` role skills. Historical v1, v1.1, and v2
+skill authorities remain valid only for their exact releases under
 `archive/skills/`.
 
 This English document is normative. The Chinese companion is synchronized; if

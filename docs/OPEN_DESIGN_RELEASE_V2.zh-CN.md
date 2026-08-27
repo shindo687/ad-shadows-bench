@@ -1,7 +1,8 @@
 # ADCT 开放设计发布流程
 
-状态：面向新研究 AD 软件包的当前治理规范。历史 v1、v1.1、v2 skill 只对其
-精确发布有效，并保存在 `archive/skills/`。
+状态：已于 2026-08-28 被 `OPEN_DESIGN_RELEASE_V3.zh-CN.md` 替代。仅用于解释绑定到本
+文档及 `archive/skills/*-open-design-v2/` 角色 skill 的精确发布。历史 v1、v1.1、v2
+skill 只对其精确发布有效，并保存在 `archive/skills/`。
 
 英文文档是规范权威；本文件为同步中文说明。二者不一致时应修复翻译。
 
