@@ -186,7 +186,7 @@ def test_solver_and_candidate_review_roles_are_separate():
 
     assert "exact frozen Candidate" in engineering
     assert "approved Development Plan identity" in engineering
-    assert "Compare the approved design baseline" in engineering
+    assert "When an approved Plan exists" in engineering
     assert "SURFACE_INVENTORY.json" in engineering
     for verdict in ("ACCEPT", "MUST_FIX", "RESTART", "INSUFFICIENT_RESEARCH_SCOPE"):
         assert verdict in engineering_normalized
@@ -195,6 +195,18 @@ def test_solver_and_candidate_review_roles_are_separate():
     assert "Candidate MR approver" in engineering_normalized
     assert "candidate_ci_pass" in engineering_normalized
     assert "implementation_mr_merged" in engineering_normalized
+
+
+def test_engineering_review_supports_pre_plan_candidate_adoption():
+    engineering = skill("adct-engineering-reviewer")
+
+    assert "pre-Plan Candidate" in engineering
+    assert "latest exact Problem" in engineering
+    assert "Do not invent a retrospective Plan" in engineering
+    assert "does not transfer" in engineering
+    assert "current design disclosure" in engineering
+    assert "local repair" in engineering
+    assert "foundational mismatch" in engineering
 
 
 def test_benchmark_examiner_registration_and_editor_boundaries():
