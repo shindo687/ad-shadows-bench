@@ -12,6 +12,12 @@
 预测软件接口。Solver 调研研究问题、自主设计产品和 API、选择 AD 路线，
 并在候选包冻结时第一次冻结实际接口。
 
+默认产品方向是为研究代码、优化器和自动化 Agent 提供 JAX 兼容的 value/AD façade。
+这不强制纯 JAX 后端，也不要求 GPU 支持；后端可以桥接或复用 Host，采用
+自定义或解析导数规则、伴随、隐式微分、原生可微实现，或其他如实说明的
+路线。如果默认方向会实质损害正确性、研究价值、易用性或效率，可以给出
+有证据的例外。
+
 ## 术语
 
 - **AD**：自动微分（automatic differentiation）。**ADCT**：本发布流程的项目
@@ -74,8 +80,9 @@
 ## 开发方案与 Candidate 合并请求
 
 实现前，Solver 在 Candidate Repo 提交开发方案 MR，以 `DEVELOPMENT.md` 记录
-已核实 workflow、可行性分析及已有 probe、拟议公共接口与路线、可微量/产品/domain、验证、集成
-和不支持边界。开发方案 Reviewer 返回 `APPROVE` 或 `MUST_REVISE`。
+已核实 workflow、可行性分析及已有 probe、拟议公共接口与路线、可微量/产品/domain、
+验证、集成、与 Host 的关系和兼容边界，以及不支持边界。开发方案 Reviewer 返回
+`APPROVE` 或 `MUST_REVISE`。
 
 原型不是默认审查门槛。可行性可以由 Host 源码与官方行为、文献、源码和算法
 分析以及可用 AD primitive 支撑。只有某个核心风险无法由这些材料判断时，
@@ -114,6 +121,12 @@ Examiner 不是 Candidate MR approver；资格结果待定、失败或 invalid �
 所有对外声明的 AD 接口都必须正确，但不要求覆盖原软件全部 API。正确却不
 形成有意义研究能力的碎片可以被 Engineering Reviewer 判定为范围不足。负
 性能结果必须保留，不能支持正向效率宣传。
+
+Candidate 必须说明哪些 Host 对象、数值内核、数据和 workflow 被复用或包装，
+哪些语义被重新实现，以及用户可以依赖的兼容性和所需代码改写。声称兼容或
+复用的行为，应参考原软件公开 API 测试、官方示例、回归案例和 workflow
+进行验证。新的公开接口应覆盖 value、derivative、domain/error、实际声明的
+JAX transformation 和集成行为；该策略不要求覆盖原软件全部 API。
 
 如果当前 Host 用户并不主要使用 Python，Python optimizer/研究 Agent handoff
 是原生产品外的一层调用翻译，不要求用 Python 重写 Host 研究逻辑。
@@ -165,6 +178,13 @@ Reviewer 做一次轻量能力覆盖判断，不补做追溯性的开发方案 M
 及 Host/workflow 证据为准，将重要遗漏记录为 blocking、showcase-priority 或
 enhancement issue。只有 blocking 缺口需要 successor Candidate；该 follow-up
 不伪造方案历史，也不为覆盖判断重跑完整 Engineering Review。
+
+同一判断还把基础产品方向分为“保留（`retain`）”“可修复（`repairable`）”
+或“建议重启（`restart_recommended`）”。局部接口、模块、文档、测试或数值
+缺陷通常属于可修复；只有基础抽象、Host 关系、研究语义或用户模型与当前交付
+合同根本冲突，而且继续修补实际上会变成不透明重写时，才建议重启。旧 Candidate
+及复审证据保持不变；重启从当前 Problem Brief 和新的 Solver 开发方案开始，
+不依赖 Candidate 的 workflow 与 benchmark 资产继续复用。
 
 ## 证据边界
 

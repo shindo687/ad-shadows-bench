@@ -166,3 +166,30 @@ def test_development_plan_review_does_not_default_to_prototype_implementation():
     assert "小型可行性 spike" in zh
     assert "prototypes and design reasoning" not in en
     assert "原型和设计理由" not in zh
+
+
+def test_v2_docs_define_jax_host_and_existing_candidate_direction_contracts():
+    en = DOC_EN.read_text(encoding="utf-8")
+    zh = DOC_ZH.read_text(encoding="utf-8")
+
+    for term in (
+        "JAX-compatible value/AD facade",
+        "not a pure-JAX backend mandate",
+        "Host relationship",
+        "Host's public-API tests",
+        "retain",
+        "repairable",
+        "restart_recommended",
+    ):
+        assert term in en
+
+    for term in (
+        "JAX 兼容的 value/AD façade",
+        "不强制纯 JAX 后端",
+        "与 Host 的关系",
+        "原软件公开 API 测试",
+        "保留",
+        "可修复",
+        "建议重启",
+    ):
+        assert term in zh

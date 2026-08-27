@@ -27,7 +27,8 @@ Solver owns API, architecture, route, and scope.
 The Solver opens a Development Plan MR in the Candidate Repo before implementation
 with `DEVELOPMENT.md`. It records verified workflows, feasibility reasoning and any probes, the
 proposed public surface and routes, differentiable quantities and products,
-domains, validation, integration, and unsupported boundaries. It is a
+domains, validation, integration, Host relationship and compatibility boundary,
+and unsupported boundaries. It is a
 reviewable plan, not an immutable API contract or a second Problem Brief.
 
 A prototype is not a default gate. Establish feasibility from Host source,
@@ -71,12 +72,27 @@ Problem authority.
    Choose any language/architecture for research value, efficiency, and
    usability. Provide a Python optimizer/research-Agent
    handoff; outside Python it is secondary translation, not the main product.
+   The default delivery direction is a JAX-compatible value/AD facade. This is
+   not a pure-JAX backend mandate: a Host bridge, custom derivative rule,
+   analytic rule, adjoint, implicit differentiation, native differentiable
+   implementation, or another honest route may sit behind it. GPU support is
+   not required.
+   Use an evidence-backed exception when the default would materially harm
+   correctness, research value, usability, or efficiency, and preserve a
+   coherent Python research/optimizer handoff.
 5. Select products/routes from input/output dimensions and consumer needs. Use
    JVP, VJP/gradient, Jacobian, or HVP/second-order capability when valuable and
    testable; do not require all derivative products.
    No silent finite-difference or Host fallback may be called AD.
-6. Test Host values, derivatives, domains, clean install, examples, and one
-   end-to-end consumer. Compare honest no-AD work; retain negative results.
+6. Document the Host relationship: what is reused, wrapped, reimplemented,
+   or translated; the compatibility boundary; and the resulting user-code
+   changes. Use the Host's public-API tests, official examples, regression
+   cases, and workflows to validate behavior claimed as compatible or reused.
+   This does not require all Host APIs.
+7. Test Host values, derivatives, domains, clean install, examples, and one
+   end-to-end consumer. Give new public interfaces substantial value,
+   derivative, domain/error, claimed JAX transformations, and integration
+   coverage. Compare honest no-AD work; retain negative results.
 
 Solver owns normal design/release choices. Ask the owner
 only for contradictory goals, missing authority, or expansion of the mission.
@@ -88,7 +104,8 @@ Freeze exact source, artifact bytes, environment, public tests/examples, and:
 - `README.md`: installation, quickstart, optimizer example, limits, and claims;
 - `DEVELOPMENT.md`: Host/API and research audit, feasibility reasoning and any
   probes, design rationale, public surface, differentiable quantities/products/domains/routes,
-  test and integration mapping, Host dependence, and unsupported boundaries.
+  test and integration mapping, Host dependence, reuse/reimplementation and
+  compatibility boundary, and unsupported boundaries.
 
 README and DEVELOPMENT are the canonical documentation pair; exact source,
 artifacts, and tests remain executable truth. DEVELOPMENT may link optional
@@ -108,7 +125,8 @@ act in this repository.
 Review the frozen Candidate read-only, without Solver reasoning or hidden
 Examiner material. Rebuild and rehash it; run public API, examples, and
 optimizer handoff; attack numerical truth, route/fallback honesty, provenance,
-API coherence, dependencies, licenses, scope, and claims.
+API coherence, Host reuse/reimplementation claims, claimed JAX transformations,
+dependencies, licenses, scope, and claims.
 
 Independently reconstruct a Candidate-bound `SURFACE_INVENTORY.json` covering
 public interfaces, capability families, active inputs/products, domains,
@@ -132,3 +150,13 @@ Host/workflow evidence; it does not rerun the complete Engineering Review.
 Record omissions as `coverage::blocking`, `coverage::showcase`, or
 `coverage::enhancement`. Only `coverage::blocking` requires a successor
 Candidate Implementation MR before registration.
+
+Also classify the product direction as `retain`, `repairable`, or
+`restart_recommended`. Use `repairable` when bounded modules, interfaces,
+documentation, or tests can close the mismatch without replacing the product's
+foundation. Use `restart_recommended` only when the foundational abstraction,
+Host relationship, research semantics, or user model conflicts with the
+current delivery direction and a clean design is safer than cumulative repair.
+Always preserve prior evidence and immutable identities. A restart begins from
+the current Problem Brief and a new Solver-authored Development Plan; it does
+not rewrite the rejected Candidate's history.

@@ -118,3 +118,53 @@ def test_existing_candidates_use_coverage_judgment_not_retrospective_plan():
     ):
         assert issue_class in text
     assert "retrospective Development Plan MR" in text
+
+
+def test_candidate_default_is_jax_compatible_but_backend_and_device_remain_open():
+    text = SKILL.read_text(encoding="utf-8")
+    normalized = " ".join(text.split())
+
+    for term in (
+        "JAX-compatible value/AD facade",
+        "default delivery direction",
+        "not a pure-JAX backend mandate",
+        "evidence-backed exception",
+        "GPU support is not required",
+    ):
+        assert term in normalized
+
+    for route in (
+        "Host bridge",
+        "custom derivative rule",
+        "analytic rule",
+        "adjoint",
+        "implicit differentiation",
+        "native differentiable implementation",
+    ):
+        assert route in normalized
+
+
+def test_candidate_documents_host_relationship_and_tests_claimed_surface():
+    text = SKILL.read_text(encoding="utf-8")
+
+    for term in (
+        "Host relationship",
+        "reused, wrapped, reimplemented",
+        "compatibility boundary",
+        "Host's public-API tests",
+        "official examples",
+        "JAX transformations",
+        "new public interfaces",
+    ):
+        assert term in text
+
+    assert "does not require all Host APIs" in text
+
+
+def test_existing_candidate_migration_can_choose_retain_repair_or_restart():
+    text = SKILL.read_text(encoding="utf-8")
+
+    for outcome in ("retain", "repairable", "restart_recommended"):
+        assert outcome in text
+    assert "preserve prior evidence" in text
+    assert "foundational abstraction" in text

@@ -73,3 +73,56 @@ def test_open_ad_problem_template_requires_evidence_and_complete_public_testing(
         "material capability improvement",
     ):
         assert term in en_normalized
+
+
+def test_open_ad_problem_template_sets_jax_compatible_default_without_fixing_backend():
+    zh = (TEMPLATE / "README.md").read_text(encoding="utf-8")
+    en = (TEMPLATE / "README.en.md").read_text(encoding="utf-8")
+
+    for term in (
+        "默认交付方向",
+        "JAX 兼容",
+        "不要求纯 JAX",
+        "有证据的例外",
+        "不要求 GPU",
+    ):
+        assert term in zh
+
+    for term in (
+        "default delivery direction",
+        "JAX-compatible",
+        "does not require a pure-JAX backend",
+        "evidence-backed exception",
+        "does not require GPU support",
+    ):
+        assert term in en
+
+
+def test_open_ad_problem_template_requires_host_relationship_and_test_reuse():
+    zh = (TEMPLATE / "README.md").read_text(encoding="utf-8")
+    en = (TEMPLATE / "README.en.md").read_text(encoding="utf-8")
+
+    for term in (
+        "与原软件的关系",
+        "复用",
+        "重新实现",
+        "兼容",
+        "原软件公开 API 测试",
+        "官方示例",
+        "JAX transformation",
+    ):
+        assert term in zh
+
+    for term in (
+        "relationship with the Host",
+        "reused",
+        "reimplemented",
+        "compatibility",
+        "Host's public-API tests",
+        "official examples",
+        "JAX transformations",
+    ):
+        assert term in en
+
+    assert "不要求覆盖原软件全部 API" in zh
+    assert "does not require coverage of every Host API" in en
