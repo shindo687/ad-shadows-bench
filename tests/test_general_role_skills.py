@@ -127,7 +127,8 @@ def test_problem_repo_is_the_only_product_contract_for_active_roles():
         encoding="utf-8"
     )
     for product_rule in (
-        "真实用户生态",
+        "主要用户和实际工作流程",
+        "更适合自动微分的新表示、语言或架构",
         "与 JAX 兼容的 Python 函数值/导数接口",
         "可由 Python 调用的函数值与导数接口",
         "复用不是硬性要求",

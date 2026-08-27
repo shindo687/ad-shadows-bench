@@ -98,8 +98,11 @@ def test_open_ad_problem_template_sets_host_appropriate_primary_and_python_jax_h
     en = (TEMPLATE / "README.en.md").read_text(encoding="utf-8")
 
     for term in (
-        "真实用户生态",
-        "主要调用方式",
+        "主要用户和实际工作流程",
+        "可以延续原软件的领域对象与使用方式",
+        "更适合自动微分的新表示、语言或架构",
+        "需要的数据转换或代码改写",
+        "正确性、能力、效率、易用性和可维护性的影响",
         "与 JAX 兼容的 Python 函数值/导数接口",
         "JAX 变换、优化器和自动化调用方（包括 AI 智能体）",
         "底层实现不要求使用纯 JAX",
@@ -110,7 +113,11 @@ def test_open_ad_problem_template_sets_host_appropriate_primary_and_python_jax_h
         assert term in zh
 
     for term in (
-        "real user ecosystem",
+        "main users and real workflows",
+        "may preserve the original software's domain objects and usage patterns",
+        "representation, language, or architecture better suited to automatic differentiation",
+        "required data conversions or code changes",
+        "correctness, capability, efficiency, usability, and maintainability",
         "JAX-compatible Python value/derivative interface",
         "JAX transformations, optimizers, and automated agents",
         "need not use pure JAX",
