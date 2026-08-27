@@ -7,11 +7,18 @@ description: Use when an exact frozen Candidate needs independent public enginee
 
 ## Inputs
 
-Consume the exact `problem_ready` identity, approved Development Plan identity,
-and exact frozen Candidate source, final `DEVELOPMENT.md`, README, tests,
-examples, environment, and artifact bytes. `Problem README.md` is the product
-contract; Candidate bytes are executable truth. Review without private Solver
-rationale and without treating DEVELOPMENT claims as evidence by themselves.
+Consume the exact `problem_ready` identity and exact frozen Candidate source,
+final `DEVELOPMENT.md`, README, tests, examples, environment, and artifact
+bytes. For a new-process Candidate, also consume the approved Development Plan identity.
+`Problem README.md` is the product contract; Candidate bytes are
+executable truth. Review without private Solver rationale and without treating
+DEVELOPMENT claims as evidence by themselves.
+
+A pre-Plan Candidate may enter an adoption review directly against the latest exact Problem.
+Do not invent a retrospective Plan. An old Engineering acceptance does not transfer:
+final `DEVELOPMENT.md` is current design disclosure,
+not a historical baseline or proof. This exception removes only the missing-
+Plan input gate; it does not weaken the latest Problem or evidence requirements.
 
 ## Review
 
@@ -21,11 +28,14 @@ truth, domains, route/fallback honesty, Host relationship, API coherence,
 integration, performance wording, dependencies, provenance, license, artifacts,
 scope, and claims according to the Problem.
 
-Compare the approved design baseline, final `DEVELOPMENT.md`, and actual package.
-Material changes must be explicit, justified, validated, and reflected in public
-documentation. A local implementation defect routes to `MUST_FIX`; a foundational
-product mismatch or opaque rewrite may route to `RESTART`. The approved Plan is
-context for this comparison, not proof that the final design is sufficient.
+When an approved Plan exists, compare it with final `DEVELOPMENT.md` and the
+actual package. Material changes must be explicit, justified, validated, and
+reflected in public documentation. For a pre-Plan Candidate, compare the
+disclosed design and actual package directly with the latest Problem. A stale
+binding, documentation gap, or other local repair routes to `MUST_FIX`; a
+foundational mismatch for which repair would amount to an opaque rewrite may
+route to `RESTART`. The approved Plan, when present, is context for this
+comparison, not proof that the final design is sufficient.
 
 Reconstruct a Candidate-bound `SURFACE_INVENTORY.json` covering the actual
 public surface, capabilities, active inputs/products, domains, routes/Host
