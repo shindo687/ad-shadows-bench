@@ -1,0 +1,41 @@
+# open-ad-problem-v1 problem contract.
+#
+# Author-editable: [original_software], `constraints`, `non_goals`.
+# Everything else is shared template content and must not be changed per software.
+
+format_version = 1
+template_id = "open-ad-problem-v1"
+name = "{{SOFTWARE}} automatic-differentiation package"
+
+# Objective external boundaries only: license, available platforms, data access,
+# security, definite compute limits. One short sentence each. Must not prescribe
+# an API, differentiation route, or capability scope.
+constraints = []
+
+# Explicit, narrow, currently excluded capabilities, reviewed as part of the
+# Problem. No broad phrasing ("all complex features", "non-core interfaces").
+# "Not required now", never "infeasible"; adjacent capability families still
+# require auditing.
+non_goals = []
+
+[documents]
+task = "README.md"
+translation = "README.en.md"
+references = "REFERENCES.md"
+
+[original_software]
+name = "{{SOFTWARE}}"
+version = "{{VERSION}}"
+repository = "{{REPOSITORY}}"
+revision = "{{REVISION}}"
+license = "{{LICENSE}}"
+
+# Deliverables of the package repository. All booleans; no numeric floors —
+# "how many is enough" is answered by the audit and the route, not by constants.
+[required_delivery]
+installable_package = true
+audit_document = true
+documented_public_api = true
+formal_documentation = true
+correctness_tests = true
+end_to_end_workflow = true
