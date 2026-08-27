@@ -9,9 +9,9 @@ import unittest
 
 
 REPOSITORY = Path(__file__).parents[1]
-AUTHOR = REPOSITORY / "skills/adct-package-author"
-PIPELINE = REPOSITORY / "skills/adct-candidate-pipeline"
-PIPELINE_V11 = REPOSITORY / "skills/adct-candidate-pipeline-v1-1"
+AUTHOR = REPOSITORY / "archive/skills/adct-package-author"
+PIPELINE = REPOSITORY / "archive/skills/adct-candidate-pipeline"
+PIPELINE_V11 = REPOSITORY / "archive/skills/adct-candidate-pipeline-v1-1"
 FIXTURES = REPOSITORY / "tests/fixtures"
 
 

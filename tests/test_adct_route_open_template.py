@@ -117,11 +117,11 @@ class RouteOpenDocumentationControls(unittest.TestCase):
         task = (ROUTE_OPEN / "TASK.md").read_text(encoding="utf-8")
         overlay = (ROUTE_OPEN / "README.md").read_text(encoding="utf-8")
         skill = (
-            REPOSITORY / "skills/adct-package-author/SKILL.md"
+            REPOSITORY / "archive/skills/adct-package-author/SKILL.md"
         ).read_text(encoding="utf-8")
         reference = (
             REPOSITORY
-            / "skills/adct-package-author/references/route-open-v0.4.md"
+            / "archive/skills/adct-package-author/references/route-open-v0.4.md"
         ).read_text(encoding="utf-8")
         for document in (task, overlay, skill, reference):
             with self.subTest(document=document[:40]):
@@ -133,9 +133,9 @@ class RouteOpenDocumentationControls(unittest.TestCase):
 
     def test_author_skill_and_v04_reference_require_strict_finite_json(self):
         documents = (
-            REPOSITORY / "skills/adct-package-author/SKILL.md",
+            REPOSITORY / "archive/skills/adct-package-author/SKILL.md",
             REPOSITORY
-            / "skills/adct-package-author/references/route-open-v0.4.md",
+            / "archive/skills/adct-package-author/references/route-open-v0.4.md",
         )
         for path in documents:
             with self.subTest(path=path):
@@ -154,7 +154,7 @@ class RouteOpenDocumentationControls(unittest.TestCase):
     def test_v04_author_reference_binds_task_scope_and_policy(self):
         reference = (
             REPOSITORY
-            / "skills/adct-package-author/references/route-open-v0.4.md"
+            / "archive/skills/adct-package-author/references/route-open-v0.4.md"
         ).read_text(encoding="utf-8")
         self.assertIn("instantiate `TASK.md`", reference)
         self.assertIn(
@@ -166,7 +166,7 @@ class RouteOpenDocumentationControls(unittest.TestCase):
 
     def test_author_skill_has_count_neutral_workflow_boundary(self):
         skill = (
-            REPOSITORY / "skills/adct-package-author/SKILL.md"
+            REPOSITORY / "archive/skills/adct-package-author/SKILL.md"
         ).read_text(encoding="utf-8")
         normalized = " ".join(skill.split()).lower()
         for required in (

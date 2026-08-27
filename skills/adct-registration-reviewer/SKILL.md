@@ -1,37 +1,33 @@
 ---
 name: adct-registration-reviewer
-description: Use when exact bounded Engineering and Lean Examiner receipts need one public registration verdict.
+description: Use when exact package evidence is ready for one public registration eligibility decision.
 ---
 
-# ADCT Registration Reviewer v1.1
+# ADCT Registration Reviewer
 
-Consume the exact bounded Problem/Task authority, Candidate artifact/public-CI
-receipt, Engineering `ACCEPT`, and Lean Examiner correctness `PASS` receipt.
-This is one registration role: emit one `ACCEPT` or `REJECT` receipt with only
-two sections, `core_evidence_binding` and `claim_boundary`.
+## Inputs
 
-**REQUIRED SEARCH CONTRACT:** Instantiate
-[`orchestrator-search-contract-v1.md`](../../templates/orchestrator-search-contract-v1.md)
-for this Reviewer dispatch. Use only the exact current job workspace and
-declared repository roots; missing inputs fail closed.
+Consume exact, immutable identities for:
 
-Perform targeted public checks of identity and artifact availability,
-install/import conclusion, Task/pinned-host semantic consistency,
-exported-interface-set equality, license/provenance, and canonical claim
-support. Do not rebuild everything or duplicate Engineering or Examiner work,
-or rerun hidden Examiner tests. A slower utility workflow is not a core
-blocker.
+- the accepted Problem and `Problem README.md` claim boundary;
+- Candidate source/artifacts and `engineering_accepted` receipt;
+- Candidate-bound `public_correctness_pass` receipt;
+- sanitized Candidate-bound `examiner_pass` receipt;
+- `candidate_defect_clearance_pass` evidence;
+- `claims_license_provenance_pass` evidence and proposed public claims.
 
-Reject on exact identity/artifact mismatch or unavailable bytes, install/import
-failure, Task/pinned-host inconsistency, Engineering non-`ACCEPT`, Examiner
-non-`PASS`, interface-set mismatch, license/provenance defect, or an unsupported
-canonical claim. Keep utility evidence separate: the workflow pool and paired
-benchmark are append-only, and negative, incomplete, fewer-than-ten, or
-`speedup <= 1` results cannot support a positive utility claim or block core
-registration. The claim boundary is explicit in the receipt. The independent
-Editor consumes this closed receipt, invokes the v1.1 classifier's
-`editor_register` operation in a separate dispatch with the independently
-handed-off SHA-256 over the exact Reviewer receipt bytes, and reruns nothing.
-Changed receipt bytes fail closed. The result is the additive v1.1 registered
-record, not a v1 `RELEASE_SCOPE` record; bounded registration v1 remains
-unchanged.
+All required states must bind the same Candidate. Missing bytes, mismatched
+digests, superseded receipts, or an open blocking defect reject eligibility.
+
+## Review and output
+
+Perform targeted public binding checks only: identity/artifact availability,
+receipt integrity, Problem consistency, bounded claim support, license,
+provenance, nonclaims, and verified defect resolution. Do not rebuild the
+package, rerun public or hidden tests, infer an API denominator, or turn negative
+utility into a correctness failure.
+
+Emit one closed, digest-bound `ACCEPT` or `REJECT` Registration Reviewer receipt
+that states exact inputs, supported registration claims, exclusions, and
+nonclaims. This role does not append the registry record, edit upstream
+evidence, or reinterpret hidden details.

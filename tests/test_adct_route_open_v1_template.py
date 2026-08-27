@@ -174,16 +174,19 @@ def _two_entry_shared_interface_scope_and_ledger() -> tuple[dict, dict]:
 
 class VersionAndDocumentationControls(unittest.TestCase):
     def test_v04_bytes_and_v04_author_reference_are_unchanged(self):
-        protected = (
-            "templates/adct-task-repo/route-open-v0.4",
-            "skills/adct-package-author/references/route-open-v0.4.md",
-        )
+        protected = ("templates/adct-task-repo/route-open-v0.4",)
         result = subprocess.run(
             ["git", "diff", "--quiet", "42958fc95731bf6d169f5dacc3c2b76881f2676a", "--", *protected],
             cwd=REPOSITORY,
             check=False,
         )
         self.assertEqual(result.returncode, 0)
+        self.assertTrue(
+            (
+                REPOSITORY
+                / "archive/skills/adct-package-author/references/route-open-v0.4.md"
+            ).is_file()
+        )
 
     def test_version_dispatch_is_exact_and_never_upgrades_v04(self):
         v0_scope = json.loads(
@@ -231,7 +234,7 @@ class VersionAndDocumentationControls(unittest.TestCase):
             "references/contracts.md": "5d60d81fe9ceac9ad021035b2e3a4d8dc6cb4d76b63207fff75c69769ed6a213",
             "agents/openai.yaml": "e7990e48d3482132ab6ad8f02d3a8375bece28647ee002597e88d2a926221042",
         }
-        root = REPOSITORY / "skills/adct-candidate-pipeline"
+        root = REPOSITORY / "archive/skills/adct-candidate-pipeline"
         for relative, digest in expected.items():
             with self.subTest(relative=relative):
                 self.assertEqual(

@@ -205,7 +205,7 @@ class PackageTemplateSanityControls(unittest.TestCase):
             self._run(module=_module(include_science=False))
 
     def test_authoring_skill_has_the_reviewed_route_open_reference(self):
-        skill_directory = REPOSITORY / "skills/adct-package-author"
+        skill_directory = REPOSITORY / "archive/skills/adct-package-author"
         self.assertEqual(
             [path.name for path in sorted(skill_directory.iterdir())],
             ["SKILL.md", "references"],
@@ -241,7 +241,9 @@ class PackageTemplateSanityControls(unittest.TestCase):
         self.assertIn(pressure_digest, current)
 
     def test_legacy_strategy_and_native_requirements_remain_v03_only(self):
-        skill = (REPOSITORY / "skills/adct-package-author/SKILL.md").read_text(
+        skill = (
+            REPOSITORY / "archive/skills/adct-package-author/SKILL.md"
+        ).read_text(
             encoding="utf-8"
         )
         self.assertIn(

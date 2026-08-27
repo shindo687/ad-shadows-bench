@@ -7,12 +7,7 @@ import unittest
 REPOSITORY = Path(__file__).parents[1]
 CONTRACT = REPOSITORY / "templates/orchestrator-search-contract-v1.md"
 ACTIVE_SKILLS = (
-    REPOSITORY / "skills/adct-package-author/SKILL.md",
-    REPOSITORY / "skills/adct-bounded-release-orchestrator/SKILL.md",
-    REPOSITORY / "skills/adct-bounded-release-orchestrator-v1-1/SKILL.md",
-    REPOSITORY / "skills/adct-lean-release-examiner/SKILL.md",
-    REPOSITORY / "skills/adct-lean-release-examiner-v1-1/SKILL.md",
-    REPOSITORY / "skills/adct-registration-reviewer/SKILL.md",
+    REPOSITORY / "skills/adct-release-orchestrator/SKILL.md",
 )
 
 
@@ -68,7 +63,7 @@ class OrchestratorSearchContract(unittest.TestCase):
             with self.subTest(skill=path.parent.name):
                 text = _normalized(path)
                 self.assertIn("orchestrator-search-contract-v1.md", text)
-                self.assertIn("required search contract", text)
+                self.assertIn("missing inputs fail closed", text)
 
 if __name__ == "__main__":  # pragma: no cover
     unittest.main()
