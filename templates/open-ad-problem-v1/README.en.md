@@ -24,7 +24,7 @@ Capability families are organized by the functional structure of the {{SOFTWARE}
 
 ## Working checklist
 
-1. Read the pinned {{SOFTWARE}} public API, source, official documentation, tests, and examples; list the capability families, record for each the reusable original-software objects, code, numerical kernels, tests, and derivative assets, and identify the core route risks.
+1. Read the pinned {{SOFTWARE}} public API, source, official documentation, tests, and examples; list the capability families, record for each the reusable original-software objects, code, numerical kernels, tests, and derivative assets, and identify the core route risks; actively search the relevant literature, public research code, and reproducible cases to understand real modes of use, parameters actually varied, principal observables, and computational bottlenecks.
 2. Pick one workflow as a vertical slice: carry it through value, derivative, and independent verification to confirm the chosen route holds. The slice only removes route risk; it is not the final scope.
 3. Complete the triage and reuse decisions; freeze the product scope.
 4. Implement and verify the "included" capability families one by one.
@@ -53,7 +53,7 @@ Every item corresponds to something later review actually checks.
 
 ### Workflows
 
-- Discovered by the developer: at least one realistic, non-toy end-to-end workflow; each is traceable to an original-software official example, public test, or published work, and the representativeness of its scale is argued by the developer with sources.
+- Discovered by the developer: at least one realistic, non-toy end-to-end workflow; each is traceable to an original-software official example, public test, or published work, and the representativeness of its scale is argued by the developer with sources. Workflows must not be selected only from original-software examples; the developer actively investigates public literature and research code, prioritizing workflows that represent real modes of use, important computational kernels, or new AD-enabled capabilities.
 - The workflows together cover representative computational kernels and derivative capabilities sufficient to support the main product claims; workflows that exercise only isolated single functions do not support the scope claim; public capabilities not covered by a workflow are still supported by corresponding integration evidence.
 - Uses realistic upstream input and an actual downstream calling mode rather than calling derivative functions only inside tests; where the audit identifies multi-stage pipelines, at least one workflow differentiates through one.
 - Every capability-improvement claim has a matched no-AD comparator, namely what practitioners in this domain actually do without AD (for example finite differences tuned by a step-size scan, gradient-free optimization, or the original software's own analytic or adjoint derivatives), with the choice and reasons stated; negative or uncertain findings are retained, not rewritten as positive conclusions.

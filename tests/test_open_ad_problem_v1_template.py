@@ -179,6 +179,28 @@ def test_v1_constraints_and_non_goals_are_narrow_and_reviewable():
         assert required in combined
 
 
+def test_v1_requires_active_literature_and_real_workflow_discovery():
+    chinese = (V1 / "README.md").read_text(encoding="utf-8")
+    english = (V1 / "README.en.md").read_text(encoding="utf-8")
+    references = (V1 / "REFERENCES.md").read_text(encoding="utf-8")
+
+    for required in (
+        "主动检索相关文献、公开研究代码和可复现案例",
+        "工作流程不应只从原软件示例中选择",
+        "actively search the relevant literature, public research code, and reproducible cases",
+        "Workflows must not be selected only from original-software examples",
+    ):
+        assert required in chinese + "\n" + english
+
+    for required in (
+        "primary papers",
+        "public research code",
+        "reproducible studies",
+        "must actively continue researching beyond this list",
+    ):
+        assert required in references
+
+
 def test_v1_files_use_only_the_authority_placeholder_set():
     placeholder = re.compile(r"\{\{[A-Z][A-Z0-9_]*\}\}")
     expected = {

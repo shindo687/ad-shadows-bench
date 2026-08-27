@@ -17,9 +17,11 @@ Direct links to the pinned software's documentation, API reference, test suite, 
 
 ## Primary literature and real uses
 
+Populate this section with direct links to primary papers, public research code, and reproducible studies relevant to how the original software is actually used or to important downstream problems it could support.
+
 Each pointer is a link plus one line saying **what it evidences**: a capability family, a parameter researchers actually vary, an observable they report, an existing derivative or adjoint asset, or a downstream use type. Do not describe how to run it, its inputs and outputs, or its scale; deriving those is the developer's job.
 
-Any number of pointers is fine. However few there are, a pointer is only a discovery lead and never a basis for scope; the developer must keep researching beyond this list.
+Any number of pointers is fine. However few there are, a pointer is only a discovery lead and never a basis for scope; the developer must actively continue researching beyond this list.
 
 -
 
