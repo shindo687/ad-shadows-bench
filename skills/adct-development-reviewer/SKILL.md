@@ -23,6 +23,8 @@ fixed interface count, full Host coverage, a preferred language/route, or a
 production prototype. Request a small feasibility check only for a central risk
 that cannot otherwise be judged.
 
-Return `APPROVE` or `MUST_REVISE` for the exact Development Plan MR. The role
-ends when the plan is approved and merged; it does not implement, approve the
-Candidate Implementation MR, run hidden tests, or grant downstream acceptance.
+Return `APPROVE` or `MUST_REVISE` for the exact Development Plan MR. `APPROVE`
+authorizes the Orchestrator or repository maintainer to merge that exact plan;
+the merge creates `design_approved`. The Reviewer role ends with its verdict: it
+does not merge the plan, does not implement or approve the Candidate
+Implementation MR, and does not run hidden tests or grant downstream acceptance.

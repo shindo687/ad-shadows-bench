@@ -71,7 +71,8 @@ Solver-owned.
 
 ```text
 Problem Author -> Problem Reviewer -> problem_ready
-problem_ready -> Development Plan MR -> design_approved
+problem_ready -> Development Plan MR -> Development Reviewer APPROVE
+exact approved plan MR merged -> design_approved
 design_approved -> implementation_mr_open -> candidate_frozen
 
 candidate_frozen -> Engineering Review
@@ -96,6 +97,11 @@ Examiner qualification run independently after freeze. Candidate merge is
 governed by Engineering Review and public Candidate CI; the Fresh Engineering
 Reviewer is the Candidate MR approver. Benchmark and Examiner qualification
 govern registration, not Candidate MR approval.
+
+Development Reviewer `APPROVE` is a closed review verdict, not itself
+`design_approved`; the Orchestrator or repository maintainer merges the exact
+reviewed Plan MR, and that merge creates `design_approved`. The Development
+Reviewer does not perform the merge and has no later Candidate authority.
 
 After merge, verify that the reviewed Candidate tree and artifact digests are
 unchanged and emit a lightweight merge-binding receipt. A merge that changes

@@ -62,7 +62,8 @@ nonclaim 与失效规则。它们引用 exact Problem，不重复产品要求。
 
 ```text
 Problem Author -> Problem Reviewer -> problem_ready
-problem_ready -> Development Plan MR -> design_approved
+problem_ready -> Development Plan MR -> Development Reviewer APPROVE
+精确获批的 Plan MR 合并 -> design_approved
 design_approved -> implementation_mr_open -> candidate_frozen
 
 candidate_frozen -> Engineering Review
@@ -90,6 +91,10 @@ Engineering Review 与公开 Candidate CI 决定；Benchmark 与 Examiner 约束
 Fresh Engineering Reviewer 是 Candidate MR approver。合并后必须验证 reviewed
 Candidate tree 与 artifact digests 未改变，并生成轻量 merge-binding receipt；
 如果 merge 改变 executable bytes，就形成新 Candidate identity，必须 fresh review。
+
+Development Reviewer 的 `APPROVE` 是闭合的审查结论，但本身不是
+`design_approved`；Orchestrator 或仓库维护者合并精确获批的 Plan MR 后才产生
+`design_approved`。Development Reviewer 不执行合并，也不拥有后续 Candidate 权限。
 
 Utility 证据可追加，可在注册前后完成。负面或缺失 utility 不阻止有界正确性
 注册，也不能支持正向 utility 声明。

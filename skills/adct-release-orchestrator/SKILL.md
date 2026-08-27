@@ -27,17 +27,19 @@ Candidate code, inspect custody, or turn workflow seeds into completion cases.
 1. Problem Author + fresh Problem Reviewer → `problem_ready`.
 2. In parallel: Solver Development Plan, Candidate-independent public evidence,
    and Examiner `prepare_hidden_cases`.
-3. Approved plan → `implementation_mr_open` → review-ready
+3. Development Reviewer `APPROVE` authorizes merge of that exact plan MR; its
+   merge creates `design_approved`.
+4. `design_approved` → `implementation_mr_open` → review-ready
    `candidate_frozen`.
-4. In parallel for the same frozen Candidate: Engineering Review, Public Benchmark,
+5. In parallel for the same frozen Candidate: Engineering Review, Public Benchmark,
    and Examiner `qualify_candidate`.
-5. Engineering `ACCEPT` derives `engineering_accepted`. Only
+6. Engineering `ACCEPT` derives `engineering_accepted`. Only
    `engineering_accepted + candidate_ci_pass` may produce
    `implementation_mr_merged`; verify the reviewed tree/artifacts and emit a
    merge-binding receipt.
-6. `engineering_accepted + public_correctness_pass + examiner_pass` →
+7. `engineering_accepted + public_correctness_pass + examiner_pass` →
    `identity_join_pass`.
-7. Add defect clearance and claim/license/provenance clearance → Registration
+8. Add defect clearance and claim/license/provenance clearance → Registration
    Review → independent Editor → `registered` or rejected.
 
 The exact Problem Repo remains the product authority; Candidate bytes and

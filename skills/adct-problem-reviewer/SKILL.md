@@ -15,8 +15,10 @@ must agree with it. Do not read Candidate code or hidden material.
 
 Check that the Host identity and license are unambiguous, the mission and users
 are coherent, constraints and non-goals are actionable, motivation is supported,
-and the task remains implementation- and interface-neutral. Reject a disguised
-API contract, unsupported Candidate/performance claims, contradictory bilingual
+and the task does not freeze concrete API signatures or internal implementation
+routes. Product-level interoperability goals in the Problem are requirements,
+not a predesigned Candidate API. Reject a disguised signature-level API
+contract, unsupported Candidate/performance claims, contradictory bilingual
 text, or ambiguity that forces the Solver to invent the mission. A complete
 workflow pool, oracle, prototype, or benchmark is not required.
 

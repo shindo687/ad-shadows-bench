@@ -28,7 +28,7 @@ candidate 和 examiner skill 已原字节移入 [`archive/skills/`](archive/skil
 
 ```text
 Problem -> Development Plan -> Candidate Implementation MR -> candidate_frozen
-candidate_frozen -> Engineering Review + Public Benchmark + Lean Examiner
+candidate_frozen -> Engineering Review + Public Benchmark + Examiner
 Engineering ACCEPT + Candidate CI -> merge + merge-binding receipt
 三方同一身份闭合 + 缺陷/声明/许可检查 -> Registration Review -> Editor
 ```

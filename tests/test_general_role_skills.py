@@ -127,7 +127,9 @@ def test_problem_repo_is_the_only_product_contract_for_active_roles():
         encoding="utf-8"
     )
     for product_rule in (
-        "Python/JAX 可微调用方式",
+        "真实用户生态",
+        "JAX-compatible 的 Python value/AD interface",
+        "统一的 Python Agent/optimizer handoff",
         "复用不是硬性要求",
         "实质能力提升",
         "每个公开接口",
@@ -149,6 +151,8 @@ def test_problem_author_and_reviewer_have_distinct_authority():
     assert "ACCEPT" in reviewer
     assert "MUST_FIX" in reviewer
     assert "BLOCKED_INPUT" in reviewer
+    assert "does not freeze concrete API signatures" in reviewer
+    assert "Product-level interoperability goals" in reviewer
     assert "does not accept a Candidate" in reviewer
 
 
@@ -159,6 +163,8 @@ def test_solver_and_candidate_review_roles_are_separate():
     engineering_normalized = " ".join(engineering.split())
 
     assert "Development Plan MR" in solver
+    assert "receives `APPROVE` and is merged" in solver
+    assert "(`design_approved`)" in solver
     assert "Candidate Implementation MR" in solver
     assert "implementation_mr_open" in solver
     assert "candidate_frozen" in solver
@@ -167,7 +173,10 @@ def test_solver_and_candidate_review_roles_are_separate():
     assert "exact Development Plan MR" in development
     assert "APPROVE" in development
     assert "MUST_REVISE" in development
-    assert "role ends" in " ".join(development.split())
+    development_normalized = " ".join(development.split())
+    assert "role ends with its verdict" in development_normalized
+    assert "the merge creates `design_approved`" in development_normalized
+    assert "does not merge the plan" in development_normalized
     assert "does not implement" in development
 
     assert "exact frozen Candidate" in engineering
@@ -231,6 +240,7 @@ def test_orchestrator_references_general_roles_and_only_coordinates():
     assert "orchestrator-search-contract-v1.md" in orchestrator
     for state in (
         "implementation_mr_open",
+        "design_approved",
         "candidate_frozen",
         "engineering_accepted",
         "candidate_ci_pass",
@@ -260,3 +270,16 @@ def test_release_doc_is_governance_not_a_duplicate_product_contract():
         "Every public interface",
     ):
         assert duplicated_product_rule not in release
+
+
+def test_current_navigation_uses_only_current_role_names():
+    current_files = (
+        ROOT / "README.md",
+        ROOT / "AGENTS.md",
+        ROOT / "docs" / "OPEN_DESIGN_RELEASE_V2.md",
+        ROOT / "docs" / "OPEN_DESIGN_RELEASE_V2.zh-CN.md",
+    )
+    combined = "\n".join(path.read_text(encoding="utf-8") for path in current_files)
+    assert "Lean Examiner" not in combined
+    for role in ("Problem Reviewer", "Development Reviewer", "Engineering Reviewer", "Examiner", "Registration Reviewer", "Editor"):
+        assert role in combined

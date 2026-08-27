@@ -29,7 +29,8 @@ approval with documented rationale.
 
 ## Candidate Implementation MR
 
-After Development approval, implement and test the package. Maintain:
+After the exact Development Plan MR receives `APPROVE` and is merged
+(`design_approved`), implement and test the package. Maintain:
 
 - user-facing `README.md`;
 - canonical `DEVELOPMENT.md`;
