@@ -66,3 +66,55 @@ def test_open_design_candidate_does_not_modify_v1_1_skill():
     assert "Produce one exact installable Candidate" in legacy.read_text(
         encoding="utf-8"
     )
+
+
+def test_development_review_precedes_implementation_and_then_ends():
+    text = SKILL.read_text(encoding="utf-8")
+
+    assert "Development Plan MR" in text
+    assert "Development Reviewer" in text
+    assert "before implementation" in text
+    assert "role ends" in text
+    assert "does not reapprove" in text
+    assert "Fresh Engineering Reviewer judges the final" in text
+
+
+def test_development_review_challenges_evidence_backed_capability_omissions():
+    text = SKILL.read_text(encoding="utf-8")
+
+    for term in (
+        "capability opportunity",
+        "mission-aligned",
+        "research or consumer value",
+        "plausible route",
+        "independent validation",
+        "evidence-backed exclusion",
+        "later",
+    ):
+        assert term in text
+
+    assert "fixed capability quota" not in text
+    assert "every Host API" not in text
+
+
+def test_development_review_does_not_require_a_prototype_by_default():
+    text = SKILL.read_text(encoding="utf-8")
+
+    assert "prototype is not a default gate" in text
+    assert "source and algorithm analysis" in text
+    assert "small feasibility spike" in text
+    assert "unresolved central risk" in text
+
+
+def test_existing_candidates_use_coverage_judgment_not_retrospective_plan():
+    text = SKILL.read_text(encoding="utf-8")
+
+    assert "existing Candidate" in text
+    assert "Capability Coverage Judgment" in text
+    for issue_class in (
+        "coverage::blocking",
+        "coverage::showcase",
+        "coverage::enhancement",
+    ):
+        assert issue_class in text
+    assert "retrospective Development Plan MR" in text

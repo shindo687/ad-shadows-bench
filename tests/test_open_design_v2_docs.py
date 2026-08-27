@@ -122,3 +122,47 @@ def test_v2_uses_research_as_the_umbrella_term():
     assert "scientific" not in english.lower()
     assert "研究" in chinese
     assert "科研" not in chinese
+
+
+def test_v2_docs_define_two_candidate_mrs_and_separate_registry_mr():
+    en = DOC_EN.read_text(encoding="utf-8")
+    zh = DOC_ZH.read_text(encoding="utf-8")
+
+    for term in (
+        "Development Plan MR",
+        "Candidate Implementation MR",
+        "Registry Repo Registration MR",
+        "Development Reviewer",
+        "candidate_defect_clearance_pass",
+    ):
+        assert term in en
+
+    for term in ("开发方案 MR", "Candidate 实现 MR", "Registry 注册 MR", "开发方案 Reviewer"):
+        assert term in zh
+
+    assert en.index("Development Plan MR") < en.index("Candidate Implementation MR")
+    assert en.index("Candidate Implementation MR") < en.index("Registry Repo Registration MR")
+    assert "Public Benchmark and Lean Examiner are not Candidate MR approvers" in en
+    assert "Registration Reviewer and Editor act only in the Registry Repo" in en
+
+
+def test_v2_docs_keep_existing_candidate_migration_lightweight():
+    en = DOC_EN.read_text(encoding="utf-8")
+    zh = DOC_ZH.read_text(encoding="utf-8")
+
+    assert "Capability Coverage Judgment" in en
+    assert "no retrospective Development Plan MR" in en
+    assert "能力覆盖判断" in zh
+    assert "不补做追溯性的开发方案 MR" in zh
+
+
+def test_development_plan_review_does_not_default_to_prototype_implementation():
+    en = DOC_EN.read_text(encoding="utf-8")
+    zh = DOC_ZH.read_text(encoding="utf-8")
+
+    assert "A prototype is not a default review gate" in en
+    assert "small feasibility spike" in en
+    assert "原型不是默认审查门槛" in zh
+    assert "小型可行性 spike" in zh
+    assert "prototypes and design reasoning" not in en
+    assert "原型和设计理由" not in zh

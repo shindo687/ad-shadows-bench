@@ -28,13 +28,17 @@ installed/imported name.
 
 1. Problem Author and fresh Problem Reviewer produce one exact `problem_ready`
    four-file commit.
-2. Start three independent lanes immediately:
-   - Solver researches, designs, implements, tests, profiles, and freezes the
-     Candidate;
+2. Start three independent preparations immediately:
+   - the Solver performs research and feasibility analysis, using an optional bounded probe
+     only for an unresolved central risk, then opens a Candidate Repo Development Plan MR;
+     a Development Reviewer approves the plan and its role
+     then ends;
    - Lean Examiner runs `prepare_hidden_cases` in authorized custody;
    - public contributors grow Host workflows, independent oracles, no-AD
      baselines, scaling plans, and benchmark cases without Candidate API.
-3. `candidate_frozen` binds exact source, artifact, environment, README,
+3. After plan approval, the Solver implements, tests, profiles, and opens a
+   Candidate Repo Implementation MR. `candidate_frozen` binds its exact source,
+   artifact, environment, README,
    DEVELOPMENT, public tests, and examples. Candidate interface authority
    begins here; optional Candidate-authored machine metadata is not acceptance.
 4. Run in parallel against that identity:
@@ -42,14 +46,28 @@ installed/imported name.
      `SURFACE_INVENTORY.json` before its final verdict;
    - Public Benchmark correctness through a thin post-freeze Adapter;
    - Lean Examiner `qualify_candidate`.
-5. Join only when the same Candidate has `engineering_accepted`,
-   `public_correctness_pass`, and `examiner_pass`.
-6. One Registration Reviewer verifies exact receipt/artifact bindings, license,
-   provenance, public capability claims, and nonclaims. An independent Editor
-   appends `registered` or rejects; neither reruns upstream work.
+5. Fresh Engineering Reviewer is the Candidate MR approver. Candidate CI and
+   resolved blocking discussions also gate merge. Public Benchmark and Lean
+   Examiner are not Candidate MR approvers; pending or invalid qualification
+   does not block merge of an Engineering-accepted identity.
+6. `identity_join_pass` requires `engineering_accepted`,
+   `public_correctness_pass`, and `examiner_pass` for the same Candidate.
+   Registration eligibility additionally requires
+   `candidate_defect_clearance_pass` and
+   `claims_license_provenance_pass`.
+7. Open a Registry Repo Registration MR. One Registration Reviewer verifies
+   exact bindings, issue clearance, license, provenance, public capability
+   claims, and nonclaims. An independent Editor appends `registered` or rejects;
+   neither reruns upstream work. Registration Reviewer and Editor act only in the Registry.
 
 Public workflow and utility work may continue throughout. Negative, partial, or
 absent utility remains visible; utility never blocks correctness registration.
+
+`candidate_defect_clearance_pass` means there are no open blocking Candidate defects
+for the exact identity. A closed issue needs resolution evidence bound
+to the applicable identity; Solver closing an issue is not verification.
+Duplicate or non-Candidate resolutions retain their independent evidence, and
+a fixed defect registers only the verified successor identity.
 
 ## Failure routing and invalidation
 
@@ -64,6 +82,11 @@ absent utility remains visible; utility never blocks correctness registration.
 - missing execution environment → blocked lane, not a correctness verdict;
 - unsupported public claim → narrow the claim and repeat only claim binding when
   executable identities are unchanged.
+
+Public or Examiner findings that indicate a Candidate defect create a
+Candidate-repository issue. A blocking defect prevents Registry eligibility,
+not Candidate MR merge by itself; repair creates a successor identity and
+reruns only affected Candidate-bound evidence.
 
 Never restart unaffected lanes. Ordinary design, route, workflow selection, and bounded repair do not require owner decisions; escalate only contradictory
 mission, missing authority, external permission, or true mission expansion.

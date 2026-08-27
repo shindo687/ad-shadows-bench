@@ -57,3 +57,33 @@ def test_orchestrator_dependencies_exist():
         "adct-lean-examiner-v2",
     ):
         assert (ROOT / "skills" / name / "SKILL.md").exists()
+
+
+def test_candidate_and_registry_merge_authorities_are_separate():
+    text = SKILL.read_text(encoding="utf-8")
+
+    assert "Candidate Repo Development Plan MR" in text
+    assert "Candidate Repo Implementation MR" in text
+    assert "Registry Repo Registration MR" in text
+    assert "Fresh Engineering Reviewer is the Candidate MR approver" in text
+    assert "not Candidate MR approvers" in text
+    assert "Registration Reviewer and Editor act only in the Registry" in text
+
+
+def test_registration_requires_identity_and_defect_clearance():
+    text = SKILL.read_text(encoding="utf-8")
+
+    assert "identity_join_pass" in text
+    assert "candidate_defect_clearance_pass" in text
+    assert "claims_license_provenance_pass" in text
+    assert "open blocking Candidate defects" in text
+    assert "Solver closing an issue is not verification" in text
+
+
+def test_orchestrator_keeps_prototypes_optional_before_plan_review():
+    text = SKILL.read_text(encoding="utf-8")
+
+    assert "feasibility analysis" in text
+    assert "optional bounded probe" in text
+    assert "unresolved central risk" in text
+    assert "researches and prototypes" not in text
