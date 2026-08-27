@@ -7,11 +7,11 @@ description: Use when an exact frozen Candidate needs independent public enginee
 
 ## Inputs
 
-Consume the exact `problem_ready` identity and exact frozen Candidate source,
-README, DEVELOPMENT, tests, examples, environment, and artifact bytes. `Problem
-README.md` is the product contract; Candidate bytes are executable truth. Review
-without private Solver rationale and without treating public DEVELOPMENT claims
-as evidence by themselves.
+Consume the exact `problem_ready` identity, approved Development Plan identity,
+and exact frozen Candidate source, final `DEVELOPMENT.md`, README, tests,
+examples, environment, and artifact bytes. `Problem README.md` is the product
+contract; Candidate bytes are executable truth. Review without private Solver
+rationale and without treating DEVELOPMENT claims as evidence by themselves.
 
 ## Review
 
@@ -20,6 +20,12 @@ examples, and consumer handoff. Independently attack numerical and derivative
 truth, domains, route/fallback honesty, Host relationship, API coherence,
 integration, performance wording, dependencies, provenance, license, artifacts,
 scope, and claims according to the Problem.
+
+Compare the approved design baseline, final `DEVELOPMENT.md`, and actual package.
+Material changes must be explicit, justified, validated, and reflected in public
+documentation. A local implementation defect routes to `MUST_FIX`; a foundational
+product mismatch or opaque rewrite may route to `RESTART`. The approved Plan is
+context for this comparison, not proof that the final design is sufficient.
 
 Reconstruct a Candidate-bound `SURFACE_INVENTORY.json` covering the actual
 public surface, capabilities, active inputs/products, domains, routes/Host

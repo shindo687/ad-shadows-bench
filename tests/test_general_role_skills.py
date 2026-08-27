@@ -128,12 +128,12 @@ def test_problem_repo_is_the_only_product_contract_for_active_roles():
     )
     for product_rule in (
         "真实用户生态",
-        "JAX-compatible 的 Python value/AD interface",
-        "统一的 Python Agent/optimizer handoff",
+        "与 JAX 兼容的 Python 函数值/导数接口",
+        "可由 Python 调用的函数值与导数接口",
         "复用不是硬性要求",
         "实质能力提升",
         "每个公开接口",
-        "原软件公开 API 测试",
+        "公开测试",
     ):
         assert product_rule in problem
 
@@ -163,6 +163,8 @@ def test_solver_and_candidate_review_roles_are_separate():
     engineering_normalized = " ".join(engineering.split())
 
     assert "Development Plan MR" in solver
+    assert "self-contained `DEVELOPMENT.md`" in solver
+    assert "Preserve the exact approved Plan as the design baseline" in solver
     assert "receives `APPROVE` and is merged" in solver
     assert "(`design_approved`)" in solver
     assert "Candidate Implementation MR" in solver
@@ -174,12 +176,16 @@ def test_solver_and_candidate_review_roles_are_separate():
     assert "APPROVE" in development
     assert "MUST_REVISE" in development
     development_normalized = " ".join(development.split())
+    assert "primary review object" in development_normalized
+    assert "sufficiently sound and actionable development foundation" in development_normalized
     assert "role ends with its verdict" in development_normalized
     assert "the merge creates `design_approved`" in development_normalized
     assert "does not merge the plan" in development_normalized
     assert "does not implement" in development
 
     assert "exact frozen Candidate" in engineering
+    assert "approved Development Plan identity" in engineering
+    assert "Compare the approved design baseline" in engineering
     assert "SURFACE_INVENTORY.json" in engineering
     for verdict in ("ACCEPT", "MUST_FIX", "RESTART", "INSUFFICIENT_RESEARCH_SCOPE"):
         assert verdict in engineering_normalized

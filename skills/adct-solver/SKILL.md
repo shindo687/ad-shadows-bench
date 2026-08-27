@@ -20,12 +20,18 @@ does not grant acceptance.
 ## Development Plan MR
 
 Before production implementation, open a Candidate Repo Development Plan MR
-containing `DEVELOPMENT.md`. Record investigated workflows and Host behavior,
-proposed public capabilities, active inputs and derivative products, domains,
-route and Host relationship, validation and integration plan, performance
-goals, and unsupported boundaries. A feasibility probe is optional unless an
-unresolved central risk cannot otherwise be judged. The plan may evolve after
-approval with documented rationale.
+containing a self-contained `DEVELOPMENT.md` that satisfies the exact Problem
+README. It must let a fresh reviewer understand and judge the proposed product
+without private chat or Solver reasoning. The Plan MR is a design proposal, not
+production implementation or evidence that the package is correct. It may cite
+a bounded feasibility check only when a central risk cannot otherwise be
+judged.
+
+Preserve the exact approved Plan as the design baseline. `DEVELOPMENT.md` may
+evolve during implementation, but material changes to capability scope, public
+interface, Host relationship, technical route, validation, or claims require
+an explicit rationale and updated evidence in the final document; do not turn
+it into an activity log.
 
 ## Candidate Implementation MR
 
@@ -33,7 +39,7 @@ After the exact Development Plan MR receives `APPROVE` and is merged
 (`design_approved`), implement and test the package. Maintain:
 
 - user-facing `README.md`;
-- canonical `DEVELOPMENT.md`;
+- final `DEVELOPMENT.md`, traceable to the approved design baseline;
 - source, public tests, examples, license/provenance, environment, and
   installable artifacts required by the Problem.
 

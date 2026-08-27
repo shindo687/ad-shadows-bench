@@ -15,6 +15,8 @@ must agree with it. Do not read Candidate code or hidden material.
 
 Check that the Host identity and license are unambiguous, the mission and users
 are coherent, constraints and non-goals are actionable, motivation is supported,
+the required `DEVELOPMENT.md` is sufficient to become an independently
+reviewable design foundation, final acceptance is outcome-based and testable,
 and the task does not freeze concrete API signatures or internal implementation
 routes. Product-level interoperability goals in the Problem are requirements,
 not a predesigned Candidate API. Reject a disguised signature-level API

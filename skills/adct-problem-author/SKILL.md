@@ -16,9 +16,10 @@ Author the product contract, not its implementation. Work in the stable
 - `REFERENCES.md`: official sources, primary literature, and workflow seeds.
 
 The README owns mission, users, desired capability improvement, design
-principles, minimum delivery, acceptance boundaries, and non-goals. Make the
-brief self-contained for an autonomous Solver. Sources and workflow seeds are
-discovery evidence, not implementation cases or acceptance.
+principles, the required contents and purpose of `DEVELOPMENT.md`, minimum
+delivery, acceptance boundaries, and non-goals. Make the brief self-contained
+for an autonomous Solver and every later reviewer. Sources and workflow seeds
+are discovery evidence, not implementation cases or acceptance.
 
 Pin the Host repository/version/commit and license. Describe outcomes in domain
 language. The Author does not design the Candidate API, derivative layout,
