@@ -118,6 +118,13 @@ Utility 证据可追加，可在注册前后完成。负面或缺失 utility 不
 不得重启未受影响的 lane。Candidate-independent workflow 与 hidden case 定义在
 Candidate repair 后继续有效；Problem 任务或 Host pin 改变会使依赖准备失效。
 
+缺失或无法验证的必要公开输入进入 `BLOCKED_INPUT`，不产生设计或 Candidate
+verdict。若授权的 Engineering review 环境无法运行必要 runtime 或 artifact，则进入
+`BLOCKED_REVIEW_ENVIRONMENT`；它不产生 `engineering_accepted`，环境补齐后可以对同一
+冻结 Candidate 重新派单。方案阶段的范围不足属于带 `scope_insufficient` 等原因的
+`MUST_REVISE`；已经实现的软件包若被证明范围过窄，可以得到
+`INSUFFICIENT_RESEARCH_SCOPE`。两者都不能用来替代缺失的复审证据。
+
 ## 既有 Candidate
 
 既有 Candidate 不补造追溯性 Development Plan。注册前，Engineering Review 从
