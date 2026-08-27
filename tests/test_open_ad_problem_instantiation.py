@@ -48,6 +48,20 @@ def test_exact_instantiation_passes(tmp_path: Path):
     assert validate_problem(problem) == []
 
 
+def test_current_pipeline_rejects_legacy_problem_when_v1_is_expected(tmp_path: Path):
+    problem = tmp_path / "problem"
+    write_instantiated_problem(problem)
+
+    errors = validate_problem(
+        problem, expected_template_id="open-ad-problem-v1"
+    )
+
+    assert errors == [
+        "problem.toml template_id 'open-ad-problem' does not match expected "
+        "'open-ad-problem-v1'"
+    ]
+
+
 @pytest.mark.parametrize("filename", ["README.md", "README.en.md"])
 def test_extra_free_form_readme_text_is_rejected(tmp_path: Path, filename: str):
     problem = tmp_path / "problem"
@@ -289,6 +303,10 @@ def test_problem_author_requires_mechanical_template_conformance():
         "validate_open_ad_problem.py",
         "must not rewrite",
         "any error is a defect",
+        "--expected-template-id open-ad-problem-v1",
+        "bounded Problem preflight",
+        "preflight `PASS`",
+        "outside the four-file Problem tree",
         "new exact Problem identity",
         "does not retroactively invalidate",
         "explicitly rebinds",

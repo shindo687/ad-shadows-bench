@@ -1,17 +1,17 @@
 ---
 name: adct-engineering-reviewer
-description: Use when a Candidate needs engineering review, as the Solver's fresh-context subagent before freeze or as the Orchestrator's binding gate on the exact frozen head.
+description: Use when an exact Candidate needs a pre-freeze engineering check or binding engineering acceptance.
 ---
 
 # ADCT Engineering Reviewer
 
 ## Modes
 
-Identical checks, two invokers. **Self-check**: a fresh-context subagent spawned by the Solver before declaring `candidate_frozen`, given only exact artifact paths; advisory; its report is attached to the MR unedited. **Gate**: run by the Orchestrator on the exact frozen head; binding; the gate reviewer is the Candidate MR approver. Only gate verdicts change state. In both modes the reviewer receives exact artifacts, never the Solver's summary or framing.
+Identical checks, two invokers. **Self-check**: when available, a fresh independent subagent or separate reviewer session invoked by the Solver before `candidate_frozen`; advisory; its report is attached unedited. **Gate**: run by the Orchestrator on the exact frozen head; binding; the gate reviewer is the Candidate MR approver and does not require a Solver self-check report. Only gate verdicts change state. In both modes the reviewer receives exact artifacts, never the Solver's summary or framing.
 
 ## Inputs
 
-The exact `problem_ready` commit, the exact `scope_frozen` `AUDIT.md`, and the exact Candidate head: source, artifacts, environment, README, formal documentation with support table, tests, examples, workflows. Candidate bytes are executable truth; documentation claims are not evidence by themselves. The gate also requires the attached self-check report to exist; it need not read it.
+The exact `problem_ready` commit, the exact `scope_frozen` `AUDIT.md`, and the exact Candidate head: source, artifacts, environment, README, formal documentation with support table, tests, examples, workflows. Candidate bytes are executable truth; documentation claims are not evidence by themselves. Any self-check report is context-free evidence of prior findings, not a prerequisite or framing for the gate.
 
 ## Do
 

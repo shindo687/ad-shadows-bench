@@ -1,13 +1,13 @@
 ---
 name: adct-scope-reviewer
-description: Use when a Solver's AUDIT.md and slice evidence need review before scope freeze, normally as the Solver's fresh-context subagent.
+description: Use when a Solver's AUDIT.md and slice evidence need review before scope freeze or after an insufficient-scope finding.
 ---
 
 # ADCT Scope Reviewer
 
 ## Modes
 
-**Default — Solver subagent**: spawned by the Solver with a fresh context and only exact artifact paths; advisory; the Solver iterates until the report is clean and attaches it to the `scope_frozen` commit. **Tripwire — external gate**: after an Engineering gate on the same software line has returned `INSUFFICIENT_SCOPE`, the Orchestrator runs this skill externally on later `scope_frozen` commits of that line, and its verdict is binding. The checks are identical in both modes.
+**Default — Solver self-check**: invoked in a fresh independent context, either a subagent or separate reviewer session, with only exact artifact paths; advisory; the Solver iterates until the report is clean and attaches it to the `scope_frozen` commit. **Tripwire — external gate**: after an Engineering gate on the same software line has returned `INSUFFICIENT_SCOPE`, the Orchestrator runs this skill externally on later `scope_frozen` commits of that line, and its verdict is binding. The checks are identical in both modes.
 
 ## Inputs
 
@@ -33,4 +33,4 @@ The audit section and scope-sufficiency rule of Problem README.md; the Host's ow
 
 ## Output
 
-`APPROVE`, `MUST_REVISE` with a primary reason (`scope_insufficient`, `audit_incomplete`, `route_unjustified`, `slice_inconclusive`), or `BLOCKED_INPUT`, bound to the exact commit. A subagent verdict changes no state; a tripwire gate `APPROVE` is required before the Solver may proceed. Neither proves implementation correctness or makes the audit immutable; the role ends with its verdict.
+`APPROVE`, `MUST_REVISE` with a primary reason (`scope_insufficient`, `audit_incomplete`, `route_unjustified`, `slice_inconclusive`), or `BLOCKED_INPUT`, bound to the exact commit. A self-check verdict is advisory and changes no state; a tripwire gate `APPROVE` is required before the Solver may proceed. Neither proves implementation correctness or makes the audit immutable; the role ends with its verdict.

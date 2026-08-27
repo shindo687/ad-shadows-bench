@@ -242,7 +242,13 @@ def _render_v1_problem(
 
 def _run_v1_validator(problem_root: Path) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
-        [sys.executable, str(V1_VALIDATOR), str(problem_root)],
+        [
+            sys.executable,
+            str(V1_VALIDATOR),
+            "--expected-template-id",
+            "open-ad-problem-v1",
+            str(problem_root),
+        ],
         check=False,
         capture_output=True,
         text=True,

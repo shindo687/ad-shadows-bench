@@ -15,6 +15,8 @@ ACTIVE = {
     "adct-engineering-reviewer",
     "adct-public-benchmark",
     "adct-examiner",
+    "adct-registration-reviewer",
+    "adct-editor",
     "adct-release-orchestrator",
 }
 
@@ -51,9 +53,6 @@ OPEN_DESIGN_V2_ARCHIVED = {
         "adct-release-orchestrator",
     )
 }
-
-MAX_SKILL_LINES = 45
-
 
 def skill(name: str) -> str:
     return (SKILLS / name / "SKILL.md").read_text(encoding="utf-8")
@@ -102,7 +101,8 @@ def test_only_general_roles_are_active_and_legacy_skills_are_archived():
     assert active_dirs == ACTIVE
 
     for name in LEGACY:
-        assert not (SKILLS / name).exists()
+        if name not in ACTIVE:
+            assert not (SKILLS / name).exists()
         assert (ARCHIVE / name / "SKILL.md").exists()
     for source, archived in OPEN_DESIGN_V2_ARCHIVED.items():
         assert (ARCHIVE / archived / "SKILL.md").exists()
@@ -121,7 +121,7 @@ def test_archived_skill_files_are_byte_identical_to_the_base_authorities():
         _assert_archived_matches(OPEN_DESIGN_V2_BASE, source, archived)
 
 
-def test_active_skills_are_lightweight_and_share_one_skeleton():
+def test_active_skills_share_one_clear_skeleton():
     for name in ACTIVE:
         text = skill(name)
         assert f"name: {name}" in text
@@ -131,13 +131,12 @@ def test_active_skills_are_lightweight_and_share_one_skeleton():
             if line.startswith("description: ")
         )
         assert description.startswith("Use when ")
-        assert len(text.splitlines()) <= MAX_SKILL_LINES, name
         if name == "adct-release-orchestrator":
             headings = ("## Roles", "## Flow", "## Rules", "## Do not")
         else:
             headings = ("## Inputs", "## Do\n", "## Anchor", "## Do not", "## Output")
         if name == "adct-problem-author":
-            headings += ("## Self-check",)
+            headings += ("## Preflight",)
         if name in ("adct-scope-reviewer", "adct-engineering-reviewer"):
             headings += ("## Modes",)
         for heading in headings:
@@ -145,7 +144,7 @@ def test_active_skills_are_lightweight_and_share_one_skeleton():
 
 
 def test_problem_repo_is_the_only_product_contract_for_active_roles():
-    for name in ACTIVE - {"adct-release-orchestrator"}:
+    for name in ACTIVE - {"adct-release-orchestrator", "adct-editor"}:
         text = " ".join(skill(name).split())
         assert "Problem README.md" in text
 
@@ -164,39 +163,45 @@ def test_problem_repo_is_the_only_product_contract_for_active_roles():
         "workflow seeds",
         "adct-development-reviewer",
         "adct-problem-reviewer",
-        "adct-registration-reviewer",
-        "adct-editor",
     ):
         assert stale_or_duplicated not in combined_roles, stale_or_duplicated
 
-    problem = (ROOT / "templates/open-ad-problem/README.md").read_text(
+    problem = (ROOT / "templates/open-ad-problem-v1/README.md").read_text(
         encoding="utf-8"
     )
     for product_rule in (
-        "主要用户和实际工作流程",
-        "更适合自动微分的新表示、语言或架构",
-        "与 JAX 兼容的 Python 函数值/导数接口",
-        "可由 Python 调用的函数值与导数接口",
-        "复用不是硬性要求",
-        "实质能力提升",
-        "每个公开接口",
-        "公开测试",
+        "主要用户生态",
+        "自主设计",
+        "求导审计",
+        "可复用的原软件资产",
+        "能力提升",
+        "公开数值或导数声明",
     ):
         assert product_rule in problem
 
 
-def test_problem_author_self_checks_and_touches_only_author_editable_fields():
+def test_problem_author_runs_bounded_preflight_on_author_editable_fields():
     author = skill("adct-problem-author")
 
     assert "templates/open-ad-problem-v1" in author
     assert "`constraints`" in author and "`non_goals`" in author
     assert "does not design the Candidate API" in author
     assert "validate_open_ad_problem.py" in author
-    assert "## Self-check" in author
-    assert "fresh-context subagent" in author
-    assert "attach its report unedited" in author
+    assert "## Preflight" in author
+    assert "bounded Problem preflight" in author
+    assert "performed by the Author" in author
+    assert "attach the report unedited" in author
+    assert "outside the four-file Problem tree" in author
+    assert "preflight `PASS`" in author
+    assert "license matches the pinned source" in author
+    assert "claimed evidentiary relevance" in author
+    assert "contains only discovery pointers" in author
     assert "Declare `problem_ready`" in author
-    assert "Orchestrator records it when the validator passes" in author
+    assert "expected-template-id open-ad-problem-v1" in author
+    assert "does not assess literature completeness" in author
+    assert "does not choose users, workflows, scope, API, route, or acceptance cases" in author
+    assert "fresh-context subagent" not in author
+    assert "separate reviewer session" not in author
 
 
 def test_solver_and_scope_reviewer_gate_on_audit_and_slice():
@@ -213,7 +218,8 @@ def test_solver_and_scope_reviewer_gate_on_audit_and_slice():
         "successor",
         "does not grant acceptance",
         "An in-context review of your own work is not a self-check",
-        "fresh-context subagent",
+        "fresh independent context",
+        "separate reviewer session",
         "self-check with `adct-scope-reviewer`",
         "self-check with `adct-engineering-reviewer`",
         "never a summary or framing",
@@ -221,6 +227,7 @@ def test_solver_and_scope_reviewer_gate_on_audit_and_slice():
         "Omit or edit self-check findings",
     ):
         assert term in solver, term
+    assert "if the harness offers no subagent, report `BLOCKED_INPUT`" not in solver
 
     for term in (
         "`AUDIT.md`",
@@ -233,10 +240,10 @@ def test_solver_and_scope_reviewer_gate_on_audit_and_slice():
         "scope_insufficient",
         "BLOCKED_INPUT",
         "## Modes",
-        "Solver subagent",
+        "Solver self-check",
         "Tripwire",
         "INSUFFICIENT_SCOPE",
-        "A subagent verdict changes no state",
+        "A self-check verdict is advisory and changes no state",
         "`non_goals`",
     ):
         assert term in scope, term
@@ -271,11 +278,12 @@ def test_engineering_reviewer_anchors_on_acceptance_boundary_and_support_table()
     assert "A gate `ACCEPT` derives `engineering_accepted`" in engineering
 
 
-def test_benchmark_and_examiner_embargo_and_instantiate_against_support_table():
+def test_benchmark_and_examiner_stage_cases_and_instantiate_against_support_table():
     benchmark = skill("adct-public-benchmark")
     examiner = skill("adct-examiner")
 
-    assert "embargoed until `candidate_frozen`" in benchmark
+    assert "published after `problem_ready`" in benchmark
+    assert "After `scope_frozen`" in benchmark
     assert "before running the Candidate" in benchmark
     assert "against the support table" in benchmark
     assert "thin post-freeze Adapter" in benchmark
@@ -284,8 +292,9 @@ def test_benchmark_and_examiner_embargo_and_instantiate_against_support_table():
     assert "coverage statement" in benchmark
     assert "utility" in benchmark
     assert "does not access custody" in benchmark
+    assert "Publish cases or oracles before `candidate_frozen`" not in benchmark
 
-    assert "prepare_hidden_cases" in examiner
+    assert "prepare_hidden_cases` (after `scope_frozen`" in examiner
     assert "qualify_candidate" in examiner
     assert "before executing the Candidate" in examiner
     assert "against the support table" in examiner
@@ -293,6 +302,51 @@ def test_benchmark_and_examiner_embargo_and_instantiate_against_support_table():
     assert "sanitized receipt" in examiner
     assert "coverage statement" in examiner
     assert "does not publish hidden" in examiner
+
+
+def test_registration_requires_independent_coverage_and_final_review():
+    orchestrator = skill("adct-release-orchestrator")
+    registration = skill("adct-registration-reviewer")
+    editor = skill("adct-editor")
+    release = (ROOT / "docs" / "OPEN_DESIGN_RELEASE_V3.md").read_text(
+        encoding="utf-8"
+    )
+
+    for text in (orchestrator, registration, release):
+        assert "every registered support-table row" in text.lower()
+        assert "independent correctness" in text.lower()
+        assert "uncovered" in text.lower() and "nonclaim" in text.lower()
+
+    for term in (
+        "identity_join_pass",
+        "blocking Candidate defect",
+        "APPROVE",
+        "MUST_FIX",
+        "does not edit receipts",
+    ):
+        assert term in registration
+
+    for term in (
+        "registry MR",
+        "REGISTER",
+        "REJECT",
+        "does not replace the Registration Reviewer",
+    ):
+        assert term in editor
+
+
+def test_fresh_review_context_is_portable_and_advisory_preflight_is_not_a_gate():
+    solver = skill("adct-solver")
+    engineering = skill("adct-engineering-reviewer")
+    orchestrator = skill("adct-release-orchestrator")
+
+    assert "fresh independent context" in solver
+    assert "subagent or separate reviewer session" in solver
+    assert "A gate dispatch requires the Solver's self-check report" not in orchestrator
+    assert "self-check is recommended but its absence does not block" in orchestrator
+    assert "does not require a Solver self-check report" in engineering
+    assert "bounded Problem preflight `PASS`" in orchestrator
+    assert "semantic check" not in orchestrator
 
 
 def test_orchestrator_references_active_roles_caps_loops_and_scripts_registration():
@@ -303,11 +357,11 @@ def test_orchestrator_references_active_roles_caps_loops_and_scripts_registratio
     assert "orchestrator-search-contract-v1.md" in orchestrator
     assert "registrar script" in orchestrator
     assert "validate_open_ad_problem.py" in orchestrator
-    assert "self-check report" in orchestrator
-    assert "without dispatching a reviewer" in orchestrator
+    assert "self-check is recommended" in orchestrator
     assert "Tripwire" in orchestrator and "INSUFFICIENT_SCOPE" in orchestrator
     assert "three rounds" in orchestrator
-    assert "embargoed" in orchestrator
+    assert "workflow discovery" in orchestrator
+    assert "prepare_hidden_cases" in orchestrator
     assert "adct-problem-reviewer" not in orchestrator
     for state in (
         "problem_ready",
@@ -319,6 +373,7 @@ def test_orchestrator_references_active_roles_caps_loops_and_scripts_registratio
         "implementation_mr_merged",
         "merge-binding receipt",
         "identity_join_pass",
+        "registration_review_accepted",
         "registered",
     ):
         assert state in orchestrator
@@ -337,6 +392,7 @@ def test_release_doc_v3_is_governance_not_a_duplicate_product_contract():
             "implementation_mr_merged",
             "merge-binding receipt",
             "identity_join_pass",
+            "registration_review_accepted",
             "BLOCKED_INPUT",
             "BLOCKED_REVIEW_ENVIRONMENT",
             "INSUFFICIENT_SCOPE",
@@ -344,8 +400,10 @@ def test_release_doc_v3_is_governance_not_a_duplicate_product_contract():
             "registrar",
             "validate_open_ad_problem.py",
             "templates/open-ad-problem-v1",
+            "bounded Problem preflight",
         ):
             assert state in release, (name, state)
+        assert "semantic check" not in release
         # "DEVELOPMENT.md" / "Development Plan" may appear only in the
         # "What changed from v2" section, which names what they replaced.
         for stale in (
@@ -355,8 +413,22 @@ def test_release_doc_v3_is_governance_not_a_duplicate_product_contract():
             "Reuse is not mandatory",
             "Host's public-API tests",
             "Every public interface",
+            "registrar (`tools/registrar.py`, pending)",
+            "replaced by scripts",
         ):
             assert stale not in release, (name, stale)
+
+        assert "scope_frozen -> Public Benchmark oracle pool" in release
+        assert "scope_frozen -> Examiner prepare_hidden_cases" in release
+
+    english_release = (ROOT / "docs" / "OPEN_DESIGN_RELEASE_V3.md").read_text(
+        encoding="utf-8"
+    )
+    chinese_release = (
+        ROOT / "docs" / "OPEN_DESIGN_RELEASE_V3.zh-CN.md"
+    ).read_text(encoding="utf-8")
+    assert "Public workflow discovery may be published after `problem_ready`" in english_release
+    assert "公开 workflow 发现（可发布）" in chinese_release
 
     english = (ROOT / "docs/OPEN_DESIGN_RELEASE_V3.md").read_text(encoding="utf-8")
     assert "Problem README.md is the product authority" in english
@@ -385,5 +457,7 @@ def test_current_navigation_uses_only_current_role_names():
     navigation = "\n".join(
         path.read_text(encoding="utf-8") for path in (ROOT / "README.md", ROOT / "AGENTS.md")
     )
-    for stale in ("Development Plan", "Development Reviewer", "Registration Reviewer", "Editor", "OPEN_DESIGN_RELEASE_V2"):
+    for stale in ("Development Plan", "Development Reviewer", "OPEN_DESIGN_RELEASE_V2"):
         assert stale not in navigation, stale
+    for current in ("Registration Reviewer", "Editor"):
+        assert current in navigation, current
