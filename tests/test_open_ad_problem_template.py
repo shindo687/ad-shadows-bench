@@ -15,6 +15,43 @@ def test_open_ad_problem_template_has_only_four_files():
     assert files == ["README.en.md", "README.md", "REFERENCES.md", "problem.toml"]
 
 
+def test_open_ad_problem_template_has_progressive_human_readable_structure():
+    zh = (TEMPLATE / "README.md").read_text(encoding="utf-8")
+    en = (TEMPLATE / "README.en.md").read_text(encoding="utf-8")
+
+    zh_sections = (
+        "## 任务目标",
+        "## 设计原则",
+        "## `DEVELOPMENT.md` 开发文档",
+        "## 工作检查清单",
+        "## 最终成果验收",
+        "## 固定的原软件",
+    )
+    en_sections = (
+        "## Goal",
+        "## Design principles",
+        "## `DEVELOPMENT.md`",
+        "## Working checklist",
+        "## Final acceptance",
+        "## Pinned original software",
+    )
+    assert [zh.index(section) for section in zh_sections] == sorted(
+        zh.index(section) for section in zh_sections
+    )
+    assert [en.index(section) for section in en_sections] == sorted(
+        en.index(section) for section in en_sections
+    )
+
+    for label in ("**用户与接口**", "**Python/JAX 互操作**", "**复用与重实现**"):
+        assert label in zh
+    for label in (
+        "**Users and interface:**",
+        "**Python/JAX interoperability:**",
+        "**Reuse and reimplementation:**",
+    ):
+        assert label in en
+
+
 def test_open_ad_problem_template_is_self_contained_and_parseable():
     text = "\n".join(
         path.read_text(encoding="utf-8")
