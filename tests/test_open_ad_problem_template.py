@@ -75,25 +75,68 @@ def test_open_ad_problem_template_requires_evidence_and_complete_public_testing(
         assert term in en_normalized
 
 
-def test_open_ad_problem_template_sets_jax_compatible_default_without_fixing_backend():
+def test_open_ad_problem_template_sets_clear_interop_goal_without_fixing_backend_or_hardware():
     zh = (TEMPLATE / "README.md").read_text(encoding="utf-8")
     en = (TEMPLATE / "README.en.md").read_text(encoding="utf-8")
 
     for term in (
-        "默认交付方向",
-        "JAX 兼容",
+        "Python/JAX 可微调用方式",
+        "互操作能力",
         "不要求纯 JAX",
         "有证据的例外",
-        "不要求 GPU",
+        "可以改变所支持的 JAX 变换",
+        "不免除清晰 Python 调用方式",
     ):
         assert term in zh
 
     for term in (
-        "default delivery direction",
-        "JAX-compatible",
+        "Python/JAX differentiable interface",
+        "interoperability goal",
         "does not require a pure-JAX backend",
         "evidence-backed exception",
-        "does not require GPU support",
+        "may change the supported JAX transformations",
+        "does not waive the clear Python interface",
+    ):
+        assert term in en
+
+    for forbidden in (
+        "本轮",
+        "GPU",
+        "JAX 数组或 pytree 可以按文档进入",
+    ):
+        assert forbidden not in zh
+    for forbidden in ("GPU", "JAX arrays or pytrees can enter it"):
+        assert forbidden not in en
+
+
+def test_open_ad_problem_template_makes_host_reuse_evidence_driven_not_mandatory():
+    zh = (TEMPLATE / "README.md").read_text(encoding="utf-8")
+    en = (TEMPLATE / "README.en.md").read_text(encoding="utf-8")
+
+    for term in (
+        "先评估",
+        "可靠复用",
+        "复用不是硬性要求",
+        "明确的连续数值能力",
+        "更可靠或可独立验证的 AD",
+        "组合能力",
+        "性能与规模扩展",
+        "可维护性",
+        "研究能力",
+    ):
+        assert term in zh
+
+    for term in (
+        "first evaluate",
+        "reused reliably",
+        "Reuse is not mandatory",
+        "scoped reimplementation",
+        "identified continuous numerical capabilities",
+        "more reliable or independently verifiable AD",
+        "composability",
+        "performance and scaling",
+        "maintainability",
+        "research capability",
     ):
         assert term in en
 

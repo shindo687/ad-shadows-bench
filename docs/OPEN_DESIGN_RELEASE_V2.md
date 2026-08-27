@@ -13,13 +13,26 @@ boundaries. It does not predict the package API. The Solver researches the
 domain, designs the research product, chooses AD routes, and freezes the
 actual interface with one Candidate artifact.
 
-The default product direction is a JAX-compatible value/AD facade for research
-code, optimizers, and automated agents. This is not a pure-JAX backend mandate
-and does not require GPU support. The backend may bridge or reuse the Host, use
-custom or analytic rules, adjoints, implicit differentiation, a native
-differentiable implementation, or another accurately documented route. An
-evidence-backed exception is allowed when the default would materially harm
-correctness, research value, usability, or efficiency.
+The default interoperability goal is a clear Python/JAX differentiable
+interface for research code, optimizers, and automated agents. Inputs and
+outputs documented as differentiable participate in the JAX transformations
+the package explicitly claims. This is not a pure-JAX backend mandate and does
+not require Host objects or numerical cores to be rewritten in JAX. The backend
+may bridge or reuse the Host, use custom or analytic rules, adjoints, implicit
+differentiation, a native differentiable implementation, or another accurately
+documented route. An evidence-backed exception is allowed when this goal would
+materially harm correctness, research value, usability, or efficiency. It may
+change the supported JAX transformations but does not waive the clear Python
+interface; the alternative still exposes documented values and derivatives to
+research code, optimizers, and automated agents.
+
+The Solver first evaluates which mature Host objects, data models, numerical
+implementations, tests, and workflows can be reused reliably. Reuse is not
+mandatory. Scoped reimplementation of identified continuous numerical
+capabilities is appropriate when analysis, a small probe, or evidence supports
+more reliable or independently verifiable AD, stronger composability, better
+performance and scaling, usability, maintainability, or research capability.
+The chosen boundary and any user-code changes remain explicit and testable.
 
 ## Terms
 
@@ -95,9 +108,9 @@ Before implementation, the Solver opens a Development Plan MR in the Candidate
 Repo with `DEVELOPMENT.md`. It records verified workflows, feasibility analysis
 and any probes, proposed
 surface and routes, differentiable quantities/products/domains, validation,
-integration, the Host relationship and compatibility boundary, and unsupported
-boundaries. The Development Reviewer returns
-`APPROVE` or `MUST_REVISE`.
+integration, the Host relationship and compatibility boundary, the
+reuse/reimplementation rationale, and unsupported boundaries. The Development
+Reviewer returns `APPROVE` or `MUST_REVISE`.
 
 A prototype is not a default review gate. Feasibility may be supported by Host
 source and official behavior, literature, source and algorithm analysis, and
@@ -112,6 +125,10 @@ proposed API composes it, or document an evidence-backed exclusion. A bare
 "later" or "out of scope" is not evidence. This is qualitative review, not a
 fixed interface quota, Host-API denominator, or requirement for every
 derivative product.
+
+The Reviewer asks for rationale when the plan either discards reliable Host
+assets or retains a Host path that materially weakens the Solver decision
+criteria above. It must not prescribe reuse or pure JAX.
 
 After the plan merges, the Development Reviewer role ends and it does not
 reapprove ordinary implementation changes. The plan is not an immutable API
@@ -156,9 +173,11 @@ official examples, regressions, and workflows. New public interfaces receive
 value, derivative, domain/error, claimed JAX-transformation, and integration
 coverage. This test strategy does not require coverage of every Host API.
 
-When current Host users do not work primarily in Python, the required Python
-optimizer/research-Agent handoff is secondary translation around the native
-product, not a demand to implement Host research logic in Python.
+When current Host users do not work primarily in Python, evaluate which native
+access is mission-relevant and document the decision; current usage informs but
+does not dictate it. The Python/JAX optimizer and research-Agent handoff is an
+interoperability surface, not a requirement to replace a Host-native
+implementation or API.
 
 ## Evaluation and state
 
