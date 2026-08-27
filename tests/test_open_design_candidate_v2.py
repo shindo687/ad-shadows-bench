@@ -122,6 +122,7 @@ def test_existing_candidates_use_coverage_judgment_not_retrospective_plan():
 
 def test_candidate_default_is_jax_compatible_but_backend_and_device_remain_open():
     text = SKILL.read_text(encoding="utf-8")
+    normalized = " ".join(text.split())
 
     for term in (
         "JAX-compatible value/AD facade",
@@ -130,7 +131,7 @@ def test_candidate_default_is_jax_compatible_but_backend_and_device_remain_open(
         "evidence-backed exception",
         "GPU support is not required",
     ):
-        assert term in text
+        assert term in normalized
 
     for route in (
         "Host bridge",
@@ -140,7 +141,7 @@ def test_candidate_default_is_jax_compatible_but_backend_and_device_remain_open(
         "implicit differentiation",
         "native differentiable implementation",
     ):
-        assert route in text
+        assert route in normalized
 
 
 def test_candidate_documents_host_relationship_and_tests_claimed_surface():

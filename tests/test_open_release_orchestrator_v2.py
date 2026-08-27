@@ -96,4 +96,6 @@ def test_orchestrator_triages_legacy_candidates_before_more_repairs():
         assert outcome in text
     assert "foundational product direction" in text
     assert "preserve the old Candidate" in text
-    assert "new Problem and Development Plan" in text
+    assert "current Problem identity" in text
+    assert "new Solver-authored" in text
+    assert "Only a changed mission" in text

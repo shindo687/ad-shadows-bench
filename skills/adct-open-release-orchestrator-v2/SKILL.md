@@ -97,8 +97,9 @@ classify its foundational product direction as `retain`, `repairable`, or
 only when the foundational product direction conflicts with the current Host,
 JAX-compatible-delivery, research-use, or testing contract and repair would
 amount to an opaque rewrite. Always preserve the old Candidate and its evidence;
-the restart follows the current Problem and a new Problem and Development Plan
-identity rather than mutating history. This triage does not invalidate
+the restart follows the current Problem identity and a new Solver-authored
+Development Plan identity rather than mutating history. Only a changed mission
+or Host pin creates a new Problem authority. This triage does not invalidate
 Candidate-independent workflow or benchmark assets.
 
 ## Scaling
