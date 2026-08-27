@@ -197,6 +197,25 @@ def test_solver_and_candidate_review_roles_are_separate():
     assert "implementation_mr_merged" in engineering_normalized
 
 
+def test_development_reviewer_separates_missing_input_from_plan_findings():
+    development = " ".join(skill("adct-development-reviewer").split())
+
+    assert "BLOCKED_INPUT" in development
+    assert "scope_insufficient" in development
+    assert "not a Plan defect" in development
+
+
+def test_engineering_reviewer_separates_blockers_from_candidate_findings():
+    engineering = " ".join(skill("adct-engineering-reviewer").split())
+
+    assert "BLOCKED_INPUT" in engineering
+    assert "BLOCKED_REVIEW_ENVIRONMENT" in engineering
+    assert "non-verdict" in engineering
+    assert "demonstrably too narrow" in engineering
+    assert "insufficient review evidence" in engineering
+    assert "do not derive `engineering_accepted`" in engineering
+
+
 def test_engineering_review_supports_pre_plan_candidate_adoption():
     engineering = skill("adct-engineering-reviewer")
 
@@ -280,6 +299,8 @@ def test_release_doc_is_governance_not_a_duplicate_product_contract():
         "candidate_ci_pass",
         "implementation_mr_merged",
         "merge-binding receipt",
+        "BLOCKED_INPUT",
+        "BLOCKED_REVIEW_ENVIRONMENT",
     ):
         assert state in release
     for duplicated_product_rule in (

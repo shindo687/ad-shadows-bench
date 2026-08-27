@@ -13,6 +13,11 @@ product requirements, and `DEVELOPMENT.md` is the primary review object. Do not
 use private chat or unstated Solver rationale. Review a design foundation, not
 production code, and do not replace the Solver as designer.
 
+If an exact required public input is missing, inaccessible, or unverifiable,
+return `BLOCKED_INPUT` without judging the design. State the missing identity
+and required provisioning; this is not a Plan defect, and the same Plan may be
+redispatched after the input is available.
+
 ## Judgment
 
 Check that the document is self-contained, coherent, and actionable and covers
@@ -28,7 +33,11 @@ fixed interface count, full Host coverage, a preferred language/route, immutable
 API signatures, or a production prototype. Request a small feasibility check
 only for a central risk that cannot otherwise be judged.
 
-Return `APPROVE` or `MUST_REVISE` for the exact Development Plan MR. `APPROVE`
+Return `APPROVE`, `MUST_REVISE`, or `BLOCKED_INPUT` for the exact Development
+Plan MR. A `MUST_REVISE` result states its primary reason category, such as
+`scope_insufficient`, `interface_unclear`, `validation_inadequate`, or
+`route_unjustified`; categories explain the finding without creating new
+verdicts. `APPROVE`
 means that the plan is a sufficiently sound and actionable development
 foundation; it does not prove implementation correctness, accept final scope,
 or make the proposed API immutable. `APPROVE` authorizes the Orchestrator or

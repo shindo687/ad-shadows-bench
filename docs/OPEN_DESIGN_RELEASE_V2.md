@@ -136,6 +136,16 @@ Never restart unaffected lanes. Candidate-independent workflows and hidden case
 definitions survive Candidate repair. A changed Problem mission or Host pin
 invalidates dependent preparation.
 
+Missing or unverifiable required public inputs route to `BLOCKED_INPUT` without
+a design or Candidate verdict. An authorized Engineering review environment
+that cannot run a required runtime or artifact routes to
+`BLOCKED_REVIEW_ENVIRONMENT`; it does not derive `engineering_accepted`, and the
+same frozen Candidate may be redispatched after provisioning. Plan-stage scope
+gaps are `MUST_REVISE` findings such as `scope_insufficient`; an implemented
+product that is demonstrably too narrow may receive
+`INSUFFICIENT_RESEARCH_SCOPE`. Neither label substitutes for missing review
+evidence.
+
 ## Existing Candidates
 
 An existing Candidate receives no fabricated retrospective Development Plan.

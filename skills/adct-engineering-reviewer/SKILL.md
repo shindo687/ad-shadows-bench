@@ -20,6 +20,12 @@ final `DEVELOPMENT.md` is current design disclosure,
 not a historical baseline or proof. This exception removes only the missing-
 Plan input gate; it does not weaken the latest Problem or evidence requirements.
 
+If an exact required input is missing or unverifiable, return `BLOCKED_INPUT`.
+If the authorized review environment cannot execute a required runtime, build,
+or installed artifact, return `BLOCKED_REVIEW_ENVIRONMENT`. These are non-verdict
+states: they do not charge a Candidate defect, and review resumes on the same
+frozen identity after the input or environment is provisioned.
+
 ## Review
 
 Work read-only. Rebuild and rehash shipped forms; install and run the public API,
@@ -44,10 +50,19 @@ not an oracle or verdict.
 
 Return `ACCEPT`, `MUST_FIX`, `RESTART`, or
 `INSUFFICIENT_RESEARCH_SCOPE`, bound to exact source/tree/artifacts and commands.
+`MUST_FIX` means a demonstrated Candidate-local defect with a transparent
+bounded repair. `INSUFFICIENT_RESEARCH_SCOPE` means the implemented product is
+demonstrably too narrow to provide the Problem's required material capability
+improvement; it does not mean insufficient review evidence and routes to Solver
+scope revision. `RESTART` means a demonstrated foundational mismatch whose
+repair would replace or obscure the product spine.
 `ACCEPT` is Engineering acceptance only. The Reviewer does not edit Candidate
 bytes or use private Solver explanations. It does not access hidden Examiner
 material, rerun registration, or claim Benchmark, utility, full-Host, or registration
 acceptance.
+
+`BLOCKED_INPUT` and `BLOCKED_REVIEW_ENVIRONMENT` do not derive
+`engineering_accepted` and must not be forced into a Candidate verdict.
 
 The Fresh Engineering Reviewer is the Candidate MR approver. `ACCEPT` derives
 `engineering_accepted` for the reviewed frozen identity. Only
