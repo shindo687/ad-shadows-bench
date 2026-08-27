@@ -1,8 +1,9 @@
 # ad-shadows-bench
 
 面向科学软件的 external-shadow 自动微分（AD）评测仓库。这里的 *external shadow*
-指：不修改宿主软件源码，由独立候选包实现宿主定义的量及其导数；benchmark 只经
-NumPy/Python 边界上的中立 adapter 调用候选包。
+指：不修改宿主软件源码，由独立候选包实现宿主定义的量及其导数；benchmark 经中立
+adapter 调用候选包。Adapter 可以跨语言桥接并规范化 benchmark 数据，但不规定 Candidate
+必须提供 Python API。
 
 本仓同时承载三个相关但不能混为一谈的产品面：
 
@@ -22,24 +23,27 @@ NumPy/Python 边界上的中立 adapter 调用候选包。
 `<software>-ad-package` 并以支持表声明能力；冻结 Candidate 随后由 Engineering 门、
 Public Benchmark 和私有 Examiner 并行检查。
 
-本仓 [`skills/`](skills/) 只保存当前七个轻量角色 skill（输入 / 动作 / 锚点 / 禁止 /
-输出），不复制各软件的产品要求；Problem 就绪由校验脚本判定，注册由 registrar 脚本
-执行。完整状态流见
+本仓 [`skills/`](skills/) 只保存当前九个轻量角色 skill（输入 / 动作 / 锚点 / 禁止 /
+输出），不复制各软件的产品要求；Problem 就绪由 expected-v1 校验与 Author 自行执行的
+bounded Problem preflight 共同判定。
+registrar 只生成确定性 registry proposal，Registration Reviewer 和 Editor 分别负责资格
+审查和最终 registry MR 决定。完整状态流见
 [`docs/OPEN_DESIGN_RELEASE_V3.zh-CN.md`](docs/OPEN_DESIGN_RELEASE_V3.zh-CN.md)。被替代的
 skill 已原字节移入 [`archive/skills/`](archive/skills/)，仅用于解释其精确历史 authority，
 不再作为新任务入口。
 
 ```text
-Problem commit + validator -> problem_ready
-Solver 审计 + 切片 + scope 自检 -> scope_frozen -> 实现 + engineering 自检 -> candidate_frozen
+Problem commit + expected-v1 validator + bounded Problem preflight PASS -> problem_ready
+Solver 审计 + 切片 + scope 自检 -> scope_frozen -> 实现 + optional engineering 自检 -> candidate_frozen
 candidate_frozen -> Engineering 门 + Public Benchmark + Examiner
 Engineering ACCEPT + Candidate CI -> merge + merge-binding receipt
-三方同一身份闭合 + 缺陷/声明/许可检查 -> registrar -> registry MR -> registered
+三方同一身份闭合 + 全部注册 row 独立覆盖 -> registrar proposal
+-> Registration Reviewer -> Editor -> registered
 ```
 
-Candidate 无关的 oracle 池、Host replay 和 no-AD baseline 可以在 `problem_ready` 后并行
-积累，但在 `candidate_frozen` 前不发布；公开 utility benchmark 可持续追加，不必等待一个
-批次全部完成。
+Candidate 无关的公开 workflow 发现可在 `problem_ready` 后发布；正式 public oracle 池、
+Host replay、no-AD baseline 和 hidden case 在 `scope_frozen` 后与实现并行准备。公开 utility
+benchmark 可持续追加，不必等待一个批次全部完成；Examiner truth 始终私有。
 
 治理合同位于 `MatrixLab:docs/contracts/AD_BENCH_CHARTER_V0.md`。本 README 是给合作者的
 入口说明；与合同冲突时以合同为准。在本仓实施变更前还应阅读 [`AGENTS.md`](AGENTS.md)。

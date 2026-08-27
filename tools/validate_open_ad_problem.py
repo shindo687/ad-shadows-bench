@@ -133,7 +133,9 @@ def _check_author_lists(problem: dict, template_id: str, errors: list[str]) -> d
     return checked
 
 
-def validate_problem(problem_root: Path) -> list[str]:
+def validate_problem(
+    problem_root: Path, *, expected_template_id: str | None = None
+) -> list[str]:
     """Return deterministic conformance errors; an empty list means PASS."""
 
     try:
@@ -174,6 +176,11 @@ def validate_problem(problem_root: Path) -> list[str]:
     template_id, template_root = _template_for(problem, errors)
     if template_root is None:
         return errors
+    if expected_template_id is not None and template_id != expected_template_id:
+        return errors + [
+            f"problem.toml template_id {template_id!r} does not match expected "
+            f"{expected_template_id!r}"
+        ]
     try:
         template_root = template_root.resolve()
     except (OSError, RuntimeError) as exc:
@@ -243,10 +250,17 @@ def validate_problem(problem_root: Path) -> list[str]:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--expected-template-id",
+        choices=sorted(TEMPLATE_IDS),
+        help="require this template identity instead of accepting any canonical one",
+    )
     parser.add_argument("problem_root", type=Path)
     args = parser.parse_args(argv)
 
-    errors = validate_problem(args.problem_root)
+    errors = validate_problem(
+        args.problem_root, expected_template_id=args.expected_template_id
+    )
     if errors:
         for error in errors:
             print(f"ERROR: {error}", file=sys.stderr)
