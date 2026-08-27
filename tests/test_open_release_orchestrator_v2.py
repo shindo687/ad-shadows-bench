@@ -87,3 +87,13 @@ def test_orchestrator_keeps_prototypes_optional_before_plan_review():
     assert "optional bounded probe" in text
     assert "unresolved central risk" in text
     assert "researches and prototypes" not in text
+
+
+def test_orchestrator_triages_legacy_candidates_before_more_repairs():
+    text = SKILL.read_text(encoding="utf-8")
+
+    for outcome in ("retain", "repairable", "restart_recommended"):
+        assert outcome in text
+    assert "foundational product direction" in text
+    assert "preserve the old Candidate" in text
+    assert "new Problem and Development Plan" in text

@@ -13,6 +13,14 @@ boundaries. It does not predict the package API. The Solver researches the
 domain, designs the research product, chooses AD routes, and freezes the
 actual interface with one Candidate artifact.
 
+The default product direction is a JAX-compatible value/AD facade for research
+code, optimizers, and automated agents. This is not a pure-JAX backend mandate
+and does not require GPU support. The backend may bridge or reuse the Host, use
+custom or analytic rules, adjoints, implicit differentiation, a native
+differentiable implementation, or another accurately documented route. An
+evidence-backed exception is allowed when the default would materially harm
+correctness, research value, usability, or efficiency.
+
 ## Terms
 
 - **AD** means automatic differentiation. **ADCT** is the project name for this
@@ -87,7 +95,8 @@ Before implementation, the Solver opens a Development Plan MR in the Candidate
 Repo with `DEVELOPMENT.md`. It records verified workflows, feasibility analysis
 and any probes, proposed
 surface and routes, differentiable quantities/products/domains, validation,
-integration, and unsupported boundaries. The Development Reviewer returns
+integration, the Host relationship and compatibility boundary, and unsupported
+boundaries. The Development Reviewer returns
 `APPROVE` or `MUST_REVISE`.
 
 A prototype is not a default review gate. Feasibility may be supported by Host
@@ -138,6 +147,14 @@ Every released AD claim must be correct. The release need not cover every Host
 API. Correct fragments without meaningful research utility may be rejected as
 insufficient scope; the Engineering Reviewer owns that qualitative judgment.
 Performance regressions remain visible and cannot support a positive claim.
+
+The Candidate documents which Host objects, numerical kernels, data, and
+workflows are reused or wrapped, which semantics are reimplemented, and what
+compatibility and user-code changes it claims. Behavior claimed as compatible
+or reused is tested against relevant parts of the Host's public-API tests,
+official examples, regressions, and workflows. New public interfaces receive
+value, derivative, domain/error, claimed JAX-transformation, and integration
+coverage. This test strategy does not require coverage of every Host API.
 
 When current Host users do not work primarily in Python, the required Python
 optimizer/research-Agent handoff is secondary translation around the native
@@ -200,6 +217,16 @@ actual surface and Host/workflow evidence, then records material omissions as
 blocking, showcase-priority, or enhancement issues. Only a blocking gap needs a
 successor Candidate; this follow-up does not fabricate plan chronology or rerun
 the complete Engineering Review.
+
+The same review classifies foundational product direction as `retain`,
+`repairable`, or `restart_recommended`. Local interfaces, modules,
+documentation, tests, or numerical defects normally remain repairable. Restart
+is reserved for a foundational abstraction, Host relationship, research
+semantics, or user model that conflicts with the current delivery contract and
+would otherwise require an opaque rewrite. Preserve all prior Candidate and
+review identities. A restart begins from the current Problem Brief and a new
+Solver-authored Development Plan; Candidate-independent workflow and benchmark
+assets remain reusable.
 
 ## Evidence boundary
 
