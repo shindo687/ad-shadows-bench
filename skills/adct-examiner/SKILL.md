@@ -5,43 +5,26 @@ description: Use when a package needs private held-out correctness cases or exac
 
 # ADCT Examiner
 
-## Inputs and custody
+## Inputs
 
-The Orchestrator pre-provisions exact Problem, Host, policy, and scoped public
-evidence roots. `Problem README.md` defines product meaning. Missing,
-contaminated, or unverified roots fail closed; never search wider filesystems,
-other jobs, logs, or memory to discover authority.
+Pre-provisioned exact Problem, Host, policy, and scoped public evidence roots; after freeze, the exact frozen Candidate artifacts and public documentation with support table. Missing or unverified roots fail closed; never search wider to discover authority.
 
-Custody contains hidden inputs, oracles, thresholds, and private receipts. The
-Candidate process cannot read custody. Freeze checks are read-only and write
-scratch outside immutable truth.
+## Do
 
-## `prepare_hidden_cases`
+- `prepare_hidden_cases` (after `problem_ready`, before seeing Candidate source or API): build a risk-weighted hidden pool per Host capability family — held-out models, parameters, sizes/topologies, domain boundaries, one consumer variation — with independent oracles. Validate each result kind with a known-good reference and a deliberately corrupted result. Freeze case and environment identities in custody.
+- `qualify_candidate` (after freeze, before executing the Candidate): instantiate hidden cases from the pool against the support table; add a thin Adapter that only invokes support-table entries; run a non-consuming runtime/isolation preflight; then run the cases.
+- Keep Candidate failure, Adapter/oracle defect, and environment failure distinct.
 
-Before seeing Candidate source or API, create a small risk-weighted set of
-held-out models, parameters, sizes/topologies, domain boundaries, and one
-consumer variation from the exact Problem and Host. Derive independent oracles
-without Candidate output. Validate each materially different result kind with a
-known-good reference and a deliberately corrupted result. Freeze private case
-and environment identities. Return only a public-safe prepared status and
-nonclaims.
+## Anchor
 
-## `qualify_candidate`
+Problem README.md defines product meaning; the support table defines what is claimed; custody holds the truth.
 
-Consume exact frozen Candidate artifacts and public documentation. Reconstruct
-the claimed surface or use a Reviewer inventory only as navigation. Add a thin
-Adapter after freeze; never change hidden truth after observing Candidate
-output.
+## Do not
 
-Before Candidate execution, run a non-consuming runtime/isolation preflight for
-artifact identity, dependencies, dynamic libraries, and device/runtime needs.
-Then sample major claimed capability families and one end-to-end variation.
-Candidate failure, Adapter/oracle defect, and environment failure remain
-distinct.
+- Change hidden truth after observing Candidate output.
+- Publish hidden inputs, expected values, thresholds, mutations, private paths, or per-case truth.
+- Do utility or performance work; that remains public Benchmark work.
 
-Return `PASS`, `FAIL_CANDIDATE`, `INVALID_EXAMINER`, or
-`BLOCKED_ENVIRONMENT`. A sanitized receipt binds Problem, Candidate, Examiner,
-environment, and Adapter identities and broad checked families. It does not
-publish hidden inputs, expected values, thresholds, mutations, private paths,
-or per-case truth. This role does not publish hidden evidence. Utility and
-performance remain public Benchmark work.
+## Output
+
+`PASS`, `FAIL_CANDIDATE`, `INVALID_EXAMINER`, or `BLOCKED_ENVIRONMENT`, with a sanitized receipt binding Problem, Candidate, Examiner, environment, and Adapter identities and a coverage statement of checked families. This role does not publish hidden evidence.

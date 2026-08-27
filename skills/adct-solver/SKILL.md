@@ -5,53 +5,32 @@ description: Use when an accepted Problem Repo needs a new AD package, a bounded
 
 # ADCT Solver
 
-## Authority
+## Inputs
 
-Start from the exact `problem_ready` commit. Read `Problem README.md` in full;
-it is the sole product contract. Verify `problem.toml`, pinned Host, license, and
-declared source roots. `REFERENCES.md` is a starting point, not a completion
-list. Use available research-discovery tools when helpful, but verify material
-decisions against primary or official evidence.
+The exact `problem_ready` commit, the pinned Host checkout, and the declared search roots. Problem README.md is the sole product contract; `REFERENCES.md` is a discovery lead, not a completion list.
 
-The Solver owns the proposed API, implementation, route, and bounded scope
-within the Problem. It does not decide that its own scope is sufficient and
-does not grant acceptance.
+A **self-check** means spawning a fresh-context subagent with the named reviewer skill, given only exact artifact paths — never a summary or framing — then fixing what it finds and rerunning until clean. The final report is attached unedited. An in-context review of your own work is not a self-check; if the harness offers no subagent, report `BLOCKED_INPUT` instead of substituting one.
 
-## Development Plan MR
+## Do
 
-Before production implementation, open a Candidate Repo Development Plan MR
-containing a self-contained `DEVELOPMENT.md` that satisfies the exact Problem
-README. It must let a fresh reviewer understand and judge the proposed product
-without private chat or Solver reasoning. The Plan MR is a design proposal, not
-production implementation or evidence that the package is correct. It may cite
-a bounded feasibility check only when a central risk cannot otherwise be
-judged.
+1. **Audit**: build `AUDIT.md` as the table the Problem specifies, from the Host's public documentation, tests, and examples. Record reusable Host assets and core route risks.
+2. **Slice**: pick one workflow and carry it through value, derivative, and independent verification to confirm the route.
+3. **Freeze scope**: complete the triage and reuse decisions; self-check with `adct-scope-reviewer`; commit `AUDIT.md`, the slice evidence, and the report, and declare `scope_frozen`.
+4. **Implement** the included families; maintain the support table, user README, formal documentation, tests, workflows with no-AD comparators, license/provenance, and installable artifacts as the Problem requires.
+5. **Freeze**: open the Candidate Implementation MR (`implementation_mr_open`); self-check with `adct-engineering-reviewer`; declare one review-ready head `candidate_frozen` when bytes and claims are exact and reproducible and the report is attached.
+6. **Repair**: on gate `MUST_FIX` or public failures, preserve the rejected identity, create a successor, and rerun affected evidence. Restart only when the product foundation is incompatible with the Problem.
 
-Preserve the exact approved Plan as the design baseline. `DEVELOPMENT.md` may
-evolve during implementation, but material changes to capability scope, public
-interface, Host relationship, technical route, validation, or claims require
-an explicit rationale and updated evidence in the final document; do not turn
-it into an activity log.
+## Anchor
 
-## Candidate Implementation MR
+Every acceptance item in Problem README.md is checked by the external gate; the support table is what gets examined. Self-checks are advisory and change no state.
 
-After the exact Development Plan MR receives `APPROVE` and is merged
-(`design_approved`), implement and test the package. Maintain:
+## Do not
 
-- user-facing `README.md`;
-- final `DEVELOPMENT.md`, traceable to the approved design baseline;
-- source, public tests, examples, license/provenance, environment, and
-  installable artifacts required by the Problem.
+- Decide that your own scope is sufficient beyond a clean self-check, grant acceptance, close independent defects without evidence, or merge your own MR; the Solver does not grant acceptance.
+- Omit or edit self-check findings, or treat a self-check `APPROVE`/`ACCEPT` as the gate.
+- Change frozen bytes without a new freeze; changed bytes invalidate Candidate-bound verdicts.
+- Access hidden Examiner material or search outside declared roots.
 
-Opening the Candidate Implementation MR creates `implementation_mr_open`; the
-Solver may continue revising it. Declare one review-ready head
-`candidate_frozen` only when its bytes and claims are exact and reproducible.
-Changed bytes create a new frozen identity and invalidate Candidate-bound
-verdicts. Solver self-tests are diagnostic; the Solver does not grant
-acceptance, close independent defects without evidence, merge its own MR, or
-access hidden Examiner material.
+## Output
 
-For a bounded repair, preserve the rejected identity and closed public findings,
-create a successor, and rerun affected evidence. Restart only when the product
-foundation is incompatible with the Problem and repair would be an opaque
-rewrite.
+A `scope_frozen` commit (`AUDIT.md` + slice evidence + scope self-check report), then a Candidate Implementation MR with one frozen head and its engineering self-check report; each identified by exact commit, tree, and artifact digests.

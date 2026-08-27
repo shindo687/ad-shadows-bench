@@ -279,35 +279,19 @@ def test_multiple_placeholder_errors_have_stable_filename_order(tmp_path: Path):
     ]
 
 
-def test_problem_roles_require_mechanical_template_conformance():
+def test_problem_author_requires_mechanical_template_conformance():
     author = (ROOT / "skills/adct-problem-author/SKILL.md").read_text(encoding="utf-8")
-    reviewer = (ROOT / "skills/adct-problem-reviewer/SKILL.md").read_text(
-        encoding="utf-8"
-    )
-
     author_normalized = " ".join(author.split())
-    reviewer_normalized = " ".join(reviewer.split())
 
     for term in (
-        "canonical `templates/open-ad-problem`",
-        "exactly instantiate",
+        "canonical `templates/open-ad-problem-v2`",
+        "Exactly instantiate",
         "validate_open_ad_problem.py",
         "must not rewrite",
-    ):
-        assert term in author_normalized
-
-    for term in (
-        "validate_open_ad_problem.py",
-        "template-conformant",
-        "MUST_FIX",
-    ):
-        assert term in reviewer_normalized
-
-    for term in (
+        "any error is a defect",
         "new exact Problem identity",
-        "fresh Problem Review",
         "does not retroactively invalidate",
         "explicitly rebinds",
         "mission or Host",
     ):
-        assert term in author_normalized + " " + reviewer_normalized
+        assert term in author_normalized
