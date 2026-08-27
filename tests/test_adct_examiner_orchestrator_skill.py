@@ -8,7 +8,7 @@ import unittest
 
 
 REPOSITORY = Path(__file__).parents[1]
-EXAMINER = REPOSITORY / "skills/adct-examiner-orchestrator"
+EXAMINER = REPOSITORY / "archive/skills/adct-examiner-orchestrator"
 STATE_PATH = EXAMINER / "references/state-contract.json"
 
 

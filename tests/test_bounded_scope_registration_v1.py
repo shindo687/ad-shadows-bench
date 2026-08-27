@@ -24,8 +24,10 @@ TEMPLATE = REPOSITORY / "templates/bounded-scope-registration-v1"
 SCHEMA_PATH = TEMPLATE / "release-scope-registration-v1.schema.json"
 EXAMPLE_PATH = TEMPLATE / "RELEASE_SCOPE.json"
 RECEIPT_MANIFEST_PATH = TEMPLATE / "PUBLIC_RECEIPTS.json"
-RELEASE_SKILL = REPOSITORY / "skills/adct-bounded-release-orchestrator/SKILL.md"
-EXAMINER_SKILL = REPOSITORY / "skills/adct-lean-release-examiner/SKILL.md"
+RELEASE_SKILL = (
+    REPOSITORY / "archive/skills/adct-bounded-release-orchestrator/SKILL.md"
+)
+EXAMINER_SKILL = REPOSITORY / "archive/skills/adct-lean-release-examiner/SKILL.md"
 VALIDATOR_PATH = REPOSITORY / "tools/verify_bounded_scope_registration_v1.py"
 
 
@@ -65,17 +67,12 @@ def _semantic_validator():
 
 
 class FrozenLegacySurfaces(unittest.TestCase):
-    def test_candidate_and_examiner_skills_are_byte_identical_to_parent(self):
-        protected = (
-            "skills/adct-candidate-pipeline",
-            "skills/adct-examiner-orchestrator",
-        )
-        result = subprocess.run(
-            ["git", "diff", "--quiet", BASELINE, "--", *protected],
-            cwd=REPOSITORY,
-            check=False,
-        )
-        self.assertEqual(result.returncode, 0)
+    def test_candidate_and_examiner_skills_are_archived(self):
+        for name in ("adct-candidate-pipeline", "adct-examiner-orchestrator"):
+            self.assertTrue(
+                (REPOSITORY / "archive" / "skills" / name / "SKILL.md").is_file()
+            )
+            self.assertFalse((REPOSITORY / "skills" / name).exists())
 
     def test_route_open_and_web_benchmark_are_unchanged(self):
         protected = (

@@ -16,12 +16,17 @@ REPOSITORY = Path(__file__).parents[1]
 CONTRACT = REPOSITORY / "docs/BOUNDED_SCOPE_REGISTRATION_V1_1.md"
 CLASSIFIER_PATH = REPOSITORY / "tools/classify_bounded_registration_v1_1.py"
 FIXTURE_PATH = REPOSITORY / "tests/fixtures/bounded-registration-v1-1/decision-cases.json"
-REVIEWER_SKILL = REPOSITORY / "skills/adct-registration-reviewer/SKILL.md"
-EXAMINER_SKILL = REPOSITORY / "skills/adct-lean-release-examiner-v1-1/SKILL.md"
-ORCHESTRATOR_SKILL = (
-    REPOSITORY / "skills/adct-bounded-release-orchestrator-v1-1/SKILL.md"
+REVIEWER_SKILL = REPOSITORY / "archive/skills/adct-registration-reviewer/SKILL.md"
+EXAMINER_SKILL = (
+    REPOSITORY / "archive/skills/adct-lean-release-examiner-v1-1/SKILL.md"
 )
-CANDIDATE_SKILL = REPOSITORY / "skills/adct-candidate-pipeline-v1-1/SKILL.md"
+ORCHESTRATOR_SKILL = (
+    REPOSITORY
+    / "archive/skills/adct-bounded-release-orchestrator-v1-1/SKILL.md"
+)
+CANDIDATE_SKILL = (
+    REPOSITORY / "archive/skills/adct-candidate-pipeline-v1-1/SKILL.md"
+)
 PRESSURE_EVIDENCE = (
     REPOSITORY / "evidence/probes/2026-08-26-adct-v1-1-thin-contract-red.md"
 )

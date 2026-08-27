@@ -9,7 +9,7 @@ import unittest
 
 
 REPOSITORY = Path(__file__).parents[1]
-SKILL_ROOT = REPOSITORY / "skills/adct-package-author"
+SKILL_ROOT = REPOSITORY / "archive/skills/adct-package-author"
 FIXTURES = REPOSITORY / "tests/fixtures/adct-package-author"
 
 

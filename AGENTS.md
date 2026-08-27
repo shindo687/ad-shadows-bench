@@ -4,6 +4,19 @@
 会话只读取派单中明确指定的本仓文件、相关 `skills/<name>/SKILL.md`，以及精确给出的外部输入。
 缺失的历史文档、相邻仓库或参考实现不是隐含依赖，也不得通过扩大文件系统搜索来寻找。
 
+## 当前角色与产品权威
+
+- 新任务只能调度 `skills/` 下当前通用角色 skill；`archive/skills/` 是原字节历史 authority，
+  不可作为缺失输入时的 fallback，也不可从其中拼装新流程。
+- 每条软件线的 exact Problem Repo `README.md` 是产品要求的唯一权威。角色 skill 只规定过程、
+  输入身份、输出、非声明和无效化规则；不得自行补写或覆盖产品要求。
+- Candidate 的实际公开 surface、实现边界和声明在 freeze 后由其 exact README、DEVELOPMENT、
+  source、artifacts、tests 和 examples 共同绑定。
+- Development Reviewer 只审 Development Plan，批准后角色结束；Fresh Engineering Reviewer
+  审 exact frozen Candidate，并作为 Candidate Implementation MR 的批准者。
+- Public Benchmark 与 Examiner 可和 Engineering Review 并行，但它们控制注册资格，不批准
+  Candidate MR。Registration Reviewer 与 Editor 只在三条独立证据链完成身份 join 后行动。
+
 ## 搜索边界
 
 - Orchestrator 派单必须实例化 [`templates/orchestrator-search-contract-v1.md`](templates/orchestrator-search-contract-v1.md)，不得只写占位 job-id。
