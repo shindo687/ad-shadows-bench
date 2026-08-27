@@ -28,7 +28,7 @@ The Solver opens a Development Plan MR in the Candidate Repo before implementati
 with `DEVELOPMENT.md`. It records verified workflows, feasibility reasoning and any probes, the
 proposed public surface and routes, differentiable quantities and products,
 domains, validation, integration, Host relationship and compatibility boundary,
-and unsupported boundaries. It is a
+reuse/reimplementation rationale, and unsupported boundaries. It is a
 reviewable plan, not an immutable API contract or a second Problem Brief.
 
 A prototype is not a default gate. Establish feasibility from Host source,
@@ -45,6 +45,10 @@ Solver may implement it, show that the proposed API composes it, or give an
 evidence-backed exclusion. A bare "later" or "out of scope" is not evidence.
 This is a qualitative challenge, not a required product matrix, Host-interface
 count, or minimum entry count.
+
+The Reviewer asks for rationale when the plan either discards reliable Host
+assets or retains a Host path that materially weakens the Solver decision
+criteria below. It must not prescribe reuse or pure JAX.
 
 The Reviewer returns `APPROVE` or `MUST_REVISE`. After the Development Plan MR
 merges, the Development Reviewer role ends and does not reapprove ordinary
@@ -67,28 +71,38 @@ Problem authority.
    material feasibility decision. Problem Brief seeds are
    starting points; continue discovery and may expand, combine, or replace them
    when verified alternatives better serve the mission.
-4. Design a coherent, reusable API covering verified research needs. Avoid
+4. First evaluate reliable reuse opportunities in Host domain objects, data
+   models, numerical implementations, tests, and workflows. Reuse is not
+   mandatory. Choose scoped reimplementation of identified continuous numerical
+   capabilities when analysis, a small probe, or evidence supports a more
+   reliable or independently verifiable AD implementation, stronger
+   composability, better performance and scaling, usability, maintainability,
+   or research capability.
+   Document what is reused, wrapped, reimplemented, or translated; the
+   compatibility boundary; and the resulting user-code changes. Use the Host's
+   public-API tests, official examples, regression cases, and workflows to
+   validate behavior claimed as compatible or reused. This does not require all
+   Host APIs.
+5. Design a coherent, reusable API covering verified research needs. Avoid
    case-specific functions, but do not shrink capabilities to minimize API size.
    Choose any language/architecture for research value, efficiency, and
-   usability. Provide a Python optimizer/research-Agent
-   handoff; outside Python it is secondary translation, not the main product.
-   The default delivery direction is a JAX-compatible value/AD facade. This is
-   not a pure-JAX backend mandate: a Host bridge, custom derivative rule,
-   analytic rule, adjoint, implicit differentiation, native differentiable
-   implementation, or another honest route may sit behind it. GPU support is
-   not required.
-   Use an evidence-backed exception when the default would materially harm
-   correctness, research value, usability, or efficiency, and preserve a
-   coherent Python research/optimizer handoff.
-5. Select products/routes from input/output dimensions and consumer needs. Use
-   JVP, VJP/gradient, Jacobian, or HVP/second-order capability when valuable and
-   testable; do not require all derivative products.
-   No silent finite-difference or Host fallback may be called AD.
-6. Document the Host relationship: what is reused, wrapped, reimplemented,
-   or translated; the compatibility boundary; and the resulting user-code
-   changes. Use the Host's public-API tests, official examples, regression
-   cases, and workflows to validate behavior claimed as compatible or reused.
-   This does not require all Host APIs.
+   usability. Provide a clear Python/JAX differentiable interface for research
+   code, optimizers, and automated agents. This is an interoperability goal,
+   not a pure-JAX backend mandate, and does not require replacement of a
+   Host-native implementation or API. When the Host ecosystem is primarily
+   outside Python,
+   evaluate which native access is mission-relevant and document the decision;
+   current usage informs but does not dictate it. If the interoperability goal
+   would materially harm the mission, use an evidence-backed exception. It may
+   change the supported JAX transformations but does not waive the clear Python
+   consumer interface; document its value/derivative handoff.
+6. Select products/routes from input/output dimensions and consumer needs. A
+   Host bridge, custom derivative rule, analytic rule, adjoint, implicit
+   differentiation, native differentiable implementation, or another honest
+   route may sit behind the interface. Use JVP, VJP/gradient, Jacobian, or
+   HVP/second-order capability when valuable and testable; do not require all
+   derivative products. No silent finite-difference or Host fallback may be
+   called AD.
 7. Test Host values, derivatives, domains, clean install, examples, and one
    end-to-end consumer. Give new public interfaces substantial value,
    derivative, domain/error, claimed JAX transformations, and integration

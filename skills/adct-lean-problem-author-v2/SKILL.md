@@ -27,11 +27,13 @@ software.
    Describe outcomes in domain language; do not design names, signatures,
    parameter packing, derivative call layout, routes, implementation language,
    or package architecture. Existing usage is design context, not a constraint.
-   State the project-wide default delivery direction without designing the
-   package: a JAX-compatible value/AD facade, no pure-JAX-backend mandate, no
-   GPU requirement, and an evidence-backed exception when that default would
-   materially harm the mission. Require the Candidate to document its Host
-   relationship, not a predetermined integration route.
+   State the project-wide interoperability goal without designing the package:
+   a clear Python/JAX differentiable interface, no pure-JAX-backend mandate,
+   and an evidence-backed exception to JAX-transformation interoperability that
+   preserves a clear Python consumer interface. Host reuse is not mandatory:
+   require the Candidate to evaluate
+   reliable reuse opportunities and document the chosen Host relationship
+   without preselecting an integration route.
 4. In `REFERENCES.md`, cite official Host material and primary papers. Bohrium LKM may
    discover additional questions and workflows, but material claims require a
    primary source or official Host support. Record Host replay, independent

@@ -27,6 +27,10 @@ def test_lean_problem_author_skill_contract():
     assert "does not require" in text
     assert "Solver must invent the research mission" in text
     assert "<software>-ad-problem" in text
+    assert "GPU" not in text
+    assert "Host reuse is not mandatory" in text
+    assert "reliable reuse opportunities" in text
+    assert "preserves a clear Python consumer interface" in text
     assert "actionable constraints" not in text
     assert "absence of implementation or benchmark claims" not in text
 

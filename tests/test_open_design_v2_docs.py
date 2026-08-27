@@ -171,25 +171,42 @@ def test_development_plan_review_does_not_default_to_prototype_implementation():
 def test_v2_docs_define_jax_host_and_existing_candidate_direction_contracts():
     en = DOC_EN.read_text(encoding="utf-8")
     zh = DOC_ZH.read_text(encoding="utf-8")
+    en_normalized = " ".join(en.split())
+    zh_normalized = " ".join(zh.split())
 
     for term in (
-        "JAX-compatible value/AD facade",
+        "Python/JAX differentiable interface",
+        "interoperability goal",
         "not a pure-JAX backend mandate",
         "Host relationship",
         "Host's public-API tests",
+        "Reuse is not mandatory",
+        "Scoped reimplementation",
+        "more reliable or independently verifiable AD",
+        "does not waive the clear Python interface",
         "retain",
         "repairable",
         "restart_recommended",
     ):
-        assert term in en
+        assert term in en_normalized
 
     for term in (
-        "JAX 兼容的 value/AD façade",
+        "Python/JAX 可微调用方式",
+        "互操作目标",
         "不强制纯 JAX 后端",
         "与 Host 的关系",
         "原软件公开 API 测试",
+        "复用不是硬性要求",
+        "明确的连续数值能力",
+        "更可靠或可独立验证的 AD",
+        "不免除清晰 Python 接口",
         "保留",
         "可修复",
         "建议重启",
     ):
-        assert term in zh
+        assert term in zh_normalized
+
+    assert "GPU" not in en
+    assert "GPU" not in zh
+    assert "demote" not in en
+    assert "贬低" not in zh

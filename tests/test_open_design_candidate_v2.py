@@ -7,6 +7,7 @@ SKILL = ROOT / "skills" / "adct-open-design-candidate-v2" / "SKILL.md"
 
 def test_open_design_candidate_skill_contract():
     text = SKILL.read_text(encoding="utf-8")
+    normalized = " ".join(text.split())
 
     assert "name: adct-open-design-candidate-v2" in text
     assert "research AD problem brief" in text
@@ -41,7 +42,7 @@ def test_open_design_candidate_skill_contract():
         assert term in text
     for term in ("input/output dimensions", "JVP", "VJP", "HVP", "second-order"):
         assert term in text
-    assert "do not require all derivative products" in text
+    assert "do not require all derivative products" in normalized
     assert "Primary ecosystem:" not in text
     assert "coherent, reusable API" in text
     assert "do not shrink" in text
@@ -120,16 +121,15 @@ def test_existing_candidates_use_coverage_judgment_not_retrospective_plan():
     assert "retrospective Development Plan MR" in text
 
 
-def test_candidate_default_is_jax_compatible_but_backend_and_device_remain_open():
+def test_candidate_default_is_jax_interoperable_but_backend_remains_open():
     text = SKILL.read_text(encoding="utf-8")
     normalized = " ".join(text.split())
 
     for term in (
-        "JAX-compatible value/AD facade",
-        "default delivery direction",
+        "Python/JAX differentiable interface",
+        "interoperability goal",
         "not a pure-JAX backend mandate",
         "evidence-backed exception",
-        "GPU support is not required",
     ):
         assert term in normalized
 
@@ -143,9 +143,46 @@ def test_candidate_default_is_jax_compatible_but_backend_and_device_remain_open(
     ):
         assert route in normalized
 
+    assert "GPU" not in text
+
+
+def test_candidate_selects_reuse_or_reimplementation_from_evidence():
+    text = SKILL.read_text(encoding="utf-8")
+    normalized = " ".join(text.split())
+
+    for term in (
+        "First evaluate reliable reuse opportunities",
+        "Reuse is not mandatory",
+        "scoped reimplementation",
+        "identified continuous numerical capabilities",
+        "more reliable or independently verifiable AD",
+        "composability",
+        "performance and scaling",
+        "maintainability",
+        "research capability",
+        "must not prescribe reuse",
+        "discards reliable Host assets",
+        "retains a Host path",
+        "may change the supported JAX transformations",
+        "does not waive the clear Python consumer interface",
+    ):
+        assert term in normalized
+
+    assert text.index("First evaluate reliable reuse opportunities") < text.index(
+        "Design a coherent, reusable API"
+    )
+    for forbidden in (
+        "demote",
+        "preserve useful native access",
+        "mature native product",
+        "preserve a coherent Python research/optimizer handoff",
+    ):
+        assert forbidden not in text
+
 
 def test_candidate_documents_host_relationship_and_tests_claimed_surface():
     text = SKILL.read_text(encoding="utf-8")
+    normalized = " ".join(text.split())
 
     for term in (
         "Host relationship",
@@ -156,9 +193,9 @@ def test_candidate_documents_host_relationship_and_tests_claimed_surface():
         "JAX transformations",
         "new public interfaces",
     ):
-        assert term in text
+        assert term in normalized
 
-    assert "does not require all Host APIs" in text
+    assert "does not require all Host APIs" in normalized
 
 
 def test_existing_candidate_migration_can_choose_retain_repair_or_restart():
