@@ -108,9 +108,9 @@ Before implementation, the Solver opens a Development Plan MR in the Candidate
 Repo with `DEVELOPMENT.md`. It records verified workflows, feasibility analysis
 and any probes, proposed
 surface and routes, differentiable quantities/products/domains, validation,
-integration, the Host relationship and compatibility boundary, and unsupported
-boundaries. The Development Reviewer returns
-`APPROVE` or `MUST_REVISE`.
+integration, the Host relationship and compatibility boundary, the
+reuse/reimplementation rationale, and unsupported boundaries. The Development
+Reviewer returns `APPROVE` or `MUST_REVISE`.
 
 A prototype is not a default review gate. Feasibility may be supported by Host
 source and official behavior, literature, source and algorithm analysis, and
@@ -125,6 +125,10 @@ proposed API composes it, or document an evidence-backed exclusion. A bare
 "later" or "out of scope" is not evidence. This is qualitative review, not a
 fixed interface quota, Host-API denominator, or requirement for every
 derivative product.
+
+The Reviewer asks for rationale when the plan either discards reliable Host
+assets or retains a Host path that materially weakens the Solver decision
+criteria above. It must not prescribe reuse or pure JAX.
 
 After the plan merges, the Development Reviewer role ends and it does not
 reapprove ordinary implementation changes. The plan is not an immutable API

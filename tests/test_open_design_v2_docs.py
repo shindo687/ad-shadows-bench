@@ -168,6 +168,37 @@ def test_development_plan_review_does_not_default_to_prototype_implementation():
     assert "原型和设计理由" not in zh
 
 
+def test_development_plan_review_balances_host_reuse_and_reimplementation():
+    en = DOC_EN.read_text(encoding="utf-8")
+    zh = DOC_ZH.read_text(encoding="utf-8")
+    en_section = " ".join(
+        en.split("## Development and Candidate merge requests", 1)[1]
+        .split("## Candidate freeze", 1)[0]
+        .split()
+    )
+    zh_section = " ".join(
+        zh.split("## 开发方案与 Candidate 合并请求", 1)[1]
+        .split("## 候选包冻结", 1)[0]
+        .split()
+    )
+
+    for term in (
+        "reuse/reimplementation rationale",
+        "discards reliable Host assets",
+        "retains a Host path",
+        "must not prescribe reuse or pure JAX",
+    ):
+        assert term in en_section
+
+    for term in (
+        "复用或重实现的理由",
+        "放弃可可靠复用的 Host 资产",
+        "保留的 Host 路径",
+        "不得指定必须复用或使用纯 JAX",
+    ):
+        assert term in zh_section
+
+
 def test_v2_docs_define_jax_host_and_existing_candidate_direction_contracts():
     en = DOC_EN.read_text(encoding="utf-8")
     zh = DOC_ZH.read_text(encoding="utf-8")

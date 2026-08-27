@@ -90,8 +90,8 @@ Solver 应先评估成熟 Host 的领域对象、数据模型、数值实现、�
 
 实现前，Solver 在 Candidate Repo 提交开发方案 MR，以 `DEVELOPMENT.md` 记录
 已核实 workflow、可行性分析及已有 probe、拟议公共接口与路线、可微量/产品/domain、
-验证、集成、与 Host 的关系和兼容边界，以及不支持边界。开发方案 Reviewer 返回
-`APPROVE` 或 `MUST_REVISE`。
+验证、集成、与 Host 的关系和兼容边界、复用或重实现的理由，以及不支持边界。
+开发方案 Reviewer 返回 `APPROVE` 或 `MUST_REVISE`。
 
 原型不是默认审查门槛。可行性可以由 Host 源码与官方行为、文献、源码和算法
 分析以及可用 AD primitive 支撑。只有某个核心风险无法由这些材料判断时，
@@ -102,6 +102,9 @@ Reviewer 才可要求小型可行性 spike；不得为了批准方案而先要�
 实现、证明拟议 API 已可组合得到该能力，或给出有证据的排除理由。仅写“以后
 再做”或“超出范围”不构成证据。这是定性挑战，不设固定接口数、Host API 覆盖
 分母或全部导数产品矩阵。
+
+如果方案放弃可可靠复用的 Host 资产，或者保留的 Host 路径实质削弱了前述
+Solver 决策标准，Reviewer 都应要求给出理由；不得指定必须复用或使用纯 JAX。
 
 开发方案 MR 合并后，Development Reviewer 的职责结束，不再审批普通实现
 变化。方案不是不可变 API 合同；Solver 可附理由更新 `DEVELOPMENT.md`、API、
