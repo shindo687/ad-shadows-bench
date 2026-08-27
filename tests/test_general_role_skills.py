@@ -188,7 +188,7 @@ def test_problem_repo_is_the_only_product_contract_for_active_roles():
 def test_problem_author_self_checks_and_touches_only_author_editable_fields():
     author = skill("adct-problem-author")
 
-    assert "templates/open-ad-problem-v2" in author
+    assert "templates/open-ad-problem-v1" in author
     assert "`constraints`" in author and "`non_goals`" in author
     assert "does not design the Candidate API" in author
     assert "validate_open_ad_problem.py" in author
@@ -343,7 +343,7 @@ def test_release_doc_v3_is_governance_not_a_duplicate_product_contract():
             "Tripwire",
             "registrar",
             "validate_open_ad_problem.py",
-            "templates/open-ad-problem-v2",
+            "templates/open-ad-problem-v1",
         ):
             assert state in release, (name, state)
         # "DEVELOPMENT.md" / "Development Plan" may appear only in the

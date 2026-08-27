@@ -8,7 +8,7 @@
 
 ## 相对 v2 的变化
 
-- Problem 从 `templates/open-ad-problem-v2` 实例化：一份跨软件逐字节共享的任务书，
+- Problem 从 `templates/open-ad-problem-v1` 实例化：一份跨软件逐字节共享的任务书，
   覆盖分母是从宿主推导的求导审计，而不是出题人提供的用户故事。出题人只填宿主
   pin、客观约束、狭窄非目标和发现指针。
 - Development Plan 与 `DEVELOPMENT.md` 由 `AUDIT.md` + 垂直切片替代；Candidate

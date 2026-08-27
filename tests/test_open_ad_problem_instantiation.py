@@ -284,7 +284,7 @@ def test_problem_author_requires_mechanical_template_conformance():
     author_normalized = " ".join(author.split())
 
     for term in (
-        "canonical `templates/open-ad-problem-v2`",
+        "canonical `templates/open-ad-problem-v1`",
         "Exactly instantiate",
         "validate_open_ad_problem.py",
         "must not rewrite",

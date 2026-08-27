@@ -15,7 +15,7 @@ NumPy/Python 边界上的中立 adapter 调用候选包。
 ## 当前 AD 包发布管线
 
 新软件线采用 open-design v3 流程。每个 `<software>-ad-problem` 仓库从
-[`templates/open-ad-problem-v2/`](templates/open-ad-problem-v2/) 实例化，其 `README.md`
+[`templates/open-ad-problem-v1/`](templates/open-ad-problem-v1/) 实例化，其 `README.md`
 是该软件线的产品权威：出题人只填宿主 pin、客观约束、狭窄非目标和发现指针，不提供
 用户故事、工作流、规模、API 或实现路线；覆盖分母由 Solver 从宿主推导的求导审计
 （`AUDIT.md`）给出。Solver 审计、切片、自检后冻结范围，实现独立的
@@ -132,7 +132,7 @@ src/ad_shadows_bench/              宿主 fixture、FD、成对测量与机器�
 results/verified/                  只增不改的 ADBC/ADCT 已验证快照
 results/schema/                    ADCT 结果快照公开 schema
 results/templates/                 不含结果事实的空快照模板
-templates/open-ad-problem-v2/      当前 Problem Repo 模板（open-design v3 流程）
+templates/open-ad-problem-v1/      当前 Problem Repo 模板（open-design v3 流程）
 templates/adct-task-repo/          可复用的 ADCT 公开题仓模板
 evidence/inputs/                   冻结输入副本
 evidence/probes/                   作者探针与独立复核回执

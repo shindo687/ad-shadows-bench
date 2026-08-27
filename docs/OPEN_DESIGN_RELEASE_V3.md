@@ -10,7 +10,7 @@ they diverge, fix the translation.
 
 ## What changed from v2
 
-- The Problem is instantiated from `templates/open-ad-problem-v2`: a
+- The Problem is instantiated from `templates/open-ad-problem-v1`: a
   byte-shared brief whose coverage denominator is a Host-derived differentiation
   audit, not an author-supplied user story. The Author fills only the Host pin,
   objective constraints, narrow non-goals, and discovery pointers.

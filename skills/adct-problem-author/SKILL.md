@@ -7,7 +7,7 @@ description: Use when a research software AD mission needs a new or revised Prob
 
 ## Inputs
 
-The canonical `templates/open-ad-problem-v2` directory and the exact Host repository, version, commit, and license.
+The canonical `templates/open-ad-problem-v1` directory and the exact Host repository, version, commit, and license.
 
 ## Do
 

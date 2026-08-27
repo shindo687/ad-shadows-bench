@@ -4,14 +4,13 @@
 The template is selected by ``template_id`` in the Problem's ``problem.toml``:
 
 * missing ``template_id``  -> ``templates/open-ad-problem`` (legacy)
-* ``open-ad-problem-v1``   -> ``templates/open-ad-problem-v1``
-* ``open-ad-problem-v2``   -> ``templates/open-ad-problem-v2``
+* ``open-ad-problem-v1``   -> ``templates/open-ad-problem-v1`` (current)
 
 Both READMEs must be byte-exact instantiations of the template with only the
 five authority placeholders replaced. ``REFERENCES.md`` is free-form but must
 resolve every placeholder. ``problem.toml`` must match the template exactly,
-except that the v2 template additionally lets the Author fill the top-level
-``constraints`` and ``non_goals`` string arrays.
+except that the v1 template additionally lets the Author fill the top-level
+``constraints`` and ``non_goals`` string lists.
 """
 
 from __future__ import annotations
@@ -31,10 +30,9 @@ LEGACY_TEMPLATE_ID = "open-ad-problem"
 TEMPLATE_IDS = {
     LEGACY_TEMPLATE_ID: TEMPLATE_ROOT / "open-ad-problem",
     "open-ad-problem-v1": TEMPLATE_ROOT / "open-ad-problem-v1",
-    "open-ad-problem-v2": TEMPLATE_ROOT / "open-ad-problem-v2",
 }
 DEFAULT_TEMPLATE = TEMPLATE_IDS[LEGACY_TEMPLATE_ID]
-AUTHOR_ARRAY_FIELDS = {"open-ad-problem-v2": ("constraints", "non_goals")}
+AUTHOR_LIST_FIELDS = {"open-ad-problem-v1": ("constraints", "non_goals")}
 REQUIRED_FILES = {"README.md", "README.en.md", "REFERENCES.md", "problem.toml"}
 PLACEHOLDER = re.compile(r"\{\{[A-Z][A-Z0-9_]*\}\}")
 
@@ -118,16 +116,16 @@ def _strictly_equal(actual: object, expected: object) -> bool:
     return actual == expected
 
 
-def _check_author_arrays(problem: dict, template_id: str, errors: list[str]) -> dict:
-    """Validate Author-filled string arrays and return problem with them reset."""
+def _check_author_lists(problem: dict, template_id: str, errors: list[str]) -> dict:
+    """Validate Author-filled string lists and return problem with them reset."""
 
     checked = dict(problem)
-    for field in AUTHOR_ARRAY_FIELDS.get(template_id, ()):
+    for field in AUTHOR_LIST_FIELDS.get(template_id, ()):
         value = problem.get(field)
         if not isinstance(value, list) or not all(
             isinstance(item, str) and item.strip() for item in value
         ):
-            errors.append(f"problem.toml {field} must be an array of non-empty strings")
+            errors.append(f"problem.toml {field} must be a list of non-empty strings")
             continue
         if any(PLACEHOLDER.search(item) for item in value):
             errors.append(f"problem.toml {field} has unresolved placeholder")
@@ -196,7 +194,7 @@ def validate_problem(problem_root: Path) -> list[str]:
         )
     except (OSError, UnicodeError, tomllib.TOMLDecodeError) as exc:
         return errors + [f"canonical template problem.toml is invalid: {exc}"]
-    checked_problem = _check_author_arrays(problem, template_id, errors)
+    checked_problem = _check_author_lists(problem, template_id, errors)
     if not _strictly_equal(checked_problem, expected_problem):
         errors.append(
             "problem.toml does not semantically instantiate canonical template"
