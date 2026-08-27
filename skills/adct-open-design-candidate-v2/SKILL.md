@@ -22,6 +22,36 @@ Solver owns API, architecture, route, and scope.
 - **Adapter:** data conversion, batching, shape/dtype/device normalization, and
   error translation; never domain computation or public API.
 
+## Development Plan MR
+
+The Solver opens a Development Plan MR in the Candidate Repo before implementation
+with `DEVELOPMENT.md`. It records verified workflows, feasibility reasoning and any probes, the
+proposed public surface and routes, differentiable quantities and products,
+domains, validation, integration, and unsupported boundaries. It is a
+reviewable plan, not an immutable API contract or a second Problem Brief.
+
+A prototype is not a default gate. Establish feasibility from Host source,
+official behavior, literature, source and algorithm analysis, and available AD
+primitives. The Reviewer may request a small feasibility spike only when an
+unresolved central risk cannot be judged from those materials; it may not ask
+for production implementation merely to review the plan.
+
+The Development Reviewer checks mission alignment, research evidence, API
+coherence, and each material capability opportunity. Challenge an omission
+when it is mission-aligned, has real research or consumer value, has a
+plausible route in a bounded domain, and admits independent validation. The
+Solver may implement it, show that the proposed API composes it, or give an
+evidence-backed exclusion. A bare "later" or "out of scope" is not evidence.
+This is a qualitative challenge, not a required product matrix, Host-interface
+count, or minimum entry count.
+
+The Reviewer returns `APPROVE` or `MUST_REVISE`. After the Development Plan MR
+merges, the Development Reviewer role ends and does not reapprove ordinary
+implementation changes. The Solver may update `DEVELOPMENT.md`, API, scope, or
+route with rationale. The Fresh Engineering Reviewer judges the final frozen
+bytes and documentation. Only a changed Problem mission or Host pin returns to
+Problem authority.
+
 ## Solver
 
 1. Work in the stable `<software>-ad-package` repository. Bind the Problem
@@ -32,7 +62,8 @@ Solver owns API, architecture, route, and scope.
    Verify design claims against a primary source, official Host material, and
    a Host probe. LKM failure is nonblocking.
 3. Identify domain objects, parameters, observables, boundaries, and
-   consumers. Prototype workflows before design. Problem Brief seeds are
+   consumers. Analyze workflows and use a bounded probe only when it changes a
+   material feasibility decision. Problem Brief seeds are
    starting points; continue discovery and may expand, combine, or replace them
    when verified alternatives better serve the mission.
 4. Design a coherent, reusable API covering verified research needs. Avoid
@@ -55,8 +86,8 @@ only for contradictory goals, missing authority, or expansion of the mission.
 Freeze exact source, artifact bytes, environment, public tests/examples, and:
 
 - `README.md`: installation, quickstart, optimizer example, limits, and claims;
-- `DEVELOPMENT.md`: Host/API and research audit, prototypes and design
-  rationale, public surface, differentiable quantities/products/domains/routes,
+- `DEVELOPMENT.md`: Host/API and research audit, feasibility reasoning and any
+  probes, design rationale, public surface, differentiable quantities/products/domains/routes,
   test and integration mapping, Host dependence, and unsupported boundaries.
 
 README and DEVELOPMENT are the canonical documentation pair; exact source,
@@ -65,6 +96,12 @@ supporting design documents. Candidate-authored machine capability metadata is
 optional product metadata, not a freeze gate or acceptance evidence. Do not add
 a parallel Task/freeze ledger or Solver-authored acceptance. An external
 benchmark Adapter may call the public API but cannot determine package design.
+
+The frozen Candidate is the head of the Candidate Implementation MR. Candidate
+CI, resolved blocking discussions, and Fresh Engineering Review govern its
+merge. Public Benchmark and Lean Examiner bind this identity for later
+qualification; they are not Candidate MR approvers. Registration roles do not
+act in this repository.
 
 ## Fresh Engineering Reviewer
 
@@ -85,3 +122,13 @@ Return `ACCEPT`, `MUST_FIX`, `RESTART`, or
 the brief's meaningful research capability; it does not impose an entry quota.
 Engineering acceptance does not imply benchmark, Examiner, utility,
 registration, or full-Host acceptance.
+
+## Existing Candidates
+
+An existing Candidate that predates this flow gets no retrospective Development Plan MR.
+Before registration, a fresh Engineering Reviewer adds a
+lightweight `Capability Coverage Judgment` based on the actual surface and
+Host/workflow evidence; it does not rerun the complete Engineering Review.
+Record omissions as `coverage::blocking`, `coverage::showcase`, or
+`coverage::enhancement`. Only `coverage::blocking` requires a successor
+Candidate Implementation MR before registration.

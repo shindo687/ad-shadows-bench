@@ -40,6 +40,10 @@ actual interface with one Candidate artifact.
   verifies material design claims against primary sources, official host
   material, and host probes. It owns API, architecture, route, and bounded
   release choices within the brief.
+- **Development Reviewer** reviews the Candidate Repo Development Plan MR
+  before implementation. It challenges capability opportunities and unsupported
+  exclusions but does not own the API or route; its role ends when that MR
+  merges.
 - **Engineering Reviewer** independently reviews the exact frozen artifact,
   domain meaning, API coherence, installability, provenance, and claims.
 - **Public Benchmark** owns reproducible research cases, independent oracles,
@@ -77,6 +81,36 @@ versions belong in committed metadata and receipts. Package versioning and the
 installed/imported package name remain Solver-owned and follow the package's
 normal release conventions.
 
+## Development and Candidate merge requests
+
+Before implementation, the Solver opens a Development Plan MR in the Candidate
+Repo with `DEVELOPMENT.md`. It records verified workflows, feasibility analysis
+and any probes, proposed
+surface and routes, differentiable quantities/products/domains, validation,
+integration, and unsupported boundaries. The Development Reviewer returns
+`APPROVE` or `MUST_REVISE`.
+
+A prototype is not a default review gate. Feasibility may be supported by Host
+source and official behavior, literature, source and algorithm analysis, and
+available AD primitives. The Reviewer may request a small feasibility spike
+only for an unresolved central risk that cannot be judged from those materials;
+it may not require production implementation merely to approve the plan.
+
+For a material omitted capability, the Reviewer asks whether it is
+mission-aligned, has research or consumer value, has a plausible bounded route,
+and admits independent validation. The Solver may implement it, show that the
+proposed API composes it, or document an evidence-backed exclusion. A bare
+"later" or "out of scope" is not evidence. This is qualitative review, not a
+fixed interface quota, Host-API denominator, or requirement for every
+derivative product.
+
+After the plan merges, the Development Reviewer role ends and it does not
+reapprove ordinary implementation changes. The plan is not an immutable API
+contract: the Solver may update `DEVELOPMENT.md`, API, route, and bounded scope
+with rationale. The Fresh Engineering Reviewer judges the final frozen bytes
+and documentation. Only a changed Problem mission or Host pin returns to
+Problem authority.
+
 ## Candidate freeze
 
 Before freeze, interfaces and route prototypes are provisional. Candidate
@@ -84,14 +118,21 @@ freeze binds exact source, installable artifact, environment, public tests and
 examples, plus:
 
 - `README.md` for users;
-- `DEVELOPMENT.md` for Host/API and research audit, prototypes and design
-  reasoning, the actual claimed AD surface, domains, products, routes, Host
+- `DEVELOPMENT.md` for Host/API and research audit, feasibility reasoning and
+  any probes, design reasoning, the actual claimed AD surface, domains, products, routes, Host
   dependence, test/integration mapping, and limitations.
 
 README and DEVELOPMENT are the canonical documentation pair; exact source,
 artifacts, and tests remain executable truth. DEVELOPMENT may link optional
 supporting design documents. Candidate-authored machine capability metadata is
 optional and is not acceptance evidence or a freeze gate.
+
+The frozen identity is the head of the Candidate Implementation MR. Candidate
+CI, resolved blocking discussions, and Fresh Engineering Review govern its
+merge. Public Benchmark and Lean Examiner are not Candidate MR approvers;
+pending, failed, or invalid qualification does not by itself prevent merge of
+an Engineering-accepted Candidate. Candidate merge means
+`engineering_accepted`, not `registered`.
 
 Every released AD claim must be correct. The release need not cover every Host
 API. Correct fragments without meaningful research utility may be rejected as
@@ -108,12 +149,16 @@ After Candidate freeze, Engineering Review, Public Benchmark execution, and
 Lean Examiner qualification may run in parallel:
 
 ```text
-problem_ready -> candidate_frozen
+problem_ready -> development_plan_mr -> design_approved
+design_approved -> candidate_frozen (Candidate Implementation MR head)
 candidate_frozen -> engineering_accepted | must_fix | restart
 candidate_frozen -> insufficient_research_scope
 candidate_frozen -> public_correctness_pass | public_correctness_fail
 candidate_frozen -> examiner_pass | candidate_fail | examiner_invalid
 engineering_accepted + public_correctness_pass + examiner_pass
+  -> identity_join_pass
+identity_join_pass + candidate_defect_clearance_pass
+  + claims_license_provenance_pass
   -> registration_review -> registered | rejected
 ```
 
@@ -134,6 +179,27 @@ Candidate changes require fresh Engineering Review and Candidate-bound
 benchmark/Examiner runs. They do not invalidate Candidate-independent workflow
 or hidden-case definitions. Problem mission or host-pin changes create a new
 Problem authority.
+
+## Registration boundary and defect clearance
+
+After the three receipts join on the same Candidate, the orchestrator opens a
+Registry Repo Registration MR. Registration Reviewer and Editor act only in the Registry Repo; neither is a Candidate MR approver. Registration also requires
+`candidate_defect_clearance_pass`: there are no open blocking Candidate defects
+for the exact identity, and each closed blocking issue has independently
+verifiable resolution evidence. Solver closure alone is not verification. A
+fixed issue registers only its verified successor; a duplicate remains blocked
+while its canonical issue is blocking. `claims_license_provenance_pass` binds
+the bounded claims, nonclaims, license, and provenance.
+
+## Existing Candidate migration
+
+An existing Candidate that predates Development Review receives a lightweight
+pre-registration `Capability Coverage Judgment` from a fresh Engineering
+Reviewer and no retrospective Development Plan MR. The judgment inspects the
+actual surface and Host/workflow evidence, then records material omissions as
+blocking, showcase-priority, or enhancement issues. Only a blocking gap needs a
+successor Candidate; this follow-up does not fabricate plan chronology or rerun
+the complete Engineering Review.
 
 ## Evidence boundary
 

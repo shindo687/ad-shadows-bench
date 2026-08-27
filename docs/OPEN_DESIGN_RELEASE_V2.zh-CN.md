@@ -37,6 +37,9 @@
 - **Solver**：可主动使用 Bohrium LKM 发现真实研究问题，再用原论文、官方
   资料和 host probe 核实关键设计依据；自主决定接口、架构、路线和有界
   发布能力。
+- **开发方案 Reviewer（Development Reviewer）**：在实现前审查 Candidate Repo
+  的开发方案 MR，主动挑战能力机会和无证据排除，但不拥有 API 或路线；该
+  MR 合并后职责结束。
 - **Engineering Reviewer**：独立审查冻结制品的领域与数值语义、API 连贯性、工程
   质量、依赖、来源和声明。
 - **公开基准（Public Benchmark）**：维护可复现研究问题、独立 oracle、原
@@ -68,18 +71,45 @@
 状态。流程/schema 版本写入提交中的 metadata 与 receipt；软件包自身的版本
 号以及安装/import 名称仍由 Solver 按正常发布规则决定。
 
+## 开发方案与 Candidate 合并请求
+
+实现前，Solver 在 Candidate Repo 提交开发方案 MR，以 `DEVELOPMENT.md` 记录
+已核实 workflow、可行性分析及已有 probe、拟议公共接口与路线、可微量/产品/domain、验证、集成
+和不支持边界。开发方案 Reviewer 返回 `APPROVE` 或 `MUST_REVISE`。
+
+原型不是默认审查门槛。可行性可以由 Host 源码与官方行为、文献、源码和算法
+分析以及可用 AD primitive 支撑。只有某个核心风险无法由这些材料判断时，
+Reviewer 才可要求小型可行性 spike；不得为了批准方案而先要求生产级实现。
+
+对重要的能力遗漏，Reviewer 判断其是否符合任务、是否有真实研究或消费者
+价值、是否存在有界且分析/算法上可信的路线，以及能否独立验证。Solver 可以
+实现、证明拟议 API 已可组合得到该能力，或给出有证据的排除理由。仅写“以后
+再做”或“超出范围”不构成证据。这是定性挑战，不设固定接口数、Host API 覆盖
+分母或全部导数产品矩阵。
+
+开发方案 MR 合并后，Development Reviewer 的职责结束，不再审批普通实现
+变化。方案不是不可变 API 合同；Solver 可附理由更新 `DEVELOPMENT.md`、API、
+路线和有界范围。Fresh Engineering Reviewer 审查最终冻结字节和文档。只有
+Problem 任务或 Host pin 改变才返回 Problem 权威。
+
 ## 候选包冻结
 
 冻结前的接口和路线都可迭代。候选包冻结同时绑定源码、可安装制品、环境、
 测试和示例，以及：
 
 - 面向用户的 `README.md`；
-- `DEVELOPMENT.md`：记录 Host/API 与研究调研、原型和设计理由、实际发布
+- `DEVELOPMENT.md`：记录 Host/API 与研究调研、可行性分析及已有 probe、设计理由、实际发布
   接口、导数量、domain、route、Host 依赖、测试/集成映射和限制。
 
 README 与 DEVELOPMENT 是规范文档对；源码、制品和测试仍是可执行事实。
 DEVELOPMENT 可以链接可选辅助设计文档。Candidate 自己生成的机器能力元数据
 是可选产品元数据，不是冻结门槛，也不是验收证据。
+
+冻结 identity 是 Candidate 实现 MR 的 HEAD。Candidate CI、已解决的 blocking
+discussion 和 Fresh Engineering Review 决定其合并。Public Benchmark 与 Lean
+Examiner 不是 Candidate MR approver；资格结果待定、失败或 invalid 本身不阻止
+已获 Engineering 接受的 Candidate 合并。Candidate 合并表示
+`engineering_accepted`，不表示 `registered`。
 
 所有对外声明的 AD 接口都必须正确，但不要求覆盖原软件全部 API。正确却不
 形成有意义研究能力的碎片可以被 Engineering Reviewer 判定为范围不足。负
@@ -91,12 +121,16 @@ DEVELOPMENT 可以链接可选辅助设计文档。Candidate 自己生成的机�
 ## 状态流
 
 ```text
-problem_ready -> candidate_frozen
+problem_ready -> development_plan_mr -> design_approved
+design_approved -> candidate_frozen（Candidate 实现 MR HEAD）
 candidate_frozen -> engineering_accepted | must_fix | restart
 candidate_frozen -> insufficient_research_scope（范围不足）
 candidate_frozen -> public_correctness_pass | public_correctness_fail
 candidate_frozen -> examiner_pass | candidate_fail | examiner_invalid
-三项正确性证据闭合 -> registration_review -> registered | rejected
+三项正确性证据同 identity 闭合 -> identity_join_pass
+identity_join_pass + candidate_defect_clearance_pass
+  + claims_license_provenance_pass
+  -> registration_review -> registered | rejected
 ```
 
 Review、公开正确性基准和隐藏质检可在 Candidate 冻结后并行。研究 workflow
@@ -113,6 +147,24 @@ Candidate API，不是 oracle 或 verdict。Examiner 与 Public Benchmark 可在
 Candidate 字节改变后要重做 Candidate-bound 的复审、基准和 Examiner；无需
 重建不依赖 Candidate 的 workflow 或隐藏研究问题。研究目标或 Host pin 改变
 则形成新的 Problem 权威。
+
+## 注册边界与缺陷清零
+
+三份收据绑定同一 Candidate 后，orchestrator 才创建 Registry 注册 MR。
+Registration Reviewer 与 Editor 只在 Registry Repo 动作，不是 Candidate MR
+approver。注册还要求 `candidate_defect_clearance_pass`：精确 identity 不存在开放
+的 blocking Candidate defect，所有已关闭 blocking issue 都有独立可核验的解决
+证据；Solver 自行关闭 issue 不等于验证。修复只能注册经验证的 successor；
+duplicate 的 canonical issue 仍 blocking 时不能放行。
+`claims_license_provenance_pass` 绑定有界声明、nonclaim、license 和 provenance。
+
+## 既有 Candidate 迁移
+
+未经历 Development Review 的既有 Candidate，在注册前由 fresh Engineering
+Reviewer 做一次轻量能力覆盖判断，不补做追溯性的开发方案 MR。判断以实际接口
+及 Host/workflow 证据为准，将重要遗漏记录为 blocking、showcase-priority 或
+enhancement issue。只有 blocking 缺口需要 successor Candidate；该 follow-up
+不伪造方案历史，也不为覆盖判断重跑完整 Engineering Review。
 
 ## 证据边界
 
