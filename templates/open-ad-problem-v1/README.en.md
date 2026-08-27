@@ -6,88 +6,79 @@ This file is the product brief. `README.md` is the normative Chinese version; ke
 
 Using the pinned version of {{SOFTWARE}} below, develop a correct, installable, maintainable automatic-differentiation (AD) package that is useful in real research or engineering work.
 
-The developer should inspect the public API, source, official documentation, tests, examples, and relevant literature for {{SOFTWARE}}, then autonomously design the capability scope, public interface, implementation language, software architecture, and differentiation methods. This brief fixes product goals and minimum quality boundaries; it does not freeze an interface list, signatures, data formats, implementation route, or derivative products.
+This brief fixes product goals, minimum quality boundaries, and a coverage discipline. It does not freeze an interface list, signatures, data formats, implementation language, software architecture, differentiation methods, or derivative products. The developer designs these autonomously after directly inspecting the public API, source, official documentation, tests, examples, and relevant literature of {{SOFTWARE}}.
 
-The goal is not to mechanically add a few derivative functions. It is to deliver a coherent software product with material capability improvement over the original software. Improvement may arise from new sensitivity, inference, design, calibration, control, composed workflows, better scaling, lower computational cost, or other uses discovered by the developer. These are possible directions, not limits on research or design.
+The value of the package is measured against **the no-AD way of working on the same original software**: it should let users of the original software do things that were previously impossible or too expensive, such as obtaining full gradients with respect to many parameters, inversion, sensitivity analysis, inverse design, calibration, uncertainty quantification, or composition with optimizers and automated callers. The goal is neither to mechanically add a few derivative functions nor to show that the package is "better than" the original software, but to deliver a coherent, usable product whose coverage is justified.
 
-## Product principles
+## What the author provides, what the developer delivers
 
-### Primary user ecosystem
+The author provides only the pinned original software version and license, the objective constraints and non-goals in `problem.toml`, and the discovery pointers in `REFERENCES.md`.
 
-The primary calling style should fit the primary user ecosystem and real workflows of {{SOFTWARE}}. The developer may retain the original domain objects and interface conventions or, with a sound rationale, adopt representations better suited to differentiation and composition. The task requires no particular language, framework, runtime, or cross-language interface.
+The author does **not** provide target users, representative workflows, problem scale, public interfaces, differentiation routes, or acceptance cases. The developer derives these from the original software itself, writes them up as reviewable artifacts, and submits them to inspection. Whether the scope is sufficient is judged against the differentiation audit below, not against the developer's own choice.
 
-### Autonomous design and public API naming
+## Differentiation audit
 
-The developer autonomously designs the public API. No fixed names, signatures, interface count, or parameter layout are imposed. Names should follow normal conventions in the chosen ecosystem, express domain meaning that users can understand, remain internally consistent, and clearly separate public entry points declared as supported from implementation details. Names and documentation must not imply support for original-software capabilities, object compatibility, or numerical semantics that the package does not actually provide.
+`AUDIT.md` is a table at the root of the package repository, one row per capability family, with columns: capability family | main computational kernels and where cost concentrates | parameters researchers actually vary and observables they report (with sources) | non-smooth boundaries | reusable original-software assets (domain objects, numerical kernels, extension points, existing derivative or adjoint capabilities, tests, workflows) with the reuse decision and reasons | three-way triage (included / deferred / unsuitable for differentiation) with reasons | respective origins of values and derivatives.
 
-When explicit value, derivative, gradient, sensitivity, adjoint, or other differentiation entry points are provided, their names should communicate their real meaning. The task does not require redundant wrappers for the same capability.
-
-### Original-software reuse and reimplementation
-
-The developer should evaluate whether the original domain objects, numerical implementation, tests, workflows, and derivative assets can be reused reliably. Direct calls, wrappers, bindings, translation, functionalization, native differentiation, implicit differentiation, bounded reimplementation, and other reliable approaches are all allowed. There is no prescribed technical priority; decisions should follow correctness, user value, performance, maintainability, and ecosystem compatibility.
-
-The formal documentation must state where values and derivatives execute, whether the original software is required at runtime, which semantics match the pinned original, and which are intentionally different or valid only on a bounded domain. A reimplementation, approximation, or alternative semantics must not be presented as if the original software itself had gained the same capability.
-
-### Scope and value
-
-The package need not cover the entire {{SOFTWARE}} API, but its public scope should form a coherent usable product rather than serve one isolated demonstration. The developer should choose scope from target user problems and executable evidence, then clearly document supported behavior, domains, important limitations, and plausible future extensions.
-
-## Final delivery
-
-The final repository should contain an implementation installable in its declared environment, source, licenses and provenance, reproducible dependencies, tests with substantive assertions, and at least one realistic non-toy end-to-end workflow.
-
-### README
-
-The README should let a user with no project context understand the relationship to {{SOFTWARE}}, install the package, run a shortest realistic example, and find the main capabilities, limitations, and formal software documentation.
-
-### Formal software documentation
-
-After implementation, provide navigable formal software documentation appropriate to the chosen ecosystem. The developer chooses the documentation tooling and layout, but the content should cover:
-
-- installation, environments, and getting started;
-- a User Guide and realistic modes of use;
-- an API Reference for public entry points declared as supported, inputs, outputs, and error semantics;
-- mathematical meaning of values and derivatives, active inputs, domains, and accuracy boundaries;
-- relationships to pinned original objects, data, runtime, and numerical semantics;
-- at least one complete tutorial or research/engineering workflow;
-- performance, conversion, startup, or resource costs relevant to user decisions;
-- known limitations, unsupported capabilities, licenses, provenance, and implementation architecture needed by maintainers.
-
-Documentation, public interfaces, examples, tests, and implementation must agree. A design draft or internal development record does not replace final user and developer documentation.
-
-## Correctness and testing
-
-All claimed public numerical capabilities, values and derivatives must be correct within their documented domains, data types, error tolerances, and failure boundaries. When semantics match, compare against the pinned {{SOFTWARE}} version. Otherwise use an independent mathematical, numerical, analytic, invariant, or cross-implementation reference and explain its independence. Expected results must not be circularly generated by the path under test.
-
-The developer chooses the test organization. Claimed public behavior and important failure paths should be covered at suitable unit, component, integration tests, and workflow levels. The task does not require one test file per interface or a fixed test count. Imports, construction, success statuses, or calls without numerical or domain assertions do not alone establish correctness.
-
-The actual use of automatic differentiation, analytic rules, native differentiation, adjoints, implicit differentiation, bridges, approximations, or fallbacks must be described accurately. Finite differences may be an independent check or comparison baseline, but must not be silently wrapped and claimed as automatic differentiation.
-
-At least one reproducible non-toy end-to-end workflow must use realistic upstream input and an actual downstream calling mode to establish one concrete capability improvement. The documentation should explain why the input or problem scale and downstream use are representative, identify a baseline matched to the claim, and report a measurable outcome. Performance, scaling, or capability comparisons require a matched comparator and reproducible evidence. Negative and uncertain findings must be retained rather than rewritten as positive conclusions.
+Capability families are organized by the functional structure of the {{SOFTWARE}} official documentation, public tests, and examples, at family granularity rather than a symbol-by-symbol ledger; every entry is traceable to public material, and numerical semantics are not inferred from names. The audit is judged on completeness and checkability, not length. The triage must be complete before the product scope is frozen; early in implementation the audit and the vertical slice may iterate, but the final `AUDIT.md` must be complete and consistent with the implementation, with material changes to scope or route explained in the audit.
 
 ## Working checklist
 
-- Read the pinned {{SOFTWARE}} public API, source, official documentation, tests, and representative workflows; do not infer numerical semantics from names alone.
-- Identify primary users, target problems, and intended capability improvement, then select a coherent scope large enough to form a software product.
-- Autonomously choose the public interface, primary ecosystem, architecture, and differentiation methods; check that public API naming is consistent, honest, and discoverable.
-- Compare reuse, wrapping, binding, functionalization, and reimplementation, and confirm that values and derivatives refer to the same declared numerical semantics.
-- Complete an installable implementation, realistic examples, and formal software documentation; update the documentation whenever public behavior changes.
-- Validate claimed values, derivatives, domains, and failure boundaries with references independent of the path under test.
-- Run unit, component, integration, and workflow tests with substantive assertions; retain failures, negative findings, and uncertainty.
-- Run at least one realistic non-toy end-to-end workflow and make capability-improvement claims only when matched evidence exists.
-- Before delivery, check clean-environment installation, reproducible dependencies, licenses, provenance, public interfaces, and documentation consistency.
+1. Read the pinned {{SOFTWARE}} public API, source, official documentation, tests, and examples; list the capability families, record for each the reusable original-software objects, code, numerical kernels, tests, and derivative assets, and identify the core route risks.
+2. Pick one workflow as a vertical slice: carry it through value, derivative, and independent verification to confirm the chosen route holds. The slice only removes route risk; it is not the final scope.
+3. Complete the triage and reuse decisions; freeze the product scope.
+4. Implement and verify the "included" capability families one by one.
+5. Provide a public programmatic way, fitting the primary user ecosystem, for downstream workflows to obtain values and derivatives.
+6. Build end-to-end workflows with their no-AD comparators.
+7. Write the support table and formal documentation; wire documentation examples into continuous integration.
+8. Before delivery, check clean-environment installation, reproducible dependencies, licenses and provenance, and consistency among audit, support table, documentation, tests, and implementation.
 
-## Final acceptance boundary
+## Acceptance boundary
 
-- The package installs, imports, or loads according to its ecosystem conventions in a clean declared environment and runs the documented examples.
-- Public API, documentation, tests, examples, and implementation agree; naming is clear and does not overstate original-software compatibility.
-- Every public numerical and derivative claim has independent, reproducible correctness evidence matched to its declared scope.
-- Tests can detect substantive numerical, derivative, domain, and error-semantics defects rather than only successful invocation.
-- At least one realistic end-to-end workflow supports a concrete, reproducible capability-improvement conclusion.
-- Every performance or capability claim has matched evidence; unproven observations remain nonclaims.
-- Licenses and provenance for the original software, dependencies, code, data, and literature are respected and recorded.
+Every item corresponds to something later review actually checks.
+
+### Audit and scope
+
+- `AUDIT.md` is complete and checkable against the original software's public material; deferred and unsuitable items have specific, checkable reasons.
+- A family the audit shows to be important and feasible but not included without a checkable reason, or an audit that omits an important family evident from public material, constitutes insufficient scope; covering only the easiest-to-differentiate functions while avoiding the main computational kernels does not satisfy this mission.
+- Every included capability family records its reusable original-software assets and the reuse decision; not reusing a reliably reusable asset is justified. A bounded reimplementation that claims the same value semantics as the pinned {{SOFTWARE}} uses host value replay as one of its evidence classes and declares the domain of agreement; intentionally added or changed semantics are prominently marked as different, verified with independent mathematical, numerical, or cross-implementation references, and not described as equivalent to the original software; where the new semantics agree with the original software on some sub-domain or in some limit, replay is still performed there.
+- For each included capability family, the public active inputs cover the key parameters actually varied in target users' workflows, not the parameters most convenient to implement; important uncovered parameters are justified in the audit and the support table.
+- Where the audit identifies multi-stage pipelines that users actually compose, the package supports differentiation through them, with the boundaries of composability documented.
+
+### Interfaces and honesty
+
+- The primary calling style fits the primary user ecosystem of {{SOFTWARE}}; the developer may retain the original domain objects and conventions or, with sound rationale, adopt representations better suited to differentiation and composition; no particular language, framework, or runtime is required.
+- At least one documented public programmatic way exists, fitting the primary user ecosystem and not depending on package internals, for actual downstream workflows to obtain the values and derivatives they need; the type of caller, language, and interface form are not prescribed.
+- Naming follows the conventions of the chosen ecosystem, is consistent within the package, and separates public entry points from internals; names and documentation do not imply unimplemented original-software capabilities, object compatibility, or numerical semantics; a reimplementation or approximation is not presented as if the original software itself had gained the capability.
+
+### Workflows
+
+- Discovered by the developer: at least one realistic, non-toy end-to-end workflow; each is traceable to an original-software official example, public test, or published work, and the representativeness of its scale is argued by the developer with sources.
+- The workflows together cover representative computational kernels and derivative capabilities sufficient to support the main product claims; workflows that exercise only isolated single functions do not support the scope claim; public capabilities not covered by a workflow are still supported by corresponding integration evidence.
+- Uses realistic upstream input and an actual downstream calling mode rather than calling derivative functions only inside tests; where the audit identifies multi-stage pipelines, at least one workflow differentiates through one.
+- Every capability-improvement claim has a matched no-AD comparator, namely what practitioners in this domain actually do without AD (for example finite differences tuned by a step-size scan, gradient-free optimization, or the original software's own analytic or adjoint derivatives), with the choice and reasons stated; negative or uncertain findings are retained, not rewritten as positive conclusions.
+
+### Correctness
+
+- Every public numerical or derivative claim has at least one independent correctness basis (directional finite differences with a step-size scan; domain invariants or exact identities; value replay against the pinned {{SOFTWARE}}; independent analytic or cross-implementation references; adjoint or dot-product identities), with the source of independence stated; a check that only establishes internal consistency (such as a dot-product identity) cannot be the sole basis; expected results are not circularly generated by the path under test.
+- For any capability where a single class of evidence does not cover the main failure modes, complementary evidence is added; such cases may include custom differentiation rules, adjoint or implicit solves, reimplementation, non-smooth boundaries, and ill-conditioned problems. Whether multiple classes are needed is decided by the actual failure modes and independence, not preset by the name of the differentiation technique; when a single class is used, its sufficiency is stated in the support table.
+- Data types and precision are declared in the support table; tolerances are derived from floating-point precision, problem conditioning, or discretization error with the reasoning stated, not tuned to just pass.
+- Finite differences may serve as an independent check or comparator but are not silently wrapped and claimed as automatic differentiation; the actual differentiation route is described accurately.
+- Tests cover claimed public behavior, important failure paths, and behavior at non-smooth boundaries; imports, construction, success statuses, or calls without numerical or domain assertions do not constitute correctness evidence.
+
+### Delivery
+
+- Installs in a clean declared environment, loads according to ecosystem conventions, and runs the documented examples; includes source, licenses and provenance, and reproducible dependencies.
+- A user-facing README: a user with no project context can understand the relationship to {{SOFTWARE}}, install the package, run a shortest realistic example, and find the main capabilities, limitations, and formal documentation.
+- Navigable formal documentation covering installation, a User Guide, an API Reference (public entry points, inputs, outputs, error semantics), relationships to original-software objects/data/runtime/numerical semantics, workflow tutorials, known limitations, and the **support table** (for each actually delivered public capability: active inputs, derivative products and semantics, domain, data types and precision, error tolerance, evidence, actual differentiation route, and call, conversion, startup, or resource costs when relevant to user decisions). Quickstart and lightweight examples execute in full in continuous integration; large workflows provide a reproducible runner and run a reasonably scaled-down check through the same code path in continuous integration; full-scale results are produced and recorded by the runner and are not required to run in documentation CI; the documentation states whether each result comes from the scaled-down check or a full run.
+- The support table, audit, public interfaces, tests, examples, and implementation agree; capabilities in the support table are subject to independent checking, and capabilities not listed are judged against the audit for scope gaps.
+- Every performance or capability claim has matched evidence and unproven observations remain nonclaims; licenses and provenance for the original software, dependencies, code, data, and literature are respected and recorded.
 
 Passing this mission establishes the package only within its explicit declared scope. It does not establish coverage of all {{SOFTWARE}} functionality or universal superiority of any implementation route.
+
+## Constraints and non-goals for this software line
+
+`constraints` in `problem.toml` records only the objective external boundaries of this software line (license, available platforms, data access, security, definite compute limits) and must not prescribe an API, differentiation route, or capability scope. `non_goals` may list explicit, narrow, currently excluded capabilities reviewed as part of the Problem; it must not use broad phrasing such as "all complex features" or "non-core interfaces", nor be used to skip auditing adjacent capability families. A non-goal means "not required now", not "infeasible"; "unaudited" must not be written as "infeasible".
 
 ## Pinned original software
 
