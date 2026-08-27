@@ -11,6 +11,13 @@ Review the exact four-file Problem commit read-only. `Problem README.md` is the
 product authority; `problem.toml` binds the Host; the translation and references
 must agree with it. Do not read Candidate code or hidden material.
 
+First run `python tools/validate_open_ad_problem.py <problem-repo>` from the
+exact process checkout. The commit must be template-conformant: both READMEs
+exactly instantiate the canonical template, `problem.toml` carries the same
+Host identity, placeholders are resolved, and no extra top-level file exists.
+Any validator error is `MUST_FIX`; semantic review cannot waive structural
+conformance.
+
 ## Review
 
 Check that the Host identity and license are unambiguous, the mission and users
