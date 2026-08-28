@@ -178,13 +178,17 @@ class RouteOpenDocumentationControls(unittest.TestCase):
             with self.subTest(required=required):
                 self.assertIn(required, normalized)
 
-    def test_repository_readme_states_template_version_lifecycle(self):
-        readme = (REPOSITORY / "README.md").read_text(encoding="utf-8")
-        self.assertIn("ADCT template version lifecycle", readme)
-        self.assertIn("v0.3", readme)
-        self.assertIn("legacy frozen", readme)
-        self.assertIn("v0.4", readme)
-        self.assertIn("prospective route-open", readme)
+    def test_historical_template_keeps_its_own_version_lifecycle(self):
+        root_readme = (REPOSITORY / "README.md").read_text(encoding="utf-8")
+        template_readme = (TEMPLATE / "README.md").read_text(encoding="utf-8")
+        route_readme = (ROUTE_OPEN / "README.md").read_text(encoding="utf-8")
+
+        self.assertIn("旧版 AD construction task（ADCT）模板", root_readme)
+        self.assertIn("不是新软件线的入口", root_readme)
+        self.assertIn("v0.3", template_readme)
+        self.assertIn("v0.4", template_readme)
+        self.assertIn("prospective", template_readme)
+        self.assertIn("Prospective route-open v0.4", route_readme)
 
     def test_candidate_task_separates_workflow_contract_from_private_instance(self):
         task = (ROUTE_OPEN / "TASK.md").read_text(encoding="utf-8")
@@ -223,16 +227,17 @@ class RouteOpenDocumentationControls(unittest.TestCase):
             "grading configurations, workflows, references", boundary
         )
 
-    def test_readme_distinguishes_adbc_from_private_official_l2(self):
+    def test_readme_separates_public_benchmark_from_private_examiner(self):
         readme = (REPOSITORY / "README.md").read_text(encoding="utf-8")
         self.assertIn(
-            "ADBC 可以承载公开 workflow family、科研比较或回归 case",
+            "公开 benchmark 不替代 Engineering Review 或 Examiner",
             readme,
         )
         self.assertIn(
-            "official package acceptance 的 L2 由 private examiner pack",
+            "私有隐藏检查",
             readme,
         )
+        self.assertIn("隐藏判定依据", readme)
 
 
 def _scope() -> dict:

@@ -625,3 +625,41 @@ def test_current_navigation_uses_only_current_role_names():
         assert stale not in navigation, stale
     for current in ("Registration Reviewer", "Editor"):
         assert current in navigation, current
+
+
+def test_root_readme_is_current_human_readable_navigation():
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+
+    for term in (
+        "## 从这里开始",
+        "构建一个新的 AD 软件包",
+        "添加公开 benchmark",
+        "审查或注册一个软件包",
+        "templates/open-ad-problem-v1/",
+        "docs/OPEN_DESIGN_RELEASE_V3.zh-CN.md",
+        "Engineering Review",
+        "Public Benchmark",
+        "Examiner",
+        "Registration Reviewer",
+        "Editor",
+        "公开正确性与效用证据",
+        "私有隐藏检查",
+        "bounded preflight",
+        "tools/registrar.py` 目前尚未实现",
+        "identity_join_pass",
+        "Public Benchmark、Examiner 或两者",
+        "templates/adct-task-repo/",
+        "不得自行 merge MR",
+    ):
+        assert term in readme, term
+
+    for stale_or_distracting in (
+        "ADCT template version lifecycle",
+        "MatrixLab:docs/contracts/AD_BENCH_CHARTER_V0.md",
+        "benchmark/lcm-capability-matrix",
+        "Wave-2A",
+        "v0.3 | legacy frozen",
+        "v0.4 | prospective route-open",
+        "当前数量与状态",
+    ):
+        assert stale_or_distracting not in readme, stale_or_distracting
