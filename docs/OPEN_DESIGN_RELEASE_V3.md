@@ -138,9 +138,16 @@ Rules:
 - Gate `MUST_FIX` / `MUST_REVISE` loops are capped at three rounds per gate;
   beyond that the Orchestrator routes to `RESTART` or a human decision.
   Self-check rounds are the reviewee's own budget.
-- **Tripwire:** once an Engineering gate on a software line returns
+- **Tripwire:** once an Engineering gate on a software line returns canonical
   `INSUFFICIENT_SCOPE`, later `scope_frozen` commits on that line require an
-  external Scope gate.
+  external Scope gate. At receipt intake, normalize the legacy alias
+  `INSUFFICIENT_RESEARCH_SCOPE` to `INSUFFICIENT_SCOPE`; both arm the same
+  tripwire, and new role outputs use only the canonical spelling.
+- A pre-freeze scope-to-delivery reconciliation that changes the audit, route,
+  included delivery, or real-workflow commitment creates a successor `scope_frozen`
+  identity. Refresh affected public/hidden pools; when the tripwire is armed,
+  the external Scope gate must approve that identity before affected
+  implementation resumes.
 - After merge, verify that the reviewed tree and artifact digests are unchanged
   and emit a merge-binding receipt; a merge that changes executable bytes
   creates a new Candidate identity.
@@ -190,7 +197,9 @@ block an otherwise available binding Engineering gate, and an in-context review
 must not be substituted.
 `INSUFFICIENT_SCOPE` means the implemented scope is narrower than the frozen
 audit, or the audit itself is insufficient against the Host, without
-justification; it routes to Solver scope revision and arms the tripwire.
+justification; it routes to Solver scope revision and arms the tripwire. Older
+receipts may spell this `INSUFFICIENT_RESEARCH_SCOPE`; intake normalizes that
+alias without changing the verdict meaning or reviewed identity.
 
 ## Existing Candidates
 

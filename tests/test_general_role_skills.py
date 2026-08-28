@@ -250,6 +250,58 @@ def test_solver_and_scope_reviewer_gate_on_audit_and_slice():
     assert "approve the Candidate MR" in scope
 
 
+def test_scope_review_closes_workflow_and_scope_to_delivery_gaps():
+    solver = skill("adct-solver")
+    scope = skill("adct-scope-reviewer")
+
+    # A scope approval must not leave the real-workflow source/scale unverified,
+    # and an included row needs a planned public evidence destination without
+    # requiring an implementation prototype during scope review.
+    for term in (
+        "direct official, paper, or public-research source",
+        "representative scale",
+        "planned public capability",
+        "planned verification or integration evidence",
+        "cannot return `APPROVE`",
+        "normalized `INSUFFICIENT_SCOPE` tripwire state",
+        "supplied by the Orchestrator",
+    ):
+        assert term in scope, term
+    assert "normalize the legacy alias" not in scope
+
+    # Before Candidate freeze, the Solver must compare actual delivery with the
+    # exact approved audit rather than relying on the old scope receipt.
+    for term in (
+        "scope-to-delivery reconciliation",
+        "final support table",
+        "implemented public surface",
+        "rerun `adct-scope-reviewer`",
+        "successor `scope_frozen` commit",
+        "stop at that identity for Orchestrator routing",
+    ):
+        assert term in solver, term
+
+
+def test_scope_tripwire_normalizes_the_legacy_research_scope_alias():
+    scope = skill("adct-scope-reviewer")
+    orchestrator = skill("adct-release-orchestrator")
+
+    assert "INSUFFICIENT_SCOPE" in scope
+    assert "INSUFFICIENT_RESEARCH_SCOPE" not in scope
+    assert "INSUFFICIENT_SCOPE" in orchestrator
+    assert "INSUFFICIENT_RESEARCH_SCOPE" in orchestrator
+    assert "normalize" in orchestrator.lower()
+
+    engineering = skill("adct-engineering-reviewer")
+    assert "canonical `INSUFFICIENT_SCOPE`" in engineering
+    assert "Do not emit the legacy alias `INSUFFICIENT_RESEARCH_SCOPE`" in engineering
+
+    for name in ("OPEN_DESIGN_RELEASE_V3.md", "OPEN_DESIGN_RELEASE_V3.zh-CN.md"):
+        release = (ROOT / "docs" / name).read_text(encoding="utf-8")
+        assert "INSUFFICIENT_SCOPE" in release
+        assert "INSUFFICIENT_RESEARCH_SCOPE" in release
+
+
 def test_engineering_reviewer_anchors_on_acceptance_boundary_and_support_table():
     engineering = skill("adct-engineering-reviewer")
     normalized = " ".join(engineering.split())
@@ -420,6 +472,7 @@ def test_release_doc_v3_is_governance_not_a_duplicate_product_contract():
 
         assert "scope_frozen -> Public Benchmark oracle pool" in release
         assert "scope_frozen -> Examiner prepare_hidden_cases" in release
+        assert "successor `scope_frozen`" in release
 
     english_release = (ROOT / "docs" / "OPEN_DESIGN_RELEASE_V3.md").read_text(
         encoding="utf-8"
