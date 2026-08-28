@@ -95,6 +95,7 @@ def _synthetic_observation(check):
                 "tree": check.CANDIDATE_TREE,
                 "wheel_sha256": check.WHEEL_SHA256,
             },
+            "host": copy.deepcopy(check.HOST_BINDING),
             "execution_root": check.EXECUTION_ROOT,
         },
         "installation_binding": {
@@ -122,6 +123,7 @@ def _synthetic_observation(check):
                 "origin_relative_path": "quspin_ad/__init__.py",
                 "origin_sha256": zero,
             },
+            "host": copy.deepcopy(check.HOST_BINDING),
         },
         "surface_observation": {
             "observed_all": list(check.expected_public_items()[:-1]),
@@ -217,6 +219,14 @@ def _synthetic_result(check, observation):
     }
 
 
+def _mark_case_failed(result, case_index: int, check_index: int = 0):
+    result["case_results"][case_index]["check_results"][check_index][
+        "status"
+    ] = "fail"
+    result["case_results"][case_index]["case_verdict"] = "fail"
+    result["result_state"] = "public_correctness_fail"
+
+
 def test_candidate_unseen_execution_contract_is_complete_and_candidate_free():
     check = _load_checker()
     assert check.validate() == {
@@ -250,6 +260,7 @@ def test_candidate_unseen_execution_contract_is_complete_and_candidate_free():
         "incoherent-status",
         "wrong-wheel-binding",
         "wrong-contract-binding",
+        "wrong-host-binding",
         "missing-check",
         "wrong-result-state",
         "wrong-coverage",
@@ -301,15 +312,13 @@ def test_raw_contract_rejects_missing_duplicate_unknown_and_order_mutations():
         check.validate_raw_observation(reordered, verify_benchmark_checkout=False)
 
 
-def test_raw_contract_rejects_status_and_artifact_binding_mutations():
+def test_raw_contract_rejects_invalid_transport_status_and_identity_mutations():
     check = _load_checker()
     base = _synthetic_observation(check)
 
     wrong_status = copy.deepcopy(base)
-    wrong_status["case_observations"][2]["status"] = "raised"
-    wrong_status["case_observations"][2].pop("value")
-    wrong_status["case_observations"][2]["error_type"] = "ValueError"
-    with pytest.raises(AssertionError, match="raw status"):
+    wrong_status["case_observations"][0]["status"] = "returned"
+    with pytest.raises(AssertionError, match="raw transport status"):
         check.validate_raw_observation(wrong_status, verify_benchmark_checkout=False)
 
     wrong_wheel = copy.deepcopy(base)
@@ -321,6 +330,115 @@ def test_raw_contract_rejects_status_and_artifact_binding_mutations():
     wrong_contract["authorization_binding"]["contract_sha256"] = "f" * 64
     with pytest.raises(AssertionError, match="contract SHA-256"):
         check.validate_raw_observation(wrong_contract, verify_benchmark_checkout=False)
+
+    wrong_host = copy.deepcopy(base)
+    wrong_host["authorization_binding"]["host"]["commit"] = "f" * 40
+    with pytest.raises(AssertionError):
+        check.validate_raw_observation(wrong_host, verify_benchmark_checkout=False)
+
+    wrong_installed_host = copy.deepcopy(base)
+    wrong_installed_host["installation_binding"]["host"]["tree"] = "f" * 40
+    with pytest.raises(AssertionError):
+        check.validate_raw_observation(
+            wrong_installed_host, verify_benchmark_checkout=False
+        )
+
+
+@pytest.mark.parametrize("surface_mutation", ["missing", "extra", "absent"])
+def test_wrong_surface_is_valid_raw_and_aggregates_to_fail(surface_mutation):
+    check = _load_checker()
+    observation = _synthetic_observation(check)
+    observed_all = observation["surface_observation"]["observed_all"]
+    if surface_mutation == "missing":
+        observation["surface_observation"]["observed_all"] = observed_all[:-1]
+    elif surface_mutation == "extra":
+        observation["surface_observation"]["observed_all"] = observed_all + [
+            "unexpected_export"
+        ]
+    else:
+        observation["surface_observation"]["observed_all"] = None
+    check.validate_raw_observation(observation, verify_benchmark_checkout=False)
+
+    result = _synthetic_result(check, observation)
+    with pytest.raises(AssertionError, match="must be classified"):
+        check.validate_aggregate_result(
+            result, observation, verify_benchmark_checkout=False
+        )
+    _mark_case_failed(result, 0)
+    check.validate_aggregate_result(
+        result, observation, verify_benchmark_checkout=False
+    )
+    assert result["result_state"] == "public_correctness_fail"
+
+
+def test_wrong_version_is_valid_raw_and_aggregates_to_fail():
+    check = _load_checker()
+    observation = _synthetic_observation(check)
+    observation["surface_observation"]["observed_version"] = "9.9.9"
+    check.validate_raw_observation(observation, verify_benchmark_checkout=False)
+
+    result = _synthetic_result(check, observation)
+    with pytest.raises(AssertionError, match="must be classified"):
+        check.validate_aggregate_result(
+            result, observation, verify_benchmark_checkout=False
+        )
+    _mark_case_failed(result, 1)
+    check.validate_aggregate_result(
+        result, observation, verify_benchmark_checkout=False
+    )
+    assert result["result_state"] == "public_correctness_fail"
+
+
+def test_science_raise_is_valid_raw_and_aggregates_to_fail():
+    check = _load_checker()
+    observation = _synthetic_observation(check)
+    science = observation["case_observations"][2]
+    science["status"] = "raised"
+    science.pop("value")
+    science["error_type"] = "RuntimeError"
+    science["message"] = "synthetic science failure"
+    call_ids = set(science["call_ids"])
+    for call in observation["call_accounting"]["calls"]:
+        if call["call_id"] in call_ids:
+            call["outcome"] = "raised"
+    check.validate_raw_observation(observation, verify_benchmark_checkout=False)
+
+    result = _synthetic_result(check, observation)
+    with pytest.raises(AssertionError, match="must be classified"):
+        check.validate_aggregate_result(
+            result, observation, verify_benchmark_checkout=False
+        )
+    _mark_case_failed(result, 2)
+    check.validate_aggregate_result(
+        result, observation, verify_benchmark_checkout=False
+    )
+    assert result["result_state"] == "public_correctness_fail"
+
+
+def test_error_return_is_valid_raw_and_aggregates_to_fail():
+    check = _load_checker()
+    observation = _synthetic_observation(check)
+    error_case = observation["case_observations"][14]
+    error_case["status"] = "returned"
+    error_case.pop("error_type")
+    error_case.pop("message")
+    error_case["value"] = {"synthetic_unexpected_return": True}
+    call_ids = set(error_case["call_ids"])
+    for call in observation["call_accounting"]["calls"]:
+        if call["call_id"] in call_ids:
+            call["outcome"] = "returned"
+    check.validate_raw_observation(observation, verify_benchmark_checkout=False)
+
+    result = _synthetic_result(check, observation)
+    with pytest.raises(AssertionError, match="must be classified"):
+        check.validate_aggregate_result(
+            result, observation, verify_benchmark_checkout=False
+        )
+    _mark_case_failed(result, 14)
+    check.validate_aggregate_result(
+        result, observation, verify_benchmark_checkout=False
+    )
+    assert result["result_state"] == "public_correctness_fail"
 
 
 def test_aggregate_rejects_check_order_verdict_coverage_and_accounting_drift():

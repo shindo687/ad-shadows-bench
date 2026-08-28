@@ -225,6 +225,39 @@ def test_adapter_maps_and_accounts_each_return_and_error_without_timing(
     sys.modules.pop("quspin_ad", None)
 
 
+def test_adapter_observes_wrong_surface_and_accounts_missing_entry_as_raw_error(
+    tmp_path: Path,
+):
+    transport = adapter()
+    wheel, site_packages, digest = _synthetic_wheel(tmp_path)
+    sys.modules.pop("quspin_ad", None)
+    try:
+        bound = transport.load_bound_top_level_candidate(
+            wheel,
+            site_packages,
+            expected_sha256=digest,
+        )
+        bound.module.__all__.remove("assemble")
+        bound.module.__all__.append("unexpected_export")
+        surface = transport.observe_public_surface(bound.module)
+        assert surface["observed_all"][-1] == "unexpected_export"
+        assert "assemble" not in surface["observed_all"]
+
+        delattr(bound.module, "assemble")
+        unit = transport.PublicUnitAdapter(
+            bound.module,
+            frozenset(checker().EXPECTED_ALL),
+            bound.installation_binding,
+        )
+        observed = unit.invoke("assemble", [])
+        assert observed["status"] == "raised"
+        assert observed["error_type"] == "AttributeError"
+        assert observed["call_accounting"]["outcome"] == "raised"
+        checker().validate_call_accounting_receipt(unit.accounting_receipt())
+    finally:
+        sys.modules.pop("quspin_ad", None)
+
+
 def test_adapter_rejects_shape_device_batch_and_entry_drift():
     transport = adapter()
     bad_size = {

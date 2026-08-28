@@ -26,13 +26,12 @@
       "required": ["observed_all", "observed_version"],
       "properties": {
         "observed_all": {
-          "type": "array",
-          "minItems": 24,
-          "maxItems": 24,
-          "items": {"type": "string"},
-          "uniqueItems": true
+          "oneOf": [
+            {"type": "array", "items": {"type": "string"}},
+            {"type": "null"}
+          ]
         },
-        "observed_version": {"type": "string"}
+        "observed_version": {"type": ["string", "null"]}
       },
       "additionalProperties": false
     },
@@ -68,6 +67,7 @@
         "benchmark",
         "problem",
         "candidate",
+        "host",
         "execution_root"
       ],
       "properties": {
@@ -98,13 +98,14 @@
           },
           "additionalProperties": false
         },
+        "host": {"$ref": "#/$defs/host_binding"},
         "execution_root": {"const": "/mnt/data/pchou3/ADCT_public/quspin-v1-unit-cca965be-246594e6"}
       },
       "additionalProperties": false
     },
     "installation_binding": {
       "type": "object",
-      "required": ["binding_state", "wheel", "site_packages_root", "distribution", "payload", "module"],
+      "required": ["binding_state", "wheel", "site_packages_root", "distribution", "payload", "module", "host"],
       "properties": {
         "binding_state": {"const": "wheel_bytes_installed_distribution_module_origin_bound"},
         "wheel": {
@@ -149,7 +150,19 @@
             "origin_sha256": {"$ref": "#/$defs/sha256"}
           },
           "additionalProperties": false
-        }
+        },
+        "host": {"$ref": "#/$defs/host_binding"}
+      },
+      "additionalProperties": false
+    },
+    "host_binding": {
+      "type": "object",
+      "required": ["name", "version", "commit", "tree"],
+      "properties": {
+        "name": {"const": "QuSpin"},
+        "version": {"const": "1.0.1"},
+        "commit": {"const": "f0a5bf4adeb84a12855760059ee20078d2aa0d63"},
+        "tree": {"const": "ff0516a4ef8a97222c470569bc83a80d9a8f3cfb"}
       },
       "additionalProperties": false
     },

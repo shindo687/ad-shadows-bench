@@ -46,6 +46,12 @@ CANDIDATE_REPOSITORY = (
 CANDIDATE_COMMIT = "cca965beeb2c8a3d34f6a8ef89cee767070c585f"
 CANDIDATE_TREE = "91ffd96cd636832f0aa8744924a0b1fa9e88ed5d"
 WHEEL_SHA256 = "41d30363883792d912eef6fe6cfd30d3734ee690cc400c75d65443d990d192af"
+HOST_BINDING = {
+    "name": "QuSpin",
+    "version": "1.0.1",
+    "commit": "f0a5bf4adeb84a12855760059ee20078d2aa0d63",
+    "tree": "ff0516a4ef8a97222c470569bc83a80d9a8f3cfb",
+}
 EXECUTION_ROOT = "/mnt/data/pchou3/ADCT_public/quspin-v1-unit-cca965be-246594e6"
 CONTROL_IDS = (
     "missing-public-export",
@@ -141,6 +147,7 @@ def validate_execution_contract(contract: dict[str, Any]) -> None:
     _assert_equal(candidate["commit"], CANDIDATE_COMMIT, "Candidate commit")
     _assert_equal(candidate["tree"], CANDIDATE_TREE, "Candidate tree")
     _assert_equal(candidate["sha256"], WHEEL_SHA256, "Candidate wheel SHA-256")
+    _assert_equal(authorities["host"], HOST_BINDING, "Host authority")
 
     review = contract["review_gate"]
     _assert_equal(review["required_verdict"], "ACCEPT", "review verdict gate")
@@ -194,6 +201,11 @@ def validate_execution_contract(contract: dict[str, Any]) -> None:
         ("timing_allowed", False),
         ("retry_allowed", False),
         ("partial_result_allowed", False),
+        ("raw_surface_mismatch_is_transport_valid", True),
+        ("raw_science_raise_is_transport_valid", True),
+        ("raw_error_return_is_transport_valid", True),
+        ("expected_semantics_classified_in", "aggregate_public_case_evaluation"),
+        ("exact_host_bound_in", ["raw_authorization", "raw_installation"]),
         ("q07_allowed", False),
         ("q18_allowed", False),
     ):
@@ -303,18 +315,15 @@ def validate_raw_observation(
     if verify_benchmark_checkout:
         _validate_benchmark_checkout(authorization["benchmark"])
 
-    _assert_equal(
-        observation["surface_observation"]["observed_all"],
-        list(expected_public_items()[:-1]),
-        "observed __all__ order",
-    )
-    _assert_equal(observation["surface_observation"]["observed_version"], "0.1.0", "observed version")
     installation = observation["installation_binding"]
     _assert_equal(
         installation["payload"]["verified_member_count"],
         installation["payload"]["wheel_member_count"],
         "installed wheel payload member coverage",
     )
+    _assert_equal(authorization["host"], HOST_BINDING, "raw authorization Host")
+    _assert_equal(installation["host"], HOST_BINDING, "raw installation Host")
+    _assert_equal(installation["host"], authorization["host"], "raw Host binding agreement")
 
     cases = _case_records()
     observations = observation["case_observations"]
@@ -330,12 +339,16 @@ def validate_raw_observation(
     assigned: list[str] = []
     for specification, observed in zip(cases, observations, strict=True):
         kind = specification["case_kind"]
-        expected_status = {
-            "surface": "observed",
-            "science": "returned",
-            "error": "raised",
+        allowed_statuses = {
+            "surface": {"observed"},
+            "science": {"returned", "raised"},
+            "error": {"returned", "raised"},
         }[kind]
-        _assert_equal(observed["status"], expected_status, f"{observed['case_id']} raw status")
+        if observed["status"] not in allowed_statuses:
+            raise AssertionError(
+                f"{observed['case_id']} raw transport status is invalid for {kind}: "
+                f"{observed['status']}"
+            )
         call_ids = observed["call_ids"]
         if kind == "surface":
             _assert_equal(call_ids, [], f"{observed['case_id']} surface call assignment")
@@ -347,7 +360,7 @@ def validate_raw_observation(
                 raise AssertionError(f"{observed['case_id']} references unknown call_id {call_id}")
             _assert_equal(
                 calls_by_id[call_id]["outcome"],
-                expected_status,
+                observed["status"],
                 f"{observed['case_id']} call outcome",
             )
             case_call_entries.append(calls_by_id[call_id]["entry"])
@@ -419,6 +432,22 @@ def validate_aggregate_result(
         if len(observed_checks) != len(set(observed_checks)):
             raise AssertionError(f"{case_id} contains duplicate check identities")
         statuses = [check["status"] for check in aggregate["check_results"]]
+        forced_failure = (
+            case_id == "surface-exact-exports"
+            and observation["surface_observation"]["observed_all"]
+            != list(expected_public_items()[:-1])
+        ) or (
+            case_id == "surface-version"
+            and observation["surface_observation"]["observed_version"] != "0.1.0"
+        ) or (
+            specification["case_kind"] == "science" and raw["status"] == "raised"
+        ) or (
+            specification["case_kind"] == "error" and raw["status"] == "returned"
+        )
+        if forced_failure and "fail" not in statuses:
+            raise AssertionError(
+                f"{case_id} raw failure must be classified by a failing public check"
+            )
         expected_verdict = (
             "fail"
             if "fail" in statuses

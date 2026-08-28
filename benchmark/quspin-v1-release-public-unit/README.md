@@ -50,6 +50,14 @@ The seven Stage A mutation controls are Candidate-independent calibration-only
 controls: they are not rerun with the Candidate and do not enter the case
 denominator, Candidate call accounting, or correctness verdict.
 
+Raw validity means that the exact one-run observation and call ledger were
+faithfully transported. A missing/extra/wrong public surface, wrong version,
+science-case exception, or unexpected error-case return is therefore valid raw
+evidence, not a malformed receipt. Expected-value and expected-outcome
+classification occurs in aggregate public case evaluation and forces
+`public_correctness_fail`. Both the raw authorization and raw installation
+binding carry the exact QuSpin 1.0.1 Host commit/tree.
+
 Candidate-unseen contract validation is safe in an author/reviewer checkout:
 
 ```bash

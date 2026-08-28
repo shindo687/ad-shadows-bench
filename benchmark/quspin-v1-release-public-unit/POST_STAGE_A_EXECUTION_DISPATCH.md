@@ -65,7 +65,9 @@ substitute elsewhere.
 3. Perform exactly one raw observation sequence in the 20-case order frozen in
    `post-stage-a-execution-contract-v1.json`: two surface, twelve science and
    six error cases. Retain every Candidate call in the case-to-call ledger.
-   Timing and retry are forbidden.
+   Preserve mismatched surface/version values, science exceptions, and
+   unexpected error-case returns as genuine raw observations. Do not stop or
+   repair them before aggregate evaluation. Timing and retry are forbidden.
 4. Validate the raw receipt against `candidate-observation-v2.schema.json` and
    `tools/check_quspin_v1_public_correctness_contract.py`.
 5. Independently evaluate the prepared public checks, write the aggregate
@@ -79,6 +81,11 @@ and every check passes. A complete evaluated failure is
 `public_correctness_fail`; any unevaluated or uncovered check is
 `public_correctness_incomplete`. Structurally invalid receipts are rejected and
 do not acquire a result state.
+
+The raw authorization and installation receipts must both bind Host QuSpin
+`1.0.1`, commit `f0a5bf4adeb84a12855760059ee20078d2aa0d63`, tree
+`ff0516a4ef8a97222c470569bc83a80d9a8f3cfb`. A mismatch is an invalid receipt;
+it is not a Candidate correctness failure.
 
 ## Controls and closed routes
 

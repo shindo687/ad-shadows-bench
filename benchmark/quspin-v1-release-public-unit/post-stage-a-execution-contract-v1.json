@@ -97,6 +97,11 @@
     "timing_allowed": false,
     "retry_allowed": false,
     "partial_result_allowed": false,
+    "raw_surface_mismatch_is_transport_valid": true,
+    "raw_science_raise_is_transport_valid": true,
+    "raw_error_return_is_transport_valid": true,
+    "expected_semantics_classified_in": "aggregate_public_case_evaluation",
+    "exact_host_bound_in": ["raw_authorization", "raw_installation"],
     "q07_allowed": false,
     "q18_allowed": false
   },

@@ -246,6 +246,19 @@ def load_bound_top_level_candidate(
     return BoundTopLevelModule(module=module, installation_binding=binding)
 
 
+def observe_public_surface(module: ModuleType) -> dict[str, Any]:
+    """Transport the top-level surface without deciding whether it is correct."""
+
+    raw_all = getattr(module, "__all__", None)
+    observed_all = list(raw_all) if isinstance(raw_all, (list, tuple)) else None
+    observed_version = getattr(module, "__version__", None)
+    return {
+        "module": TOP_LEVEL_MODULE,
+        "observed_all": observed_all,
+        "observed_version": observed_version,
+    }
+
+
 def validate_public_surface(
     module: ModuleType,
     expected_all: Sequence[str],
@@ -253,10 +266,10 @@ def validate_public_surface(
 ) -> dict[str, Any]:
     """Validate the exact top-level denominator without invoking an entry."""
 
-    raw_all = getattr(module, "__all__", None)
-    if not isinstance(raw_all, (list, tuple)):
+    observation = observe_public_surface(module)
+    observed_all = observation["observed_all"]
+    if observed_all is None:
         raise TypeError("top-level __all__ must be a list or tuple")
-    observed_all = list(raw_all)
     if len(observed_all) != len(set(observed_all)):
         raise ValueError("top-level __all__ contains duplicate names")
     expected = list(expected_all)
@@ -267,7 +280,7 @@ def validate_public_surface(
             "top-level public surface mismatch: "
             f"count={len(observed_all)}, missing={missing}, unexpected={unexpected}"
         )
-    observed_version = getattr(module, "__version__", None)
+    observed_version = observation["observed_version"]
     if observed_version != expected_version:
         raise ValueError(
             f"version mismatch: expected {expected_version!r}, observed {observed_version!r}"
@@ -456,15 +469,15 @@ class PublicUnitAdapter:
         args: Sequence[Any] = (),
         kwargs: Mapping[str, Any] | None = None,
     ) -> dict[str, Any]:
-        function = self.resolve(entry)
-        decoded_args = [decode_fixture(arg) for arg in args]
-        decoded_kwargs = {
-            key: decode_fixture(value) for key, value in (kwargs or {}).items()
-        }
         ordinal = len(self._calls) + 1
         self._entry_invocations[entry] += 1
         call_id = f"call-{ordinal:06d}"
         try:
+            function = self.resolve(entry)
+            decoded_args = [decode_fixture(arg) for arg in args]
+            decoded_kwargs = {
+                key: decode_fixture(value) for key, value in (kwargs or {}).items()
+            }
             returned = function(*decoded_args, **decoded_kwargs)
         except Exception as error:  # transport the Candidate error; do not classify it here
             event = {
