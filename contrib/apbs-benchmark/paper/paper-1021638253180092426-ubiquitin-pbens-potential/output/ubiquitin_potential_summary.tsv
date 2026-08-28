@@ -1,0 +1,2 @@
+apbs_version	energy_kj_mol	grid_x	grid_y	grid_z	spacing_a	origin_x_a	origin_y_a	origin_z_a	node_count	potential_min_kt_e	potential_max_kt_e	potential_mean_kt_e	potential_rms_kt_e	dx_sha256
+3.4.1	73528.0440222	257	257	257	0.5	-33.218	-34.918	-46.0575	16974593	-626.4584	568.4045	0.0283028944648	3.61477609398	ae6a6d6bd5d331c5eb2abf84d24408c6143f2b52cd89eeef955666d759f85a73

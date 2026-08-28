@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "apbs_version": "3.4.1",
+  "binding_energy_kj_mol": -54.05979017066,
+  "d_binding_energy_d_solvent_dielectric": 0.28625817910004514,
+  "step_halving_relative_difference": 1.068964929583148e-06,
+  "host_solves_per_objective": 3,
+  "directional_fd_objective_calls": 2,
+  "candidate_imports": 0,
+  "candidate_calls": 0
+}
