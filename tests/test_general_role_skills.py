@@ -302,6 +302,38 @@ def test_scope_tripwire_normalizes_the_legacy_research_scope_alias():
         assert "INSUFFICIENT_RESEARCH_SCOPE" in release
 
 
+def test_successor_scope_review_is_delta_aware_without_a_new_schema():
+    scope = skill("adct-scope-reviewer")
+
+    for term in (
+        "predecessor and successor `scope_frozen` identities",
+        "exact diff",
+        "changed rows",
+        "adjacent families",
+        "unchanged rows",
+        "evidence identities are unchanged",
+        "full scope review",
+        "reviewed_changed",
+        "checked_adjacent",
+        "reused_unchanged",
+        "not_checked",
+        "no mandatory delta artifact or schema",
+    ):
+        assert term in scope, term
+
+    for name in ("OPEN_DESIGN_RELEASE_V3.md", "OPEN_DESIGN_RELEASE_V3.zh-CN.md"):
+        release = (ROOT / "docs" / name).read_text(encoding="utf-8")
+        normalized = " ".join(release.split())
+        for term in (
+            "predecessor and successor `scope_frozen` identities",
+            "reviewed_changed",
+            "checked_adjacent",
+            "reused_unchanged",
+            "not_checked",
+        ):
+            assert term in normalized, (name, term)
+
+
 def test_engineering_reviewer_anchors_on_acceptance_boundary_and_support_table():
     engineering = skill("adct-engineering-reviewer")
     normalized = " ".join(engineering.split())

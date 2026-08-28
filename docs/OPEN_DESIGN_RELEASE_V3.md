@@ -148,6 +148,13 @@ Rules:
   identity. Refresh affected public/hidden pools; when the tripwire is armed,
   the external Scope gate must approve that identity before affected
   implementation resumes.
+- Successor Scope Review is delta-aware: its inputs include the predecessor and
+  successor `scope_frozen` identities and exact diff. The reviewer scans the
+  whole successor audit, rechecks changed rows and affected adjacent families,
+  and reuses an unchanged row only when its content and evidence identities are
+  unchanged. Unclear or product-spine-wide impact upgrades to a full review.
+  The receipt records `reviewed_changed`, `checked_adjacent`,
+  `reused_unchanged`, and `not_checked`; no new delta schema is required.
 - After merge, verify that the reviewed tree and artifact digests are unchanged
   and emit a merge-binding receipt; a merge that changes executable bytes
   creates a new Candidate identity.

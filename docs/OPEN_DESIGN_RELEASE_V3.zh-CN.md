@@ -123,6 +123,11 @@ identity_join_pass -> registrar proposal -> Registration Review
 - Candidate 冻结前的 scope-to-delivery 核对若改变审计、路线、纳入交付或真实 workflow
   承诺，必须产生 successor `scope_frozen` identity，并刷新受影响的 public/hidden pools；
   tripwire 已触发时，受影响实现恢复前必须由外部 Scope 门批准该 identity。
+- Successor Scope Review 采用 delta-aware 方式：输入包括 predecessor and successor
+  `scope_frozen` identities 与 exact diff。Reviewer 浏览完整 successor audit，重查 changed
+  rows 和受影响的 adjacent families；只有内容与 evidence identities 均未变化的行才复用。
+  影响边界不清或跨越产品主干时升级为 full scope review。收据记录
+  `reviewed_changed`、`checked_adjacent`、`reused_unchanged`、`not_checked`；不新增 delta schema。
 - 合并后验证 reviewed tree 与 artifact digests 未变并生成 merge-binding receipt；
   改变可执行字节的合并形成新 Candidate identity。
 - Utility 证据只追加，可在注册前后完成。负面或缺失 utility 不阻止有界正确性注册，
