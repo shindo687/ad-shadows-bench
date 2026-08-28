@@ -1,0 +1,56 @@
+read 
+    mol pqr built_parse.pqr
+end
+
+# LYSOZYME SOLVATION ENERGY -- SOLVATED STATE
+elec name lys-solv
+    mg-manual
+    dime 257 161 257 
+    glen 50 40 50 
+#    glen 69.43 61.38 77.82
+    gcent mol 1
+    mol 1
+    lpbe
+    bcfl mdh
+    ion charge 1 conc 0.15 radius 2.0                
+    ion charge -1 conc 0.15 radius 2.0      
+    pdie 4.0
+    sdie 80.00
+    chgm spl2
+    srfm mol
+    srad 1.4
+    swin 0.3
+	sdens 50.0
+    temp 300.00
+    calcenergy total
+    calcforce no            
+end
+
+# LYSOZYME SOLVATION ENERGY -- REFERENCE STATE
+elec name lys-ref
+    mg-manual
+    dime 257 161 257 
+    glen 50 40 50 
+#    glen 69.43 61.38 77.82
+    gcent mol 1
+    mol 1
+    lpbe
+    bcfl mdh
+    ion charge 1 conc 0.00 radius 2.0                
+    ion charge -1 conc 0.00 radius 2.0 
+    pdie 4.0
+    sdie 4.00
+    chgm spl2
+    srfm mol
+    srad 1.4
+    swin 0.3      
+	sdens 50.0
+    temp 300.00
+    calcenergy total
+    calcforce no
+end
+
+# Lysozyme solvation energy
+print elecEnergy lys-solv - lys-ref end
+
+quit
