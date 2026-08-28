@@ -794,8 +794,12 @@
   "fuel_cell_drainage_and_invasion": {
     "drainage_pc_pa": {
       "finite": false,
-      "max": Infinity,
-      "mean": Infinity,
+      "max": {
+        "$openpnm_nonfinite_float": "positive-infinity"
+      },
+      "mean": {
+        "$openpnm_nonfinite_float": "positive-infinity"
+      },
       "min": 43332.254012492296,
       "sha256_float64_le": "8772c9e6f0fc6670f1be39620b14740ca3dd1768ab6ae451273890f46c328ea5",
       "shape": [
@@ -1564,7 +1568,7 @@
       ]
     }
   },
-  "schema_version": "openpnm-paper-derived-original-v1",
+  "schema_version": "openpnm-paper-derived-original-v2",
   "software": {
     "name": "openpnm",
     "version": "3.6.4"

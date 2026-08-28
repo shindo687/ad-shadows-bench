@@ -6,11 +6,12 @@ from __future__ import annotations
 import argparse
 import copy
 import hashlib
-import json
 from pathlib import Path
 
 import numpy as np
 import openpnm as op
+
+from snapshot_codec import write_snapshot
 
 
 def describe(value):
@@ -1049,7 +1050,7 @@ def main():
     parser.add_argument("--json-out", type=Path, required=True)
     args = parser.parse_args()
     payload = {
-        "schema_version": "openpnm-paper-derived-original-v1",
+        "schema_version": "openpnm-paper-derived-original-v2",
         "software": {"name": "openpnm", "version": op.__version__},
         "paper_sources": [
             {"paper_id": "paper:812643038491836417", "doi": "10.1016/j.cageo.2020.104505"},
@@ -1086,7 +1087,7 @@ def main():
         "status": "PASS",
     }
     args.json_out.parent.mkdir(parents=True, exist_ok=True)
-    args.json_out.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n")
+    write_snapshot(args.json_out, payload)
     print("OpenPNM paper-derived integrations: PASS")
 
 
