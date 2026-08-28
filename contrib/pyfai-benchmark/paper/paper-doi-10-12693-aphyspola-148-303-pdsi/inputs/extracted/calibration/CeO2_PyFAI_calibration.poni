@@ -1,0 +1,12 @@
+# Nota: C-Order, 1 refers to the Y axis, 2 to the X axis 
+# Calibration done at Fri Nov 24 11:57:07 2023
+poni_version: 2
+Detector: PilatusCdTe2M
+Detector_config: {}
+Distance: 0.28286462142069235
+Poni1: 0.15346382993026023
+Poni2: 0.12218079248725056
+Rot1: 0.006228544083047621
+Rot2: 0.0031649241643450466
+Rot3: -8.903805590578004e-08
+Wavelength: 1.687460014948828e-11

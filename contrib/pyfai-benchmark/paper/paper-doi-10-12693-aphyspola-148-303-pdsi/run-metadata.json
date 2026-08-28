@@ -1,0 +1,22 @@
+{
+  "candidate_calls": 0,
+  "candidate_imports": 0,
+  "command": "/home/hsh/code/ML/Matrix-lab/lcm-benchmark/software-tests/pyfai/.venv/bin/python /home/hsh/code/ML/Matrix-lab/lcm-benchmark/software-tests/pyfai/paper/paper-doi-10-12693-aphyspola-148-303-pdsi/runtests.py",
+  "finished_at_utc": "2026-08-26T11:33:25.059417+00:00",
+  "input_bytes": 7849247,
+  "peak_rss_kib": 1188172,
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "python": "3.13.12 | packaged by conda-forge | (main, Feb  5 2026, 05:53:46) [GCC 14.3.0]",
+  "schema_version": "pyfai-pdsi-run-metadata-v1",
+  "scientific_calculation_wall_s": 2.8519242990005296,
+  "started_at_utc": "2026-08-26T11:33:22.197414+00:00",
+  "status": "PASS",
+  "versions": {
+    "fabio": "2026.6.0",
+    "h5py": "3.16.0",
+    "numpy": "2.5.2",
+    "pyFAI": "2026.5.0",
+    "scipy": "1.18.1"
+  },
+  "working_directory": "/home/hsh/code/ML/Matrix-lab/lcm-benchmark"
+}

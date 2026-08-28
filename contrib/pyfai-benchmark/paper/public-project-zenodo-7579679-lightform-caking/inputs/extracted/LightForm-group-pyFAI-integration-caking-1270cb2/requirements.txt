@@ -1,0 +1,6 @@
+jupyter
+pyFAI
+xrdfit
+fabio
+numpy
+pyyaml

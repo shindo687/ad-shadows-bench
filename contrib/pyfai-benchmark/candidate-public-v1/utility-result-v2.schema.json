@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:matrixlab:adct:pyfai-public-utility-v2",
+  "additionalProperties": false,
+  "properties": {
+    "artifact": {"type": "object"},
+    "benchmark_contract": {"type": "object"},
+    "candidate_identity": {"type": "object"},
+    "cases": {"type": "array", "minItems": 6, "maxItems": 6},
+    "claims": {"type": "array"},
+    "correctness_prerequisite": {"type": "object"},
+    "environment": {"type": "object"},
+    "format": {"const": "adct-pyfai-public-utility-v2"},
+    "host_identity": {"type": "object"},
+    "independent_fd_worker": {"type": "object"},
+    "nonclaims": {"type": "array"},
+    "preserved_prior_results": {"type": "array", "minItems": 4, "maxItems": 4},
+    "problem_identity": {"type": "object"},
+    "status": {"const": "utility_complete"}
+  },
+  "required": [
+    "artifact", "benchmark_contract", "candidate_identity", "cases", "claims",
+    "correctness_prerequisite", "environment", "format", "host_identity",
+    "independent_fd_worker", "nonclaims", "preserved_prior_results",
+    "problem_identity", "status"
+  ],
+  "title": "pyFAI-AD v1 public utility with independent Host FD",
+  "type": "object"
+}

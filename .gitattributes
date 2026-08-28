@@ -1,0 +1,14 @@
+# Byte-preserved upstream scientific inputs. Whitespace is source data here.
+contrib/pyfai-benchmark/paper/paper-doi-10-12693-aphyspola-148-303-pdsi/inputs/downloads/README.txt -whitespace
+contrib/pyfai-benchmark/paper/paper-doi-10-12693-aphyspola-148-303-pdsi/inputs/extracted/calibration/CeO2_PyFAI_calibration.poni -whitespace
+contrib/pyfai-benchmark/paper/paper-doi-10-12693-aphyspola-148-303-pdsi/inputs/extracted/data_analysis/Pd_as_grown/3_f_12_s_2_p2_dkf409_pd_20nm_00002_scan_bkg_0.dia -whitespace
+contrib/pyfai-benchmark/paper/paper-doi-10-12693-aphyspola-148-303-pdsi/inputs/extracted/data_analysis/Pd_as_grown/3_f_12_s_2_p2_dkf409_pd_20nm_00002_scan_bkg_0.lst -whitespace
+contrib/pyfai-benchmark/paper/paper-doi-10-12693-aphyspola-148-303-pdsi/inputs/extracted/data_analysis/Pd_as_grown/3_f_12_s_2_p2_dkf409_pd_20nm_00002_scan_bkg_0.xy -whitespace
+contrib/pyfai-benchmark/paper/paper-doi-10-12693-aphyspola-148-303-pdsi/inputs/extracted/integrated_1D_patterns/Integration_JSON.json -whitespace
+contrib/pyfai-benchmark/paper/paper-doi-10-12693-aphyspola-148-303-pdsi/inputs/extracted/integrated_1D_patterns/as_grown_samples/1_f_12_s_2_p2_dkf409_pd_20nm_00002_scan_0.dat -whitespace
+contrib/pyfai-benchmark/paper/paper-doi-10-12693-aphyspola-148-303-pdsi/inputs/extracted/integrated_1D_patterns/as_grown_samples_bkg/3_f_12_s_2_p2_dkf409_pd_20nm_00002_scan_bkg_0.dat -whitespace
+contrib/pyfai-benchmark/paper/public-project-zenodo-7579679-lightform-caking/inputs/extracted/LightForm-group-pyFAI-integration-caking-1270cb2/README.md -whitespace
+contrib/pyfai-benchmark/paper/public-project-zenodo-7579679-lightform-caking/inputs/extracted/LightForm-group-pyFAI-integration-caking-1270cb2/example-analysis/integrated.dat -whitespace
+contrib/pyfai-benchmark/paper/public-project-zenodo-7579679-lightform-caking/inputs/extracted/LightForm-group-pyFAI-integration-caking-1270cb2/example-calibration/DLS_CeO2_1200mm.poni -whitespace
+contrib/pyfai-benchmark/paper/public-project-zenodo-7579679-lightform-caking/inputs/extracted/LightForm-group-pyFAI-integration-caking-1270cb2/example-calibration/DLS_CeO2_1200mm_pyFAI.poni -whitespace
+contrib/pyfai-benchmark/paper/public-project-zenodo-7579679-lightform-caking/inputs/extracted/LightForm-group-pyFAI-integration-caking-1270cb2/notebooks/pyFAI_analysis_functions.py -whitespace

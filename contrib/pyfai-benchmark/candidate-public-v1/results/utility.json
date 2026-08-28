@@ -1,0 +1,1473 @@
+{
+  "artifact": {
+    "filename": "pyfai_ad-0.1.1-py3-none-any.whl",
+    "sha256": "346bcc75590780cb7e17c1d69f790151aa53dd03d1207ac2d17c89e617e6b2da"
+  },
+  "benchmark_contract": {
+    "ad_method": "JIT-compiled JAX reverse-mode value_and_grad through pyfai_ad static CSR integration",
+    "fd_selection": "minimum adjacent full-gradient max-absolute change over the declared scan",
+    "fd_steps": [
+      0.01,
+      0.003,
+      0.001,
+      0.0003,
+      0.0001,
+      3e-05,
+      1e-05
+    ],
+    "negative_speedups_preserved": true,
+    "no_ad_method": "pinned pyFAI Host CSR primal with coordinate-wise calibrated central finite differences",
+    "paired_order": "calibration, AD, no-AD FD; each in a fresh single-thread process",
+    "product": "full gradient of a scalar weighted 1D integrated-profile loss with respect to flat-field coefficients",
+    "raw_repetitions_per_arm": 7,
+    "same_product": true,
+    "warmups_per_arm": 2
+  },
+  "candidate_identity": {
+    "commit": "c9b148cde21937af389d9cacb5b9cb0d878e500c",
+    "repository": "https://git.gewu-lab.ai/matrixlab/sci-ad-shadows/pyfai-ad-package-v1.git",
+    "tree": "dcdc77eafda1076bcf83c0ea5b33b770eca3fddf"
+  },
+  "cases": [
+    {
+      "accuracy": {
+        "acceptance": {
+          "gradient_max_relative_to_fd_scale_max": 5e-05,
+          "gradient_relative_l2_error_max": 5e-05,
+          "value_absolute_error_max": 2e-05
+        },
+        "gradient_max_absolute_error": 0.0023262112494819576,
+        "gradient_max_relative_to_fd_scale": 1.2428288484880228e-05,
+        "gradient_relative_l2_error": 1.5236861808715482e-05,
+        "pass": true,
+        "value_absolute_error": 4.720210400321889e-07
+      },
+      "ad": {
+        "case_id": "pixels-64-p4",
+        "differentiated_evaluations_per_gradient": 1,
+        "first_call_wall_seconds": 0.11282175872474909,
+        "gradient": [
+          -187.16835721084325,
+          -39.30688003837173,
+          29.025231440194297,
+          6.872462954425042
+        ],
+        "median_wall_seconds": 0.00010508950799703598,
+        "method": "jax_reverse_mode",
+        "nnz": 13583,
+        "peak_rss_kib": 333280,
+        "raw_repetition_wall_seconds": [
+          0.00016418658196926117,
+          0.00010508950799703598,
+          0.00010701362043619156,
+          0.0001434478908777237,
+          0.00010193884372711182,
+          9.880773723125458e-05,
+          9.914394468069077e-05
+        ],
+        "setup_wall_seconds": 0.023930581286549568,
+        "stderr": "",
+        "stdout": "",
+        "subprocess_wall_seconds": 1.2915323376655579,
+        "value": 2.2477199823004916,
+        "warmup_wall_seconds": [
+          0.00017100293189287186,
+          0.00015177391469478607
+        ]
+      },
+      "case_id": "pixels-64-p4",
+      "dimensions": {
+        "bins": 128,
+        "nnz": 13583,
+        "parameters": 4,
+        "pixels": 4096,
+        "shape": [
+          64,
+          64
+        ]
+      },
+      "fd_calibration": {
+        "adjacent_max_abs_changes": [
+          0.26579403777452626,
+          0.023904994757032227,
+          0.0018401548744009233,
+          0.007446586857504656,
+          0.008160844871724748,
+          0.019956795357011003
+        ],
+        "case_id": "pixels-64-p4",
+        "chosen_gradient": [
+          -187.17068342209274,
+          -39.30564223118882,
+          29.024123296212068,
+          6.873188974698685
+        ],
+        "chosen_step": 0.001,
+        "function_evaluations": 56,
+        "method": "central_fd_calibration",
+        "peak_rss_kib": 257132,
+        "setup_wall_seconds": 0.023751468397676945,
+        "stderr": "",
+        "stdout": "",
+        "steps": [
+          {
+            "gradient": [
+              -187.4603824546243,
+              -39.226215282957135,
+              28.971771201377905,
+              6.905890926647951
+            ],
+            "step": 0.01,
+            "wall_seconds": 0.0008955541998147964
+          },
+          {
+            "gradient": [
+              -187.19458841684977,
+              -39.299715639506665,
+              29.020303172708687,
+              6.875530554917593
+            ],
+            "step": 0.003,
+            "wall_seconds": 0.0006600832566618919
+          },
+          {
+            "gradient": [
+              -187.17068342209274,
+              -39.30564223118882,
+              29.024123296212068,
+              6.873188974698685
+            ],
+            "step": 0.001,
+            "wall_seconds": 0.000660390593111515
+          },
+          {
+            "gradient": [
+              -187.16902872791894,
+              -39.30380207631442,
+              29.02581057530718,
+              6.871658141444452
+            ],
+            "step": 0.0003,
+            "wall_seconds": 0.0006510317325592041
+          },
+          {
+            "gradient": [
+              -187.1715394745599,
+              -39.311248663171924,
+              29.018908913269748,
+              6.866370644711406
+            ],
+            "step": 0.0001,
+            "wall_seconds": 0.000655551441013813
+          },
+          {
+            "gradient": [
+              -187.16337862968817,
+              -39.30948012843919,
+              29.011347021838198,
+              6.866266566622295
+            ],
+            "step": 3e-05,
+            "wall_seconds": 0.000638151541352272
+          },
+          {
+            "gradient": [
+              -187.15062579008898,
+              -39.3294369237962,
+              28.994011190741627,
+              6.874470289974787
+            ],
+            "step": 1e-05,
+            "wall_seconds": 0.0006556976586580276
+          }
+        ],
+        "subprocess_wall_seconds": 1.1831902610138059
+      },
+      "no_ad_fd": {
+        "case_id": "pixels-64-p4",
+        "first_call_wall_seconds": 0.0009595025330781937,
+        "gradient": [
+          -187.17068342209274,
+          -39.30564223118882,
+          29.024123296212068,
+          6.873188974698685
+        ],
+        "median_wall_seconds": 0.0007418040186166763,
+        "method": "pyfai_no_ad_central_fd",
+        "nnz": 13583,
+        "peak_rss_kib": 257044,
+        "primal_evaluations_per_gradient": 8,
+        "raw_repetition_wall_seconds": [
+          0.000792626291513443,
+          0.0007379930466413498,
+          0.0007673893123865128,
+          0.000752156600356102,
+          0.0007418040186166763,
+          0.0007156999781727791,
+          0.0007381951436400414
+        ],
+        "setup_wall_seconds": 0.02404041402041912,
+        "stderr": "",
+        "stdout": "",
+        "step": 0.001,
+        "subprocess_wall_seconds": 1.1932153860107064,
+        "value": 2.2477204543215317,
+        "warmup_wall_seconds": [
+          0.0007805926725268364,
+          0.0007593315094709396
+        ]
+      },
+      "speedup": 7.058782867625555,
+      "speedup_classification": "positive",
+      "speedups": {
+        "first_call_including_ad_compile": {
+          "classification": "nonpositive_preserved",
+          "ratio": 0.008504587624973026
+        },
+        "steady_state": {
+          "classification": "positive",
+          "ratio": 7.058782867625555
+        },
+        "whole_subprocess": {
+          "classification": "nonpositive_preserved",
+          "ratio": 0.9238757336633482
+        }
+      }
+    },
+    {
+      "accuracy": {
+        "acceptance": {
+          "gradient_max_relative_to_fd_scale_max": 5e-05,
+          "gradient_relative_l2_error_max": 5e-05,
+          "value_absolute_error_max": 2e-05
+        },
+        "gradient_max_absolute_error": 0.0010533719702225108,
+        "gradient_max_relative_to_fd_scale": 4.252995592426227e-06,
+        "gradient_relative_l2_error": 5.53176974947639e-06,
+        "pass": true,
+        "value_absolute_error": 4.1404075723505684e-09
+      },
+      "ad": {
+        "case_id": "pixels-128-p4",
+        "differentiated_evaluations_per_gradient": 1,
+        "first_call_wall_seconds": 0.29385408479720354,
+        "gradient": [
+          -247.67815784735967,
+          -125.49364211299827,
+          -29.855271879187164,
+          -0.21464187501727627
+        ],
+        "median_wall_seconds": 0.0004889564588665962,
+        "method": "jax_reverse_mode",
+        "nnz": 63424,
+        "peak_rss_kib": 350748,
+        "raw_repetition_wall_seconds": [
+          0.00047213584184646606,
+          0.0005622273311018944,
+          0.0004889564588665962,
+          0.0005002403631806374,
+          0.0005049146711826324,
+          0.0004785098135471344,
+          0.0004819165915250778
+        ],
+        "setup_wall_seconds": 0.04848448187112808,
+        "stderr": "",
+        "stdout": "",
+        "subprocess_wall_seconds": 1.6034673750400543,
+        "value": 3.0659377359149116,
+        "warmup_wall_seconds": [
+          0.0006459960713982582,
+          0.0006111133843660355
+        ]
+      },
+      "case_id": "pixels-128-p4",
+      "dimensions": {
+        "bins": 256,
+        "nnz": 63424,
+        "parameters": 4,
+        "pixels": 16384,
+        "shape": [
+          128,
+          128
+        ]
+      },
+      "fd_calibration": {
+        "adjacent_max_abs_changes": [
+          0.5222655209187792,
+          0.04596810143780772,
+          0.006333316112630882,
+          0.00614424454431628,
+          0.014033376241062712,
+          0.04460556711401864
+        ],
+        "case_id": "pixels-128-p4",
+        "chosen_gradient": [
+          -247.67765386316535,
+          -125.49271789217129,
+          -29.854861305348795,
+          -0.21358850304705376
+        ],
+        "chosen_step": 0.0003,
+        "function_evaluations": 56,
+        "method": "central_fd_calibration",
+        "peak_rss_kib": 261072,
+        "setup_wall_seconds": 0.03176963794976473,
+        "stderr": "",
+        "stdout": "",
+        "steps": [
+          {
+            "gradient": [
+              -248.25222080163456,
+              -125.70495816792364,
+              -29.94934090997181,
+              -0.22763472282993913
+            ],
+            "step": 0.01,
+            "wall_seconds": 0.002769758924841881
+          },
+          {
+            "gradient": [
+              -247.72995528071579,
+              -125.51258146399532,
+              -29.8636659098442,
+              -0.215770282659807
+            ],
+            "step": 0.003,
+            "wall_seconds": 0.0025004977360367775
+          },
+          {
+            "gradient": [
+              -247.68398717927798,
+              -125.49562780097733,
+              -29.85623615364874,
+              -0.21406727882378185
+            ],
+            "step": 0.001,
+            "wall_seconds": 0.0024860240519046783
+          },
+          {
+            "gradient": [
+              -247.67765386316535,
+              -125.49271789217129,
+              -29.854861305348795,
+              -0.21358850304705376
+            ],
+            "step": 0.0003,
+            "wall_seconds": 0.002456074580550194
+          },
+          {
+            "gradient": [
+              -247.67150961862103,
+              -125.49392696025396,
+              -29.856954602029973,
+              -0.21656577116280218
+            ],
+            "step": 0.0001,
+            "wall_seconds": 0.002476000227034092
+          },
+          {
+            "gradient": [
+              -247.67794140991097,
+              -125.4936353591122,
+              -29.857322243120876,
+              -0.20253239492173947
+            ],
+            "step": 3e-05,
+            "wall_seconds": 0.002475910820066929
+          },
+          {
+            "gradient": [
+              -247.722546977025,
+              -125.51918136398665,
+              -29.853660068090978,
+              -0.18818364255768213
+            ],
+            "step": 1e-05,
+            "wall_seconds": 0.002455437555909157
+          }
+        ],
+        "subprocess_wall_seconds": 1.2413001861423254
+      },
+      "no_ad_fd": {
+        "case_id": "pixels-128-p4",
+        "first_call_wall_seconds": 0.0034288065508008003,
+        "gradient": [
+          -247.67765386316535,
+          -125.49271789217129,
+          -29.854861305348795,
+          -0.21358850304705376
+        ],
+        "median_wall_seconds": 0.0037951068952679634,
+        "method": "pyfai_no_ad_central_fd",
+        "nnz": 63424,
+        "peak_rss_kib": 260824,
+        "primal_evaluations_per_gradient": 8,
+        "raw_repetition_wall_seconds": [
+          0.0038935812190175056,
+          0.0038011381402611732,
+          0.0042633963748812675,
+          0.0037059029564261436,
+          0.0037951068952679634,
+          0.002761230804026127,
+          0.002692321315407753
+        ],
+        "setup_wall_seconds": 0.031984864734113216,
+        "stderr": "",
+        "stdout": "",
+        "step": 0.0003,
+        "subprocess_wall_seconds": 1.3754738606512547,
+        "value": 3.065937731774504,
+        "warmup_wall_seconds": [
+          0.003092922270298004,
+          0.004307526163756847
+        ]
+      },
+      "speedup": 7.761645902101471,
+      "speedup_classification": "positive",
+      "speedups": {
+        "first_call_including_ad_compile": {
+          "classification": "nonpositive_preserved",
+          "ratio": 0.011668398460981444
+        },
+        "steady_state": {
+          "classification": "positive",
+          "ratio": 7.761645902101471
+        },
+        "whole_subprocess": {
+          "classification": "nonpositive_preserved",
+          "ratio": 0.8578121900465207
+        }
+      }
+    },
+    {
+      "accuracy": {
+        "acceptance": {
+          "gradient_max_relative_to_fd_scale_max": 5e-05,
+          "gradient_relative_l2_error_max": 5e-05,
+          "value_absolute_error_max": 2e-05
+        },
+        "gradient_max_absolute_error": 0.002634984838039145,
+        "gradient_max_relative_to_fd_scale": 6.389433439706349e-06,
+        "gradient_relative_l2_error": 6.472298688635028e-06,
+        "pass": true,
+        "value_absolute_error": 7.490275510946276e-08
+      },
+      "ad": {
+        "case_id": "pixels-256-p4",
+        "differentiated_evaluations_per_gradient": 1,
+        "first_call_wall_seconds": 0.6377186747267842,
+        "gradient": [
+          -412.39554546342697,
+          -290.55406977564513,
+          -155.06786797814522,
+          -69.1531790548537
+        ],
+        "median_wall_seconds": 0.0014061043038964272,
+        "method": "jax_reverse_mode",
+        "nnz": 277583,
+        "peak_rss_kib": 415416,
+        "raw_repetition_wall_seconds": [
+          0.001513647846877575,
+          0.001452939584851265,
+          0.0014061043038964272,
+          0.0014206841588020325,
+          0.0013724081218242645,
+          0.0013729454949498177,
+          0.0013881148770451546
+        ],
+        "setup_wall_seconds": 0.04455617442727089,
+        "stderr": "",
+        "stdout": "",
+        "subprocess_wall_seconds": 1.892838810570538,
+        "value": 4.690387783858383,
+        "warmup_wall_seconds": [
+          0.0020640380680561066,
+          0.0020574061200022697
+        ]
+      },
+      "case_id": "pixels-256-p4",
+      "dimensions": {
+        "bins": 512,
+        "nnz": 277583,
+        "parameters": 4,
+        "pixels": 65536,
+        "shape": [
+          256,
+          256
+        ]
+      },
+      "fd_calibration": {
+        "adjacent_max_abs_changes": [
+          1.6086289926549853,
+          0.14065758651327087,
+          0.01669153439343063,
+          0.006964572530478108,
+          0.013850977082341842,
+          0.04548916622644583
+        ],
+        "case_id": "pixels-256-p4",
+        "chosen_gradient": [
+          -412.3972591473221,
+          -290.55284698559154,
+          -155.07050296298326,
+          -69.15388151622774
+        ],
+        "chosen_step": 0.0003,
+        "function_evaluations": 56,
+        "method": "central_fd_calibration",
+        "peak_rss_kib": 273472,
+        "setup_wall_seconds": 0.0452205166220665,
+        "stderr": "",
+        "stdout": "",
+        "steps": [
+          {
+            "gradient": [
+              -414.16323726088376,
+              -291.76455411438684,
+              -155.9490789801881,
+              -69.78752747171785
+            ],
+            "step": 0.01,
+            "wall_seconds": 0.011050981469452381
+          },
+          {
+            "gradient": [
+              -412.5546082682288,
+              -290.6628587701567,
+              -155.14713437937422,
+              -69.21030164455229
+            ],
+            "step": 0.003,
+            "wall_seconds": 0.010729389265179634
+          },
+          {
+            "gradient": [
+              -412.4139506817155,
+              -290.5666394214879,
+              -155.0773016123599,
+              -69.1595117629089
+            ],
+            "step": 0.001,
+            "wall_seconds": 0.010612955316901207
+          },
+          {
+            "gradient": [
+              -412.3972591473221,
+              -290.55284698559154,
+              -155.07050296298326,
+              -69.15388151622774
+            ],
+            "step": 0.0003,
+            "wall_seconds": 0.011009647510945797
+          },
+          {
+            "gradient": [
+              -412.3941521906271,
+              -290.559811558122,
+              -155.06487149386848,
+              -69.15283138346773
+            ],
+            "step": 0.0001,
+            "wall_seconds": 0.01066411379724741
+          },
+          {
+            "gradient": [
+              -412.3966449981401,
+              -290.5705364552702,
+              -155.07872247095082,
+              -69.16093266311485
+            ],
+            "step": 3e-05,
+            "wall_seconds": 0.010634058155119419
+          },
+          {
+            "gradient": [
+              -412.3511558319137,
+              -290.55318157102937,
+              -155.06479768641057,
+              -69.17805745514372
+            ],
+            "step": 1e-05,
+            "wall_seconds": 0.010663828812539577
+          }
+        ],
+        "subprocess_wall_seconds": 1.32530084438622
+      },
+      "no_ad_fd": {
+        "case_id": "pixels-256-p4",
+        "first_call_wall_seconds": 0.011946492828428745,
+        "gradient": [
+          -412.3972591473221,
+          -290.55284698559154,
+          -155.07050296298326,
+          -69.15388151622774
+        ],
+        "median_wall_seconds": 0.01169824693351984,
+        "method": "pyfai_no_ad_central_fd",
+        "nnz": 277583,
+        "peak_rss_kib": 273972,
+        "primal_evaluations_per_gradient": 8,
+        "raw_repetition_wall_seconds": [
+          0.011676156893372536,
+          0.012537680566310883,
+          0.01169824693351984,
+          0.011685195378959179,
+          0.011677779257297516,
+          0.011707323603332043,
+          0.011708981357514858
+        ],
+        "setup_wall_seconds": 0.04409251548349857,
+        "stderr": "",
+        "stdout": "",
+        "step": 0.0003,
+        "subprocess_wall_seconds": 1.3205851539969444,
+        "value": 4.690387858761138,
+        "warmup_wall_seconds": [
+          0.011808895505964756,
+          0.011715765111148357
+        ]
+      },
+      "speedup": 8.319615337996666,
+      "speedup_classification": "positive",
+      "speedups": {
+        "first_call_including_ad_compile": {
+          "classification": "nonpositive_preserved",
+          "ratio": 0.018733170756755624
+        },
+        "steady_state": {
+          "classification": "positive",
+          "ratio": 8.319615337996666
+        },
+        "whole_subprocess": {
+          "classification": "nonpositive_preserved",
+          "ratio": 0.6976743854902756
+        }
+      }
+    },
+    {
+      "accuracy": {
+        "acceptance": {
+          "gradient_max_relative_to_fd_scale_max": 5e-05,
+          "gradient_relative_l2_error_max": 5e-05,
+          "value_absolute_error_max": 2e-05
+        },
+        "gradient_max_absolute_error": 0.0007764909914556029,
+        "gradient_max_relative_to_fd_scale": 3.4809034528881253e-06,
+        "gradient_relative_l2_error": 3.4809034528881253e-06,
+        "pass": true,
+        "value_absolute_error": 3.6084506893629964e-07
+      },
+      "ad": {
+        "case_id": "params-128-p1",
+        "differentiated_evaluations_per_gradient": 1,
+        "first_call_wall_seconds": 0.2162895230576396,
+        "gradient": [
+          -223.0724594505817
+        ],
+        "median_wall_seconds": 0.0003474513068795204,
+        "method": "jax_reverse_mode",
+        "nnz": 63424,
+        "peak_rss_kib": 346688,
+        "raw_repetition_wall_seconds": [
+          0.0004797186702489853,
+          0.0003474513068795204,
+          0.0003352239727973938,
+          0.0005586845800280571,
+          0.0004906002432107925,
+          0.00034582335501909256,
+          0.0003457190468907356
+        ],
+        "setup_wall_seconds": 0.026698190718889236,
+        "stderr": "",
+        "stdout": "",
+        "subprocess_wall_seconds": 1.405655245296657,
+        "value": 2.316425071313523,
+        "warmup_wall_seconds": [
+          0.0004809238016605377,
+          0.0004981476813554764
+        ]
+      },
+      "case_id": "params-128-p1",
+      "dimensions": {
+        "bins": 256,
+        "nnz": 63424,
+        "parameters": 1,
+        "pixels": 16384,
+        "shape": [
+          128,
+          128
+        ]
+      },
+      "fd_calibration": {
+        "adjacent_max_abs_changes": [
+          0.5212901536805532,
+          0.045375914412773,
+          0.006879154416083111,
+          0.00011565516985001523,
+          0.006028042176524195,
+          0.0101401071539442
+        ],
+        "case_id": "params-128-p1",
+        "chosen_gradient": [
+          -223.07168295959025
+        ],
+        "chosen_step": 0.0003,
+        "function_evaluations": 14,
+        "method": "central_fd_calibration",
+        "peak_rss_kib": 259708,
+        "setup_wall_seconds": 0.027057272382080555,
+        "stderr": "",
+        "stdout": "",
+        "steps": [
+          {
+            "gradient": [
+              -223.64522818209966
+            ],
+            "step": 0.01,
+            "wall_seconds": 0.0007513193413615227
+          },
+          {
+            "gradient": [
+              -223.1239380284191
+            ],
+            "step": 0.003,
+            "wall_seconds": 0.0006031142547726631
+          },
+          {
+            "gradient": [
+              -223.07856211400633
+            ],
+            "step": 0.001,
+            "wall_seconds": 0.0005885781720280647
+          },
+          {
+            "gradient": [
+              -223.07168295959025
+            ],
+            "step": 0.0003,
+            "wall_seconds": 0.0005997540429234505
+          },
+          {
+            "gradient": [
+              -223.0717986147601
+            ],
+            "step": 0.0001,
+            "wall_seconds": 0.0005530109629034996
+          },
+          {
+            "gradient": [
+              -223.06577057258357
+            ],
+            "step": 3e-05,
+            "wall_seconds": 0.0006084209308028221
+          },
+          {
+            "gradient": [
+              -223.07591067973752
+            ],
+            "step": 1e-05,
+            "wall_seconds": 0.0005801348015666008
+          }
+        ],
+        "subprocess_wall_seconds": 1.1868578428402543
+      },
+      "no_ad_fd": {
+        "case_id": "params-128-p1",
+        "first_call_wall_seconds": 0.0010376041755080223,
+        "gradient": [
+          -223.07168295959025
+        ],
+        "median_wall_seconds": 0.0008879043161869049,
+        "method": "pyfai_no_ad_central_fd",
+        "nnz": 63424,
+        "peak_rss_kib": 259816,
+        "primal_evaluations_per_gradient": 2,
+        "raw_repetition_wall_seconds": [
+          0.0008857939392328262,
+          0.000883820466697216,
+          0.0008879043161869049,
+          0.0008705193176865578,
+          0.000935637392103672,
+          0.0009325193241238594,
+          0.000965924933552742
+        ],
+        "setup_wall_seconds": 0.02693713642656803,
+        "stderr": "",
+        "stdout": "",
+        "step": 0.0003,
+        "subprocess_wall_seconds": 1.193442809395492,
+        "value": 2.3164254321585918,
+        "warmup_wall_seconds": [
+          0.0009045079350471497,
+          0.0008332701399922371
+        ]
+      },
+      "speedup": 2.5554784184328536,
+      "speedup_classification": "positive",
+      "speedups": {
+        "first_call_including_ad_compile": {
+          "classification": "nonpositive_preserved",
+          "ratio": 0.004797292817699303
+        },
+        "steady_state": {
+          "classification": "positive",
+          "ratio": 2.5554784184328536
+        },
+        "whole_subprocess": {
+          "classification": "nonpositive_preserved",
+          "ratio": 0.8490295279648186
+        }
+      }
+    },
+    {
+      "accuracy": {
+        "acceptance": {
+          "gradient_max_relative_to_fd_scale_max": 5e-05,
+          "gradient_relative_l2_error_max": 5e-05,
+          "value_absolute_error_max": 2e-05
+        },
+        "gradient_max_absolute_error": 0.005679977818203952,
+        "gradient_max_relative_to_fd_scale": 1.9044239625598202e-05,
+        "gradient_relative_l2_error": 1.7773717121443053e-05,
+        "pass": true,
+        "value_absolute_error": 4.650049696408587e-07
+      },
+      "ad": {
+        "case_id": "params-128-p8",
+        "differentiated_evaluations_per_gradient": 1,
+        "first_call_wall_seconds": 0.23326847422868013,
+        "gradient": [
+          -298.24607120101297,
+          -212.7414827296762,
+          -106.19942206907194,
+          -26.578425916356338,
+          -109.53591463262588,
+          -58.05653100743403,
+          -9.577770091754381,
+          2.651245603593257
+        ],
+        "median_wall_seconds": 0.0004968782886862755,
+        "method": "jax_reverse_mode",
+        "nnz": 63424,
+        "peak_rss_kib": 356976,
+        "raw_repetition_wall_seconds": [
+          0.0005176840350031853,
+          0.0004676561802625656,
+          0.0005003046244382858,
+          0.0004898104816675186,
+          0.0004968782886862755,
+          0.0004933997988700867,
+          0.0005416441708803177
+        ],
+        "setup_wall_seconds": 0.029362176544964314,
+        "stderr": "",
+        "stdout": "",
+        "subprocess_wall_seconds": 1.4557307614013553,
+        "value": 5.1507028462727105,
+        "warmup_wall_seconds": [
+          0.0006842678412795067,
+          0.0004972778260707855
+        ]
+      },
+      "case_id": "params-128-p8",
+      "dimensions": {
+        "bins": 256,
+        "nnz": 63424,
+        "parameters": 8,
+        "pixels": 16384,
+        "shape": [
+          128,
+          128
+        ]
+      },
+      "fd_calibration": {
+        "adjacent_max_abs_changes": [
+          0.5282875279638688,
+          0.046702312620595876,
+          0.005313434506149406,
+          0.008661444040541255,
+          0.026938857667545335,
+          0.07310507378713282
+        ],
+        "case_id": "params-128-p8",
+        "chosen_gradient": [
+          -298.25175117883117,
+          -212.74333073007145,
+          -106.20057997438525,
+          -26.578692488331335,
+          -109.53508481391071,
+          -58.059593377393966,
+          -9.577933043074971,
+          2.6532176386324657
+        ],
+        "chosen_step": 0.001,
+        "function_evaluations": 112,
+        "method": "central_fd_calibration",
+        "peak_rss_kib": 261116,
+        "setup_wall_seconds": 0.029266873374581337,
+        "stderr": "",
+        "stdout": "",
+        "steps": [
+          {
+            "gradient": [
+              -298.82674101941564,
+              -212.95538990889816,
+              -106.29187780185734,
+              -26.59179736279342,
+              -109.45886229364774,
+              -58.3474057451038,
+              -9.62227961262423,
+              2.8640230415967416
+            ],
+            "step": 0.01,
+            "wall_seconds": 0.005384252406656742
+          },
+          {
+            "gradient": [
+              -298.29845349145177,
+              -212.76064427582244,
+              -106.20783739078983,
+              -26.57964872535053,
+              -109.5290330308171,
+              -58.082647854354796,
+              -9.58181060659058,
+              2.6703113257826594
+            ],
+            "step": 0.003,
+            "wall_seconds": 0.005262150429189205
+          },
+          {
+            "gradient": [
+              -298.25175117883117,
+              -212.74333073007145,
+              -106.20057997438525,
+              -26.578692488331335,
+              -109.53508481391071,
+              -58.059593377393966,
+              -9.577933043074971,
+              2.6532176386324657
+            ],
+            "step": 0.001,
+            "wall_seconds": 0.005225714296102524
+          },
+          {
+            "gradient": [
+              -298.246437744325,
+              -212.74056570116016,
+              -106.19921755721833,
+              -26.580831845855656,
+              -109.53650281818533,
+              -58.05592041105386,
+              -9.578622152625432,
+              2.6489118769316518
+            ],
+            "step": 0.0003,
+            "wall_seconds": 0.005348199978470802
+          },
+          {
+            "gradient": [
+              -298.2508045272425,
+              -212.73190425711962,
+              -106.19815041764457,
+              -26.5783272341924,
+              -109.53455525952282,
+              -58.055109009100825,
+              -9.58087900020832,
+              2.6564587514288363
+            ],
+            "step": 0.0001,
+            "wall_seconds": 0.005173089914023876
+          },
+          {
+            "gradient": [
+              -298.24120413938596,
+              -212.7461937877643,
+              -106.18495223456333,
+              -26.589425756388486,
+              -109.56149411719036,
+              -58.05690901506584,
+              -9.585271712190627,
+              2.663160833223562
+            ],
+            "step": 3e-05,
+            "wall_seconds": 0.00522169005125761
+          },
+          {
+            "gradient": [
+              -298.273350891165,
+              -212.78874785961574,
+              -106.25805730835046,
+              -26.635365253069306,
+              -109.5539397331091,
+              -58.039135033371984,
+              -9.537199393383489,
+              2.626924428827948
+            ],
+            "step": 1e-05,
+            "wall_seconds": 0.005217371508479118
+          }
+        ],
+        "subprocess_wall_seconds": 1.2181032225489616
+      },
+      "no_ad_fd": {
+        "case_id": "params-128-p8",
+        "first_call_wall_seconds": 0.005986875854432583,
+        "gradient": [
+          -298.25175117883117,
+          -212.74333073007145,
+          -106.20057997438525,
+          -26.578692488331335,
+          -109.53508481391071,
+          -58.059593377393966,
+          -9.577933043074971,
+          2.6532176386324657
+        ],
+        "median_wall_seconds": 0.005642913281917572,
+        "method": "pyfai_no_ad_central_fd",
+        "nnz": 63424,
+        "peak_rss_kib": 261372,
+        "primal_evaluations_per_gradient": 16,
+        "raw_repetition_wall_seconds": [
+          0.005634642206132412,
+          0.00560810137540102,
+          0.005661768838763237,
+          0.005739819258451462,
+          0.005589139647781849,
+          0.005642913281917572,
+          0.0057135531678795815
+        ],
+        "setup_wall_seconds": 0.029507226310670376,
+        "stderr": "",
+        "stdout": "",
+        "step": 0.001,
+        "subprocess_wall_seconds": 1.2562750997021794,
+        "value": 5.15070331127768,
+        "warmup_wall_seconds": [
+          0.005668697878718376,
+          0.005736632272601128
+        ]
+      },
+      "speedup": 11.356731437868191,
+      "speedup_classification": "positive",
+      "speedups": {
+        "first_call_including_ad_compile": {
+          "classification": "nonpositive_preserved",
+          "ratio": 0.02566517346258915
+        },
+        "steady_state": {
+          "classification": "positive",
+          "ratio": 11.356731437868191
+        },
+        "whole_subprocess": {
+          "classification": "nonpositive_preserved",
+          "ratio": 0.8629858851734572
+        }
+      }
+    },
+    {
+      "accuracy": {
+        "acceptance": {
+          "gradient_max_relative_to_fd_scale_max": 5e-05,
+          "gradient_relative_l2_error_max": 5e-05,
+          "value_absolute_error_max": 2e-05
+        },
+        "gradient_max_absolute_error": 0.005445518701833407,
+        "gradient_max_relative_to_fd_scale": 1.153530504282181e-05,
+        "gradient_relative_l2_error": 1.0007436929379974e-05,
+        "pass": true,
+        "value_absolute_error": 1.0240080996481993e-06
+      },
+      "ad": {
+        "case_id": "params-128-p16",
+        "differentiated_evaluations_per_gradient": 1,
+        "first_call_wall_seconds": 0.24352987576276064,
+        "gradient": [
+          -472.0686506251227,
+          -378.9313394353264,
+          -248.09780317978863,
+          -114.16212357709935,
+          -188.63890363877422,
+          -169.911451047852,
+          -99.74373139219344,
+          -18.44036305258177,
+          93.8443187413535,
+          77.2234404425847,
+          72.18265465177701,
+          59.18248869517435,
+          248.79556855234475,
+          231.86694659916884,
+          172.94180169894352,
+          84.65256661570083
+        ],
+        "median_wall_seconds": 0.0005460837855935097,
+        "method": "jax_reverse_mode",
+        "nnz": 63424,
+        "peak_rss_kib": 370636,
+        "raw_repetition_wall_seconds": [
+          0.0007124776020646095,
+          0.000521710142493248,
+          0.0005625654011964798,
+          0.000507015734910965,
+          0.0005460837855935097,
+          0.000583999790251255,
+          0.0005108397454023361
+        ],
+        "setup_wall_seconds": 0.031821150332689285,
+        "stderr": "",
+        "stdout": "",
+        "subprocess_wall_seconds": 1.4653916163370013,
+        "value": 17.134978674548414,
+        "warmup_wall_seconds": [
+          0.0006864694878458977,
+          0.0006428342312574387
+        ]
+      },
+      "case_id": "params-128-p16",
+      "dimensions": {
+        "bins": 256,
+        "nnz": 63424,
+        "parameters": 16,
+        "pixels": 16384,
+        "shape": [
+          128,
+          128
+        ]
+      },
+      "fd_calibration": {
+        "adjacent_max_abs_changes": [
+          0.5419099412608261,
+          0.048239826477697534,
+          0.004789791640007479,
+          0.014643651589096862,
+          0.046770347719160554,
+          0.155971421319137
+        ],
+        "case_id": "params-128-p16",
+        "chosen_gradient": [
+          -472.07409614382453,
+          -378.9328921003534,
+          -248.0988095453984,
+          -114.16269893332753,
+          -188.6378231975172,
+          -169.91447033314344,
+          -99.74409417787378,
+          -18.438795761994697,
+          93.84410234189566,
+          77.22180950860924,
+          72.18228673693972,
+          59.18185250655128,
+          248.79776765824067,
+          231.87054393953053,
+          172.94180940073466,
+          84.65115275494384
+        ],
+        "chosen_step": 0.001,
+        "function_evaluations": 224,
+        "method": "central_fd_calibration",
+        "peak_rss_kib": 265692,
+        "setup_wall_seconds": 0.031870560720562935,
+        "stderr": "",
+        "stdout": "",
+        "steps": [
+          {
+            "gradient": [
+              -472.66424591156306,
+              -379.1549051114103,
+              -248.19248398920413,
+              -114.17604119372591,
+              -188.56362646607064,
+              -170.20435726298163,
+              -99.79091295484324,
+              -18.231586075303774,
+              93.77778365808531,
+              77.15386226754433,
+              72.18421072755774,
+              59.20265480888123,
+              248.92052958960784,
+              232.1195512402853,
+              172.97642610633721,
+              84.49034137951656
+            ],
+            "step": 0.01,
+            "wall_seconds": 0.012042257003486156
+          },
+          {
+            "gradient": [
+              -472.12233597030223,
+              -378.95135215021014,
+              -248.10663329908658,
+              -114.16362317287228,
+              -188.63208919361085,
+              -169.9380188769742,
+              -99.74809203074031,
+              -18.421856975544177,
+              93.83825963425234,
+              77.21738712494641,
+              72.18241210571819,
+              59.184476554384226,
+              248.80641829726298,
+              231.8895493356088,
+              172.94491117676773,
+              84.63780332546673
+            ],
+            "step": 0.003,
+            "wall_seconds": 0.011685873381793499
+          },
+          {
+            "gradient": [
+              -472.07409614382453,
+              -378.9328921003534,
+              -248.0988095453984,
+              -114.16269893332753,
+              -188.6378231975172,
+              -169.91447033314344,
+              -99.74409417787378,
+              -18.438795761994697,
+              93.84410234189566,
+              77.22180950860924,
+              72.18228673693972,
+              59.18185250655128,
+              248.79776765824067,
+              231.87054393953053,
+              172.94180940073466,
+              84.65115275494384
+            ],
+            "step": 0.001,
+            "wall_seconds": 0.011529677547514439
+          },
+          {
+            "gradient": [
+              -472.0693063521845,
+              -378.9329228133613,
+              -248.09753015734518,
+              -114.16001886222679,
+              -188.63766899905582,
+              -169.9101693375127,
+              -99.74635438778635,
+              -18.442716112403446,
+              93.84277028156993,
+              77.21957095486806,
+              72.18665155537707,
+              59.18362203921983,
+              248.7965237034769,
+              231.86960109593832,
+              172.9409899292082,
+              84.64901857839992
+            ],
+            "step": 0.0003,
+            "wall_seconds": 0.011503307148814201
+          },
+          {
+            "gradient": [
+              -472.0692103381729,
+              -378.935835358849,
+              -248.09689210160357,
+              -114.1640684868328,
+              -188.62931650803105,
+              -169.90185260011614,
+              -99.73783879361875,
+              -18.42807246081435,
+              93.84599139297123,
+              77.22904179233936,
+              72.18537360602184,
+              59.18274823766723,
+              248.79888391522442,
+              231.87328636588234,
+              172.94268490626763,
+              84.65828259426544
+            ],
+            "step": 0.0001,
+            "wall_seconds": 0.011493329890072346
+          },
+          {
+            "gradient": [
+              -472.07066074056075,
+              -378.8902074235878,
+              -248.07991586174674,
+              -114.1380321129759,
+              -188.6449886158085,
+              -169.9486229478353,
+              -99.72194578911815,
+              -18.439166657498635,
+              93.83756485246882,
+              77.23912625288894,
+              72.19819405891077,
+              59.17677678611473,
+              248.76219720386672,
+              231.87973517367527,
+              172.90798789577622,
+              84.6814858283788
+            ],
+            "step": 3e-05,
+            "wall_seconds": 0.011456768028438091
+          },
+          {
+            "gradient": [
+              -472.0369951725089,
+              -378.791183995375,
+              -248.13677521127173,
+              -114.2027430566017,
+              -188.74203523484564,
+              -169.88183357486975,
+              -99.68793434875776,
+              -18.414774250530286,
+              93.97724534885297,
+              77.22297685521795,
+              72.04222263759164,
+              59.19002667695849,
+              248.6535797425304,
+              231.92487011769455,
+              172.9509622517611,
+              84.70723415481274
+            ],
+            "step": 1e-05,
+            "wall_seconds": 0.011465509422123432
+          }
+        ],
+        "subprocess_wall_seconds": 1.2684926856309175
+      },
+      "no_ad_fd": {
+        "case_id": "params-128-p16",
+        "first_call_wall_seconds": 0.012326965108513832,
+        "gradient": [
+          -472.07409614382453,
+          -378.9328921003534,
+          -248.0988095453984,
+          -114.16269893332753,
+          -188.6378231975172,
+          -169.91447033314344,
+          -99.74409417787378,
+          -18.438795761994697,
+          93.84410234189566,
+          77.22180950860924,
+          72.18228673693972,
+          59.18185250655128,
+          248.79776765824067,
+          231.87054393953053,
+          172.94180940073466,
+          84.65115275494384
+        ],
+        "median_wall_seconds": 0.012283151969313622,
+        "method": "pyfai_no_ad_central_fd",
+        "nnz": 63424,
+        "peak_rss_kib": 265432,
+        "primal_evaluations_per_gradient": 32,
+        "raw_repetition_wall_seconds": [
+          0.012632934376597404,
+          0.012194005772471428,
+          0.012180917896330357,
+          0.012484950013458729,
+          0.012283151969313622,
+          0.012438056990504265,
+          0.012191898189485073
+        ],
+        "setup_wall_seconds": 0.031791684217751026,
+        "stderr": "",
+        "stdout": "",
+        "step": 0.001,
+        "subprocess_wall_seconds": 1.3233983349055052,
+        "value": 17.134979698556513,
+        "warmup_wall_seconds": [
+          0.012009797617793083,
+          0.012217660434544086
+        ]
+      },
+      "speedup": 22.493163674441846,
+      "speedup_classification": "positive",
+      "speedups": {
+        "first_call_including_ad_compile": {
+          "classification": "nonpositive_preserved",
+          "ratio": 0.050617876225266034
+        },
+        "steady_state": {
+          "classification": "positive",
+          "ratio": 22.493163674441846
+        },
+        "whole_subprocess": {
+          "classification": "nonpositive_preserved",
+          "ratio": 0.9031021606453347
+        }
+      }
+    }
+  ],
+  "claims": [
+    "measured wall-time ratios apply only to the exact DSW3 CPU environment and declared cases",
+    "reverse mode uses one differentiated evaluation versus 2p Host primal evaluations for coordinate-wise central FD"
+  ],
+  "correctness_prerequisite": {
+    "path": "/mnt/data/pchou3/ADCT_v1_public_benchmarks/pyfai-c9b148c-public-v1/output/correctness.json",
+    "result": "public_correctness_pass",
+    "sha256": "7384df425a168960fbce5329e235d824ac10181926eb65390ae955598f73edd5"
+  },
+  "environment": {
+    "dependencies": {
+      "jax": "0.6.2",
+      "jaxlib": "0.6.2",
+      "numpy": "2.5.1",
+      "pyFAI": "2026.5.0",
+      "pyfai-ad": "0.1.1",
+      "scipy": "1.17.1"
+    },
+    "hostname": "dsw-1024145-5fdcc8c554-h7pqp",
+    "load_end": {
+      "fifteen_minute": 0.46533203125,
+      "five_minute": 0.8662109375,
+      "one_minute": 1.6748046875
+    },
+    "load_start": {
+      "fifteen_minute": 0.3720703125,
+      "five_minute": 0.6025390625,
+      "one_minute": 0.62109375
+    },
+    "logical_cpus": 16,
+    "machine": "x86_64",
+    "platform": "Linux-5.10.134-19.3.2.al8.x86_64-x86_64-with-glibc2.35",
+    "python": "3.12.13",
+    "threading": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "XLA_FLAGS": "--xla_cpu_multi_thread_eigen=false intra_op_parallelism_threads=1"
+    }
+  },
+  "format": "adct-pyfai-public-utility-v1",
+  "host_identity": {
+    "commit": "21e00b81a8240fc1236432794d7f82d5fa005345",
+    "repository": "https://github.com/silx-kit/pyFAI.git",
+    "tree": "80de95ae77da660f46685035a84cf2856150e866",
+    "version": "2026.5.0"
+  },
+  "nonclaims": [
+    "no universal speed superiority",
+    "no derivative through Host geometry, mask, bin, or split topology construction",
+    "no GPU, OpenCL, multi-node, experimental-data, Examiner, registration, or release claim"
+  ],
+  "problem_identity": {
+    "commit": "18305ae204ecec155244d5d427f30b82e6b632ca",
+    "repository": "https://git.gewu-lab.ai/matrixlab/sci-ad-shadows/pyfai-ad-problem-v1.git",
+    "tree": "971c6e1ec4bad9f01cfa1a88592a258f2261d854"
+  },
+  "status": "utility_complete",
+  "superseded_attempts": [
+    {
+      "classification": "benchmark_acceptance_rule_error",
+      "path": "/mnt/data/pchou3/ADCT_v1_public_benchmarks/pyfai-c9b148c-public-v1/output/utility-attempt1.json",
+      "reason": "Earlier attempts applied absolute or near-zero-component-normalized gradient ceilings to a full-gradient product. Raw values and timings are preserved; the final rule uses max error relative to the full FD-gradient scale plus relative L2 and does not change cases, methods, or timing disclosure.",
+      "sha256": "b15ae1ee5da9e16aaacac3e1bf56bdca81a5293c285de5ab4c99de03cfcb9192"
+    },
+    {
+      "classification": "benchmark_acceptance_rule_error",
+      "path": "/mnt/data/pchou3/ADCT_v1_public_benchmarks/pyfai-c9b148c-public-v1/output/utility-attempt2.json",
+      "reason": "Earlier attempts applied absolute or near-zero-component-normalized gradient ceilings to a full-gradient product. Raw values and timings are preserved; the final rule uses max error relative to the full FD-gradient scale plus relative L2 and does not change cases, methods, or timing disclosure.",
+      "sha256": "6ecfd94beefde435deb9d3c36e8f23ec31c80c027dff391bca5185af1344a480"
+    }
+  ],
+  "superseded_prerequisite_results": [
+    {
+      "classification": "superseded_correctness_prerequisite",
+      "path": "/mnt/data/pchou3/ADCT_v1_public_benchmarks/pyfai-c9b148c-public-v1/output/utility-prior-correctness.json",
+      "reason": "The utility result was complete, but its correctness prerequisite preceded the added finite-difference and domain-negative evidence. Timings are preserved and the campaign was rerun against the final correctness receipt.",
+      "sha256": "ace0f883a0a067af43bf4285b73063f66b7a8e65d1d16fa4884b66ffd4018fac"
+    }
+  ]
+}

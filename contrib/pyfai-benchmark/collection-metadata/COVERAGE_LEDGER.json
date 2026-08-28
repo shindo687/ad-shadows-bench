@@ -1,0 +1,620 @@
+{
+  "candidate_calls": 0,
+  "candidate_imports": 0,
+  "coverage_records": [
+    {
+      "api_id": "detector_positions_jvp",
+      "assertions": [
+        "the pinned original operation produces the committed complete value topology",
+        "the included family host probe passes and is linked to an independent oracle/route",
+        "the future derivative product has a frozen Candidate-independent original-value case"
+      ],
+      "coverage_kind": "direct",
+      "mapped_original_family_id": "F01_detector_regular_positions",
+      "mapped_original_interfaces": [
+        "pyFAI.detectors.Detector.calc_cartesian_positions"
+      ],
+      "required_product": "jvp",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "detector_positions_vjp",
+      "assertions": [
+        "the pinned original operation produces the committed complete value topology",
+        "the included family host probe passes and is linked to an independent oracle/route",
+        "the future derivative product has a frozen Candidate-independent original-value case"
+      ],
+      "coverage_kind": "direct",
+      "mapped_original_family_id": "F01_detector_regular_positions",
+      "mapped_original_interfaces": [
+        "pyFAI.detectors.Detector.calc_cartesian_positions"
+      ],
+      "required_product": "vjp",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "detector_distorted_positions_jvp",
+      "assertions": [
+        "the pinned original operation produces the committed complete value topology",
+        "the included family host probe passes and is linked to an independent oracle/route",
+        "the future derivative product has a frozen Candidate-independent original-value case"
+      ],
+      "coverage_kind": "direct",
+      "mapped_original_family_id": "F02_detector_distorted_positions",
+      "mapped_original_interfaces": [
+        "pyFAI.detectors.Detector.set_dx",
+        "pyFAI.detectors.Detector.set_dy",
+        "pyFAI.detectors.Detector.calc_cartesian_positions"
+      ],
+      "required_product": "jvp",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "detector_distorted_positions_vjp",
+      "assertions": [
+        "the pinned original operation produces the committed complete value topology",
+        "the included family host probe passes and is linked to an independent oracle/route",
+        "the future derivative product has a frozen Candidate-independent original-value case"
+      ],
+      "coverage_kind": "direct",
+      "mapped_original_family_id": "F02_detector_distorted_positions",
+      "mapped_original_interfaces": [
+        "pyFAI.detectors.Detector.set_dx",
+        "pyFAI.detectors.Detector.set_dy",
+        "pyFAI.detectors.Detector.calc_cartesian_positions"
+      ],
+      "required_product": "vjp",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "geometry_centers_jvp",
+      "assertions": [
+        "the pinned original operation produces the committed complete value topology",
+        "the included family host probe passes and is linked to an independent oracle/route",
+        "the future derivative product has a frozen Candidate-independent original-value case"
+      ],
+      "coverage_kind": "direct",
+      "mapped_original_family_id": "F04_geometry_center_fields",
+      "mapped_original_interfaces": [
+        "pyFAI.geometry.Geometry.calc_pos_zyx",
+        "pyFAI.geometry.Geometry.center_array",
+        "pyFAI.geometry.Geometry.array_from_unit"
+      ],
+      "required_product": "jvp",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "geometry_centers_vjp",
+      "assertions": [
+        "the pinned original operation produces the committed complete value topology",
+        "the included family host probe passes and is linked to an independent oracle/route",
+        "the future derivative product has a frozen Candidate-independent original-value case"
+      ],
+      "coverage_kind": "direct",
+      "mapped_original_family_id": "F04_geometry_center_fields",
+      "mapped_original_interfaces": [
+        "pyFAI.geometry.Geometry.calc_pos_zyx",
+        "pyFAI.geometry.Geometry.center_array",
+        "pyFAI.geometry.Geometry.array_from_unit"
+      ],
+      "required_product": "vjp",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "geometry_corners_jvp",
+      "assertions": [
+        "the pinned original operation produces the committed complete value topology",
+        "the included family host probe passes and is linked to an independent oracle/route",
+        "the future derivative product has a frozen Candidate-independent original-value case"
+      ],
+      "coverage_kind": "direct",
+      "mapped_original_family_id": "F05_geometry_corner_delta",
+      "mapped_original_interfaces": [
+        "pyFAI.geometry.Geometry.corner_array",
+        "pyFAI.geometry.Geometry.delta_array"
+      ],
+      "required_product": "jvp",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "geometry_deltas_vjp",
+      "assertions": [
+        "the pinned original operation produces the committed complete value topology",
+        "the included family host probe passes and is linked to an independent oracle/route",
+        "the future derivative product has a frozen Candidate-independent original-value case"
+      ],
+      "coverage_kind": "direct",
+      "mapped_original_family_id": "F05_geometry_corner_delta",
+      "mapped_original_interfaces": [
+        "pyFAI.geometry.Geometry.corner_array",
+        "pyFAI.geometry.Geometry.delta_array"
+      ],
+      "required_product": "vjp",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "geometry_corrections_jvp",
+      "assertions": [
+        "the pinned original operation produces the committed complete value topology",
+        "the included family host probe passes and is linked to an independent oracle/route",
+        "the future derivative product has a frozen Candidate-independent original-value case"
+      ],
+      "coverage_kind": "direct",
+      "mapped_original_family_id": "F06_geometry_corrections",
+      "mapped_original_interfaces": [
+        "pyFAI.geometry.Geometry.solidAngleArray",
+        "pyFAI.geometry.Geometry.polarization",
+        "pyFAI.geometry.Geometry.calc_transmission"
+      ],
+      "required_product": "jvp",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "reconstruct1d_fixed_plan_jvp",
+      "assertions": [
+        "the pinned original operation produces the committed complete value topology",
+        "the included family host probe passes and is linked to an independent oracle/route",
+        "the future derivative product has a frozen Candidate-independent original-value case"
+      ],
+      "coverage_kind": "direct",
+      "mapped_original_family_id": "F07_geometry_reconstruction",
+      "mapped_original_interfaces": [
+        "pyFAI.geometry.Geometry.calcfrom1d",
+        "pyFAI.geometry.Geometry.calcfrom2d"
+      ],
+      "required_product": "jvp",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "reconstruct1d_fixed_plan_vjp",
+      "assertions": [
+        "the pinned original operation produces the committed complete value topology",
+        "the included family host probe passes and is linked to an independent oracle/route",
+        "the future derivative product has a frozen Candidate-independent original-value case"
+      ],
+      "coverage_kind": "direct",
+      "mapped_original_family_id": "F07_geometry_reconstruction",
+      "mapped_original_interfaces": [
+        "pyFAI.geometry.Geometry.calcfrom1d",
+        "pyFAI.geometry.Geometry.calcfrom2d"
+      ],
+      "required_product": "vjp",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "unit_coordinates_jvp",
+      "assertions": [
+        "the pinned original operation produces the committed complete value topology",
+        "the included family host probe passes and is linked to an independent oracle/route",
+        "the future derivative product has a frozen Candidate-independent original-value case"
+      ],
+      "coverage_kind": "direct",
+      "mapped_original_family_id": "F08_unit_numeric_transforms",
+      "mapped_original_interfaces": [
+        "pyFAI.units.eq_2th",
+        "pyFAI.units.eq_q",
+        "pyFAI.units.eq_chi",
+        "pyFAI.units.q_sample"
+      ],
+      "required_product": "jvp",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "parallax_displacement_jvp",
+      "assertions": [
+        "the pinned original operation produces the committed complete value topology",
+        "the included family host probe passes and is linked to an independent oracle/route",
+        "the future derivative product has a frozen Candidate-independent original-value case"
+      ],
+      "coverage_kind": "direct",
+      "mapped_original_family_id": "F10_parallax_sensor",
+      "mapped_original_interfaces": [
+        "pyFAI.parallax.ThinSensor.measure_displacement_integrate",
+        "pyFAI.parallax.Parallax.correct"
+      ],
+      "required_product": "jvp",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "calibrant_bragg_jvp",
+      "assertions": [
+        "the pinned original operation produces the committed complete value topology",
+        "the included family host probe passes and is linked to an independent oracle/route",
+        "the future derivative product has a frozen Candidate-independent original-value case"
+      ],
+      "coverage_kind": "direct",
+      "mapped_original_family_id": "F11_calibrant_bragg",
+      "mapped_original_interfaces": [
+        "pyFAI.crystallography.calibrant.Calibrant.get_2th",
+        "pyFAI.crystallography.calibrant.Calibrant.get_max_wavelength"
+      ],
+      "required_product": "jvp",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "cell_dspacing_gradient",
+      "assertions": [
+        "the pinned original operation produces the committed complete value topology",
+        "the included family host probe passes and is linked to an independent oracle/route",
+        "the future derivative product has a frozen Candidate-independent original-value case"
+      ],
+      "coverage_kind": "direct",
+      "mapped_original_family_id": "F12_cell_dspacing",
+      "mapped_original_interfaces": [
+        "pyFAI.crystallography.cell.Cell.volume",
+        "pyFAI.crystallography.cell.Cell.d"
+      ],
+      "required_product": "gradient",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "resolution_profile_jvp",
+      "assertions": [
+        "the pinned original operation produces the committed complete value topology",
+        "the included family host probe passes and is linked to an independent oracle/route",
+        "the future derivative product has a frozen Candidate-independent original-value case"
+      ],
+      "coverage_kind": "direct",
+      "mapped_original_family_id": "F13_resolution_profiles",
+      "mapped_original_interfaces": [
+        "pyFAI.crystallography.resolution.Caglioti.fwhm",
+        "pyFAI.crystallography.resolution.Langford.fwhm",
+        "pyFAI.crystallography.resolution.Chernyshov.fwhm"
+      ],
+      "required_product": "jvp",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "calibration_residuals_jvp",
+      "assertions": [
+        "the pinned original operation produces the committed complete value topology",
+        "the included family host probe passes and is linked to an independent oracle/route",
+        "the future derivative product has a frozen Candidate-independent original-value case"
+      ],
+      "coverage_kind": "direct",
+      "mapped_original_family_id": "F14_geometry_refinement_residuals",
+      "mapped_original_interfaces": [
+        "pyFAI.geometryRefinement.GeometryRefinement.residu1",
+        "pyFAI.geometryRefinement.GeometryRefinement.residu2",
+        "pyFAI.geometryRefinement.GeometryRefinement.residu3"
+      ],
+      "required_product": "jvp",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "calibration_objective_gradient",
+      "assertions": [
+        "the pinned original operation produces the committed complete value topology",
+        "the included family host probe passes and is linked to an independent oracle/route",
+        "the future derivative product has a frozen Candidate-independent original-value case"
+      ],
+      "coverage_kind": "direct",
+      "mapped_original_family_id": "F14_geometry_refinement_residuals",
+      "mapped_original_interfaces": [
+        "pyFAI.geometryRefinement.GeometryRefinement.residu1",
+        "pyFAI.geometryRefinement.GeometryRefinement.residu2",
+        "pyFAI.geometryRefinement.GeometryRefinement.residu3"
+      ],
+      "required_product": "gradient",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "calibration_objective_hvp",
+      "assertions": [
+        "the pinned original operation produces the committed complete value topology",
+        "the included family host probe passes and is linked to an independent oracle/route",
+        "the future derivative product has a frozen Candidate-independent original-value case"
+      ],
+      "coverage_kind": "direct",
+      "mapped_original_family_id": "F14_geometry_refinement_residuals",
+      "mapped_original_interfaces": [
+        "pyFAI.geometryRefinement.GeometryRefinement.residu1",
+        "pyFAI.geometryRefinement.GeometryRefinement.residu2",
+        "pyFAI.geometryRefinement.GeometryRefinement.residu3"
+      ],
+      "required_product": "hvp",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "goniometer_geometry_jvp",
+      "assertions": [
+        "the pinned original operation produces the committed complete value topology",
+        "the included family host probe passes and is linked to an independent oracle/route",
+        "the future derivative product has a frozen Candidate-independent original-value case"
+      ],
+      "coverage_kind": "direct",
+      "mapped_original_family_id": "F16_goniometer_affine",
+      "mapped_original_interfaces": [
+        "pyFAI.goniometer.GeometryTransformation.__call__",
+        "pyFAI.goniometer.GoniometerRefinement.residu3"
+      ],
+      "required_product": "jvp",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "goniometer_objective_hvp",
+      "assertions": [
+        "the pinned original operation produces the committed complete value topology",
+        "the included family host probe passes and is linked to an independent oracle/route",
+        "the future derivative product has a frozen Candidate-independent original-value case"
+      ],
+      "coverage_kind": "direct",
+      "mapped_original_family_id": "F16_goniometer_affine",
+      "mapped_original_interfaces": [
+        "pyFAI.goniometer.GeometryTransformation.__call__",
+        "pyFAI.goniometer.GoniometerRefinement.residu3"
+      ],
+      "required_product": "hvp",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "preprocess_pixels_jvp",
+      "assertions": [
+        "the pinned original operation produces the committed complete value topology",
+        "the included family host probe passes and is linked to an independent oracle/route",
+        "the future derivative product has a frozen Candidate-independent original-value case"
+      ],
+      "coverage_kind": "direct",
+      "mapped_original_family_id": "F18_preprocess_pixels",
+      "mapped_original_interfaces": [
+        "pyFAI.engines.preproc.preproc"
+      ],
+      "required_product": "jvp",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "preprocess_pixels_vjp",
+      "assertions": [
+        "the pinned original operation produces the committed complete value topology",
+        "the included family host probe passes and is linked to an independent oracle/route",
+        "the future derivative product has a frozen Candidate-independent original-value case"
+      ],
+      "coverage_kind": "direct",
+      "mapped_original_family_id": "F18_preprocess_pixels",
+      "mapped_original_interfaces": [
+        "pyFAI.engines.preproc.preproc"
+      ],
+      "required_product": "vjp",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "integrate1d_fixed_plan_jvp",
+      "assertions": [
+        "the pinned original operation produces the committed complete value topology",
+        "the included family host probe passes and is linked to an independent oracle/route",
+        "the future derivative product has a frozen Candidate-independent original-value case"
+      ],
+      "coverage_kind": "direct",
+      "mapped_original_family_id": "F19_integrate1d_fixed_plan",
+      "mapped_original_interfaces": [
+        "pyFAI.integrator.azimuthal.AzimuthalIntegrator.integrate1d"
+      ],
+      "required_product": "jvp",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "integrate1d_fixed_plan_vjp",
+      "assertions": [
+        "the pinned original operation produces the committed complete value topology",
+        "the included family host probe passes and is linked to an independent oracle/route",
+        "the future derivative product has a frozen Candidate-independent original-value case"
+      ],
+      "coverage_kind": "direct",
+      "mapped_original_family_id": "F19_integrate1d_fixed_plan",
+      "mapped_original_interfaces": [
+        "pyFAI.integrator.azimuthal.AzimuthalIntegrator.integrate1d"
+      ],
+      "required_product": "vjp",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "integrate2d_fixed_plan_jvp",
+      "assertions": [
+        "the pinned original operation produces the committed complete value topology",
+        "the included family host probe passes and is linked to an independent oracle/route",
+        "the future derivative product has a frozen Candidate-independent original-value case"
+      ],
+      "coverage_kind": "direct",
+      "mapped_original_family_id": "F20_integrate2d_fixed_plan",
+      "mapped_original_interfaces": [
+        "pyFAI.integrator.azimuthal.AzimuthalIntegrator.integrate2d_ng"
+      ],
+      "required_product": "jvp",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "integrate2d_fixed_plan_vjp",
+      "assertions": [
+        "the pinned original operation produces the committed complete value topology",
+        "the included family host probe passes and is linked to an independent oracle/route",
+        "the future derivative product has a frozen Candidate-independent original-value case"
+      ],
+      "coverage_kind": "direct",
+      "mapped_original_family_id": "F20_integrate2d_fixed_plan",
+      "mapped_original_interfaces": [
+        "pyFAI.integrator.azimuthal.AzimuthalIntegrator.integrate2d_ng"
+      ],
+      "required_product": "vjp",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "fiber_fixed_plan_vjp",
+      "assertions": [
+        "the pinned original operation produces the committed complete value topology",
+        "the included family host probe passes and is linked to an independent oracle/route",
+        "the future derivative product has a frozen Candidate-independent original-value case"
+      ],
+      "coverage_kind": "direct",
+      "mapped_original_family_id": "F23_fiber_fixed_plan",
+      "mapped_original_interfaces": [
+        "pyFAI.integrator.fiber.FiberIntegrator.integrate_fiber"
+      ],
+      "required_product": "vjp",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "multigeometry_fixed_plan_vjp",
+      "assertions": [
+        "the pinned original operation produces the committed complete value topology",
+        "the included family host probe passes and is linked to an independent oracle/route",
+        "the future derivative product has a frozen Candidate-independent original-value case"
+      ],
+      "coverage_kind": "direct",
+      "mapped_original_family_id": "F24_multigeometry_fixed_plan",
+      "mapped_original_interfaces": [
+        "pyFAI.multi_geometry.MultiGeometry.integrate1d",
+        "pyFAI.multi_geometry.MultiGeometry.integrate2d"
+      ],
+      "required_product": "vjp",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "distortion_fixed_plan_vjp",
+      "assertions": [
+        "the pinned original operation produces the committed complete value topology",
+        "the included family host probe passes and is linked to an independent oracle/route",
+        "the future derivative product has a frozen Candidate-independent original-value case"
+      ],
+      "coverage_kind": "direct",
+      "mapped_original_family_id": "F25_distortion_fixed_plan",
+      "mapped_original_interfaces": [
+        "pyFAI.distortion.Distortion.correct",
+        "pyFAI.distortion.Distortion.correct_ng"
+      ],
+      "required_product": "vjp",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "result_renormalize_jvp",
+      "assertions": [
+        "the pinned original operation produces the committed complete value topology",
+        "the included family host probe passes and is linked to an independent oracle/route",
+        "the future derivative product has a frozen Candidate-independent original-value case"
+      ],
+      "coverage_kind": "direct",
+      "mapped_original_family_id": "F27_result_algebra_rebin",
+      "mapped_original_interfaces": [
+        "pyFAI.containers.IntegrateResult.renormalize",
+        "pyFAI.containers.IntegrateResult.union",
+        "pyFAI.containers.Integrate2dResult.rebin1d"
+      ],
+      "required_product": "jvp",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "result_rebin_union_vjp",
+      "assertions": [
+        "the pinned original operation produces the committed complete value topology",
+        "the included family host probe passes and is linked to an independent oracle/route",
+        "the future derivative product has a frozen Candidate-independent original-value case"
+      ],
+      "coverage_kind": "direct",
+      "mapped_original_family_id": "F27_result_algebra_rebin",
+      "mapped_original_interfaces": [
+        "pyFAI.containers.IntegrateResult.renormalize",
+        "pyFAI.containers.IntegrateResult.union",
+        "pyFAI.containers.Integrate2dResult.rebin1d"
+      ],
+      "required_product": "vjp",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "stack_mean_vjp",
+      "assertions": [
+        "the pinned original operation produces the committed complete value topology",
+        "the included family host probe passes and is linked to an independent oracle/route",
+        "the future derivative product has a frozen Candidate-independent original-value case"
+      ],
+      "coverage_kind": "direct",
+      "mapped_original_family_id": "F29_average_linear_stack",
+      "mapped_original_interfaces": [
+        "pyFAI.average.SumAveraging",
+        "pyFAI.average.MeanAveraging",
+        "pyFAI.average.average_dark"
+      ],
+      "required_product": "vjp",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "profile_metrics_gradient",
+      "assertions": [
+        "the pinned original operation produces the committed complete value topology",
+        "the included family host probe passes and is linked to an independent oracle/route",
+        "the future derivative product has a frozen Candidate-independent original-value case"
+      ],
+      "coverage_kind": "direct",
+      "mapped_original_family_id": "F31_profile_metrics",
+      "mapped_original_interfaces": [
+        "pyFAI.utils.mathutil.rwp",
+        "pyFAI.utils.mathutil.chi_square"
+      ],
+      "required_product": "gradient",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "profile_metrics_hvp",
+      "assertions": [
+        "the pinned original operation produces the committed complete value topology",
+        "the included family host probe passes and is linked to an independent oracle/route",
+        "the future derivative product has a frozen Candidate-independent original-value case"
+      ],
+      "coverage_kind": "direct",
+      "mapped_original_family_id": "F31_profile_metrics",
+      "mapped_original_interfaces": [
+        "pyFAI.utils.mathutil.rwp",
+        "pyFAI.utils.mathutil.chi_square"
+      ],
+      "required_product": "hvp",
+      "test_id": "api/task-public-probe/runtests.py"
+    }
+  ],
+  "required_api_ids": [
+    "detector_positions_jvp",
+    "detector_positions_vjp",
+    "detector_distorted_positions_jvp",
+    "detector_distorted_positions_vjp",
+    "geometry_centers_jvp",
+    "geometry_centers_vjp",
+    "geometry_corners_jvp",
+    "geometry_deltas_vjp",
+    "geometry_corrections_jvp",
+    "reconstruct1d_fixed_plan_jvp",
+    "reconstruct1d_fixed_plan_vjp",
+    "unit_coordinates_jvp",
+    "parallax_displacement_jvp",
+    "calibrant_bragg_jvp",
+    "cell_dspacing_gradient",
+    "resolution_profile_jvp",
+    "calibration_residuals_jvp",
+    "calibration_objective_gradient",
+    "calibration_objective_hvp",
+    "goniometer_geometry_jvp",
+    "goniometer_objective_hvp",
+    "preprocess_pixels_jvp",
+    "preprocess_pixels_vjp",
+    "integrate1d_fixed_plan_jvp",
+    "integrate1d_fixed_plan_vjp",
+    "integrate2d_fixed_plan_jvp",
+    "integrate2d_fixed_plan_vjp",
+    "fiber_fixed_plan_vjp",
+    "multigeometry_fixed_plan_vjp",
+    "distortion_fixed_plan_vjp",
+    "result_renormalize_jvp",
+    "result_rebin_union_vjp",
+    "stack_mean_vjp",
+    "profile_metrics_gradient",
+    "profile_metrics_hvp"
+  ],
+  "schema_version": "scientific-ad-api-coverage-v1",
+  "software": "pyFAI",
+  "status": "PASS",
+  "summary": {
+    "comprehensive": 35,
+    "coverage_percent": 100.0,
+    "direct": 35,
+    "required": 35,
+    "transitive_only": 0
+  },
+  "uncovered_api_ids": [],
+  "version": "2026.5.0"
+}

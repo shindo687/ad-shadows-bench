@@ -1,0 +1,366 @@
+{
+  "artifact": {
+    "filename": "pyfai_ad-0.1.1-py3-none-any.whl",
+    "sha256": "346bcc75590780cb7e17c1d69f790151aa53dd03d1207ac2d17c89e617e6b2da"
+  },
+  "candidate_findings": [],
+  "candidate_identity": {
+    "commit": "c9b148cde21937af389d9cacb5b9cb0d878e500c",
+    "repository": "https://git.gewu-lab.ai/matrixlab/sci-ad-shadows/pyfai-ad-package-v1.git",
+    "tree": "dcdc77eafda1076bcf83c0ea5b33b770eca3fddf"
+  },
+  "cases": [
+    {
+      "failures": [],
+      "id": "geometry_zero_rotation",
+      "status": "pass"
+    },
+    {
+      "failures": [],
+      "id": "geometry_tilted_calibration",
+      "status": "pass"
+    },
+    {
+      "failures": [],
+      "id": "integrate1d_corrections_mask",
+      "status": "pass"
+    },
+    {
+      "failures": [],
+      "id": "integrate2d_polarization_mask",
+      "status": "pass"
+    },
+    {
+      "failures": [],
+      "id": "selected_band_ichi",
+      "status": "pass"
+    },
+    {
+      "failures": [],
+      "id": "geometry_to_intensity_composition",
+      "status": "pass"
+    },
+    {
+      "failures": [],
+      "id": "polarization_formula",
+      "status": "pass"
+    },
+    {
+      "exception": {
+        "message": "mask shape must equal image shape",
+        "type": "ValueError"
+      },
+      "id": "invalid_mask_shape",
+      "status": "pass"
+    }
+  ],
+  "coverage": {
+    "checked": [
+      "Planar geometry and reciprocal coordinates",
+      "Correction arrays",
+      "Geometry-derived maps",
+      "1D integration",
+      "`I(chi)` integration",
+      "2D radial/azimuthal integration",
+      "Supplied-variance uncertainty",
+      "1D/2D coefficient backprojection",
+      "Multi-geometry integration",
+      "Frame sum/mean",
+      "Radial rebin and 180-degree symmetry",
+      "Control-point calibration",
+      "Static calibrant adapter",
+      "Peak-resolution models",
+      "Frozen arbitrary Host detectors",
+      "End-to-end calibration/reduction/integration"
+    ],
+    "coverage_cases": [
+      {
+        "definition_sha256": "172004d135b037758adc664c3ff4fadfaa33ce7df207a58e2d35804e0a53a95b",
+        "id": "r2_supplied-variance_uncertainty",
+        "oracle": "pinned Host CSR variance replay plus independent squared-CSR dark-only accumulation",
+        "status": "pass",
+        "support_row": "Supplied-variance uncertainty"
+      },
+      {
+        "definition_sha256": "d59bb734d8558006ba9d42820ca6342a11864ce289667d15133e1f1900c783bb",
+        "id": "r2_1d_2d_coefficient_backprojection",
+        "oracle": "independent SciPy CSR transpose and adjoint identity",
+        "status": "pass",
+        "support_row": "1D/2D coefficient backprojection"
+      },
+      {
+        "definition_sha256": "3fe29ff85cd547277b657f5a0ad54764362707ba179e84d4b1e822f47970d3df",
+        "id": "r2_multi-geometry_integration",
+        "oracle": "pinned Host MultiGeometry bbox replay",
+        "status": "pass",
+        "support_row": "Multi-geometry integration"
+      },
+      {
+        "definition_sha256": "30eef9db86ec44ac20be61cc3d5162dbf7da0035aceb2d00b26e12b44825c311",
+        "id": "r2_frame_sum_mean",
+        "oracle": "independent NumPy weighted sum and average",
+        "status": "pass",
+        "support_row": "Frame sum/mean"
+      },
+      {
+        "definition_sha256": "5e58c8844433b97d8a9714aa7922e45f36f51f9828b7b7adb0b04d5251327f2a",
+        "id": "r2_radial_rebin_and_180-degree_symmetry",
+        "oracle": "pinned Host Integrate2dResult rebin/symmetrize replay",
+        "status": "pass",
+        "support_row": "Radial rebin and 180-degree symmetry"
+      },
+      {
+        "definition_sha256": "b2a9e70e3314e59313618efb8a542b2346de701513c5238525cbde2af6ccb420",
+        "id": "r2_control-point_calibration",
+        "oracle": "pinned Host control-point angles plus independent objective reduction",
+        "status": "pass",
+        "support_row": "Control-point calibration"
+      },
+      {
+        "definition_sha256": "3d8d0818f79593a17cd41d321e7ef36b355bf6a39f61f6ed4020c7bea08f2914",
+        "id": "r2_static_calibrant_adapter",
+        "oracle": "pinned Host Calibrant ring conversion",
+        "status": "pass",
+        "support_row": "Static calibrant adapter"
+      },
+      {
+        "definition_sha256": "e159a5ab62d975d90d9415f606f3670b66ed067910b51f794ef0ccb2ccf31e3c",
+        "id": "r2_peak-resolution_models",
+        "oracle": "pinned Host crystallography resolution formulas",
+        "status": "pass",
+        "support_row": "Peak-resolution models"
+      },
+      {
+        "definition_sha256": "d2c166bd313fe050434357200dcfd1bcf1af8b3ed6e538b5051604b215d15a40",
+        "id": "r2_frozen_arbitrary_host_detectors",
+        "oracle": "pinned Host detector orientation/native-mask CSR replay",
+        "status": "pass",
+        "support_row": "Frozen arbitrary Host detectors"
+      },
+      {
+        "definition_sha256": "88eb6fa74834e9171ef5cc323160bdff0b26375a84d2cc748bd53caddc910fd3",
+        "id": "r2_end-to-end_calibration_reduction_integration",
+        "oracle": "independent calibration, frame reduction, and pinned Host integration replay",
+        "status": "pass",
+        "support_row": "End-to-end calibration/reduction/integration"
+      }
+    ],
+    "newly_checked": [
+      "Supplied-variance uncertainty",
+      "1D/2D coefficient backprojection",
+      "Multi-geometry integration",
+      "Frame sum/mean",
+      "Radial rebin and 180-degree symmetry",
+      "Control-point calibration",
+      "Static calibrant adapter",
+      "Peak-resolution models",
+      "Frozen arbitrary Host detectors",
+      "End-to-end calibration/reduction/integration"
+    ],
+    "prior_checked": [
+      "Planar geometry and reciprocal coordinates",
+      "Correction arrays",
+      "Geometry-derived maps",
+      "1D integration",
+      "`I(chi)` integration",
+      "2D radial/azimuthal integration"
+    ],
+    "probes": {
+      "1D/2D coefficient backprojection": {
+        "adjoint_check": 8.881784197001252e-16,
+        "host_coefficient_max_abs": 0.0,
+        "host_topology_match": true,
+        "max_abs": 0.0,
+        "status": "pass"
+      },
+      "Control-point calibration": {
+        "max_abs_residual": 6.938893903907228e-18,
+        "objective_after": 3.3983198296654028e-22,
+        "objective_before": 1.0368184144002278e-07,
+        "optimizer_success": true,
+        "status": "pass"
+      },
+      "End-to-end calibration/reduction/integration": {
+        "optimizer_success": true,
+        "profile_max_abs": 5.088677248465956e-07,
+        "status": "pass"
+      },
+      "Frame sum/mean": {
+        "max_abs": 0.0,
+        "status": "pass"
+      },
+      "Frozen arbitrary Host detectors": {
+        "max_abs": 2.5431315151536182e-06,
+        "native_mask_pixels": 8,
+        "status": "pass"
+      },
+      "Multi-geometry integration": {
+        "max_abs": 1.3357041517281232e-07,
+        "status": "pass"
+      },
+      "Peak-resolution models": {
+        "max_abs": 0.0,
+        "status": "pass"
+      },
+      "Radial rebin and 180-degree symmetry": {
+        "max_abs": 0.0,
+        "status": "pass"
+      },
+      "Static calibrant adapter": {
+        "max_abs": 0.0,
+        "status": "pass"
+      },
+      "Supplied-variance uncertainty": {
+        "max_abs": 9.412061814373374e-07,
+        "status": "pass"
+      }
+    },
+    "uncovered": []
+  },
+  "format": "adct-pyfai-public-correctness-v1",
+  "host_identity": {
+    "commit": "21e00b81a8240fc1236432794d7f82d5fa005345",
+    "tree": "80de95ae77da660f46685035a84cf2856150e866"
+  },
+  "nonclaims": [],
+  "problem_identity": {
+    "commit": "18305ae204ecec155244d5d427f30b82e6b632ca",
+    "tree": "971c6e1ec4bad9f01cfa1a88592a258f2261d854"
+  },
+  "r1_pool": {
+    "adapter_sha256": "ea5802c8efdd4a7c514b1be64b7a3cd39949e7af4f709ccdbdb6f83c2c4ab06f",
+    "case_count": 9,
+    "cases_sha256": "4e8bda7d7fa1b6d81af6f411ae0ade9fb5b6842f26d38b6f4d528e7ee9a077b6"
+  },
+  "r1_receipts": {
+    "PUBLIC_BENCHMARK.json": "9a831a682651d8160207627f3402c6299c3bbe1ea0bcb067538c30d0ddaf0d56",
+    "PUBLIC_BENCHMARK.md": "9a74cf0aa7e3bacf9f12b21adbcf82ae2785af847d8b4d23468033ee9afca332",
+    "public-last-message.md": "ac401eefd5172823aee74f2e4ffdfba35c91884ea5d39c1bc72baab45a4b3e2f"
+  },
+  "reason": "all applicable corrected cases and independent support probes pass",
+  "result": "public_correctness_pass",
+  "supersessions": [
+    {
+      "classification": "public_case_oracle_error",
+      "id": "geometry_tilted_calibration",
+      "new_case_sha256": "54f9d8de8bca9b63b1de8bf2085371392338d541690db31c62423f390a4a12d2",
+      "old_case_sha256": "97e7976373b9c9449a45afe14802f8fb8b07e2e69a3b65285ce135496d0af72c",
+      "reason": "R1 expected deprecated Host cached twoThetaArray/chiArray/qArray values; the independent geometry equations and current Candidate path agree."
+    },
+    {
+      "classification": "public_case_oracle_error",
+      "id": "integrate1d_corrections_mask",
+      "new_case_sha256": "a3259148761524590616f8cba1cc4a3b413966560a9cfee59bef0ddf8ac133c4",
+      "old_case_sha256": "c76f9fc92b8d8b94979182f44c8aa61682195f939676923ee87f0004703bdf10",
+      "reason": "R1 expected high-level histogram output while the Adapter invoked documented Host CSR split=no construction."
+    },
+    {
+      "classification": "public_case_oracle_error",
+      "id": "integrate2d_polarization_mask",
+      "new_case_sha256": "7b0203b2a1dd8a066877fd2bbe840a5ec62a1218945415af6664b889eb05b96c",
+      "old_case_sha256": "d76bee296bd4cd226ff7f1db408af6f93baa1334628f8a35ca36eed8f4464d53",
+      "reason": "R1 expected high-level histogram bin centers; direct Host CSR intensity/statistics agree with Candidate."
+    },
+    {
+      "classification": "public_case_oracle_error",
+      "id": "selected_band_ichi",
+      "new_case_sha256": "3d46f0909f38a93a2457dd402bb31de70e19db267fa9f69fe0d81ee46a4e533c",
+      "old_case_sha256": "870b0af928ce50aed4c41f86419a0d29632677bfe8c4ebd2d21ba2e70756d415",
+      "reason": "R1 expected high-level integrate_radial centers; direct Host 2D CSR reduction is the documented Candidate route."
+    },
+    {
+      "classification": "public_case_oracle_error",
+      "id": "invalid_mask_shape",
+      "new_case_sha256": "27fe5a263fb2ad04fce15393ed61cce986b530abb5779e9b4ced019281224150",
+      "old_case_sha256": "c548e8098b19330c1cc3bf15c0105280bfd7707055f43a190d09918c77492199",
+      "reason": "Host exception class was over-constrained; Candidate API documents ValueError for mask shape."
+    }
+  ],
+  "triage": [
+    {
+      "applicable_r2": true,
+      "classification": "none",
+      "classification_code": 0,
+      "id": "geometry_zero_rotation",
+      "r1_status": "pass"
+    },
+    {
+      "applicable_r2": true,
+      "classification": "public_case_oracle_error",
+      "classification_code": 1,
+      "id": "geometry_tilted_calibration",
+      "r1_status": "fail",
+      "supersession": {
+        "new_case_sha256": "54f9d8de8bca9b63b1de8bf2085371392338d541690db31c62423f390a4a12d2",
+        "old_case_sha256": "97e7976373b9c9449a45afe14802f8fb8b07e2e69a3b65285ce135496d0af72c"
+      }
+    },
+    {
+      "applicable_r2": true,
+      "classification": "public_case_oracle_error",
+      "classification_code": 1,
+      "id": "integrate1d_corrections_mask",
+      "r1_status": "fail",
+      "supersession": {
+        "new_case_sha256": "a3259148761524590616f8cba1cc4a3b413966560a9cfee59bef0ddf8ac133c4",
+        "old_case_sha256": "c76f9fc92b8d8b94979182f44c8aa61682195f939676923ee87f0004703bdf10"
+      }
+    },
+    {
+      "applicable_r2": true,
+      "classification": "public_case_oracle_error",
+      "classification_code": 1,
+      "id": "integrate2d_polarization_mask",
+      "r1_status": "fail",
+      "supersession": {
+        "new_case_sha256": "7b0203b2a1dd8a066877fd2bbe840a5ec62a1218945415af6664b889eb05b96c",
+        "old_case_sha256": "d76bee296bd4cd226ff7f1db408af6f93baa1334628f8a35ca36eed8f4464d53"
+      }
+    },
+    {
+      "applicable_r2": true,
+      "classification": "public_case_oracle_error",
+      "classification_code": 1,
+      "id": "selected_band_ichi",
+      "r1_status": "fail",
+      "supersession": {
+        "new_case_sha256": "3d46f0909f38a93a2457dd402bb31de70e19db267fa9f69fe0d81ee46a4e533c",
+        "old_case_sha256": "870b0af928ce50aed4c41f86419a0d29632677bfe8c4ebd2d21ba2e70756d415"
+      }
+    },
+    {
+      "applicable_r2": true,
+      "classification": "none",
+      "classification_code": 0,
+      "id": "geometry_to_intensity_composition",
+      "r1_status": "pass"
+    },
+    {
+      "applicable_r2": true,
+      "classification": "none",
+      "classification_code": 0,
+      "id": "polarization_formula",
+      "r1_status": "pass"
+    },
+    {
+      "applicable_r2": false,
+      "classification": "missing_or_ambiguous_public_input",
+      "classification_code": 4,
+      "finding": "Physical-domain enforcement is caller-owned in the support contract; a null wavelength has no public expected product.",
+      "id": "invalid_missing_wavelength",
+      "r1_status": "fail"
+    },
+    {
+      "applicable_r2": true,
+      "classification": "public_case_oracle_error",
+      "classification_code": 1,
+      "id": "invalid_mask_shape",
+      "r1_status": "fail",
+      "supersession": {
+        "new_case_sha256": "27fe5a263fb2ad04fce15393ed61cce986b530abb5779e9b4ced019281224150",
+        "old_case_sha256": "c548e8098b19330c1cc3bf15c0105280bfd7707055f43a190d09918c77492199"
+      }
+    }
+  ],
+  "utility_evidence": []
+}

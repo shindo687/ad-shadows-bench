@@ -1,0 +1,30 @@
+{
+  "source": {
+    "dataset_doi": "10.5281/zenodo.7579679",
+    "repository_commit": "1270cb2ea52609a7a0e2069e8a8ab581f356d04c",
+    "tag": "v1.0.0",
+    "license": "MIT"
+  },
+  "workflow": {
+    "input_shape": [1441, 1440],
+    "integrate1d_bins": 5000,
+    "integrate2d_shape": [36, 5000],
+    "polarization_factor": 0.99,
+    "solid_angle_correction": true,
+    "method": "full_csr"
+  },
+  "tolerances": {
+    "published_1d_correlation_lower": 0.99999,
+    "published_1d_normalized_rmse_upper": 0.0001,
+    "published_2d_correlation_lower": 0.999,
+    "published_2d_normalized_rmse_upper": 0.04,
+    "geometry_adjoint_relative": 1e-5,
+    "reconstruct_adjoint_relative": 1e-11,
+    "reconstruct_fd_relative": 1e-8,
+    "integration2d_adjoint_relative": 1e-11,
+    "integration2d_raw_fd_relative": 0.001,
+    "result_adjoint_relative": 1e-11,
+    "renormalize_fd_relative": 1e-8,
+    "fresh_numeric_abs": 1e-10
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "assertions": [
+    "integrated peak agrees with the independent Bragg-law ring",
+    "integrate1d/calcfrom1d/reintegrate profile correlation exceeds 0.95",
+    "all image and profile values are finite"
+  ],
+  "candidate_calls": 0,
+  "candidate_imports": 0,
+  "first_bragg_ring_rad": 0.3137857420409224,
+  "input_image_sum": 10878.205122435904,
+  "integrated_peak_rad": 0.31286375082127327,
+  "peak_abs_error_rad": 0.0009219912196491431,
+  "reconstructed_image_sum": 11131.488526541032,
+  "roundtrip_profile_correlation": 0.972618116382291,
+  "status": "PASS",
+  "workflow_id": "PYFAI-WF1-powder-ring-roundtrip"
+}

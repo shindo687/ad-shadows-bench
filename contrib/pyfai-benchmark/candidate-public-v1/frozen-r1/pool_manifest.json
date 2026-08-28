@@ -1,0 +1,24 @@
+{
+  "case_count": 9,
+  "cases_file": "cases.json",
+  "cases_sha256": "4e8bda7d7fa1b6d81af6f411ae0ade9fb5b6842f26d38b6f4d528e7ee9a077b6",
+  "families": [
+    "composed_geometry_intensity",
+    "corrections_masks_1d",
+    "corrections_masks_2d",
+    "corrections_masks_geometry",
+    "geometry_calibration",
+    "invalid_domain_boundaries",
+    "selected_band_azimuthal_profile"
+  ],
+  "format": "adct-public-pool-manifest-v1",
+  "frozen_before_candidate": true,
+  "host_identity": {
+    "commit": "21e00b81a8240fc1236432794d7f82d5fa005345",
+    "tree": "80de95ae77da660f46685035a84cf2856150e866"
+  },
+  "problem_identity": {
+    "commit": "18305ae204ecec155244d5d427f30b82e6b632ca",
+    "tree": "971c6e1ec4bad9f01cfa1a88592a258f2261d854"
+  }
+}

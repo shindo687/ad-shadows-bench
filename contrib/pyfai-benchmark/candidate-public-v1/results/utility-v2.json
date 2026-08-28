@@ -1,0 +1,1706 @@
+{
+  "artifact": {
+    "filename": "pyfai_ad-0.1.1-py3-none-any.whl",
+    "sha256": "346bcc75590780cb7e17c1d69f790151aa53dd03d1207ac2d17c89e617e6b2da"
+  },
+  "benchmark_contract": {
+    "ad_method": "JIT-compiled JAX reverse-mode value_and_grad through the Candidate static CSR operator",
+    "fd_selection": "minimum adjacent full-gradient max-absolute change over the declared scan",
+    "fd_steps": [
+      0.01,
+      0.003,
+      0.001,
+      0.0003,
+      0.0001,
+      3e-05,
+      1e-05
+    ],
+    "negative_speedups_preserved": true,
+    "no_ad_method": "Candidate-free pinned-pyFAI CSR primal with coordinate-wise calibrated central finite differences",
+    "paired_order": "untimed topology check, independent FD calibration, AD timing, independent FD timing",
+    "product": "full gradient of a scalar weighted 1D integrated-profile loss with respect to flat-field coefficients",
+    "raw_repetitions_per_arm": 7,
+    "same_product": true,
+    "untimed_topology_equivalence_required": true,
+    "warmups_per_arm": 2
+  },
+  "candidate_identity": {
+    "commit": "c9b148cde21937af389d9cacb5b9cb0d878e500c",
+    "repository": "https://git.gewu-lab.ai/matrixlab/sci-ad-shadows/pyfai-ad-package-v1.git",
+    "tree": "dcdc77eafda1076bcf83c0ea5b33b770eca3fddf"
+  },
+  "cases": [
+    {
+      "accuracy": {
+        "acceptance": {
+          "ad_gradient_dtype": "float64",
+          "ad_value_dtype": "float64",
+          "gradient_max_relative_to_fd_scale_max": 5e-05,
+          "gradient_relative_l2_error_max": 5e-05,
+          "value_absolute_error_max": 2e-05
+        },
+        "gradient_max_absolute_error": 0.0023262112494819576,
+        "gradient_max_relative_to_fd_scale": 1.2428288484880228e-05,
+        "gradient_relative_l2_error": 1.5236861808715482e-05,
+        "pass": true,
+        "value_absolute_error": 4.720210400321889e-07
+      },
+      "ad": {
+        "case_id": "pixels-64-p4",
+        "differentiated_evaluations_per_value_and_gradient": 1,
+        "first_call_wall_seconds": 0.11481610871851444,
+        "gradient": [
+          -187.16835721084325,
+          -39.30688003837173,
+          29.025231440194297,
+          6.872462954425042
+        ],
+        "gradient_dtype": "float64",
+        "median_wall_seconds": 9.917002171278e-05,
+        "method": "jax_reverse_mode",
+        "nnz": 13583,
+        "peak_rss_kib": 344076,
+        "raw_repetition_wall_seconds": [
+          0.0001470530405640602,
+          9.850878268480301e-05,
+          0.0001098504289984703,
+          9.937584400177002e-05,
+          9.900331497192383e-05,
+          9.917002171278e-05,
+          9.843241423368454e-05
+        ],
+        "setup_wall_seconds": 0.024414696730673313,
+        "stderr": "",
+        "stdout": "",
+        "subprocess_wall_seconds": 1.3483399441465735,
+        "value": 2.2477199823004916,
+        "value_dtype": "float64",
+        "warmup_wall_seconds": [
+          0.00016690976917743683,
+          0.0001531541347503662
+        ]
+      },
+      "case_id": "pixels-64-p4",
+      "dimensions": {
+        "bins": 128,
+        "nnz": 13583,
+        "parameters": 4,
+        "pixels": 4096,
+        "shape": [
+          64,
+          64
+        ]
+      },
+      "fd_calibration": {
+        "adjacent_max_abs_changes": [
+          0.26579403777452626,
+          0.023904994757032227,
+          0.0018401548744009233,
+          0.007446586857504656,
+          0.008160844871724748,
+          0.019956795357011003
+        ],
+        "case_id": "pixels-64-p4",
+        "chosen_gradient": [
+          -187.17068342209274,
+          -39.30564223118882,
+          29.024123296212068,
+          6.873188974698685
+        ],
+        "chosen_step": 0.001,
+        "construction": "AzimuthalIntegrator.setup_sparse_integrator",
+        "gradient_only_primal_evaluations": 56,
+        "method": "independent_pyfai_central_fd_calibration",
+        "module_audit": {
+          "forbidden_modules_loaded": [],
+          "pass": true
+        },
+        "nnz": 13583,
+        "peak_rss_kib": 258772,
+        "setup_wall_seconds": 0.002199839800596237,
+        "stderr": "",
+        "stdout": "",
+        "steps": [
+          {
+            "gradient": [
+              -187.4603824546243,
+              -39.226215282957135,
+              28.971771201377905,
+              6.905890926647951
+            ],
+            "step": 0.01,
+            "wall_seconds": 0.0007423115894198418
+          },
+          {
+            "gradient": [
+              -187.19458841684977,
+              -39.299715639506665,
+              29.020303172708687,
+              6.875530554917593
+            ],
+            "step": 0.003,
+            "wall_seconds": 0.0007849652320146561
+          },
+          {
+            "gradient": [
+              -187.17068342209274,
+              -39.30564223118882,
+              29.024123296212068,
+              6.873188974698685
+            ],
+            "step": 0.001,
+            "wall_seconds": 0.000694948248565197
+          },
+          {
+            "gradient": [
+              -187.16902872791894,
+              -39.30380207631442,
+              29.02581057530718,
+              6.871658141444452
+            ],
+            "step": 0.0003,
+            "wall_seconds": 0.0007047047838568687
+          },
+          {
+            "gradient": [
+              -187.1715394745599,
+              -39.311248663171924,
+              29.018908913269748,
+              6.866370644711406
+            ],
+            "step": 0.0001,
+            "wall_seconds": 0.0006647864356637001
+          },
+          {
+            "gradient": [
+              -187.16337862968817,
+              -39.30948012843919,
+              29.011347021838198,
+              6.866266566622295
+            ],
+            "step": 3e-05,
+            "wall_seconds": 0.0007077530026435852
+          },
+          {
+            "gradient": [
+              -187.15062579008898,
+              -39.3294369237962,
+              28.994011190741627,
+              6.874470289974787
+            ],
+            "step": 1e-05,
+            "wall_seconds": 0.0006934497505426407
+          }
+        ],
+        "subprocess_wall_seconds": 0.9703495819121599
+      },
+      "no_ad_fd": {
+        "case_id": "pixels-64-p4",
+        "construction": "AzimuthalIntegrator.setup_sparse_integrator",
+        "first_call_wall_seconds": 0.0008388729766011238,
+        "gradient": [
+          -187.17068342209274,
+          -39.30564223118882,
+          29.024123296212068,
+          6.873188974698685
+        ],
+        "median_wall_seconds": 0.0007882611826062202,
+        "method": "independent_pyfai_no_ad_central_fd",
+        "module_audit": {
+          "forbidden_modules_loaded": [],
+          "pass": true
+        },
+        "nnz": 13583,
+        "peak_rss_kib": 258772,
+        "primal_evaluations_per_gradient_only": 8,
+        "primal_evaluations_per_value_and_gradient": 9,
+        "raw_repetition_wall_seconds": [
+          0.000774935819208622,
+          0.0007969606667757034,
+          0.0007954426109790802,
+          0.0008080536499619484,
+          0.0007783593609929085,
+          0.0007882611826062202,
+          0.0007823975756764412
+        ],
+        "setup_wall_seconds": 0.0021416060626506805,
+        "stderr": "",
+        "stdout": "",
+        "step": 0.001,
+        "subprocess_wall_seconds": 0.9694987777620554,
+        "value": 2.2477204543215317,
+        "warmup_wall_seconds": [
+          0.0008711470291018486,
+          0.0007779290899634361
+        ]
+      },
+      "speedup": 7.948583341941906,
+      "speedup_classification": "positive",
+      "speedups": {
+        "first_call_including_ad_compile": {
+          "classification": "nonpositive_preserved",
+          "ratio": 0.00730623068456119
+        },
+        "steady_state": {
+          "classification": "positive",
+          "ratio": 7.948583341941906
+        },
+        "whole_subprocess": {
+          "classification": "nonpositive_preserved",
+          "ratio": 0.7190314148674842
+        }
+      },
+      "topology_equivalence": {
+        "candidate_construction": "pyfai_ad.from_pyfai_1d",
+        "case_id": "pixels-64-p4",
+        "checks": {
+          "bin_count_equal": true,
+          "bin_indices_equal": true,
+          "coefficient_dtype_equal": true,
+          "coefficient_max_abs": 0.0,
+          "coefficient_shape_equal": true,
+          "image_shape_equal": true,
+          "nnz_equal": true,
+          "pixel_indices_equal": true
+        },
+        "host_construction": "AzimuthalIntegrator.setup_sparse_integrator",
+        "status": "pass",
+        "stderr": "",
+        "stdout": "",
+        "subprocess_wall_seconds": 1.2082121912389994,
+        "timed": false
+      }
+    },
+    {
+      "accuracy": {
+        "acceptance": {
+          "ad_gradient_dtype": "float64",
+          "ad_value_dtype": "float64",
+          "gradient_max_relative_to_fd_scale_max": 5e-05,
+          "gradient_relative_l2_error_max": 5e-05,
+          "value_absolute_error_max": 2e-05
+        },
+        "gradient_max_absolute_error": 0.0010533719702225108,
+        "gradient_max_relative_to_fd_scale": 4.252995592426227e-06,
+        "gradient_relative_l2_error": 5.53176974947639e-06,
+        "pass": true,
+        "value_absolute_error": 4.1404075723505684e-09
+      },
+      "ad": {
+        "case_id": "pixels-128-p4",
+        "differentiated_evaluations_per_value_and_gradient": 1,
+        "first_call_wall_seconds": 0.22401365265250206,
+        "gradient": [
+          -247.67815784735967,
+          -125.49364211299827,
+          -29.855271879187164,
+          -0.21464187501727627
+        ],
+        "gradient_dtype": "float64",
+        "median_wall_seconds": 0.0004428951069712639,
+        "method": "jax_reverse_mode",
+        "nnz": 63424,
+        "peak_rss_kib": 360204,
+        "raw_repetition_wall_seconds": [
+          0.0004184255376458168,
+          0.0004449049010872841,
+          0.0004428951069712639,
+          0.0004542795941233635,
+          0.00042203254997730255,
+          0.0004457905888557434,
+          0.0004156408831477165
+        ],
+        "setup_wall_seconds": 0.028950806707143784,
+        "stderr": "",
+        "stdout": "",
+        "subprocess_wall_seconds": 1.4573663966730237,
+        "value": 3.0659377359149116,
+        "value_dtype": "float64",
+        "warmup_wall_seconds": [
+          0.0006241155788302422,
+          0.0004449831321835518
+        ]
+      },
+      "case_id": "pixels-128-p4",
+      "dimensions": {
+        "bins": 256,
+        "nnz": 63424,
+        "parameters": 4,
+        "pixels": 16384,
+        "shape": [
+          128,
+          128
+        ]
+      },
+      "fd_calibration": {
+        "adjacent_max_abs_changes": [
+          0.5222655209187792,
+          0.04596810143780772,
+          0.006333316112630882,
+          0.00614424454431628,
+          0.014033376241062712,
+          0.04460556711401864
+        ],
+        "case_id": "pixels-128-p4",
+        "chosen_gradient": [
+          -247.67765386316535,
+          -125.49271789217129,
+          -29.854861305348795,
+          -0.21358850304705376
+        ],
+        "chosen_step": 0.0003,
+        "construction": "AzimuthalIntegrator.setup_sparse_integrator",
+        "gradient_only_primal_evaluations": 56,
+        "method": "independent_pyfai_central_fd_calibration",
+        "module_audit": {
+          "forbidden_modules_loaded": [],
+          "pass": true
+        },
+        "nnz": 63424,
+        "peak_rss_kib": 258772,
+        "setup_wall_seconds": 0.006219439208507538,
+        "stderr": "",
+        "stdout": "",
+        "steps": [
+          {
+            "gradient": [
+              -248.25222080163456,
+              -125.70495816792364,
+              -29.94934090997181,
+              -0.22763472282993913
+            ],
+            "step": 0.01,
+            "wall_seconds": 0.002631709910929203
+          },
+          {
+            "gradient": [
+              -247.72995528071579,
+              -125.51258146399532,
+              -29.8636659098442,
+              -0.215770282659807
+            ],
+            "step": 0.003,
+            "wall_seconds": 0.0026164939627051353
+          },
+          {
+            "gradient": [
+              -247.68398717927798,
+              -125.49562780097733,
+              -29.85623615364874,
+              -0.21406727882378185
+            ],
+            "step": 0.001,
+            "wall_seconds": 0.0025464314967393875
+          },
+          {
+            "gradient": [
+              -247.67765386316535,
+              -125.49271789217129,
+              -29.854861305348795,
+              -0.21358850304705376
+            ],
+            "step": 0.0003,
+            "wall_seconds": 0.0025386568158864975
+          },
+          {
+            "gradient": [
+              -247.67150961862103,
+              -125.49392696025396,
+              -29.856954602029973,
+              -0.21656577116280218
+            ],
+            "step": 0.0001,
+            "wall_seconds": 0.0024814344942569733
+          },
+          {
+            "gradient": [
+              -247.67794140991097,
+              -125.4936353591122,
+              -29.857322243120876,
+              -0.20253239492173947
+            ],
+            "step": 3e-05,
+            "wall_seconds": 0.002519337460398674
+          },
+          {
+            "gradient": [
+              -247.722546977025,
+              -125.51918136398665,
+              -29.853660068090978,
+              -0.18818364255768213
+            ],
+            "step": 1e-05,
+            "wall_seconds": 0.0025889771059155464
+          }
+        ],
+        "subprocess_wall_seconds": 0.9782502865418792
+      },
+      "no_ad_fd": {
+        "case_id": "pixels-128-p4",
+        "construction": "AzimuthalIntegrator.setup_sparse_integrator",
+        "first_call_wall_seconds": 0.0029132748022675514,
+        "gradient": [
+          -247.67765386316535,
+          -125.49271789217129,
+          -29.854861305348795,
+          -0.21358850304705376
+        ],
+        "median_wall_seconds": 0.0027863401919603348,
+        "method": "independent_pyfai_no_ad_central_fd",
+        "module_audit": {
+          "forbidden_modules_loaded": [],
+          "pass": true
+        },
+        "nnz": 63424,
+        "peak_rss_kib": 258772,
+        "primal_evaluations_per_gradient_only": 8,
+        "primal_evaluations_per_value_and_gradient": 9,
+        "raw_repetition_wall_seconds": [
+          0.002784356474876404,
+          0.0027863401919603348,
+          0.0027865078300237656,
+          0.002724451944231987,
+          0.0027436362579464912,
+          0.002833516336977482,
+          0.0030763139948248863
+        ],
+        "setup_wall_seconds": 0.005769491195678711,
+        "stderr": "",
+        "stdout": "",
+        "step": 0.0003,
+        "subprocess_wall_seconds": 0.9956438327208161,
+        "value": 3.065937731774504,
+        "warmup_wall_seconds": [
+          0.002873791381716728,
+          0.002762695774435997
+        ]
+      },
+      "speedup": 6.291196601865189,
+      "speedup_classification": "positive",
+      "speedups": {
+        "first_call_including_ad_compile": {
+          "classification": "nonpositive_preserved",
+          "ratio": 0.01300489844155493
+        },
+        "steady_state": {
+          "classification": "positive",
+          "ratio": 6.291196601865189
+        },
+        "whole_subprocess": {
+          "classification": "nonpositive_preserved",
+          "ratio": 0.6831801769230719
+        }
+      },
+      "topology_equivalence": {
+        "candidate_construction": "pyfai_ad.from_pyfai_1d",
+        "case_id": "pixels-128-p4",
+        "checks": {
+          "bin_count_equal": true,
+          "bin_indices_equal": true,
+          "coefficient_dtype_equal": true,
+          "coefficient_max_abs": 0.0,
+          "coefficient_shape_equal": true,
+          "image_shape_equal": true,
+          "nnz_equal": true,
+          "pixel_indices_equal": true
+        },
+        "host_construction": "AzimuthalIntegrator.setup_sparse_integrator",
+        "status": "pass",
+        "stderr": "",
+        "stdout": "",
+        "subprocess_wall_seconds": 1.2239218167960644,
+        "timed": false
+      }
+    },
+    {
+      "accuracy": {
+        "acceptance": {
+          "ad_gradient_dtype": "float64",
+          "ad_value_dtype": "float64",
+          "gradient_max_relative_to_fd_scale_max": 5e-05,
+          "gradient_relative_l2_error_max": 5e-05,
+          "value_absolute_error_max": 2e-05
+        },
+        "gradient_max_absolute_error": 0.002634984838039145,
+        "gradient_max_relative_to_fd_scale": 6.389433439706349e-06,
+        "gradient_relative_l2_error": 6.472298688635028e-06,
+        "pass": true,
+        "value_absolute_error": 7.490275510946276e-08
+      },
+      "ad": {
+        "case_id": "pixels-256-p4",
+        "differentiated_evaluations_per_value_and_gradient": 1,
+        "first_call_wall_seconds": 0.6199150457978249,
+        "gradient": [
+          -412.39554546342697,
+          -290.55406977564513,
+          -155.06786797814522,
+          -69.1531790548537
+        ],
+        "gradient_dtype": "float64",
+        "median_wall_seconds": 0.0014034155756235123,
+        "method": "jax_reverse_mode",
+        "nnz": 277583,
+        "peak_rss_kib": 427964,
+        "raw_repetition_wall_seconds": [
+          0.0014583747833967209,
+          0.0014034155756235123,
+          0.0014150692149996758,
+          0.0014315033331513405,
+          0.0013504261150956154,
+          0.00137347262352705,
+          0.0013436060398817062
+        ],
+        "setup_wall_seconds": 0.048354316502809525,
+        "stderr": "",
+        "stdout": "",
+        "subprocess_wall_seconds": 1.8900450551882386,
+        "value": 4.690387783858383,
+        "value_dtype": "float64",
+        "warmup_wall_seconds": [
+          0.0020239846780896187,
+          0.001957542262971401
+        ]
+      },
+      "case_id": "pixels-256-p4",
+      "dimensions": {
+        "bins": 512,
+        "nnz": 277583,
+        "parameters": 4,
+        "pixels": 65536,
+        "shape": [
+          256,
+          256
+        ]
+      },
+      "fd_calibration": {
+        "adjacent_max_abs_changes": [
+          1.6086289926549853,
+          0.14065758651327087,
+          0.01669153439343063,
+          0.006964572530478108,
+          0.013850977082341842,
+          0.04548916622644583
+        ],
+        "case_id": "pixels-256-p4",
+        "chosen_gradient": [
+          -412.3972591473221,
+          -290.55284698559154,
+          -155.07050296298326,
+          -69.15388151622774
+        ],
+        "chosen_step": 0.0003,
+        "construction": "AzimuthalIntegrator.setup_sparse_integrator",
+        "gradient_only_primal_evaluations": 56,
+        "method": "independent_pyfai_central_fd_calibration",
+        "module_audit": {
+          "forbidden_modules_loaded": [],
+          "pass": true
+        },
+        "nnz": 277583,
+        "peak_rss_kib": 258772,
+        "setup_wall_seconds": 0.021382336504757404,
+        "stderr": "",
+        "stdout": "",
+        "steps": [
+          {
+            "gradient": [
+              -414.16323726088376,
+              -291.76455411438684,
+              -155.9490789801881,
+              -69.78752747171785
+            ],
+            "step": 0.01,
+            "wall_seconds": 0.010597258806228638
+          },
+          {
+            "gradient": [
+              -412.5546082682288,
+              -290.6628587701567,
+              -155.14713437937422,
+              -69.21030164455229
+            ],
+            "step": 0.003,
+            "wall_seconds": 0.010583744384348392
+          },
+          {
+            "gradient": [
+              -412.4139506817155,
+              -290.5666394214879,
+              -155.0773016123599,
+              -69.1595117629089
+            ],
+            "step": 0.001,
+            "wall_seconds": 0.010558199137449265
+          },
+          {
+            "gradient": [
+              -412.3972591473221,
+              -290.55284698559154,
+              -155.07050296298326,
+              -69.15388151622774
+            ],
+            "step": 0.0003,
+            "wall_seconds": 0.010514171794056892
+          },
+          {
+            "gradient": [
+              -412.3941521906271,
+              -290.559811558122,
+              -155.06487149386848,
+              -69.15283138346773
+            ],
+            "step": 0.0001,
+            "wall_seconds": 0.010481016710400581
+          },
+          {
+            "gradient": [
+              -412.3966449981401,
+              -290.5705364552702,
+              -155.07872247095082,
+              -69.16093266311485
+            ],
+            "step": 3e-05,
+            "wall_seconds": 0.010547789745032787
+          },
+          {
+            "gradient": [
+              -412.3511558319137,
+              -290.55318157102937,
+              -155.06479768641057,
+              -69.17805745514372
+            ],
+            "step": 1e-05,
+            "wall_seconds": 0.010483689606189728
+          }
+        ],
+        "subprocess_wall_seconds": 1.05844072625041
+      },
+      "no_ad_fd": {
+        "case_id": "pixels-256-p4",
+        "construction": "AzimuthalIntegrator.setup_sparse_integrator",
+        "first_call_wall_seconds": 0.01231473684310913,
+        "gradient": [
+          -412.3972591473221,
+          -290.55284698559154,
+          -155.07050296298326,
+          -69.15388151622774
+        ],
+        "median_wall_seconds": 0.01214529573917389,
+        "method": "independent_pyfai_no_ad_central_fd",
+        "module_audit": {
+          "forbidden_modules_loaded": [],
+          "pass": true
+        },
+        "nnz": 277583,
+        "peak_rss_kib": 258772,
+        "primal_evaluations_per_gradient_only": 8,
+        "primal_evaluations_per_value_and_gradient": 9,
+        "raw_repetition_wall_seconds": [
+          0.012034554034471512,
+          0.012200701050460339,
+          0.012331176549196243,
+          0.012199858203530312,
+          0.01214529573917389,
+          0.011983189731836319,
+          0.0119535643607378
+        ],
+        "setup_wall_seconds": 0.026788407005369663,
+        "stderr": "",
+        "stdout": "",
+        "step": 0.0003,
+        "subprocess_wall_seconds": 1.1056282091885805,
+        "value": 4.690387858761138,
+        "warmup_wall_seconds": [
+          0.013152305036783218,
+          0.01187809370458126
+        ]
+      },
+      "speedup": 8.654097866754794,
+      "speedup_classification": "positive",
+      "speedups": {
+        "first_call_including_ad_compile": {
+          "classification": "nonpositive_preserved",
+          "ratio": 0.019865200766760193
+        },
+        "steady_state": {
+          "classification": "positive",
+          "ratio": 8.654097866754794
+        },
+        "whole_subprocess": {
+          "classification": "nonpositive_preserved",
+          "ratio": 0.5849745254239274
+        }
+      },
+      "topology_equivalence": {
+        "candidate_construction": "pyfai_ad.from_pyfai_1d",
+        "case_id": "pixels-256-p4",
+        "checks": {
+          "bin_count_equal": true,
+          "bin_indices_equal": true,
+          "coefficient_dtype_equal": true,
+          "coefficient_max_abs": 0.0,
+          "coefficient_shape_equal": true,
+          "image_shape_equal": true,
+          "nnz_equal": true,
+          "pixel_indices_equal": true
+        },
+        "host_construction": "AzimuthalIntegrator.setup_sparse_integrator",
+        "status": "pass",
+        "stderr": "",
+        "stdout": "",
+        "subprocess_wall_seconds": 1.2579001048579812,
+        "timed": false
+      }
+    },
+    {
+      "accuracy": {
+        "acceptance": {
+          "ad_gradient_dtype": "float64",
+          "ad_value_dtype": "float64",
+          "gradient_max_relative_to_fd_scale_max": 5e-05,
+          "gradient_relative_l2_error_max": 5e-05,
+          "value_absolute_error_max": 2e-05
+        },
+        "gradient_max_absolute_error": 0.0007764909914556029,
+        "gradient_max_relative_to_fd_scale": 3.4809034528881253e-06,
+        "gradient_relative_l2_error": 3.4809034528881253e-06,
+        "pass": true,
+        "value_absolute_error": 3.6084506893629964e-07
+      },
+      "ad": {
+        "case_id": "params-128-p1",
+        "differentiated_evaluations_per_value_and_gradient": 1,
+        "first_call_wall_seconds": 0.21624275762587786,
+        "gradient": [
+          -223.0724594505817
+        ],
+        "gradient_dtype": "float64",
+        "median_wall_seconds": 0.00033907685428857803,
+        "method": "jax_reverse_mode",
+        "nnz": 63424,
+        "peak_rss_kib": 355272,
+        "raw_repetition_wall_seconds": [
+          0.0004691788926720619,
+          0.0003544371575117111,
+          0.00032839085906744003,
+          0.00033907685428857803,
+          0.00035880599170923233,
+          0.0003361040726304054,
+          0.0003250623121857643
+        ],
+        "setup_wall_seconds": 0.028756440617144108,
+        "stderr": "",
+        "stdout": "",
+        "subprocess_wall_seconds": 1.451752658933401,
+        "value": 2.316425071313523,
+        "value_dtype": "float64",
+        "warmup_wall_seconds": [
+          0.0005148975178599358,
+          0.00047043804079294205
+        ]
+      },
+      "case_id": "params-128-p1",
+      "dimensions": {
+        "bins": 256,
+        "nnz": 63424,
+        "parameters": 1,
+        "pixels": 16384,
+        "shape": [
+          128,
+          128
+        ]
+      },
+      "fd_calibration": {
+        "adjacent_max_abs_changes": [
+          0.5212901536805532,
+          0.045375914412773,
+          0.006879154416083111,
+          0.00011565516985001523,
+          0.006028042176524195,
+          0.0101401071539442
+        ],
+        "case_id": "params-128-p1",
+        "chosen_gradient": [
+          -223.07168295959025
+        ],
+        "chosen_step": 0.0003,
+        "construction": "AzimuthalIntegrator.setup_sparse_integrator",
+        "gradient_only_primal_evaluations": 14,
+        "method": "independent_pyfai_central_fd_calibration",
+        "module_audit": {
+          "forbidden_modules_loaded": [],
+          "pass": true
+        },
+        "nnz": 63424,
+        "peak_rss_kib": 258772,
+        "setup_wall_seconds": 0.005320878699421883,
+        "stderr": "",
+        "stdout": "",
+        "steps": [
+          {
+            "gradient": [
+              -223.64522818209966
+            ],
+            "step": 0.01,
+            "wall_seconds": 0.000634465366601944
+          },
+          {
+            "gradient": [
+              -223.1239380284191
+            ],
+            "step": 0.003,
+            "wall_seconds": 0.0006084199994802475
+          },
+          {
+            "gradient": [
+              -223.07856211400633
+            ],
+            "step": 0.001,
+            "wall_seconds": 0.0006329938769340515
+          },
+          {
+            "gradient": [
+              -223.07168295959025
+            ],
+            "step": 0.0003,
+            "wall_seconds": 0.0005687382072210312
+          },
+          {
+            "gradient": [
+              -223.0717986147601
+            ],
+            "step": 0.0001,
+            "wall_seconds": 0.0005994420498609543
+          },
+          {
+            "gradient": [
+              -223.06577057258357
+            ],
+            "step": 3e-05,
+            "wall_seconds": 0.0005707908421754837
+          },
+          {
+            "gradient": [
+              -223.07591067973752
+            ],
+            "step": 1e-05,
+            "wall_seconds": 0.0006069717928767204
+          }
+        ],
+        "subprocess_wall_seconds": 0.9592160135507584
+      },
+      "no_ad_fd": {
+        "case_id": "params-128-p1",
+        "construction": "AzimuthalIntegrator.setup_sparse_integrator",
+        "first_call_wall_seconds": 0.0009774640202522278,
+        "gradient": [
+          -223.07168295959025
+        ],
+        "median_wall_seconds": 0.0009148195385932922,
+        "method": "independent_pyfai_no_ad_central_fd",
+        "module_audit": {
+          "forbidden_modules_loaded": [],
+          "pass": true
+        },
+        "nnz": 63424,
+        "peak_rss_kib": 258772,
+        "primal_evaluations_per_gradient_only": 2,
+        "primal_evaluations_per_value_and_gradient": 3,
+        "raw_repetition_wall_seconds": [
+          0.0009148195385932922,
+          0.0009945780038833618,
+          0.0009162379428744316,
+          0.0008935378864407539,
+          0.0008946927264332771,
+          0.0009015165269374847,
+          0.0009384900331497192
+        ],
+        "setup_wall_seconds": 0.004851946607232094,
+        "stderr": "",
+        "stdout": "",
+        "step": 0.0003,
+        "subprocess_wall_seconds": 0.9634406073018909,
+        "value": 2.3164254321585918,
+        "warmup_wall_seconds": [
+          0.0009203329682350159,
+          0.0008702054619789124
+        ]
+      },
+      "speedup": 2.6979710558914087,
+      "speedup_classification": "positive",
+      "speedups": {
+        "first_call_including_ad_compile": {
+          "classification": "nonpositive_preserved",
+          "ratio": 0.0045202162189558305
+        },
+        "steady_state": {
+          "classification": "positive",
+          "ratio": 2.6979710558914087
+        },
+        "whole_subprocess": {
+          "classification": "nonpositive_preserved",
+          "ratio": 0.6636396368026825
+        }
+      },
+      "topology_equivalence": {
+        "candidate_construction": "pyfai_ad.from_pyfai_1d",
+        "case_id": "params-128-p1",
+        "checks": {
+          "bin_count_equal": true,
+          "bin_indices_equal": true,
+          "coefficient_dtype_equal": true,
+          "coefficient_max_abs": 0.0,
+          "coefficient_shape_equal": true,
+          "image_shape_equal": true,
+          "nnz_equal": true,
+          "pixel_indices_equal": true
+        },
+        "host_construction": "AzimuthalIntegrator.setup_sparse_integrator",
+        "status": "pass",
+        "stderr": "",
+        "stdout": "",
+        "subprocess_wall_seconds": 1.2229366414248943,
+        "timed": false
+      }
+    },
+    {
+      "accuracy": {
+        "acceptance": {
+          "ad_gradient_dtype": "float64",
+          "ad_value_dtype": "float64",
+          "gradient_max_relative_to_fd_scale_max": 5e-05,
+          "gradient_relative_l2_error_max": 5e-05,
+          "value_absolute_error_max": 2e-05
+        },
+        "gradient_max_absolute_error": 0.005679977818203952,
+        "gradient_max_relative_to_fd_scale": 1.9044239625598202e-05,
+        "gradient_relative_l2_error": 1.7773717121443053e-05,
+        "pass": true,
+        "value_absolute_error": 4.650049696408587e-07
+      },
+      "ad": {
+        "case_id": "params-128-p8",
+        "differentiated_evaluations_per_value_and_gradient": 1,
+        "first_call_wall_seconds": 0.2291940450668335,
+        "gradient": [
+          -298.24607120101297,
+          -212.7414827296762,
+          -106.19942206907194,
+          -26.578425916356338,
+          -109.53591463262588,
+          -58.05653100743403,
+          -9.577770091754381,
+          2.651245603593257
+        ],
+        "gradient_dtype": "float64",
+        "median_wall_seconds": 0.0004524160176515579,
+        "method": "jax_reverse_mode",
+        "nnz": 63424,
+        "peak_rss_kib": 366424,
+        "raw_repetition_wall_seconds": [
+          0.00045513082295656204,
+          0.00045150239020586014,
+          0.0004524160176515579,
+          0.00043681543320417404,
+          0.0004971856251358986,
+          0.0004560668021440506,
+          0.00043899938464164734
+        ],
+        "setup_wall_seconds": 0.030492874793708324,
+        "stderr": "",
+        "stdout": "",
+        "subprocess_wall_seconds": 1.4656182723119855,
+        "value": 5.1507028462727105,
+        "value_dtype": "float64",
+        "warmup_wall_seconds": [
+          0.0006437087431550026,
+          0.0005108388140797615
+        ]
+      },
+      "case_id": "params-128-p8",
+      "dimensions": {
+        "bins": 256,
+        "nnz": 63424,
+        "parameters": 8,
+        "pixels": 16384,
+        "shape": [
+          128,
+          128
+        ]
+      },
+      "fd_calibration": {
+        "adjacent_max_abs_changes": [
+          0.5282875279638688,
+          0.046702312620595876,
+          0.005313434506149406,
+          0.008661444040541255,
+          0.026938857667545335,
+          0.07310507378713282
+        ],
+        "case_id": "params-128-p8",
+        "chosen_gradient": [
+          -298.25175117883117,
+          -212.74333073007145,
+          -106.20057997438525,
+          -26.578692488331335,
+          -109.53508481391071,
+          -58.059593377393966,
+          -9.577933043074971,
+          2.6532176386324657
+        ],
+        "chosen_step": 0.001,
+        "construction": "AzimuthalIntegrator.setup_sparse_integrator",
+        "gradient_only_primal_evaluations": 112,
+        "method": "independent_pyfai_central_fd_calibration",
+        "module_audit": {
+          "forbidden_modules_loaded": [],
+          "pass": true
+        },
+        "nnz": 63424,
+        "peak_rss_kib": 258772,
+        "setup_wall_seconds": 0.007312784902751446,
+        "stderr": "",
+        "stdout": "",
+        "steps": [
+          {
+            "gradient": [
+              -298.82674101941564,
+              -212.95538990889816,
+              -106.29187780185734,
+              -26.59179736279342,
+              -109.45886229364774,
+              -58.3474057451038,
+              -9.62227961262423,
+              2.8640230415967416
+            ],
+            "step": 0.01,
+            "wall_seconds": 0.005556677468121052
+          },
+          {
+            "gradient": [
+              -298.29845349145177,
+              -212.76064427582244,
+              -106.20783739078983,
+              -26.57964872535053,
+              -109.5290330308171,
+              -58.082647854354796,
+              -9.58181060659058,
+              2.6703113257826594
+            ],
+            "step": 0.003,
+            "wall_seconds": 0.005399907939136028
+          },
+          {
+            "gradient": [
+              -298.25175117883117,
+              -212.74333073007145,
+              -106.20057997438525,
+              -26.578692488331335,
+              -109.53508481391071,
+              -58.059593377393966,
+              -9.577933043074971,
+              2.6532176386324657
+            ],
+            "step": 0.001,
+            "wall_seconds": 0.0053213415667414665
+          },
+          {
+            "gradient": [
+              -298.246437744325,
+              -212.74056570116016,
+              -106.19921755721833,
+              -26.580831845855656,
+              -109.53650281818533,
+              -58.05592041105386,
+              -9.578622152625432,
+              2.6489118769316518
+            ],
+            "step": 0.0003,
+            "wall_seconds": 0.005373148247599602
+          },
+          {
+            "gradient": [
+              -298.2508045272425,
+              -212.73190425711962,
+              -106.19815041764457,
+              -26.5783272341924,
+              -109.53455525952282,
+              -58.055109009100825,
+              -9.58087900020832,
+              2.6564587514288363
+            ],
+            "step": 0.0001,
+            "wall_seconds": 0.005312425084412098
+          },
+          {
+            "gradient": [
+              -298.24120413938596,
+              -212.7461937877643,
+              -106.18495223456333,
+              -26.589425756388486,
+              -109.56149411719036,
+              -58.05690901506584,
+              -9.585271712190627,
+              2.663160833223562
+            ],
+            "step": 3e-05,
+            "wall_seconds": 0.005326763726770878
+          },
+          {
+            "gradient": [
+              -298.273350891165,
+              -212.78874785961574,
+              -106.25805730835046,
+              -26.635365253069306,
+              -109.5539397331091,
+              -58.039135033371984,
+              -9.537199393383489,
+              2.626924428827948
+            ],
+            "step": 1e-05,
+            "wall_seconds": 0.0054064784198999405
+          }
+        ],
+        "subprocess_wall_seconds": 0.9971927674487233
+      },
+      "no_ad_fd": {
+        "case_id": "params-128-p8",
+        "construction": "AzimuthalIntegrator.setup_sparse_integrator",
+        "first_call_wall_seconds": 0.0058894287794828415,
+        "gradient": [
+          -298.25175117883117,
+          -212.74333073007145,
+          -106.20057997438525,
+          -26.578692488331335,
+          -109.53508481391071,
+          -58.059593377393966,
+          -9.577933043074971,
+          2.6532176386324657
+        ],
+        "median_wall_seconds": 0.005711075849831104,
+        "method": "independent_pyfai_no_ad_central_fd",
+        "module_audit": {
+          "forbidden_modules_loaded": [],
+          "pass": true
+        },
+        "nnz": 63424,
+        "peak_rss_kib": 258772,
+        "primal_evaluations_per_gradient_only": 16,
+        "primal_evaluations_per_value_and_gradient": 17,
+        "raw_repetition_wall_seconds": [
+          0.006857593543827534,
+          0.006933243945240974,
+          0.006295894272625446,
+          0.005711075849831104,
+          0.005692105740308762,
+          0.00568489171564579,
+          0.0056936973705887794
+        ],
+        "setup_wall_seconds": 0.007086257450282574,
+        "stderr": "",
+        "stdout": "",
+        "step": 0.001,
+        "subprocess_wall_seconds": 1.0248569454997778,
+        "value": 5.15070331127768,
+        "warmup_wall_seconds": [
+          0.005772571079432964,
+          0.0058659752830863
+        ]
+      },
+      "speedup": 12.6235049755238,
+      "speedup_classification": "positive",
+      "speedups": {
+        "first_call_including_ad_compile": {
+          "classification": "nonpositive_preserved",
+          "ratio": 0.025696255667399522
+        },
+        "steady_state": {
+          "classification": "positive",
+          "ratio": 12.6235049755238
+        },
+        "whole_subprocess": {
+          "classification": "nonpositive_preserved",
+          "ratio": 0.6992659445239346
+        }
+      },
+      "topology_equivalence": {
+        "candidate_construction": "pyfai_ad.from_pyfai_1d",
+        "case_id": "params-128-p8",
+        "checks": {
+          "bin_count_equal": true,
+          "bin_indices_equal": true,
+          "coefficient_dtype_equal": true,
+          "coefficient_max_abs": 0.0,
+          "coefficient_shape_equal": true,
+          "image_shape_equal": true,
+          "nnz_equal": true,
+          "pixel_indices_equal": true
+        },
+        "host_construction": "AzimuthalIntegrator.setup_sparse_integrator",
+        "status": "pass",
+        "stderr": "",
+        "stdout": "",
+        "subprocess_wall_seconds": 1.2196194902062416,
+        "timed": false
+      }
+    },
+    {
+      "accuracy": {
+        "acceptance": {
+          "ad_gradient_dtype": "float64",
+          "ad_value_dtype": "float64",
+          "gradient_max_relative_to_fd_scale_max": 5e-05,
+          "gradient_relative_l2_error_max": 5e-05,
+          "value_absolute_error_max": 2e-05
+        },
+        "gradient_max_absolute_error": 0.005445518701833407,
+        "gradient_max_relative_to_fd_scale": 1.153530504282181e-05,
+        "gradient_relative_l2_error": 1.0007436929379974e-05,
+        "pass": true,
+        "value_absolute_error": 1.0240080996481993e-06
+      },
+      "ad": {
+        "case_id": "params-128-p16",
+        "differentiated_evaluations_per_value_and_gradient": 1,
+        "first_call_wall_seconds": 0.24519804399460554,
+        "gradient": [
+          -472.0686506251227,
+          -378.9313394353264,
+          -248.09780317978863,
+          -114.16212357709935,
+          -188.63890363877422,
+          -169.911451047852,
+          -99.74373139219344,
+          -18.44036305258177,
+          93.8443187413535,
+          77.2234404425847,
+          72.18265465177701,
+          59.18248869517435,
+          248.79556855234475,
+          231.86694659916884,
+          172.94180169894352,
+          84.65256661570083
+        ],
+        "gradient_dtype": "float64",
+        "median_wall_seconds": 0.0005210479721426964,
+        "method": "jax_reverse_mode",
+        "nnz": 63424,
+        "peak_rss_kib": 377864,
+        "raw_repetition_wall_seconds": [
+          0.0005274116992950439,
+          0.0005095656961202621,
+          0.0005150372162461281,
+          0.0005210479721426964,
+          0.0005204901099205017,
+          0.0005496041849255562,
+          0.0005339998751878738
+        ],
+        "setup_wall_seconds": 0.03283795993775129,
+        "stderr": "",
+        "stdout": "",
+        "subprocess_wall_seconds": 1.485372112132609,
+        "value": 17.134978674548414,
+        "value_dtype": "float64",
+        "warmup_wall_seconds": [
+          0.0006829220801591873,
+          0.0005341749638319016
+        ]
+      },
+      "case_id": "params-128-p16",
+      "dimensions": {
+        "bins": 256,
+        "nnz": 63424,
+        "parameters": 16,
+        "pixels": 16384,
+        "shape": [
+          128,
+          128
+        ]
+      },
+      "fd_calibration": {
+        "adjacent_max_abs_changes": [
+          0.5419099412608261,
+          0.048239826477697534,
+          0.004789791640007479,
+          0.014643651589096862,
+          0.046770347719160554,
+          0.155971421319137
+        ],
+        "case_id": "params-128-p16",
+        "chosen_gradient": [
+          -472.07409614382453,
+          -378.9328921003534,
+          -248.0988095453984,
+          -114.16269893332753,
+          -188.6378231975172,
+          -169.91447033314344,
+          -99.74409417787378,
+          -18.438795761994697,
+          93.84410234189566,
+          77.22180950860924,
+          72.18228673693972,
+          59.18185250655128,
+          248.79776765824067,
+          231.87054393953053,
+          172.94180940073466,
+          84.65115275494384
+        ],
+        "chosen_step": 0.001,
+        "construction": "AzimuthalIntegrator.setup_sparse_integrator",
+        "gradient_only_primal_evaluations": 224,
+        "method": "independent_pyfai_central_fd_calibration",
+        "module_audit": {
+          "forbidden_modules_loaded": [],
+          "pass": true
+        },
+        "nnz": 63424,
+        "peak_rss_kib": 258772,
+        "setup_wall_seconds": 0.009804611094295979,
+        "stderr": "",
+        "stdout": "",
+        "steps": [
+          {
+            "gradient": [
+              -472.66424591156306,
+              -379.1549051114103,
+              -248.19248398920413,
+              -114.17604119372591,
+              -188.56362646607064,
+              -170.20435726298163,
+              -99.79091295484324,
+              -18.231586075303774,
+              93.77778365808531,
+              77.15386226754433,
+              72.18421072755774,
+              59.20265480888123,
+              248.92052958960784,
+              232.1195512402853,
+              172.97642610633721,
+              84.49034137951656
+            ],
+            "step": 0.01,
+            "wall_seconds": 0.012700635939836502
+          },
+          {
+            "gradient": [
+              -472.12233597030223,
+              -378.95135215021014,
+              -248.10663329908658,
+              -114.16362317287228,
+              -188.63208919361085,
+              -169.9380188769742,
+              -99.74809203074031,
+              -18.421856975544177,
+              93.83825963425234,
+              77.21738712494641,
+              72.18241210571819,
+              59.184476554384226,
+              248.80641829726298,
+              231.8895493356088,
+              172.94491117676773,
+              84.63780332546673
+            ],
+            "step": 0.003,
+            "wall_seconds": 0.012303179129958153
+          },
+          {
+            "gradient": [
+              -472.07409614382453,
+              -378.9328921003534,
+              -248.0988095453984,
+              -114.16269893332753,
+              -188.6378231975172,
+              -169.91447033314344,
+              -99.74409417787378,
+              -18.438795761994697,
+              93.84410234189566,
+              77.22180950860924,
+              72.18228673693972,
+              59.18185250655128,
+              248.79776765824067,
+              231.87054393953053,
+              172.94180940073466,
+              84.65115275494384
+            ],
+            "step": 0.001,
+            "wall_seconds": 0.012354882434010506
+          },
+          {
+            "gradient": [
+              -472.0693063521845,
+              -378.9329228133613,
+              -248.09753015734518,
+              -114.16001886222679,
+              -188.63766899905582,
+              -169.9101693375127,
+              -99.74635438778635,
+              -18.442716112403446,
+              93.84277028156993,
+              77.21957095486806,
+              72.18665155537707,
+              59.18362203921983,
+              248.7965237034769,
+              231.86960109593832,
+              172.9409899292082,
+              84.64901857839992
+            ],
+            "step": 0.0003,
+            "wall_seconds": 0.012289450503885746
+          },
+          {
+            "gradient": [
+              -472.0692103381729,
+              -378.935835358849,
+              -248.09689210160357,
+              -114.1640684868328,
+              -188.62931650803105,
+              -169.90185260011614,
+              -99.73783879361875,
+              -18.42807246081435,
+              93.84599139297123,
+              77.22904179233936,
+              72.18537360602184,
+              59.18274823766723,
+              248.79888391522442,
+              231.87328636588234,
+              172.94268490626763,
+              84.65828259426544
+            ],
+            "step": 0.0001,
+            "wall_seconds": 0.012303369119763374
+          },
+          {
+            "gradient": [
+              -472.07066074056075,
+              -378.8902074235878,
+              -248.07991586174674,
+              -114.1380321129759,
+              -188.6449886158085,
+              -169.9486229478353,
+              -99.72194578911815,
+              -18.439166657498635,
+              93.83756485246882,
+              77.23912625288894,
+              72.19819405891077,
+              59.17677678611473,
+              248.76219720386672,
+              231.87973517367527,
+              172.90798789577622,
+              84.6814858283788
+            ],
+            "step": 3e-05,
+            "wall_seconds": 0.012207070365548134
+          },
+          {
+            "gradient": [
+              -472.0369951725089,
+              -378.791183995375,
+              -248.13677521127173,
+              -114.2027430566017,
+              -188.74203523484564,
+              -169.88183357486975,
+              -99.68793434875776,
+              -18.414774250530286,
+              93.97724534885297,
+              77.22297685521795,
+              72.04222263759164,
+              59.19002667695849,
+              248.6535797425304,
+              231.92487011769455,
+              172.9509622517611,
+              84.70723415481274
+            ],
+            "step": 1e-05,
+            "wall_seconds": 0.0122353071346879
+          }
+        ],
+        "subprocess_wall_seconds": 1.0538828345015645
+      },
+      "no_ad_fd": {
+        "case_id": "params-128-p16",
+        "construction": "AzimuthalIntegrator.setup_sparse_integrator",
+        "first_call_wall_seconds": 0.013020678423345089,
+        "gradient": [
+          -472.07409614382453,
+          -378.9328921003534,
+          -248.0988095453984,
+          -114.16269893332753,
+          -188.6378231975172,
+          -169.91447033314344,
+          -99.74409417787378,
+          -18.438795761994697,
+          93.84410234189566,
+          77.22180950860924,
+          72.18228673693972,
+          59.18185250655128,
+          248.79776765824067,
+          231.87054393953053,
+          172.94180940073466,
+          84.65115275494384
+        ],
+        "median_wall_seconds": 0.012770731002092361,
+        "method": "independent_pyfai_no_ad_central_fd",
+        "module_audit": {
+          "forbidden_modules_loaded": [],
+          "pass": true
+        },
+        "nnz": 63424,
+        "peak_rss_kib": 258772,
+        "primal_evaluations_per_gradient_only": 32,
+        "primal_evaluations_per_value_and_gradient": 33,
+        "raw_repetition_wall_seconds": [
+          0.012865888886153698,
+          0.012764238752424717,
+          0.012770731002092361,
+          0.012813018634915352,
+          0.012749328278005123,
+          0.012769952416419983,
+          0.012836417183279991
+        ],
+        "setup_wall_seconds": 0.009738695807754993,
+        "stderr": "",
+        "stdout": "",
+        "step": 0.001,
+        "subprocess_wall_seconds": 1.0978585723787546,
+        "value": 17.134979698556513,
+        "warmup_wall_seconds": [
+          0.012787380255758762,
+          0.012797669507563114
+        ]
+      },
+      "speedup": 24.509702915790093,
+      "speedup_classification": "positive",
+      "speedups": {
+        "first_call_including_ad_compile": {
+          "classification": "nonpositive_preserved",
+          "ratio": 0.05310270102983183
+        },
+        "steady_state": {
+          "classification": "positive",
+          "ratio": 24.509702915790093
+        },
+        "whole_subprocess": {
+          "classification": "nonpositive_preserved",
+          "ratio": 0.7391134944647066
+        }
+      },
+      "topology_equivalence": {
+        "candidate_construction": "pyfai_ad.from_pyfai_1d",
+        "case_id": "params-128-p16",
+        "checks": {
+          "bin_count_equal": true,
+          "bin_indices_equal": true,
+          "coefficient_dtype_equal": true,
+          "coefficient_max_abs": 0.0,
+          "coefficient_shape_equal": true,
+          "image_shape_equal": true,
+          "nnz_equal": true,
+          "pixel_indices_equal": true
+        },
+        "host_construction": "AzimuthalIntegrator.setup_sparse_integrator",
+        "status": "pass",
+        "stderr": "",
+        "stdout": "",
+        "subprocess_wall_seconds": 1.2413460034877062,
+        "timed": false
+      }
+    }
+  ],
+  "claims": [
+    "measured wall-time ratios apply only to the exact DSW3 CPU environment and declared cases",
+    "timed value plus full gradient uses one differentiated evaluation for reverse mode and 2p+1 Host primal evaluations for central FD; gradient alone uses 2p"
+  ],
+  "correctness_prerequisite": {
+    "coverage_scope": "bounded_partial_public_sampling",
+    "path": "/mnt/data/pchou3/ADCT_v1_public_benchmarks/pyfai-c9b148c-public-v1/output/correctness-v2.json",
+    "result": "public_correctness_pass",
+    "sha256": "5d46dfaa907259a72a37b3e438fcd28c85e4f46f90c344fd678058bedfa914cb"
+  },
+  "environment": {
+    "dependencies": {
+      "jax": "0.6.2",
+      "jaxlib": "0.6.2",
+      "numpy": "2.5.1",
+      "pyFAI": "2026.5.0",
+      "pyfai-ad": "0.1.1",
+      "scipy": "1.17.1"
+    },
+    "hostname": "dsw-1024145-5fdcc8c554-h7pqp",
+    "load_end": {
+      "fifteen_minute": 0.71826171875,
+      "five_minute": 0.5771484375,
+      "one_minute": 0.68701171875
+    },
+    "load_start": {
+      "fifteen_minute": 0.70654296875,
+      "five_minute": 0.53125,
+      "one_minute": 0.4814453125
+    },
+    "logical_cpus": 16,
+    "machine": "x86_64",
+    "platform": "Linux-5.10.134-19.3.2.al8.x86_64-x86_64-with-glibc2.35",
+    "python": "3.12.13",
+    "threading": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "XLA_FLAGS": "--xla_cpu_multi_thread_eigen=false intra_op_parallelism_threads=1"
+    }
+  },
+  "format": "adct-pyfai-public-utility-v2",
+  "host_identity": {
+    "commit": "21e00b81a8240fc1236432794d7f82d5fa005345",
+    "repository": "https://github.com/silx-kit/pyFAI.git",
+    "tree": "80de95ae77da660f46685035a84cf2856150e866",
+    "version": "2026.5.0"
+  },
+  "independent_fd_worker": {
+    "forbidden_imports": [
+      "jax",
+      "pyfai_ad"
+    ],
+    "host_construction": "AzimuthalIntegrator.setup_sparse_integrator",
+    "path": "host_fd_worker.py",
+    "product_path": "utility_product.py",
+    "product_sha256": "7fc707e7231e598451e88f9078e5625bb6e49f2277df2915cf9908e0ea75be09",
+    "sha256": "2df386e34f441356acac72ba9655cddbf31665acc26525c39fbc079955ae2d1e"
+  },
+  "nonclaims": [
+    "no universal speed superiority",
+    "no derivative through Host geometry, mask, bin, or split topology construction",
+    "no GPU, OpenCL, multi-node, experimental-data, Examiner, registration, or release claim"
+  ],
+  "preserved_prior_results": [
+    {
+      "classification": "superseded_nonindependent_fd_worker",
+      "path": "/mnt/data/pchou3/ADCT_v1_public_benchmarks/pyfai-c9b148c-public-v1/output/utility-attempt1.json",
+      "reason": "The prior utility runner imported Candidate and JAX in the FD process. Receipts remain append-only and are not current utility evidence.",
+      "sha256": "b15ae1ee5da9e16aaacac3e1bf56bdca81a5293c285de5ab4c99de03cfcb9192"
+    },
+    {
+      "classification": "superseded_nonindependent_fd_worker",
+      "path": "/mnt/data/pchou3/ADCT_v1_public_benchmarks/pyfai-c9b148c-public-v1/output/utility-attempt2.json",
+      "reason": "The prior utility runner imported Candidate and JAX in the FD process. Receipts remain append-only and are not current utility evidence.",
+      "sha256": "6ecfd94beefde435deb9d3c36e8f23ec31c80c027dff391bca5185af1344a480"
+    },
+    {
+      "classification": "superseded_nonindependent_fd_worker",
+      "path": "/mnt/data/pchou3/ADCT_v1_public_benchmarks/pyfai-c9b148c-public-v1/output/utility-prior-correctness.json",
+      "reason": "The prior utility runner imported Candidate and JAX in the FD process. Receipts remain append-only and are not current utility evidence.",
+      "sha256": "ace0f883a0a067af43bf4285b73063f66b7a8e65d1d16fa4884b66ffd4018fac"
+    },
+    {
+      "classification": "superseded_nonindependent_fd_worker",
+      "path": "/mnt/data/pchou3/ADCT_v1_public_benchmarks/pyfai-c9b148c-public-v1/output/utility.json",
+      "reason": "The prior utility runner imported Candidate and JAX in the FD process. Receipts remain append-only and are not current utility evidence.",
+      "sha256": "248a655af1b6eb9eab40e0cf9ca1db511aa4fd42daf49599f671bb6a3f6add62"
+    }
+  ],
+  "problem_identity": {
+    "commit": "18305ae204ecec155244d5d427f30b82e6b632ca",
+    "repository": "https://git.gewu-lab.ai/matrixlab/sci-ad-shadows/pyfai-ad-problem-v1.git",
+    "tree": "971c6e1ec4bad9f01cfa1a88592a258f2261d854"
+  },
+  "status": "utility_complete"
+}

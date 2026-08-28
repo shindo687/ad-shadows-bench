@@ -1,0 +1,85 @@
+{
+  "artifact": {
+    "filename": "pyfai_ad-0.1.1-py3-none-any.whl",
+    "gitlab_job": 1537,
+    "gitlab_pipeline": 1117,
+    "sha256": "346bcc75590780cb7e17c1d69f790151aa53dd03d1207ac2d17c89e617e6b2da"
+  },
+  "candidate": {
+    "merge_commit": "c9b148cde21937af389d9cacb5b9cb0d878e500c",
+    "reviewed_source_commit": "63260b61d9415201574eeef9884562fc4fd88760",
+    "tree": "dcdc77eafda1076bcf83c0ea5b33b770eca3fddf",
+    "url": "https://git.gewu-lab.ai/matrixlab/sci-ad-shadows/pyfai-ad-package-v1.git"
+  },
+  "central_base": {
+    "commit": "d861d9993a07aac4ca6714c3b5d3ee3e7066f53c",
+    "tree": "2574cd3a7fe73e2f0ac5f42a55709a30fd1b230e",
+    "url": "https://git.gewu-lab.ai/matrixlab/sci-ad-shadows/ad-shadows-bench.git"
+  },
+  "examiner_context": {
+    "opened_or_used": false,
+    "statement": "Examiner PASS was dispatcher context only; no custody or hidden material entered this benchmark."
+  },
+  "format": "adct-pyfai-public-provenance-v2",
+  "host": {
+    "commit": "21e00b81a8240fc1236432794d7f82d5fa005345",
+    "tree": "80de95ae77da660f46685035a84cf2856150e866",
+    "url": "https://github.com/silx-kit/pyFAI.git",
+    "version": "2026.5.0"
+  },
+  "problem": {
+    "commit": "18305ae204ecec155244d5d427f30b82e6b632ca",
+    "tree": "971c6e1ec4bad9f01cfa1a88592a258f2261d854",
+    "url": "https://git.gewu-lab.ai/matrixlab/sci-ad-shadows/pyfai-ad-problem-v1.git"
+  },
+  "public_execution": {
+    "host": "dsw-1024145-5fdcc8c554-h7pqp",
+    "job_root": "/mnt/data/pchou3/ADCT_v1_public_benchmarks/pyfai-c9b148c-public-v1",
+    "public_only": true
+  },
+  "public_source_collection": {
+    "candidate_imports_or_calls": 0,
+    "commit": "a438c9dfd16a3dd1efa154ab212f59f08aa86045",
+    "excluded_unrelated_assets": [
+      "paper-814645240198594562-xpad-distortion",
+      "paper-817353561980534785-mx-ceria-translation-goniometer"
+    ],
+    "exclusion_reason": "Unused by the Candidate-bound benchmark and downloaded notebook/data redistribution authority was not closed in this branch.",
+    "integration_replay": "3/3 pass on DSW3",
+    "tree": "5af87cee4e7060632ff1a84f872d2b0a87956ad1"
+  },
+  "results": {
+    "correctness": {
+      "path": "results/correctness.json",
+      "sha256": "7384df425a168960fbce5329e235d824ac10181926eb65390ae955598f73edd5"
+    },
+    "correctness_v2": {
+      "path": "results/correctness-v2.json",
+      "sha256": "5d46dfaa907259a72a37b3e438fcd28c85e4f46f90c344fd678058bedfa914cb"
+    },
+    "correctness_r2_replay": {
+      "path": "results/correctness-r2-replay.json",
+      "sha256": "dc398f00ee538c71ce6a4d954456e77b85b12daf1d26d2c4dfa8b02281a346c2"
+    },
+    "utility": {
+      "path": "results/utility.json",
+      "sha256": "248a655af1b6eb9eab40e0cf9ca1db511aa4fd42daf49599f671bb6a3f6add62"
+    },
+    "utility_v2": {
+      "path": "results/utility-v2.json",
+      "sha256": "36acb69698df55442efe629d1fc50c6536e974c09ab0fae2e10fae0046b0d6bf"
+    },
+    "utility_attempt1": {
+      "path": "results/utility-attempt1.json",
+      "sha256": "b15ae1ee5da9e16aaacac3e1bf56bdca81a5293c285de5ab4c99de03cfcb9192"
+    },
+    "utility_attempt2": {
+      "path": "results/utility-attempt2.json",
+      "sha256": "6ecfd94beefde435deb9d3c36e8f23ec31c80c027dff391bca5185af1344a480"
+    },
+    "utility_prior_correctness": {
+      "path": "results/utility-prior-correctness.json",
+      "sha256": "ace0f883a0a067af43bf4285b73063f66b7a8e65d1d16fa4884b66ffd4018fac"
+    }
+  }
+}
