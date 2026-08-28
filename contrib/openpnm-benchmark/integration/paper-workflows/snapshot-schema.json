@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "openpnm-paper-workflow-snapshot-v2",
+  "title": "OpenPNM paper-workflow strict JSON snapshot",
+  "description": "Positive infinity is represented only by the tagged object defined below; bare Infinity, -Infinity, and NaN are not JSON values.",
+  "$defs": {
+    "positiveInfinity": {
+      "type": "object",
+      "properties": {
+        "$openpnm_nonfinite_float": {
+          "const": "positive-infinity"
+        }
+      },
+      "required": [
+        "$openpnm_nonfinite_float"
+      ],
+      "additionalProperties": false
+    },
+    "value": {
+      "anyOf": [
+        {
+          "type": [
+            "null",
+            "boolean",
+            "number",
+            "string"
+          ]
+        },
+        {
+          "$ref": "#/$defs/positiveInfinity"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/value"
+          }
+        },
+        {
+          "type": "object",
+          "not": {
+            "required": [
+              "$openpnm_nonfinite_float"
+            ]
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/value"
+          }
+        }
+      ]
+    }
+  },
+  "type": "object",
+  "required": [
+    "schema_version"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "openpnm-paper-derived-original-v2"
+    }
+  },
+  "additionalProperties": {
+    "$ref": "#/$defs/value"
+  }
+}

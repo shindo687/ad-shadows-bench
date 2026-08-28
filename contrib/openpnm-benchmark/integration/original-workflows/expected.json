@@ -1,0 +1,115 @@
+{
+  "candidate": {
+    "calls": 0,
+    "imports": 0
+  },
+  "physical_permeability": {
+    "darcy_permeability_m2": 5.504974905059402e-13,
+    "hydraulic_conductance_min": 6.163267687295275e-14,
+    "inlet_rate_m3_s": 2.4326417561754477e-08,
+    "pore_volume_first_m3": 3.351032163829113e-14,
+    "pressure": {
+      "max": 200000.0,
+      "mean": 150662.5,
+      "min": 101325.0,
+      "sha256_float64_le": "75d84889b23f392c5e47fe3e3d509e4bead76bed858196f3ac044ce516e4cf99",
+      "shape": [
+        120
+      ]
+    },
+    "residual_inf": 2.6469779601696886e-23,
+    "throat_length_first_m": 6.535898384862248e-05
+  },
+  "schema_version": "openpnm-original-integration-v1",
+  "software": {
+    "name": "openpnm",
+    "version": "3.6.4"
+  },
+  "status": "PASS",
+  "unit_conductance": {
+    "FickianDiffusion": {
+      "left_rate": 4.000000000000002,
+      "plane_means": [
+        1.0,
+        0.8000000000000002,
+        0.5999999999999999,
+        0.4000000000000001,
+        0.20000000000000004,
+        0.0
+      ],
+      "residual_inf": 1.3322676295501878e-15,
+      "solution": {
+        "max": 1.0,
+        "mean": 0.5,
+        "min": 0.0,
+        "sha256_float64_le": "89d675d8273ce63579f65fb9846c1ec13f3a7b05baddaf1938f7a4d92b83729e",
+        "shape": [
+          120
+        ]
+      }
+    },
+    "FourierConduction": {
+      "left_rate": 4.000000000000002,
+      "plane_means": [
+        1.0,
+        0.8000000000000002,
+        0.5999999999999999,
+        0.4000000000000001,
+        0.20000000000000004,
+        0.0
+      ],
+      "residual_inf": 1.3322676295501878e-15,
+      "solution": {
+        "max": 1.0,
+        "mean": 0.5,
+        "min": 0.0,
+        "sha256_float64_le": "89d675d8273ce63579f65fb9846c1ec13f3a7b05baddaf1938f7a4d92b83729e",
+        "shape": [
+          120
+        ]
+      }
+    },
+    "OhmicConduction": {
+      "left_rate": 4.000000000000002,
+      "plane_means": [
+        1.0,
+        0.8000000000000002,
+        0.5999999999999999,
+        0.4000000000000001,
+        0.20000000000000004,
+        0.0
+      ],
+      "residual_inf": 1.3322676295501878e-15,
+      "solution": {
+        "max": 1.0,
+        "mean": 0.5,
+        "min": 0.0,
+        "sha256_float64_le": "89d675d8273ce63579f65fb9846c1ec13f3a7b05baddaf1938f7a4d92b83729e",
+        "shape": [
+          120
+        ]
+      }
+    },
+    "StokesFlow": {
+      "left_rate": 4.000000000000002,
+      "plane_means": [
+        1.0,
+        0.8000000000000002,
+        0.5999999999999999,
+        0.4000000000000001,
+        0.20000000000000004,
+        0.0
+      ],
+      "residual_inf": 1.3322676295501878e-15,
+      "solution": {
+        "max": 1.0,
+        "mean": 0.5,
+        "min": 0.0,
+        "sha256_float64_le": "89d675d8273ce63579f65fb9846c1ec13f3a7b05baddaf1938f7a4d92b83729e",
+        "shape": [
+          120
+        ]
+      }
+    }
+  }
+}
