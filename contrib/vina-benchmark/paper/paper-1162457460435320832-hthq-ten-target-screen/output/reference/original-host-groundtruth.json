@@ -1,0 +1,106 @@
+{
+  "candidate_calls": 0,
+  "candidate_imports": 0,
+  "doi": "10.3390/molecules30163361",
+  "evidence_class": "paper_seeded_derived_case",
+  "original": {
+    "commit": "8eb40404f4f45608acb3b01427587ac049f27c1f",
+    "software": "AutoDock Vina",
+    "tree": "0652dd53597524a3f114d7b41d4356685bdd1203",
+    "version": "1.2.7",
+    "wheel_sha256": "cfde01eae3b2163bd8b6e421659f0fabaa47794e868fcd0d29d9ed8292504d85"
+  },
+  "paper_id": "1162457460435320832",
+  "protocol": {
+    "box_size_A": [
+      22.0,
+      30.0,
+      26.0
+    ],
+    "center_A": [
+      17.324,
+      40.93,
+      9.178
+    ],
+    "cpu": 1,
+    "exhaustiveness": 32,
+    "seed": 20260827,
+    "spacing_A": 0.375
+  },
+  "reconstruction_manifest_sha256": "53bd58150b267dcde7acf7d1dc495568e5f33d8aa214d10bd9c1c74cb6c57f6a",
+  "schema_version": 1,
+  "scientific_projection": {
+    "best_pose_graph_symmetry_rmsd_A": 1.0610685988325972,
+    "best_score_kcal_per_mol": -9.073,
+    "energies": [
+      [
+        -9.073,
+        -11.991,
+        -0.299,
+        2.917,
+        -0.299
+      ],
+      [
+        -8.987,
+        -12.059,
+        -0.116,
+        2.89,
+        -0.299
+      ],
+      [
+        -8.534,
+        -11.347,
+        -0.229,
+        2.744,
+        -0.299
+      ],
+      [
+        -8.233,
+        -10.616,
+        -0.563,
+        2.647,
+        -0.299
+      ],
+      [
+        -7.852,
+        -9.829,
+        -0.847,
+        2.525,
+        -0.299
+      ],
+      [
+        -7.716,
+        -10.403,
+        -0.094,
+        2.481,
+        -0.299
+      ],
+      [
+        -7.646,
+        -9.982,
+        -0.422,
+        2.459,
+        -0.299
+      ],
+      [
+        -7.634,
+        -9.751,
+        -0.636,
+        2.455,
+        -0.299
+      ],
+      [
+        -7.558,
+        -10.075,
+        -0.211,
+        2.43,
+        -0.299
+      ]
+    ],
+    "graph_isomorphism_count": 2,
+    "output_sha256": "105c700e0088d785144e99a0498feccad3cfef9ac9266314cbb37ff22db53d8e",
+    "pose_count": 9,
+    "rmsd_atom_count": 28,
+    "vina_pK_at_310K": 6.396334437170426
+  }
+}

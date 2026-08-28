@@ -1,0 +1,240 @@
+{
+  "absolute_confs": {
+    "A": [
+      {
+        "position_offset": [
+          0.3,
+          -0.2,
+          0.15
+        ],
+        "rotation_norm": 0.353553,
+        "rotation_vector": [
+          0.25,
+          -0.2,
+          0.15
+        ]
+      },
+      {
+        "position_offset": [
+          -0.25,
+          0.35,
+          -0.1
+        ],
+        "rotation_norm": 0.374166,
+        "rotation_vector": [
+          -0.2,
+          0.3,
+          0.1
+        ]
+      }
+    ],
+    "B": [
+      {
+        "position_offset": [
+          -0.25,
+          0.35,
+          -0.1
+        ],
+        "rotation_norm": 0.707107,
+        "rotation_vector": [
+          0.5,
+          0.3,
+          0.4
+        ]
+      },
+      {
+        "position_offset": [
+          0.45,
+          0.1,
+          0.2
+        ],
+        "rotation_norm": 0.634429,
+        "rotation_vector": [
+          0.3,
+          -0.25,
+          0.5
+        ]
+      }
+    ],
+    "C": [
+      {
+        "position_offset": [
+          0.45,
+          0.45,
+          0.45
+        ],
+        "rotation_norm": 0.308221,
+        "rotation_vector": [
+          -0.15,
+          0.25,
+          0.1
+        ]
+      },
+      {
+        "position_offset": [
+          -0.3,
+          -0.4,
+          0.35
+        ],
+        "rotation_norm": 0.390512,
+        "rotation_vector": [
+          0.2,
+          0.15,
+          -0.3
+        ]
+      }
+    ]
+  },
+  "generated": {
+    "ligands": [
+      {
+        "atom_types": [
+          "A",
+          "C",
+          "F",
+          "N",
+          "OA"
+        ],
+        "derivation": "full molecule of official SDF at instance coordinates, single ROOT, TORSDOF 0",
+        "initial_root_position": [
+          -19.277,
+          17.726,
+          131.586
+        ],
+        "n_atoms": 24,
+        "path": "assets/5x72_ligand_p59_rigid.pdbqt",
+        "sha256": "fb40e6af5745a0f0100a0dc358b24b458c25f384eafef3298dcfe80526e34d54",
+        "tag": "p59"
+      },
+      {
+        "atom_types": [
+          "A",
+          "C",
+          "F",
+          "N",
+          "OA"
+        ],
+        "derivation": "full molecule of official SDF at instance coordinates, single ROOT, TORSDOF 0",
+        "initial_root_position": [
+          -11.545,
+          15.278,
+          127.337
+        ],
+        "n_atoms": 24,
+        "path": "assets/5x72_ligand_p69_rigid.pdbqt",
+        "sha256": "98391668b297c3c36c4f9a6901b030bc564512b3a20e3bb018794e592a00cf92",
+        "tag": "p69"
+      }
+    ],
+    "receptor": {
+      "derivation": "5x72_receptorH.pdb, altloc ' ' or 'A', hydrogens dropped, AD types by element (C/N/O->C/N/OA/S->S), charges 0.000",
+      "heavy_atoms": 1212,
+      "path": "assets/5x72_receptor_rigid.pdbqt",
+      "sha256": "f22dbfdd39288806b32e0467a5aef859e302a8baffe3013ed5de205fdc9d15ad"
+    }
+  },
+  "left_conf": [
+    {
+      "base_position": [
+        -19.177,
+        17.776,
+        131.506
+      ],
+      "base_rotation_vector": [
+        0.125,
+        -0.1,
+        0.075
+      ],
+      "increment_position": [
+        0.19999999999999998,
+        -0.25,
+        0.22999999999999998
+      ],
+      "increment_rotation_vector": [
+        0.125,
+        -0.1,
+        0.075
+      ]
+    },
+    {
+      "base_position": [
+        -11.595,
+        15.178,
+        127.397
+      ],
+      "base_rotation_vector": [
+        -0.1,
+        0.15,
+        0.05
+      ],
+      "increment_position": [
+        -0.2,
+        0.44999999999999996,
+        -0.16
+      ],
+      "increment_rotation_vector": [
+        -0.1,
+        0.15,
+        0.05
+      ]
+    }
+  ],
+  "map": {
+    "center": [
+      -16.194111,
+      16.158132,
+      130.144553
+    ],
+    "force_even_voxels": false,
+    "pose_union_bbox": {
+      "lower": [
+        -25.219,
+        10.497,
+        125.429
+      ],
+      "upper": [
+        -7.169,
+        21.819,
+        134.86
+      ]
+    },
+    "rule": "union bbox of both ligands over initial pose + absolute confs A/B/C + left evaluation, +8 A padding, min 20 A per axis",
+    "size": [
+      34.050272,
+      27.321536,
+      25.431107
+    ],
+    "spacing": 0.5
+  },
+  "sanity": {
+    "min_interligand_dist_by_pose": {
+      "absolute_A": 2.762,
+      "absolute_B": 6.05,
+      "absolute_C": 3.755,
+      "initial": 3.019,
+      "left": 2.762
+    },
+    "min_interligand_dist_initial": 3.019,
+    "min_ligand_receptor_heavy_dist": {
+      "p59": 2.538,
+      "p69": 2.796
+    }
+  },
+  "upstream": {
+    "commit": "3c65c0b3e6c2c1d183f6a175ecb65e3c5ba91645",
+    "license": "Apache-2.0 (repo root); PDB data public domain",
+    "path": "example/mulitple_ligands_docking/data",
+    "repository": "https://github.com/ccsb-scripps/AutoDock-Vina",
+    "sha256": {
+      "5x72_ligand_p59.sdf": "a476b0d62652664596801fc88024fbd756294e9e2faf9234c8d90c2288aaa373",
+      "5x72_ligand_p69.sdf": "e8c2df94d37439aa558f47eee8f20504d01d11b2d974bbb3cf3d9675a88b1ea1",
+      "5x72_receptorH.pdb": "0410354810d7f8ce6fa81d30747237c9c337fba977bb0b94b8f4e1e2a2d65b67"
+    },
+    "tutorial": "https://autodock-vina.readthedocs.io/en/latest/docking_multiple_ligands.html",
+    "urls": {
+      "5x72_ligand_p59.sdf": "https://raw.githubusercontent.com/ccsb-scripps/AutoDock-Vina/3c65c0b3e6c2c1d183f6a175ecb65e3c5ba91645/example/mulitple_ligands_docking/data/5x72_ligand_p59.sdf",
+      "5x72_ligand_p69.sdf": "https://raw.githubusercontent.com/ccsb-scripps/AutoDock-Vina/3c65c0b3e6c2c1d183f6a175ecb65e3c5ba91645/example/mulitple_ligands_docking/data/5x72_ligand_p69.sdf",
+      "5x72_receptorH.pdb": "https://raw.githubusercontent.com/ccsb-scripps/AutoDock-Vina/3c65c0b3e6c2c1d183f6a175ecb65e3c5ba91645/example/mulitple_ligands_docking/data/5x72_receptorH.pdb"
+    }
+  }
+}

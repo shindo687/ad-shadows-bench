@@ -1,0 +1,6 @@
+# PDB-family and MOL2 records are fixed-column scientific data. Preserve their
+# licensed/source bytes; terminal padding is field layout, not text whitespace.
+*.pdb whitespace=-blank-at-eol,-blank-at-eof
+*.pdbqt whitespace=-blank-at-eol,-blank-at-eof
+*.sdf whitespace=-blank-at-eol,-blank-at-eof
+*.mol2 whitespace=-blank-at-eol,-blank-at-eof
