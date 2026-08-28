@@ -1,0 +1,247 @@
+{
+  "schema_version": "quspin-v1-release-case-bundle-v1",
+  "stage": "candidate_unseen_stage_a",
+  "execution_authorized": false,
+  "surface_contract": "benchmark/quspin-v1-release-public-unit/public-surface-v1.json",
+  "reference_program": "src/ad_shadows_bench/quspin_v1_release_reference.py",
+  "cases": [
+    {
+      "case_id": "surface-exact-exports",
+      "case_kind": "surface",
+      "support_family": "release public surface",
+      "entries": ["DiagonalEnsemble", "quspin_components", "check_spectral_gap", "grad", "value_and_grad", "jvp", "vjp", "assemble", "coherent_state", "eigensystem", "ed_state_vs_time", "piecewise_propagate", "unitary_product", "floquet_operator", "expectation", "variance", "fidelity", "pure_state_reduced_density", "pure_state_entropy", "diagonal_ensemble", "lindblad_liouvillian", "evolve_lindblad", "rk4", "gpe_rhs"],
+      "fixture": {"all_export_denominator": 24},
+      "checks": [
+        {"check_id": "exact-set", "oracle_id": "contract-expected-all", "relation": "set_equal", "independence": "The expected names are bound before Candidate execution from the exact public API documentation and orchestrator inventory."},
+        {"check_id": "callable-kinds", "oracle_id": "contract-entry-kinds", "relation": "shape_dtype", "independence": "The contract independently classifies the 23 functions/aliases and one record type as callable public objects."}
+      ],
+      "prepared_state": "candidate_unseen_not_run"
+    },
+    {
+      "case_id": "surface-version",
+      "case_kind": "surface",
+      "support_family": "release metadata",
+      "entries": ["__version__"],
+      "fixture": {"expected_version": "0.1.0", "metadata_denominator": 1},
+      "checks": [
+        {"check_id": "exact-version", "oracle_id": "contract-version", "relation": "exact", "expected": "0.1.0", "independence": "The version is frozen by the exact release identity and public support table before execution."}
+      ],
+      "prepared_state": "candidate_unseen_not_run"
+    },
+    {
+      "case_id": "bridge-components-strict-subset",
+      "case_kind": "science",
+      "support_family": "Parameterized operator assembly and matrix action",
+      "entries": ["quspin_components"],
+      "fixture": {"host_fixture": "spin-half-l1-zx", "operator_parameters": ["z", "x"], "requested_parameter_names": ["z"], "expected_shape": [1, 2, 2], "dtype": "float64"},
+      "checks": [
+        {"check_id": "strict-subset-replay", "oracle_id": "pinned-host-single-key-replay", "relation": "allclose", "tolerance": {"atol": 0.0, "rtol": 0.0, "basis": "The bridge is a direct float64 toarray extraction; the isolated one-key Host matrix is the exact comparator."}, "independence": "A separate pinned-Host quantum_operator containing only the requested key provides the reference and detects leakage from omitted keys."},
+        {"check_id": "shape-dtype", "oracle_id": "declared-bridge-shape", "relation": "shape_dtype", "independence": "The fixture independently fixes one requested component and a two-dimensional Host basis."}
+      ],
+      "prepared_state": "candidate_unseen_not_run"
+    },
+    {
+      "case_id": "assemble-linear-combination",
+      "case_kind": "science",
+      "support_family": "Parameterized operator assembly and matrix action",
+      "entries": ["assemble"],
+      "fixture": {"coefficients": [0.5, -1.25], "components": [[[1.0, 0.0], [0.0, -1.0]], [[0.0, 2.0], [2.0, 0.0]]]},
+      "checks": [
+        {"check_id": "linear-combination", "oracle_id": "numpy-tensordot", "relation": "allclose", "tolerance": {"atol": 0.0, "rtol": 0.0, "basis": "All fixture values and products are exactly representable binary float64 values."}, "independence": "NumPy tensordot over literal components is independent of the Candidate path."}
+      ],
+      "prepared_state": "candidate_unseen_not_run"
+    },
+    {
+      "case_id": "coherent-state-formula",
+      "case_kind": "science",
+      "support_family": "Coherent-state preparation",
+      "entries": ["coherent_state"],
+      "fixture": {"amplitude": [0.5, -0.25], "cutoff": 5, "normalize_modes": [false, true]},
+      "checks": [
+        {"check_id": "factorial-formula", "oracle_id": "independent-coherent-factorial", "relation": "allclose", "tolerance": {"atol": 3e-15, "rtol": 3e-15, "basis": "The public support table binds the nonzero complex128 formula check at 3e-15."}, "independence": "The reference uses the direct exp/factorial definition rather than a recurrence."},
+        {"check_id": "normalized-norm", "oracle_id": "direct-vector-norm", "relation": "invariant", "independence": "The Euclidean norm is checked independently of coefficient generation."}
+      ],
+      "prepared_state": "candidate_unseen_not_run"
+    },
+    {
+      "case_id": "spectral-eigensystem-isolated",
+      "case_kind": "science",
+      "support_family": "Dense Hermitian eigensystems",
+      "entries": ["eigensystem", "check_spectral_gap"],
+      "fixture": {"hamiltonian": [[[1.0, 0.0], [0.2, -0.1]], [[0.2, 0.1], [-0.3, 0.0]]], "gap_index": 0, "minimum_gap": 0.5},
+      "checks": [
+        {"check_id": "eigenvalues", "oracle_id": "numpy-hermitian-eigh", "relation": "allclose", "tolerance": {"atol": 2e-14, "rtol": 2e-14, "basis": "The conditioned 2x2 float64/complex128 fixture is well below the public 2e-11 Host-parity bound."}, "independence": "NumPy LAPACK is a separate implementation from the Candidate JAX eigensystem."},
+        {"check_id": "reconstruction", "oracle_id": "hermitian-reconstruction", "relation": "invariant", "independence": "Reconstruction and orthonormality avoid phase-sensitive eigenvector comparison."},
+        {"check_id": "gap-accepts", "oracle_id": "direct-pairwise-gap", "relation": "exact", "expected": "returns_without_error", "independence": "The two analytic eigenvalues have a gap greater than the predeclared threshold."}
+      ],
+      "prepared_state": "candidate_unseen_not_run"
+    },
+    {
+      "case_id": "ed-pure-and-mixed-propagation",
+      "case_kind": "science",
+      "support_family": "Complete-eigenbasis pure/mixed propagation",
+      "entries": ["ed_state_vs_time"],
+      "fixture": {"energies": [0.0, 1.0], "eigenvectors": "identity-2", "pure_state": "plus", "mixed_state": [[0.5, 0.5], [0.5, 0.5]], "times": [0.0, 1.5707963267948966]},
+      "checks": [
+        {"check_id": "pure-spectral-formula", "oracle_id": "independent-pure-spectral-sum", "relation": "allclose", "tolerance": {"atol": 3e-15, "rtol": 3e-15, "basis": "The public support table binds complete-eigenbasis propagation at 3e-15 absolute parity."}, "independence": "The expected phases are applied by a direct NumPy spectral sum."},
+        {"check_id": "mixed-spectral-formula", "oracle_id": "independent-mixed-spectral-sum", "relation": "allclose", "tolerance": {"atol": 3e-15, "rtol": 3e-15, "basis": "The same public x64 propagation bound applies to the mixed-state branch."}, "independence": "The mixed reference uses explicit left/right phase multiplication."}
+      ],
+      "prepared_state": "candidate_unseen_not_run"
+    },
+    {
+      "case_id": "piecewise-unitary-floquet-order",
+      "case_kind": "science",
+      "support_family": "Piecewise closed-system and Floquet dynamics",
+      "entries": ["piecewise_propagate", "unitary_product", "floquet_operator"],
+      "fixture": {"durations": [0.2, 0.3], "hamiltonians": ["pauli-z", "pauli-x"], "initial_state": "plus-y"},
+      "checks": [
+        {"check_id": "ordered-product", "oracle_id": "scipy-ordered-exponential-product", "relation": "allclose", "tolerance": {"atol": 2e-14, "rtol": 2e-14, "basis": "The public support table binds product/state parity at 2e-14 for complex128."}, "independence": "SciPy dense expm forms U_x(0.3) @ U_z(0.2), detecting reversed segment order."},
+        {"check_id": "state-history", "oracle_id": "scipy-segment-state-history", "relation": "allclose", "tolerance": {"atol": 5e-10, "rtol": 5e-10, "basis": "The declared piecewise state cross-implementation bound is 5e-10."}, "independence": "SciPy applies each independently generated unitary to the previous state."},
+        {"check_id": "floquet-equality", "oracle_id": "same-period-operator-identity", "relation": "allclose", "tolerance": {"atol": 2e-14, "rtol": 2e-14, "basis": "Both public entries declare the same ordered one-period operator semantics."}, "independence": "The equality is evaluated against the independent SciPy product, not between Candidate outputs alone."}
+      ],
+      "prepared_state": "candidate_unseen_not_run"
+    },
+    {
+      "case_id": "observable-identities",
+      "case_kind": "science",
+      "support_family": "Expectations, variance, fidelity, and time-series composition",
+      "entries": ["expectation", "variance", "fidelity"],
+      "fixture": {"state": "plus", "operator": "pauli-z", "target": "zero"},
+      "checks": [
+        {"check_id": "expectation-zero", "oracle_id": "direct-bra-ket", "relation": "allclose", "tolerance": {"atol": 1e-15, "rtol": 0.0, "basis": "The public direct-identity absolute bound is 1e-15."}, "independence": "Literal NumPy contractions give expectation 0."},
+        {"check_id": "variance-one", "oracle_id": "direct-second-moment", "relation": "allclose", "tolerance": {"atol": 1e-15, "rtol": 1e-15, "basis": "The public direct-identity bound is 1e-15."}, "independence": "Z squared is the identity, so the variance is exactly one."},
+        {"check_id": "fidelity-half", "oracle_id": "direct-overlap", "relation": "allclose", "tolerance": {"atol": 1e-15, "rtol": 1e-15, "basis": "The public direct-identity bound is 1e-15."}, "independence": "The literal squared overlap of plus and zero is one half."}
+      ],
+      "prepared_state": "candidate_unseen_not_run"
+    },
+    {
+      "case_id": "bipartite-bell-reduction-entropy",
+      "case_kind": "science",
+      "support_family": "Pure bipartite entropy",
+      "entries": ["pure_state_reduced_density", "pure_state_entropy"],
+      "fixture": {"state": "bell-phi-plus", "dimensions": [2, 2], "keep_values": [0, 1], "alpha_values": [1.0, 2.0]},
+      "checks": [
+        {"check_id": "maximally-mixed-reduction", "oracle_id": "direct-partial-trace", "relation": "allclose", "tolerance": {"atol": 2e-15, "rtol": 2e-15, "basis": "The public Bell-state identity bound is 2e-15."}, "independence": "An explicit reshape/einsum partial trace gives I/2 for either subsystem."},
+        {"check_id": "entropy-log-two", "oracle_id": "analytic-schmidt-entropy", "relation": "allclose", "tolerance": {"atol": 2e-15, "rtol": 2e-15, "basis": "The public Bell-state entropy identity bound is 2e-15."}, "independence": "Both von Neumann and order-two Renyi entropy are analytic log(2) for Schmidt weights (1/2,1/2)."}
+      ],
+      "prepared_state": "candidate_unseen_not_run"
+    },
+    {
+      "case_id": "diagonal-ensemble-two-level",
+      "case_kind": "science",
+      "support_family": "Pure nondegenerate diagonal ensemble",
+      "entries": ["DiagonalEnsemble", "diagonal_ensemble"],
+      "fixture": {"post_hamiltonian": [[0.0, 0.0], [0.0, 2.0]], "initial_state": "plus", "observable": "pauli-z"},
+      "checks": [
+        {"check_id": "record-fields", "oracle_id": "public-record-contract", "relation": "shape_dtype", "independence": "The public API documentation predeclares four named fields."},
+        {"check_id": "weights-entropy-observable", "oracle_id": "direct-eigenbasis-ensemble", "relation": "allclose", "tolerance": {"atol": 5e-13, "rtol": 5e-13, "basis": "The public two-level diagonal-ensemble value bound is 5e-13."}, "independence": "The diagonal Hamiltonian makes weights (1/2,1/2), entropy log(2), and Z expectation zero analytically."}
+      ],
+      "prepared_state": "candidate_unseen_not_run"
+    },
+    {
+      "case_id": "lindblad-amplitude-damping",
+      "case_kind": "science",
+      "support_family": "Dense piecewise Lindblad dynamics",
+      "entries": ["lindblad_liouvillian", "evolve_lindblad"],
+      "fixture": {"hamiltonian": "zero-2", "jump": "lowering", "rate": 0.3, "duration": 0.7, "initial_density": "excited"},
+      "checks": [
+        {"check_id": "analytic-populations", "oracle_id": "analytic-amplitude-damping", "relation": "allclose", "tolerance": {"atol": 3e-13, "rtol": 3e-13, "basis": "The public amplitude-damping value bound is 3e-13."}, "independence": "The exact excited population is exp(-rate*duration), with the lost population transferred to the ground state."},
+        {"check_id": "trace-hermiticity", "oracle_id": "density-invariants", "relation": "invariant", "independence": "Trace one and Hermiticity are checked without using Candidate-generated references."},
+        {"check_id": "row-major-generator", "oracle_id": "independent-kronecker-generator", "relation": "allclose", "tolerance": {"atol": 3e-14, "rtol": 3e-14, "basis": "The public trace/Hermiticity generator bound is 3e-14."}, "independence": "An explicit NumPy row-major superoperator is formed from the GKSL equation."}
+      ],
+      "prepared_state": "candidate_unseen_not_run"
+    },
+    {
+      "case_id": "rk4-gpe-fixed-grid",
+      "case_kind": "science",
+      "support_family": "Fixed-grid RK4 and Gross-Pitaevskii RHS",
+      "entries": ["rk4", "gpe_rhs"],
+      "fixture": {"initial_state": "plus-y", "hamiltonian": [[1.0, 0.0], [0.0, 2.0]], "interaction": 0.5, "times": [0.0, 0.05, 0.1]},
+      "checks": [
+        {"check_id": "gpe-direct-rhs", "oracle_id": "direct-gpe-formula", "relation": "allclose", "tolerance": {"atol": 2e-15, "rtol": 2e-15, "basis": "The direct complex128 RHS fixture is conditioned and uses only matrix-vector products."}, "independence": "NumPy evaluates -i(H psi + U |psi|^2 psi) directly."},
+        {"check_id": "rk4-stage-formula", "oracle_id": "independent-python-rk4", "relation": "allclose", "tolerance": {"atol": 2e-14, "rtol": 2e-14, "basis": "The same fixed-grid fourth-order stages on a two-step grid should agree to complex128 rounding."}, "independence": "A plain Python/NumPy RK4 loop independently evaluates the documented fixed-grid algorithm."}
+      ],
+      "prepared_state": "candidate_unseen_not_run"
+    },
+    {
+      "case_id": "jax-transform-quadratic",
+      "case_kind": "science",
+      "support_family": "AD transforms",
+      "entries": ["grad", "value_and_grad", "jvp", "vjp"],
+      "fixture": {"objective": "sum-of-squares", "point": [1.5, -2.0], "tangent": [0.2, 0.3], "cotangent": 1.0},
+      "checks": [
+        {"check_id": "gradient", "oracle_id": "analytic-quadratic-gradient", "relation": "allclose", "tolerance": {"atol": 0.0, "rtol": 0.0, "basis": "The point and derivative [3,-4] are exactly representable."}, "independence": "The analytic gradient of sum(x^2) is 2x."},
+        {"check_id": "value-gradient", "oracle_id": "analytic-quadratic-value-gradient", "relation": "allclose", "tolerance": {"atol": 0.0, "rtol": 0.0, "basis": "The value 6.25 and derivative are exactly representable."}, "independence": "The value and gradient are literal polynomial expressions."},
+        {"check_id": "jvp-vjp", "oracle_id": "analytic-linearized-quadratic", "relation": "allclose", "tolerance": {"atol": 5e-16, "rtol": 5e-16, "basis": "Only the decimal tangent introduces binary rounding."}, "independence": "The JVP is dot(2x,tangent) and the unit-cotangent VJP is 2x."}
+      ],
+      "prepared_state": "candidate_unseen_not_run"
+    },
+    {
+      "case_id": "bridge-reject-missing-name",
+      "case_kind": "error",
+      "support_family": "Parameterized operator assembly and matrix action",
+      "entries": ["quspin_components"],
+      "fixture": {"host_fixture": "spin-half-l1-zx", "requested_parameter_names": ["missing"]},
+      "checks": [{"check_id": "raises-value-error", "oracle_id": "documented-name-domain", "relation": "raises_type", "expected": "ValueError", "independence": "The public API states requested names must be present in the operator."}],
+      "prepared_state": "candidate_unseen_not_run"
+    },
+    {
+      "case_id": "assemble-reject-shape-mismatch",
+      "case_kind": "error",
+      "support_family": "Parameterized operator assembly and matrix action",
+      "entries": ["assemble"],
+      "fixture": {"coefficients": [1.0], "component_count": 2},
+      "checks": [{"check_id": "raises-value-error", "oracle_id": "documented-shape-domain", "relation": "raises_type", "expected": "ValueError", "independence": "The public API promises ValueError for statically known shape errors."}],
+      "prepared_state": "candidate_unseen_not_run"
+    },
+    {
+      "case_id": "coherent-reject-zero-cutoff",
+      "case_kind": "error",
+      "support_family": "Coherent-state preparation",
+      "entries": ["coherent_state"],
+      "fixture": {"amplitude": [0.2, 0.0], "cutoff": 0},
+      "checks": [{"check_id": "raises-value-error", "oracle_id": "documented-positive-cutoff", "relation": "raises_type", "expected": "ValueError", "independence": "The public API declares cutoff a positive Python integer."}],
+      "prepared_state": "candidate_unseen_not_run"
+    },
+    {
+      "case_id": "spectral-gap-reject-degenerate",
+      "case_kind": "error",
+      "support_family": "Dense Hermitian eigensystems",
+      "entries": ["check_spectral_gap"],
+      "fixture": {"eigenvalues": [0.0, 0.0, 1.0], "index": 0, "minimum_gap": 1e-8},
+      "checks": [{"check_id": "raises-value-error", "oracle_id": "direct-zero-gap", "relation": "raises_type", "expected": "ValueError", "independence": "The literal selected spectral gap is zero."}],
+      "prepared_state": "candidate_unseen_not_run"
+    },
+    {
+      "case_id": "lindblad-reject-count-mismatch",
+      "case_kind": "error",
+      "support_family": "Dense piecewise Lindblad dynamics",
+      "entries": ["lindblad_liouvillian"],
+      "fixture": {"jump_count": 1, "rate_count": 0},
+      "checks": [{"check_id": "raises-value-error", "oracle_id": "documented-jump-rate-count", "relation": "raises_type", "expected": "ValueError", "independence": "The public API explicitly requires jump and rate counts to agree."}],
+      "prepared_state": "candidate_unseen_not_run"
+    },
+    {
+      "case_id": "rk4-reject-short-grid",
+      "case_kind": "error",
+      "support_family": "Fixed-grid RK4 and Gross-Pitaevskii RHS",
+      "entries": ["rk4"],
+      "fixture": {"times": [0.0]},
+      "checks": [{"check_id": "raises-value-error", "oracle_id": "documented-minimum-grid", "relation": "raises_type", "expected": "ValueError", "independence": "The public support table declares a fixed one-dimensional grid with at least two points."}],
+      "prepared_state": "candidate_unseen_not_run"
+    }
+  ],
+  "coverage": {
+    "case_count": 20,
+    "surface_case_count": 2,
+    "science_case_count": 12,
+    "error_case_count": 6,
+    "covered_all_exports": 24,
+    "covered_metadata_exports": 1
+  },
+  "nonclaims": [
+    "Prepared cases and calibrated references are not Candidate observations or correctness results.",
+    "No timing, scaling, speedup, optimizer outcome, sparse-scale, GPU, full-Host, Examiner, registration, or release claim is made.",
+    "Error cases assert only documented exception types; Candidate messages are transported but not used as scientific evidence."
+  ]
+}

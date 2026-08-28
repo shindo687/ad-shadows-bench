@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:matrixlab:ad-shadows:quspin-v1-release-calibration-v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "stage",
+    "execution_authorized",
+    "calibration_status",
+    "candidate_boundary",
+    "reference_program",
+    "reference_snapshot_sha256",
+    "case_sha256",
+    "metrics",
+    "negative_controls",
+    "nonclaims"
+  ],
+  "properties": {
+    "schema_version": {"const": "quspin-v1-release-calibration-v1"},
+    "stage": {"const": "candidate_unseen_stage_a"},
+    "execution_authorized": {"const": false},
+    "calibration_status": {"const": "candidate_independent_references_calibrated"},
+    "candidate_boundary": {
+      "type": "object",
+      "required": ["candidate_executed", "candidate_artifact_accessed", "candidate_source_inspected", "candidate_results_present"],
+      "properties": {
+        "candidate_executed": {"const": false},
+        "candidate_artifact_accessed": {"const": false},
+        "candidate_source_inspected": {"const": false},
+        "candidate_results_present": {"const": false}
+      },
+      "additionalProperties": false
+    },
+    "reference_program": {
+      "type": "object",
+      "required": ["path", "sha256", "dependencies", "forbidden_imports"],
+      "properties": {
+        "path": {"const": "src/ad_shadows_bench/quspin_v1_release_reference.py"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "dependencies": {"type": "array", "const": ["python-stdlib", "numpy", "scipy"]},
+        "forbidden_imports": {"type": "array", "const": ["quspin_ad", "jax", "quspin"]}
+      },
+      "additionalProperties": false
+    },
+    "reference_snapshot_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "case_sha256": {
+      "type": "object",
+      "minProperties": 12,
+      "maxProperties": 12,
+      "additionalProperties": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+    },
+    "metrics": {
+      "type": "array",
+      "minItems": 12,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "required": ["case_id", "observed_max", "ceiling", "status"],
+        "properties": {
+          "case_id": {"type": "string"},
+          "observed_max": {"type": "number", "minimum": 0, "maximum": 1e-12},
+          "ceiling": {"const": 1e-12},
+          "status": {"const": "calibrated"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "negative_controls": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "required": ["control_id", "detected", "detection_boundary"],
+        "properties": {
+          "control_id": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+          "detected": {"const": true},
+          "detection_boundary": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    },
+    "nonclaims": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    }
+  },
+  "additionalProperties": false
+}

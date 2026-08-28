@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:matrixlab:ad-shadows:quspin-v1-release-case-bundle-v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "stage",
+    "execution_authorized",
+    "surface_contract",
+    "reference_program",
+    "cases",
+    "coverage",
+    "nonclaims"
+  ],
+  "properties": {
+    "schema_version": {"const": "quspin-v1-release-case-bundle-v1"},
+    "stage": {"const": "candidate_unseen_stage_a"},
+    "execution_authorized": {"const": false},
+    "surface_contract": {"const": "benchmark/quspin-v1-release-public-unit/public-surface-v1.json"},
+    "reference_program": {"const": "src/ad_shadows_bench/quspin_v1_release_reference.py"},
+    "cases": {
+      "type": "array",
+      "minItems": 20,
+      "maxItems": 20,
+      "items": {"$ref": "#/$defs/case"}
+    },
+    "coverage": {
+      "type": "object",
+      "required": ["case_count", "surface_case_count", "science_case_count", "error_case_count", "covered_all_exports", "covered_metadata_exports"],
+      "properties": {
+        "case_count": {"const": 20},
+        "surface_case_count": {"const": 2},
+        "science_case_count": {"const": 12},
+        "error_case_count": {"const": 6},
+        "covered_all_exports": {"const": 24},
+        "covered_metadata_exports": {"const": 1}
+      },
+      "additionalProperties": false
+    },
+    "nonclaims": {"$ref": "#/$defs/string_array"}
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "string_array": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "tolerance": {
+      "type": "object",
+      "required": ["atol", "rtol", "basis"],
+      "properties": {
+        "atol": {"type": "number", "minimum": 0},
+        "rtol": {"type": "number", "minimum": 0},
+        "basis": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    },
+    "check": {
+      "type": "object",
+      "required": ["check_id", "oracle_id", "relation", "independence"],
+      "properties": {
+        "check_id": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+        "oracle_id": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+        "relation": {"enum": ["exact", "allclose", "set_equal", "shape_dtype", "invariant", "raises_type"]},
+        "expected": {},
+        "tolerance": {"$ref": "#/$defs/tolerance"},
+        "independence": {"type": "string", "minLength": 1}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"relation": {"const": "allclose"}}},
+          "then": {"required": ["tolerance"]}
+        },
+        {
+          "if": {"properties": {"relation": {"const": "raises_type"}}},
+          "then": {"required": ["expected"]}
+        }
+      ],
+      "additionalProperties": false
+    },
+    "case": {
+      "type": "object",
+      "required": ["case_id", "case_kind", "support_family", "entries", "fixture", "checks", "prepared_state"],
+      "properties": {
+        "case_id": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+        "case_kind": {"enum": ["surface", "science", "error"]},
+        "support_family": {"type": "string", "minLength": 1},
+        "entries": {"$ref": "#/$defs/string_array"},
+        "fixture": {"type": "object"},
+        "checks": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/check"}
+        },
+        "prepared_state": {"const": "candidate_unseen_not_run"}
+      },
+      "additionalProperties": false
+    }
+  }
+}

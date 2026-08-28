@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:matrixlab:ad-shadows:quspin-v1-release-candidate-observation-v1",
+  "title": "Raw post-authorization exact-wheel observations; this schema is not an authorization or result",
+  "type": "object",
+  "required": ["schema_version", "execution_state", "wheel_sha256", "surface_observation", "case_observations", "verdict_state", "timing_records"],
+  "properties": {
+    "schema_version": {"const": "quspin-v1-release-candidate-observation-v1"},
+    "execution_state": {"const": "requires_separate_post_stage_a_authorization"},
+    "wheel_sha256": {"const": "41d30363883792d912eef6fe6cfd30d3734ee690cc400c75d65443d990d192af"},
+    "surface_observation": {
+      "type": "object",
+      "required": ["observed_all", "observed_version"],
+      "properties": {
+        "observed_all": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "observed_version": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "case_observations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["case_id", "status"],
+        "properties": {
+          "case_id": {"type": "string"},
+          "status": {"enum": ["returned", "raised"]},
+          "value": {},
+          "error_type": {"type": "string"},
+          "message": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "verdict_state": {"const": "raw_observation_only"},
+    "timing_records": {"type": "array", "maxItems": 0}
+  },
+  "additionalProperties": false
+}

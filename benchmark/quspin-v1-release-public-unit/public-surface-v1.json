@@ -1,0 +1,121 @@
+{
+  "schema_version": "quspin-v1-release-public-surface-v1",
+  "stage": "candidate_unseen_stage_a",
+  "execution_authorized": false,
+  "identities": {
+    "benchmark_base": {
+      "repository": "https://git.gewu-lab.ai/matrixlab/sci-ad-shadows/ad-shadows-bench.git",
+      "commit": "646bf54adb48a19d3ed2ad8e967c4982ba894f23",
+      "tree": "80fe7d0d48e04eeab6a135112ba41861cc8b8845"
+    },
+    "problem": {
+      "repository": "https://git.gewu-lab.ai/matrixlab/sci-ad-shadows/quspin-ad-problem-v1.git",
+      "commit": "7e6401a954adaaf760b21d38c23478d8af20d0a0",
+      "tree": "1f4efe4e83715dc627e0ee2542ac583de79d7e2c"
+    },
+    "candidate": {
+      "repository": "https://git.gewu-lab.ai/matrixlab/sci-ad-shadows/quspin-ad-package-v1.git",
+      "commit": "cca965beeb2c8a3d34f6a8ef89cee767070c585f",
+      "tree": "91ffd96cd636832f0aa8744924a0b1fa9e88ed5d",
+      "package_version": "0.1.0",
+      "wheel_sha256": "41d30363883792d912eef6fe6cfd30d3734ee690cc400c75d65443d990d192af"
+    },
+    "host": {
+      "name": "QuSpin",
+      "version": "1.0.1",
+      "commit": "f0a5bf4adeb84a12855760059ee20078d2aa0d63",
+      "tree": "ff0516a4ef8a97222c470569bc83a80d9a8f3cfb"
+    }
+  },
+  "surface": {
+    "module": "quspin_ad",
+    "all_export_denominator": 24,
+    "metadata_denominator": 1,
+    "total_denominator": 25,
+    "expected_all": [
+      "DiagonalEnsemble",
+      "quspin_components",
+      "check_spectral_gap",
+      "grad",
+      "value_and_grad",
+      "jvp",
+      "vjp",
+      "assemble",
+      "coherent_state",
+      "eigensystem",
+      "ed_state_vs_time",
+      "piecewise_propagate",
+      "unitary_product",
+      "floquet_operator",
+      "expectation",
+      "variance",
+      "fidelity",
+      "pure_state_reduced_density",
+      "pure_state_entropy",
+      "diagonal_ensemble",
+      "lindblad_liouvillian",
+      "evolve_lindblad",
+      "rk4",
+      "gpe_rhs"
+    ],
+    "version_export": "__version__",
+    "expected_version": "0.1.0"
+  },
+  "entries": [
+    {"name": "DiagonalEnsemble", "denominator_source": "__all__", "kind": "record_type", "signature": "record type with fields (energies, weights, entropy, observable)", "documentation_source": "docs/api.md", "case_ids": ["diagonal-ensemble-two-level"]},
+    {"name": "quspin_components", "denominator_source": "__all__", "kind": "callable", "signature": "quspin_components(operator, parameter_names) -> numpy.ndarray", "documentation_source": "docs/api.md", "case_ids": ["bridge-components-strict-subset", "bridge-reject-missing-name"]},
+    {"name": "check_spectral_gap", "denominator_source": "__all__", "kind": "callable", "signature": "check_spectral_gap(eigenvalues, index=0, minimum_gap=1e-8)", "documentation_source": "docs/api.md", "case_ids": ["spectral-eigensystem-isolated", "spectral-gap-reject-degenerate"]},
+    {"name": "grad", "denominator_source": "__all__", "kind": "transform_alias", "signature": "stable public alias of jax.grad", "documentation_source": "docs/api.md", "case_ids": ["jax-transform-quadratic"]},
+    {"name": "value_and_grad", "denominator_source": "__all__", "kind": "transform_alias", "signature": "stable public alias of jax.value_and_grad", "documentation_source": "docs/api.md", "case_ids": ["jax-transform-quadratic"]},
+    {"name": "jvp", "denominator_source": "__all__", "kind": "transform_alias", "signature": "stable public alias of jax.jvp", "documentation_source": "docs/api.md", "case_ids": ["jax-transform-quadratic"]},
+    {"name": "vjp", "denominator_source": "__all__", "kind": "transform_alias", "signature": "stable public alias of jax.vjp", "documentation_source": "docs/api.md", "case_ids": ["jax-transform-quadratic"]},
+    {"name": "assemble", "denominator_source": "__all__", "kind": "callable", "signature": "assemble(coefficients, components) -> jax.Array", "documentation_source": "docs/api.md", "case_ids": ["assemble-linear-combination", "assemble-reject-shape-mismatch"]},
+    {"name": "coherent_state", "denominator_source": "__all__", "kind": "callable", "signature": "coherent_state(amplitude, cutoff, *, normalize=False)", "documentation_source": "docs/api.md", "case_ids": ["coherent-state-formula", "coherent-reject-zero-cutoff"]},
+    {"name": "eigensystem", "denominator_source": "__all__", "kind": "callable", "signature": "eigensystem(hamiltonian)", "documentation_source": "docs/api.md", "case_ids": ["spectral-eigensystem-isolated"]},
+    {"name": "ed_state_vs_time", "denominator_source": "__all__", "kind": "callable", "signature": "ed_state_vs_time(energies, eigenvectors, state, times)", "documentation_source": "docs/api.md", "case_ids": ["ed-pure-and-mixed-propagation"]},
+    {"name": "piecewise_propagate", "denominator_source": "__all__", "kind": "callable", "signature": "piecewise_propagate(durations, hamiltonians, initial_state)", "documentation_source": "docs/api.md", "case_ids": ["piecewise-unitary-floquet-order"]},
+    {"name": "unitary_product", "denominator_source": "__all__", "kind": "callable", "signature": "unitary_product(durations, hamiltonians)", "documentation_source": "docs/api.md", "case_ids": ["piecewise-unitary-floquet-order"]},
+    {"name": "floquet_operator", "denominator_source": "__all__", "kind": "callable", "signature": "floquet_operator(durations, hamiltonians)", "documentation_source": "docs/api.md", "case_ids": ["piecewise-unitary-floquet-order"]},
+    {"name": "expectation", "denominator_source": "__all__", "kind": "callable", "signature": "expectation(state, operator)", "documentation_source": "docs/api.md", "case_ids": ["observable-identities"]},
+    {"name": "variance", "denominator_source": "__all__", "kind": "callable", "signature": "variance(state, operator)", "documentation_source": "docs/api.md", "case_ids": ["observable-identities"]},
+    {"name": "fidelity", "denominator_source": "__all__", "kind": "callable", "signature": "fidelity(state, target)", "documentation_source": "docs/api.md", "case_ids": ["observable-identities"]},
+    {"name": "pure_state_reduced_density", "denominator_source": "__all__", "kind": "callable", "signature": "pure_state_reduced_density(state, dimensions, keep=0)", "documentation_source": "docs/api.md", "case_ids": ["bipartite-bell-reduction-entropy"]},
+    {"name": "pure_state_entropy", "denominator_source": "__all__", "kind": "callable", "signature": "pure_state_entropy(state, dimensions, *, keep=0, alpha=1.0)", "documentation_source": "docs/api.md", "case_ids": ["bipartite-bell-reduction-entropy"]},
+    {"name": "diagonal_ensemble", "denominator_source": "__all__", "kind": "callable", "signature": "diagonal_ensemble(post_hamiltonian, initial_state, observable=None)", "documentation_source": "docs/api.md", "case_ids": ["diagonal-ensemble-two-level"]},
+    {"name": "lindblad_liouvillian", "denominator_source": "__all__", "kind": "callable", "signature": "lindblad_liouvillian(hamiltonian, jumps=(), rates=())", "documentation_source": "docs/api.md", "case_ids": ["lindblad-amplitude-damping", "lindblad-reject-count-mismatch"]},
+    {"name": "evolve_lindblad", "denominator_source": "__all__", "kind": "callable", "signature": "evolve_lindblad(durations, liouvillians, initial_density)", "documentation_source": "docs/api.md", "case_ids": ["lindblad-amplitude-damping"]},
+    {"name": "rk4", "denominator_source": "__all__", "kind": "callable", "signature": "rk4(rhs, initial_state, times, *args)", "documentation_source": "docs/api.md", "case_ids": ["rk4-gpe-fixed-grid", "rk4-reject-short-grid"]},
+    {"name": "gpe_rhs", "denominator_source": "__all__", "kind": "callable", "signature": "gpe_rhs(time, state, hamiltonian, interaction)", "documentation_source": "docs/api.md", "case_ids": ["rk4-gpe-fixed-grid"]},
+    {"name": "__version__", "denominator_source": "module_metadata", "kind": "metadata", "signature": "quspin_ad.__version__ == '0.1.0'", "documentation_source": "docs/support.md", "case_ids": ["surface-version"]}
+  ],
+  "adapter_contract": {
+    "path": "adapters/quspin_v1_release_public_unit.py",
+    "import_target": "quspin_ad",
+    "forbidden_candidate_import_prefix": "quspin_ad.",
+    "verifies_exact_wheel_sha256": true,
+    "maps_only": ["fixture_values", "shape", "dtype", "default_device", "batch_axes", "return_values", "errors"],
+    "computes_science": false,
+    "computes_oracle": false,
+    "owns_tolerances": false,
+    "owns_timing": false
+  },
+  "authoring_boundary": {
+    "allowed_inputs": [
+      "exact Problem README.md, README.en.md, problem.toml, and REFERENCES.md",
+      "exact Candidate README.md and docs/api.md, docs/support.md, docs/user-guide.md, docs/workflow.md, docs/limitations.md",
+      "the orchestrator-bound 24-name top-level public API list",
+      "generic benchmark schema and validation mechanics"
+    ],
+    "excluded_inputs": [
+      "Candidate src, tests, examples, evidence, artifacts, wheel contents, or execution",
+      "pre-existing QuSpin v0.1.2 adapter",
+      "pre-existing QuSpin v0.1.2 denominator, calibration, integration, or result",
+      "hidden Examiner cases, oracles, receipts, or custody"
+    ]
+  },
+  "nonclaims": [
+    "No Candidate code or wheel was imported, inspected, installed, or executed in Stage A.",
+    "No public correctness, utility, timing, performance, Examiner, registration, or release verdict exists.",
+    "The denominator and cases remain prepared public assets until fresh Candidate-unseen review and separately authorized exact-wheel execution."
+  ]
+}
