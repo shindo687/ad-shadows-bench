@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://matrixlab.invalid/schemas/adbc-quspin-07-spatial-candidate-result-v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "problem_id",
+    "workflow_id",
+    "evaluation_kind",
+    "outcome",
+    "candidate_conclusion_available",
+    "candidate",
+    "evaluated_case_count",
+    "required_execution_count",
+    "completed_execution_count",
+    "failed_execution_count",
+    "failure_classifications",
+    "records",
+    "public_call_counts",
+    "candidate_accessed",
+    "candidate_imported",
+    "candidate_executed",
+    "performance_measured",
+    "performance_trial_count",
+    "duration_recorded",
+    "recorded_at_utc",
+    "benchmark_source_gate",
+    "candidate_independent_contract",
+    "unit_prerequisite",
+    "execution_environment",
+    "candidate_array_archive",
+    "nonclaims"
+  ],
+  "properties": {
+    "schema_version": {"const": "adbc-quspin-07-spatial-candidate-result-v1"},
+    "problem_id": {"const": "ADBC-QUSPIN-07"},
+    "workflow_id": {"const": "QUSPIN-WF-04"},
+    "evaluation_kind": {"const": "workflow_correctness_only"},
+    "outcome": {"enum": ["pass", "fail"]},
+    "candidate_conclusion_available": {"const": true},
+    "candidate": {
+      "type": "object",
+      "required": ["adapter_id", "candidate_commit", "candidate_tree", "candidate_version", "artifact_sha256", "artifact_kind", "executed_from_supplied_artifact", "source_checkout_used_for_execution"],
+      "properties": {
+        "adapter_id": {"type": "string", "minLength": 1},
+        "candidate_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "candidate_tree": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "candidate_version": {"type": "string", "minLength": 1},
+        "artifact_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "artifact_kind": {"const": "wheel"},
+        "executed_from_supplied_artifact": {"const": true},
+        "source_checkout_used_for_execution": {"const": false}
+      }
+    },
+    "evaluated_case_count": {"const": 3},
+    "required_execution_count": {"const": 6},
+    "completed_execution_count": {"const": 6},
+    "failed_execution_count": {"type": "integer", "minimum": 0, "maximum": 6},
+    "failure_classifications": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"enum": ["interface_engineering_error", "scientific_numerical_error", "scientific_workflow_domain_or_numerical_failure"]}
+    },
+    "records": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "prefixItems": [
+        {"allOf": [{"$ref": "#/$defs/record"}, {"properties": {"case_id": {"const": "q07-l16-p16-bounded"}, "execution_mode": {"const": "eager"}}}]},
+        {"allOf": [{"$ref": "#/$defs/record"}, {"properties": {"case_id": {"const": "q07-l16-p16-bounded"}, "execution_mode": {"const": "jit"}}}]},
+        {"allOf": [{"$ref": "#/$defs/record"}, {"properties": {"case_id": {"const": "q07-l100-p16-smooth"}, "execution_mode": {"const": "eager"}}}]},
+        {"allOf": [{"$ref": "#/$defs/record"}, {"properties": {"case_id": {"const": "q07-l100-p16-smooth"}, "execution_mode": {"const": "jit"}}}]},
+        {"allOf": [{"$ref": "#/$defs/record"}, {"properties": {"case_id": {"const": "q07-l100-p100-bondwise"}, "execution_mode": {"const": "eager"}}}]},
+        {"allOf": [{"$ref": "#/$defs/record"}, {"properties": {"case_id": {"const": "q07-l100-p100-bondwise"}, "execution_mode": {"const": "jit"}}}]}
+      ],
+      "items": false
+    },
+    "public_call_counts": {"$ref": "#/$defs/publicCallCounts"},
+    "candidate_accessed": {"const": true},
+    "candidate_imported": {"const": true},
+    "candidate_executed": {"const": true},
+    "performance_measured": {"const": false},
+    "performance_trial_count": {"const": 0},
+    "duration_recorded": {"const": false},
+    "recorded_at_utc": {"type": "string", "format": "date-time"},
+    "benchmark_source_gate": {"type": "object", "minProperties": 7},
+    "candidate_independent_contract": {"$ref": "#/$defs/binding"},
+    "unit_prerequisite": {"type": "object", "minProperties": 6},
+    "execution_environment": {"type": "object", "minProperties": 5},
+    "candidate_array_archive": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "size_bytes", "manifest"],
+      "properties": {
+        "path": {"type": "string", "minLength": 3},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "size_bytes": {"type": "integer", "minimum": 1},
+        "manifest": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["schema_version", "compression", "array_count", "arrays"],
+          "properties": {
+            "schema_version": {"const": "q07-spatial-candidate-array-archive-v1"},
+            "compression": {"const": "zip-deflate"},
+            "array_count": {"type": "integer", "minimum": 0, "maximum": 24},
+            "arrays": {"type": "object", "additionalProperties": {"$ref": "#/$defs/arrayIdentity"}}
+          }
+        }
+      }
+    },
+    "nonclaims": {"type": "array", "minItems": 3, "items": {"type": "string", "minLength": 20}}
+  },
+  "$defs": {
+    "binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "size_bytes"],
+      "properties": {
+        "path": {"type": "string", "minLength": 3},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "size_bytes": {"type": "integer", "minimum": 1}
+      }
+    },
+    "record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["case_id", "execution_mode", "outcome", "check_count", "failed_check_count", "failure_classifications", "metrics", "public_call_counts", "checks"],
+      "properties": {
+        "case_id": {"enum": ["q07-l16-p16-bounded", "q07-l100-p16-smooth", "q07-l100-p100-bondwise"]},
+        "execution_mode": {"enum": ["eager", "jit"]},
+        "outcome": {"enum": ["pass", "fail"]},
+        "check_count": {"type": "integer", "minimum": 1},
+        "failed_check_count": {"type": "integer", "minimum": 0},
+        "failure_classifications": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+        "reference_minimum_adjacent_eigenvalue_gap": {"type": "number", "minimum": 0},
+        "exception_type": {"type": "string", "minLength": 1},
+        "exception_message_recorded": {"const": false},
+        "metrics": {"type": "object"},
+        "public_call_counts": {"$ref": "#/$defs/publicCallCounts"},
+        "checks": {"type": "array", "minItems": 1, "items": {"type": "object"}}
+      }
+    },
+    "publicCallCounts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["OperatorFamily", "OperatorFamily.matrix", "eigensystem"],
+      "properties": {
+        "OperatorFamily": {"type": "integer", "minimum": 0},
+        "OperatorFamily.matrix": {"type": "integer", "minimum": 0},
+        "eigensystem": {"type": "integer", "minimum": 0}
+      }
+    },
+    "arrayIdentity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["shape", "dtype", "element_count", "nbytes", "c_order_bytes_sha256", "finite", "c_contiguous", "member"],
+      "properties": {
+        "shape": {"type": "array", "items": {"type": "integer", "minimum": 0}},
+        "dtype": {"enum": ["<f8", "<c16"]},
+        "element_count": {"type": "integer", "minimum": 1},
+        "nbytes": {"type": "integer", "minimum": 8},
+        "c_order_bytes_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "finite": {"type": "boolean"},
+        "c_contiguous": {"const": true},
+        "member": {"type": "string", "pattern": "^arrays/[a-z0-9._-]+--[0-9a-f]{64}\\.npy$"}
+      }
+    }
+  }
+}

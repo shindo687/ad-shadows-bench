@@ -1,0 +1,676 @@
+{
+  "commands": [
+    "env BLIS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=<benchmark>/src flock -x /tmp/codex-quspin-workflows-resource.lock <exact-python> tools/run_adbc_quspin_07.py --input evidence/inputs/adbc-quspin-07/input.json --output-npz <new-host-npz> --summary-json <new-summary-json>",
+    "env BLIS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=<benchmark>/src <exact-python> tools/external_review_quspin_06_07_16_20_20260827.py --scratch-root <review-scratch> --upstream-root <pinned-QuSpin-checkout> --papers-root <primary-source-root> --write-receipts"
+  ],
+  "current_exact_file_identity": {
+    "current_raw_arrays_bound_by_this_receipt": true,
+    "current_review_program_bound_by_this_receipt": true,
+    "current_scientific_files_bound_by_this_receipt_manifest": true,
+    "current_scientific_reference_identity_closed_by_external_review": true,
+    "formal_candidate_release_identity_closed": false,
+    "historical_freeze_record_rewritten": false,
+    "pre_review_maintenance_receipt": {
+      "path": "evidence/probes/adbc-quspin-07/post-freeze-maintenance-20260827.json",
+      "sha256": "b790ca7817462c7e6deebfa1e9f601bf212af3ff83f6e6c6c09910afb502fe0a",
+      "status_before_this_external_review": "current_release_identity_closed=false"
+    },
+    "reason_formal_release_identity_remains_open": "The exact Git commit/tree and clean-checkout release rerun can only be bound after these additive review files are committed; release scope and formal Candidate scoring also remain outside this review."
+  },
+  "fresh_host_launches": {
+    "fresh_artifacts": [
+      {
+        "review_label": "external-review-20260827/07-host-a.npz",
+        "sha256": "eaa76110bca6f0c130ed2834b0821498dd9ae091e6172184f551df91fcdb42f6"
+      },
+      {
+        "review_label": "external-review-20260827/07-host-b.npz",
+        "sha256": "eaa76110bca6f0c130ed2834b0821498dd9ae091e6172184f551df91fcdb42f6"
+      }
+    ],
+    "fresh_artifacts_bitwise_identical": true,
+    "fresh_launch_count": 2,
+    "fresh_matches_retained": true,
+    "retained_artifact_sha256": "eaa76110bca6f0c130ed2834b0821498dd9ae091e6172184f551df91fcdb42f6"
+  },
+  "fresh_independent_launches": {
+    "fresh_artifacts": [
+      {
+        "review_label": "external-review-20260827/07-independent-a.npz",
+        "sha256": "16bb755ace9bcb387d4e231a3f7be3d1fce56e767f77f05502af0158be1ff413"
+      },
+      {
+        "review_label": "external-review-20260827/07-independent-b.npz",
+        "sha256": "16bb755ace9bcb387d4e231a3f7be3d1fce56e767f77f05502af0158be1ff413"
+      }
+    ],
+    "fresh_artifacts_bitwise_identical": true,
+    "fresh_launch_count": 2,
+    "fresh_matches_retained": true,
+    "retained_artifact_sha256": "16bb755ace9bcb387d4e231a3f7be3d1fce56e767f77f05502af0158be1ff413"
+  },
+  "independent_recomputation": {
+    "checks": {
+      "all_retained_and_recomputed_numeric_arrays_finite": true,
+      "all_spectra_within_window": true,
+      "all_three_negative_mutations_rejected": true,
+      "distinct_site_t0_identity_within_window": true,
+      "fourier_representation_within_window": true,
+      "half_filling_identity_within_window": true,
+      "paper_anchors_within_window": true,
+      "reviewer_reconstruction_matches_retained_independent_arrays": true,
+      "site_matrix_within_window": true,
+      "state_norm_within_window": true,
+      "thermal_correlator_within_window": true
+    },
+    "metrics": {
+      "block_spectrum_host_independent_max_abs": 3.9968028886505635e-15,
+      "distinct_site_t0_correlator_abs": 2.134523027080837e-18,
+      "fourier_block_matrix_max_abs": 1.1088763925979517e-14,
+      "fourier_unitarity_max_abs": 8.576511825075872e-15,
+      "half_filling_occupation_sum_abs_error": 0.0,
+      "host_real_block_spectrum_max_abs": 4.440892098500626e-15,
+      "host_state_norm_max_abs_from_one": 2.757571948563964e-12,
+      "independent_real_block_spectrum_max_abs": 1.7763568394002505e-15,
+      "paper_anchor_host_max_abs": 1.989549266653845e-08,
+      "paper_anchor_independent_max_abs": 1.9895489747866202e-08,
+      "real_space_spectrum_host_independent_max_abs": 2.220446049250313e-15,
+      "retained_independent_correlator_reviewer_reconstruction_max_abs": 0.0,
+      "retained_independent_matrix_reviewer_reconstruction_max_abs": 0.0,
+      "site_matrix_host_independent_max_abs": 0.0,
+      "thermal_correlator_host_independent_max_abs": 9.05699126807491e-15
+    }
+  },
+  "material_consistency_audit": {
+    "consistent": true,
+    "document_preserves_release_pending_state": true,
+    "document_records_13_scientific_and_3_negative_checks_complete": true,
+    "machine_gate_no_longer_claims_strict_checks_were_not_run": true,
+    "machine_host_execution_status": "workflow_host_validated",
+    "machine_strict_workflow_eligibility": "scientific_evidence_complete_current_exact_file_independent_review_pending",
+    "machine_workflow_release_ready": false
+  },
+  "negative_controls": {
+    "all_rejected": true,
+    "minimum_separation": {
+      "flip_periodic_boundary_bond_sign_spectrum_max_abs": 0.001,
+      "remove_staggered_potential_spectrum_max_abs": 0.01,
+      "wrong_projector_correlator_max_abs": 0.01
+    },
+    "mutations": {
+      "flip_periodic_boundary_bond_sign_spectrum_max_abs": 0.047820590473830915,
+      "remove_staggered_potential_spectrum_max_abs": 0.3385164807134511,
+      "wrong_projector_correlator_max_abs": 0.2869816334684532
+    }
+  },
+  "numeric_windows": {
+    "complete_spectrum_max_abs": 5e-13,
+    "distinct_site_t0_correlator_abs": 5e-13,
+    "fourier_representation_max_abs": 5e-13,
+    "half_filling_occupation_sum_abs": 5e-13,
+    "paper_vector_anchor_max_abs": 5e-08,
+    "site_matrix_max_abs": 5e-13,
+    "state_norm_max_abs_from_one": 1e-10,
+    "thermal_correlator_max_abs": 5e-12
+  },
+  "portability_audit": {
+    "forbidden_absolute_path_findings": [],
+    "portable": true,
+    "scanned_paths": [
+      "docs/problems/adbc-quspin-07.md",
+      "evidence/inputs/adbc-quspin-07/input.json",
+      "evidence/inputs/adbc-quspin-07/paper-figure-reference.json",
+      "evidence/probes/adbc-quspin-07/artifacts/host-summary.json",
+      "evidence/probes/adbc-quspin-07/artifacts/independent-summary.json",
+      "evidence/probes/adbc-quspin-07/calibration-observations.json",
+      "evidence/probes/adbc-quspin-07/external-review-20260827.json",
+      "evidence/probes/adbc-quspin-07/final-certification.json",
+      "evidence/probes/adbc-quspin-07/final-window-freeze.json",
+      "evidence/probes/adbc-quspin-07/host-run.json",
+      "evidence/probes/adbc-quspin-07/post-freeze-maintenance-20260827.json",
+      "evidence/probes/adbc-quspin-07/protocol-freeze.json",
+      "evidence/probes/adbc-quspin-07/strict-qualification-contract.json"
+    ]
+  },
+  "primary_and_host_source_verification": {
+    "all_identity_checks_passed": true,
+    "floquet_switch_primary_source": {
+      "arxiv": "2501.07527",
+      "figure_8_sha256": "ad7e71b3bd0ecf9a61ee0812a71cdfecb138a39d37ab208ac63ce088c61dcd33",
+      "main_tex_sha256": "2a7c2da69713093c6724d99c53cc85c89ae29c39e3c078c26bb3cdeedd762767",
+      "reviewed_line_ranges": [
+        "141",
+        "207-228"
+      ],
+      "verified_claims": [
+        "QuSpin exact evolution, J0=0.1g and dt=0.005*pi/g",
+        "central-bond switch, L=6, final time 100/J0, Omega/g in {0.15,2}",
+        "all spins up except the last spin down"
+      ]
+    },
+    "quspin_part_ii_primary_source": {
+      "arxiv": "1804.06782v3",
+      "expected_main_tex_sha256": "6721755beddb8b96c3232a37a9a750fead6abf493affb0c6768db76749b9a04b",
+      "main_tex_sha256": "6721755beddb8b96c3232a37a9a750fead6abf493affb0c6768db76749b9a04b",
+      "reviewed_line_ranges": [
+        "248-295",
+        "359-411"
+      ],
+      "verified_claims": [
+        "Jordan-Wigner sector and boundary-condition pairing at L=8, J=1, h=sqrt(2)",
+        "SSH real/Bloch representations and finite-temperature remote-density correlator at L=100"
+      ]
+    },
+    "upstream_host": {
+      "commit": "f0a5bf4adeb84a12855760059ee20078d2aa0d63",
+      "commit_matches": true,
+      "repository": "https://github.com/QuSpin/QuSpin.git",
+      "scripts": {
+        "06": {
+          "expected_sha256": "699dbff672579a0b0295ede84e107d196be52f0afdd8fa9bc28a1ca27f12ce85",
+          "matches_expected": true,
+          "repository_relative_path": "examples/scripts/example4.py",
+          "sha256": "699dbff672579a0b0295ede84e107d196be52f0afdd8fa9bc28a1ca27f12ce85"
+        },
+        "07": {
+          "expected_sha256": "1c29fb8e981e0de181c264d6c25df18b06d5b2bd8a992a38c310ec0e6cec1337",
+          "matches_expected": true,
+          "repository_relative_path": "examples/scripts/example5.py",
+          "sha256": "1c29fb8e981e0de181c264d6c25df18b06d5b2bd8a992a38c310ec0e6cec1337"
+        },
+        "16": {
+          "expected_sha256": "92677e75ddd4adcbc88e90d73304f995ec257b0563c0ef94429b2e5ca6eef381",
+          "matches_expected": true,
+          "repository_relative_path": "examples/scripts/example26.py",
+          "sha256": "92677e75ddd4adcbc88e90d73304f995ec257b0563c0ef94429b2e5ca6eef381"
+        }
+      },
+      "tree": "ff0516a4ef8a97222c470569bc83a80d9a8f3cfb",
+      "tree_matches": true
+    }
+  },
+  "problem_id": "ADBC-QUSPIN-07",
+  "public_api_audit": {
+    "exact_set_match": true,
+    "expanded_pool_direct_host_callables": null,
+    "expanded_pool_exact_set_match": true,
+    "machine_record_entries_used": [
+      "spinless_fermion_basis_1d",
+      "hamiltonian",
+      "hamiltonian.eigh",
+      "hamiltonian.rotate_by",
+      "hamiltonian.dot",
+      "hamiltonian.matrix_ele",
+      "hamiltonian.toarray",
+      "block_diag_hamiltonian",
+      "exp_op",
+      "exp_op.dot"
+    ],
+    "machine_record_exact_set_match": true,
+    "method": "Manual call-site review of the production path, bound here to exact source file hashes; transitive internal calls are excluded.",
+    "observed_direct_public_callables": [
+      "spinless_fermion_basis_1d",
+      "hamiltonian",
+      "hamiltonian.eigh",
+      "hamiltonian.rotate_by",
+      "hamiltonian.dot",
+      "hamiltonian.matrix_ele",
+      "hamiltonian.toarray",
+      "block_diag_hamiltonian",
+      "exp_op",
+      "exp_op.dot"
+    ],
+    "production_source_files": [
+      {
+        "path": "src/ad_shadows_bench/quspin_workflows_part12.py",
+        "sha256": "07561188dd6cb14ee59ad8d0e70678413ef4af4d6ba53a28b85a1ffa2ddff081"
+      },
+      {
+        "path": "tools/run_adbc_quspin_07.py",
+        "sha256": "852cca45128110a65b5738df09e7da77a34a47d4929922e6113aa473566f56d4"
+      }
+    ]
+  },
+  "raw_artifacts": {
+    "host": {
+      "arrays": {
+        "basis_size": {
+          "dtype": "<i8",
+          "shape": [
+            1
+          ],
+          "typed_shape_and_c_order_bytes_sha256": "88791ce152b7399f4e43e0d304cbfec130511f2e5c3975c254a85aeecf50bb82"
+        },
+        "block_energies": {
+          "dtype": "<f8",
+          "shape": [
+            100
+          ],
+          "typed_shape_and_c_order_bytes_sha256": "4f51d11646d1fc36e59a8a68871b3ea66df3568b991368427d4ee48dec9f78cd"
+        },
+        "density_half_matrix": {
+          "dtype": "<f8",
+          "shape": [
+            100,
+            100
+          ],
+          "typed_shape_and_c_order_bytes_sha256": "ecb5400e2a3f44f0191f49fdc89be0aac28a10b5b20e1e2d14b19b364f3ec1d3"
+        },
+        "density_site0_matrix": {
+          "dtype": "<f8",
+          "shape": [
+            100,
+            100
+          ],
+          "typed_shape_and_c_order_bytes_sha256": "56713a79914acac61e3352b6fa606bf01140d879f785669e5a202e0c60c7e507"
+        },
+        "fermi_dirac_occupations": {
+          "dtype": "<f8",
+          "shape": [
+            100
+          ],
+          "typed_shape_and_c_order_bytes_sha256": "16b9c15c9874857a8e7600b781015c1fb80fc2af128bb9f0f3bd77c6927b9c4c"
+        },
+        "finite_temperature_correlator": {
+          "dtype": "<f8",
+          "shape": [
+            901
+          ],
+          "typed_shape_and_c_order_bytes_sha256": "3adb5736f47f6971feab6e39b41a5217d2abf5c863bb65d89e759f01f3b9a6d8"
+        },
+        "independent_finite_temperature_correlator": {
+          "dtype": "<f8",
+          "shape": [
+            901
+          ],
+          "typed_shape_and_c_order_bytes_sha256": "c0f2a8e2e6a4db019ef57957bdab7ea22674ce74c515c46c1fed6be3fe8b2148"
+        },
+        "independent_real_space_energies": {
+          "dtype": "<f8",
+          "shape": [
+            100
+          ],
+          "typed_shape_and_c_order_bytes_sha256": "22b40e58d0b2c0f1a354fe1f56959f9be9659dd2252329370307bf0020329c54"
+        },
+        "input_sha256": {
+          "dtype": "<U64",
+          "shape": [
+            1
+          ],
+          "typed_shape_and_c_order_bytes_sha256": "bb95762d2f1abf512479dd426c8cb994f8e8cfade441ada98ba788294a95dcb1"
+        },
+        "not_scientific_evidence": {
+          "dtype": "|b1",
+          "shape": [
+            1
+          ],
+          "typed_shape_and_c_order_bytes_sha256": "130e3913c8bf920d223fd6a4dcc84e2cd34626dbb907df57baebe773051be71b"
+        },
+        "problem_id": {
+          "dtype": "<U14",
+          "shape": [
+            1
+          ],
+          "typed_shape_and_c_order_bytes_sha256": "3f8cb0717f6186a9fa492f1c30537cd03c318c6dc74df4730b135c9e2f61da47"
+        },
+        "real_space_energies": {
+          "dtype": "<f8",
+          "shape": [
+            100
+          ],
+          "typed_shape_and_c_order_bytes_sha256": "22b40e58d0b2c0f1a354fe1f56959f9be9659dd2252329370307bf0020329c54"
+        },
+        "real_space_hamiltonian_matrix": {
+          "dtype": "<f8",
+          "shape": [
+            100,
+            100
+          ],
+          "typed_shape_and_c_order_bytes_sha256": "89baa03afd9c9ce255980e804a4e4810ac9bf7df4135ef62126d87c0398b902d"
+        },
+        "single_particle_correlators": {
+          "dtype": "<f8",
+          "shape": [
+            901,
+            100
+          ],
+          "typed_shape_and_c_order_bytes_sha256": "029b31d85915ceef80ea6537f212d7b7935ed28f429af933e15473776173797e"
+        },
+        "source_commit": {
+          "dtype": "<U40",
+          "shape": [
+            1
+          ],
+          "typed_shape_and_c_order_bytes_sha256": "97afd9d88738ee2c693eae61ee8eb8e04f2d417d106b3582c1fefec85ae5f595"
+        },
+        "source_script_sha256": {
+          "dtype": "<U64",
+          "shape": [
+            1
+          ],
+          "typed_shape_and_c_order_bytes_sha256": "5395bd406947ff98f35884fe60d8f9473a64bda089e729ce3e8d978a1baeff53"
+        },
+        "state_norms": {
+          "dtype": "<f8",
+          "shape": [
+            901,
+            100
+          ],
+          "typed_shape_and_c_order_bytes_sha256": "1bfa41a51fcb0fd0cae67b644ede5cb9898fac5d5ecd021d662ec159cb89e748"
+        },
+        "times": {
+          "dtype": "<f8",
+          "shape": [
+            901
+          ],
+          "typed_shape_and_c_order_bytes_sha256": "bee3af0aef65405e4507007caeac3caf9ae6ff4226f4a2a92eb50bb7f65a5d10"
+        },
+        "workflow_id": {
+          "dtype": "<U12",
+          "shape": [
+            1
+          ],
+          "typed_shape_and_c_order_bytes_sha256": "076f9d9f1750acb27651adf7a79ab97da8f8424553893c5db13acacacaf2381d"
+        }
+      },
+      "filename": "host-science-outputs.npz",
+      "sha256": "eaa76110bca6f0c130ed2834b0821498dd9ae091e6172184f551df91fcdb42f6",
+      "size_bytes": 738981
+    },
+    "independent": {
+      "arrays": {
+        "bloch_blocks": {
+          "dtype": "<c16",
+          "shape": [
+            50,
+            2,
+            2
+          ],
+          "typed_shape_and_c_order_bytes_sha256": "5db0d1c68af5e88697c926a8e36952d511d856fe0bddfb88d6c3cc6ff930db14"
+        },
+        "block_energies": {
+          "dtype": "<f8",
+          "shape": [
+            100
+          ],
+          "typed_shape_and_c_order_bytes_sha256": "b318ec1a6ee2144f0d1ce859003c51650af8dc2355782d20aff5efa56ce24c8f"
+        },
+        "explicit_block_diagonal": {
+          "dtype": "<c16",
+          "shape": [
+            100,
+            100
+          ],
+          "typed_shape_and_c_order_bytes_sha256": "7a6065bc10b33a6a3e3c9ddabf224c86208a28c76457084a7fb4fcdd69d4ae62"
+        },
+        "fermi_dirac_occupations": {
+          "dtype": "<f8",
+          "shape": [
+            100
+          ],
+          "typed_shape_and_c_order_bytes_sha256": "999673fa998d30c359e7b7499db530544e72373ac8ef2f30bec399957168cc7b"
+        },
+        "finite_temperature_correlator": {
+          "dtype": "<f8",
+          "shape": [
+            901
+          ],
+          "typed_shape_and_c_order_bytes_sha256": "abca805c4c4e50192e28f790f609f1f1d2b81df5f5fcba4e489c4016852bd67a"
+        },
+        "finite_temperature_correlator_complex": {
+          "dtype": "<c16",
+          "shape": [
+            901
+          ],
+          "typed_shape_and_c_order_bytes_sha256": "2369369c1ff8213dbacce700dc51d482330dd77d3f3ad6687f6ace5e79ef467b"
+        },
+        "fourier_transform": {
+          "dtype": "<c16",
+          "shape": [
+            100,
+            100
+          ],
+          "typed_shape_and_c_order_bytes_sha256": "6fdfc3e337a2aa72e769b021201bee1642fd3d2833623db2608b2900d3013ebf"
+        },
+        "momenta": {
+          "dtype": "<f8",
+          "shape": [
+            50
+          ],
+          "typed_shape_and_c_order_bytes_sha256": "82206203fa70eebb6a2c6859c79cc22f9ed2c2736455b05fe4919499914e5e90"
+        },
+        "real_space_energies": {
+          "dtype": "<f8",
+          "shape": [
+            100
+          ],
+          "typed_shape_and_c_order_bytes_sha256": "3d78fa610e937957feade9452fe9406e2f0cbcdf532e6ec6e3a398621a6c237c"
+        },
+        "remote_site": {
+          "dtype": "<i8",
+          "shape": [
+            1
+          ],
+          "typed_shape_and_c_order_bytes_sha256": "5ae42b1e22fa6a144724c5bbd7df418d5443b4ce1a740ca58a21b094ea72fff5"
+        },
+        "site_hamiltonian": {
+          "dtype": "<f8",
+          "shape": [
+            100,
+            100
+          ],
+          "typed_shape_and_c_order_bytes_sha256": "89baa03afd9c9ce255980e804a4e4810ac9bf7df4135ef62126d87c0398b902d"
+        },
+        "times": {
+          "dtype": "<f8",
+          "shape": [
+            901
+          ],
+          "typed_shape_and_c_order_bytes_sha256": "bee3af0aef65405e4507007caeac3caf9ae6ff4226f4a2a92eb50bb7f65a5d10"
+        },
+        "transformed_site_hamiltonian": {
+          "dtype": "<c16",
+          "shape": [
+            100,
+            100
+          ],
+          "typed_shape_and_c_order_bytes_sha256": "e4f56b7d3e2328cb9e2a382f7ee31dc3d3635f5ba66514b908738a9bda0c9be5"
+        }
+      },
+      "filename": "independent-reference-outputs.npz",
+      "sha256": "16bb755ace9bcb387d4e231a3f7be3d1fce56e767f77f05502af0158be1ff413",
+      "size_bytes": 198972
+    }
+  },
+  "remaining_nonclaims": [
+    "No AD Candidate was read, imported, run, timed, or scored.",
+    "No derivative correctness, acceleration, scaling, or newly tractable capability is claimed.",
+    "Construction and review runtimes are not official performance results.",
+    "This review does not freeze the QuSpin AD release scope or the complete workflow pool.",
+    "A scientific-reference approval is not a formal Candidate-scoring-window approval."
+  ],
+  "resource_controls": {
+    "address_space_limit_bytes": 3221225472,
+    "lock_path": "/tmp/codex-quspin-workflows-resource.lock",
+    "observations_15_seconds_apart": [
+      {
+        "MemAvailable_kib": 5756064,
+        "MemFree_kib": 474236,
+        "SwapFree_kib": 1117500,
+        "largest_processes_without_command_lines": [
+          {
+            "process_name": "codex",
+            "rss_kib": 1091244
+          },
+          {
+            "process_name": "codex",
+            "rss_kib": 225844
+          },
+          {
+            "process_name": "MainThread",
+            "rss_kib": 219040
+          },
+          {
+            "process_name": "codex",
+            "rss_kib": 207816
+          },
+          {
+            "process_name": "MainThread",
+            "rss_kib": 43652
+          }
+        ],
+        "load_average_1_5_15": [
+          0.6201171875,
+          0.8984375,
+          0.93310546875
+        ],
+        "logical_cpu_count": 8,
+        "observed_at_utc": "2026-08-26T16:53:31Z"
+      },
+      {
+        "MemAvailable_kib": 5487280,
+        "MemFree_kib": 203756,
+        "SwapFree_kib": 1117500,
+        "largest_processes_without_command_lines": [
+          {
+            "process_name": "codex",
+            "rss_kib": 1091372
+          },
+          {
+            "process_name": "codex",
+            "rss_kib": 495848
+          },
+          {
+            "process_name": "MainThread",
+            "rss_kib": 219040
+          },
+          {
+            "process_name": "codex",
+            "rss_kib": 208036
+          },
+          {
+            "process_name": "MainThread",
+            "rss_kib": 43652
+          }
+        ],
+        "load_average_1_5_15": [
+          0.5625,
+          0.87060546875,
+          0.9228515625
+        ],
+        "logical_cpu_count": 8,
+        "observed_at_utc": "2026-08-26T16:53:46Z"
+      }
+    ],
+    "second_nonblocking_lock_acquisition_rejected": true,
+    "thread_environment": {
+      "BLIS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    }
+  },
+  "review_date": "2026-08-27",
+  "review_decision": {
+    "all_recomputed_scientific_checks_passed": true,
+    "approved_scope": "Candidate-independent scientific workflow evidence and the exact reference execution identity reviewed here",
+    "decision": "APPROVE",
+    "portable_public_evidence": true,
+    "production_public_api_list_complete": true,
+    "reason_workflow_release_remains_false": "Independent scientific review does not freeze the package release scope, entry mapping, Candidate adapter, or formal scoring window.",
+    "two_fresh_original_software_launches_checked": true,
+    "workflow_release_ready": false
+  },
+  "review_environment": {
+    "numpy": "2.5.2",
+    "parallel-sparse-tools": "0.2.5",
+    "python": "3.12.8",
+    "quspin": "1.0.1",
+    "quspin-extensions": "0.1.8",
+    "scipy": "1.18.1"
+  },
+  "review_program": {
+    "path": "tools/external_review_quspin_06_07_16_20_20260827.py",
+    "sha256": "09748ffe955a4be1541a8e4677ad17c365f6935c39e21d1d63c2c8d149cdf640"
+  },
+  "reviewed_public_file_manifest": [
+    {
+      "path": "benchmark/problems_extra.json",
+      "sha256": "adadfe0ccfe5c9667ee52009e1b4c35644de96c2a783ba84ef88b6e8e608dfa6"
+    },
+    {
+      "path": "docs/problems/adbc-quspin-07.md",
+      "sha256": "1a805e3411c1314d4c471368cd68d37146aafc334ecff876eb920a3ecd068cfd"
+    },
+    {
+      "path": "evidence/inputs/adbc-quspin-07/input.json",
+      "sha256": "44175679466486043ae5e87fffbba7e5cb6283807d82c46bcf62a4bc5ea69716"
+    },
+    {
+      "path": "evidence/inputs/adbc-quspin-07/paper-figure-reference.json",
+      "sha256": "ac81960767e266ca3051a3fe7c21dfe7e697584a85476388bc8d818874ddee28"
+    },
+    {
+      "path": "evidence/probes/adbc-quspin-07/calibration-observations.json",
+      "sha256": "cd4f2e9f351c01c5901472f891a6f408330b2e6ab0129e84d7f2d71d69b7d0c4"
+    },
+    {
+      "path": "evidence/probes/adbc-quspin-07/final-certification.json",
+      "sha256": "7ec3c5b883c5640be8a5e2765fae40a3c24d7147ddb3c2388a71572f3f7a73ef"
+    },
+    {
+      "path": "evidence/probes/adbc-quspin-07/final-window-freeze.json",
+      "sha256": "4a27849f865f0562ed6f7d35f3f1b4a2d56ddc942152f2d3312100ac4990ba0f"
+    },
+    {
+      "path": "evidence/probes/adbc-quspin-07/post-freeze-maintenance-20260827.json",
+      "sha256": "b790ca7817462c7e6deebfa1e9f601bf212af3ff83f6e6c6c09910afb502fe0a"
+    },
+    {
+      "path": "evidence/probes/adbc-quspin-07/protocol-freeze.json",
+      "sha256": "49e18d840edde981ff6b4b4a44c69cd7ec844d09fa6055d5a7ee83c620c48d6f"
+    },
+    {
+      "path": "evidence/probes/adbc-quspin-07/strict-qualification-contract.json",
+      "sha256": "65774dfc41c8e219cbbef61ea75be7a2103af6f0d326e3c491f964a28f00ce23"
+    },
+    {
+      "path": "src/ad_shadows_bench/quspin_workflow_07_independent.py",
+      "sha256": "d214b1f57caf58875f687ecf5dbd156c3837e33530f96658e21c398ad00a326b"
+    },
+    {
+      "path": "src/ad_shadows_bench/quspin_workflows_part12.py",
+      "sha256": "07561188dd6cb14ee59ad8d0e70678413ef4af4d6ba53a28b85a1ffa2ddff081"
+    },
+    {
+      "path": "tests/test_adbc_quspin_07_strict_reference.py",
+      "sha256": "364f03fec8312bbefdc74f42fa650e5f1f2d8dde34e839b48ea3438bf063a1b5"
+    },
+    {
+      "path": "tools/calibrate_adbc_quspin_07_strict.py",
+      "sha256": "c4f0a4fa108be17726e07c7b8f1c14b9bc08e7e33988e7e637c21b2dc6703374"
+    },
+    {
+      "path": "tools/certify_adbc_quspin_07_reference.py",
+      "sha256": "3da4ef2537725a773a93d945a87d468e061dacdc0f395523c7172a65bda1baa1"
+    },
+    {
+      "path": "tools/run_adbc_quspin_07.py",
+      "sha256": "852cca45128110a65b5738df09e7da77a34a47d4929922e6113aa473566f56d4"
+    },
+    {
+      "path": "tools/run_adbc_quspin_07_independent.py",
+      "sha256": "5012bce97cb4651f4eb19e92d21861f6d9f7eb407133a83228c25ded3c6f9e3a"
+    }
+  ],
+  "reviewer_identity": {
+    "agent_task_name": "/root/quspin_review_06_07_16_20",
+    "candidate_accessed": false,
+    "candidate_observations_used": false,
+    "not_a_construction_agent_for_this_workflow": true
+  },
+  "schema_version": "adbc-quspin-external-review-20260827-v1",
+  "workflow_id": "QUSPIN-WF-04"
+}

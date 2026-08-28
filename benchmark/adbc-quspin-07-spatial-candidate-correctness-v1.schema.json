@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://matrixlab.invalid/schemas/adbc-quspin-07-spatial-candidate-correctness-v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "problem_id",
+    "workflow_id",
+    "definition_status",
+    "candidate_independent",
+    "host",
+    "authorities",
+    "scientific_definition",
+    "authorized_cases",
+    "adapter_protocol",
+    "acceptance_windows",
+    "unit_gate",
+    "source_release_gate",
+    "failure_classification",
+    "execution_policy",
+    "nonclaims"
+  ],
+  "properties": {
+    "schema_version": {"const": "adbc-quspin-07-spatial-candidate-correctness-v1"},
+    "problem_id": {"const": "ADBC-QUSPIN-07"},
+    "workflow_id": {"const": "QUSPIN-WF-04"},
+    "definition_status": {"const": "candidate_independent_workflow_correctness_definition"},
+    "candidate_independent": {"const": true},
+    "host": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version", "repository", "commit", "tree"],
+      "properties": {
+        "name": {"const": "QuSpin"},
+        "version": {"const": "1.0.1"},
+        "repository": {"type": "string", "format": "uri"},
+        "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "tree": {"type": "string", "pattern": "^[0-9a-f]{40}$"}
+      }
+    },
+    "authorities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["spatial_definition", "formal_construction", "independent_construction_review", "strong_reference_implementation"],
+      "properties": {
+        "spatial_definition": {"$ref": "#/$defs/binding"},
+        "formal_construction": {"$ref": "#/$defs/binding"},
+        "independent_construction_review": {
+          "allOf": [
+            {"$ref": "#/$defs/binding"},
+            {
+              "type": "object",
+              "required": ["required_decision"],
+              "properties": {"required_decision": {"const": "PASS"}}
+            }
+          ]
+        },
+        "strong_reference_implementation": {"$ref": "#/$defs/binding"}
+      }
+    },
+    "scientific_definition": {"type": "object", "minProperties": 9},
+    "authorized_cases": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "prefixItems": [
+        {"$ref": "#/$defs/case16"},
+        {"$ref": "#/$defs/case100p16"},
+        {"$ref": "#/$defs/case100p100"}
+      ],
+      "items": false
+    },
+    "adapter_protocol": {"type": "object", "minProperties": 5},
+    "acceptance_windows": {"type": "object", "minProperties": 8},
+    "unit_gate": {"type": "object", "minProperties": 4},
+    "source_release_gate": {"type": "object", "minProperties": 6},
+    "failure_classification": {"type": "object", "minProperties": 4},
+    "execution_policy": {"type": "object", "minProperties": 7},
+    "nonclaims": {"type": "array", "minItems": 4, "items": {"type": "string", "minLength": 20}}
+  },
+  "$defs": {
+    "binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "size_bytes"],
+      "properties": {
+        "path": {"type": "string", "minLength": 3},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "size_bytes": {"type": "integer", "minimum": 1},
+        "required_decision": {"const": "PASS"}
+      }
+    },
+    "caseBase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["case_id", "site_count", "control_count", "time_start", "time_stop", "time_point_count", "role"],
+      "properties": {
+        "case_id": {"type": "string"},
+        "site_count": {"type": "integer"},
+        "control_count": {"type": "integer"},
+        "time_start": {"const": 0.0},
+        "time_stop": {"type": "number"},
+        "time_point_count": {"type": "integer"},
+        "role": {"type": "string"}
+      }
+    },
+    "case16": {
+      "allOf": [
+        {"$ref": "#/$defs/caseBase"},
+        {"properties": {"case_id": {"const": "q07-l16-p16-bounded"}, "site_count": {"const": 16}, "control_count": {"const": 16}, "time_stop": {"const": 6.0}, "time_point_count": {"const": 61}, "role": {"const": "all_coordinate_correctness"}}}
+      ]
+    },
+    "case100p16": {
+      "allOf": [
+        {"$ref": "#/$defs/caseBase"},
+        {"properties": {"case_id": {"const": "q07-l100-p16-smooth"}, "site_count": {"const": 100}, "control_count": {"const": 16}, "time_stop": {"const": 90.0}, "time_point_count": {"const": 901}, "role": {"const": "paper_scale_smooth_spatial_correctness"}}}
+      ]
+    },
+    "case100p100": {
+      "allOf": [
+        {"$ref": "#/$defs/caseBase"},
+        {"properties": {"case_id": {"const": "q07-l100-p100-bondwise"}, "site_count": {"const": 100}, "control_count": {"const": 100}, "time_stop": {"const": 90.0}, "time_point_count": {"const": 901}, "role": {"const": "paper_scale_complete_spatial_correctness"}}}
+      ]
+    }
+  }
+}

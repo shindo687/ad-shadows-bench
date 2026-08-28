@@ -1,0 +1,143 @@
+{
+  "schema_version": "adbc-quspin-07-spatial-candidate-correctness-v1",
+  "problem_id": "ADBC-QUSPIN-07",
+  "workflow_id": "QUSPIN-WF-04",
+  "definition_status": "candidate_independent_workflow_correctness_definition",
+  "candidate_independent": true,
+  "host": {
+    "name": "QuSpin",
+    "version": "1.0.1",
+    "repository": "https://github.com/QuSpin/QuSpin.git",
+    "commit": "f0a5bf4adeb84a12855760059ee20078d2aa0d63",
+    "tree": "ff0516a4ef8a97222c470569bc83a80d9a8f3cfb"
+  },
+  "authorities": {
+    "spatial_definition": {
+      "path": "benchmark/adbc-quspin-07-spatial-v1.json",
+      "sha256": "6994e640bc8feca83c62e6040a55c98b9a4b0a257b98d6191990720cfaf626f2",
+      "size_bytes": 3665
+    },
+    "formal_construction": {
+      "path": "evidence/probes/adbc-quspin-07/spatial-formal-20260828.json",
+      "sha256": "b69013f60082fca98bf7765cb5905c91d3bb05df43251bebd47d45141a3a87c4",
+      "size_bytes": 7689
+    },
+    "independent_construction_review": {
+      "path": "evidence/probes/adbc-quspin-07/spatial-independent-review-20260828.json",
+      "sha256": "9a851b12697e3dac635f7a94964175ec4d84b5928d28b5d7971d3f6d7e6c0080",
+      "size_bytes": 10636,
+      "required_decision": "PASS"
+    },
+    "strong_reference_implementation": {
+      "path": "src/ad_shadows_bench/quspin_performance_q07_spatial.py",
+      "sha256": "8b0f00bac522720e0d51c10f7fafd7ad96992d5523a04ce2381829e4a0af8cd1",
+      "size_bytes": 27857
+    }
+  },
+  "scientific_definition": {
+    "model": "periodic one-particle SSH chain",
+    "mean_hopping": 1.0,
+    "dimerisation": 0.1,
+    "staggered_potential": 0.5,
+    "inverse_temperature": 100.0,
+    "evaluation_coefficients": "all-zero spatial-control vector",
+    "target_coefficients": "frozen deterministic formula in adbc-quspin-07-spatial-v1",
+    "objective": "0.5 times the uniformly weighted squared error of the complete real correlation curve",
+    "differentiability_rule": "the physical matrix-function objective must remain differentiable through repeated eigenvalues even when an eigenvector parameterization is not unique"
+  },
+  "authorized_cases": [
+    {
+      "case_id": "q07-l16-p16-bounded",
+      "site_count": 16,
+      "control_count": 16,
+      "time_start": 0.0,
+      "time_stop": 6.0,
+      "time_point_count": 61,
+      "role": "all_coordinate_correctness"
+    },
+    {
+      "case_id": "q07-l100-p16-smooth",
+      "site_count": 100,
+      "control_count": 16,
+      "time_start": 0.0,
+      "time_stop": 90.0,
+      "time_point_count": 901,
+      "role": "paper_scale_smooth_spatial_correctness"
+    },
+    {
+      "case_id": "q07-l100-p100-bondwise",
+      "site_count": 100,
+      "control_count": 100,
+      "time_start": 0.0,
+      "time_stop": 90.0,
+      "time_point_count": 901,
+      "role": "paper_scale_complete_spatial_correctness"
+    }
+  ],
+  "adapter_protocol": {
+    "public_operations": [
+      "OperatorFamily",
+      "OperatorFamily.matrix",
+      "eigensystem"
+    ],
+    "required_execution_modes": ["eager", "jit"],
+    "required_raw_arrays": [
+      "objective",
+      "gradient",
+      "correlation_curve",
+      "energies"
+    ],
+    "candidate_adapter_may_compute_reference_or_tolerance": false,
+    "actual_public_dispatch_counts_required": true
+  },
+  "acceptance_windows": {
+    "objective_maximum_absolute_error": 5e-11,
+    "correlation_curve_maximum_absolute_error": 5e-11,
+    "bounded_complete_gradient_maximum_absolute_error": 2e-8,
+    "paper_scale_complete_gradient_maximum_absolute_error": 5e-8,
+    "eigenvalue_maximum_absolute_error": 5e-12,
+    "candidate_result_may_change_windows": false,
+    "all_gradient_coordinates_compared": true,
+    "nonfinite_value_or_gradient_is_failure": true
+  },
+  "unit_gate": {
+    "review_schema_version": "quspin-ad-unit-evaluation-independent-review-v1",
+    "coverage_rule": "the independently inventoried complete documented public surface of the exact Candidate release must pass with no omitted, failed, unknown, or duplicate checks; the denominator may change in a future release",
+    "required_workflow_operations": [
+      "OperatorFamily",
+      "OperatorFamily.matrix",
+      "eigensystem"
+    ],
+    "same_candidate_artifact_required": true,
+    "failure_action": "do not import the workflow Candidate adapter and do not issue a workflow Candidate conclusion"
+  },
+  "source_release_gate": {
+    "review_schema_version": "adbc-quspin-07-spatial-evaluator-independent-review-v1",
+    "exact_clean_execution_commit_required": true,
+    "reviewed_source_must_be_strict_execution_ancestor": true,
+    "review_file_must_be_tracked_in_execution_commit": true,
+    "review_must_bind_all_evaluator_and_adapter_sources": true,
+    "review_must_precede_candidate_import": true
+  },
+  "failure_classification": {
+    "wrong_identity_shape_dtype_public_dispatch_or_exception": "interface_engineering_error",
+    "finite_value_or_complete_gradient_outside_window": "scientific_numerical_error",
+    "nan_or_inf_at_a_valid_degenerate_scientific_point": "scientific_workflow_domain_or_numerical_failure",
+    "candidate_documentation_review_required_before_formula_error_claim": true
+  },
+  "execution_policy": {
+    "required_case_count": 3,
+    "required_execution_count": 6,
+    "performance_measured": false,
+    "performance_trial_count": 0,
+    "duration_recorded": false,
+    "complete_raw_array_archive_required": true,
+    "independent_result_review_required": true
+  },
+  "nonclaims": [
+    "This definition contains no Candidate observation or performance measurement.",
+    "The spatial inverse problem is a downstream extension of the reproduced paper model, not a result reported in the paper.",
+    "Passing this correctness definition does not establish acceleration, improved scaling, optimization success, or a newly tractable capability.",
+    "A failure at repeated eigenvalues does not by itself prove a formula error inside a Candidate's explicitly declared simple-spectrum domain."
+  ]
+}

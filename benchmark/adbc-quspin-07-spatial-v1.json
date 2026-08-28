@@ -1,0 +1,83 @@
+{
+  "schema_version": "adbc-quspin-07-spatial-contract-v1",
+  "problem_id": "ADBC-QUSPIN-07",
+  "workflow_id": "QUSPIN-WF-04",
+  "definition_status": "candidate_independent_preregistered_before_spatial_reference_execution",
+  "candidate_accessed": false,
+  "performance_measured": false,
+  "source_input": {
+    "path": "evidence/inputs/adbc-quspin-07/input.json",
+    "sha256": "44175679466486043ae5e87fffbba7e5cb6283807d82c46bcf62a4bc5ea69716"
+  },
+  "host_reference": {
+    "path": "evidence/probes/adbc-quspin-07/external-review-20260827.json",
+    "sha256": "0ea960d107da3bfb98e81dca61a0d4475e50650980e97a0b7752bceae3ee444c",
+    "quspin_version": "1.0.1",
+    "quspin_commit": "f0a5bf4adeb84a12855760059ee20078d2aa0d63",
+    "quspin_tree": "ff0516a4ef8a97222c470569bc83a80d9a8f3cfb"
+  },
+  "frozen_forward_model": {
+    "site_count": 100,
+    "time_start": 0.0,
+    "time_stop": 90.0,
+    "time_point_count": 901,
+    "mean_hopping": 1.0,
+    "dimerisation": 0.1,
+    "staggered_potential": 0.5,
+    "inverse_temperature": 100.0,
+    "correlation_sites": [0, 50],
+    "boundary": "periodic"
+  },
+  "spatial_parameterizations": [
+    {
+      "name": "smooth_16",
+      "control_count": 16,
+      "basis": "first sixteen real orthonormal periodic Fourier bond modes in the frozen ordering",
+      "coefficient_point": "zero vector",
+      "target_coefficient_formula": "0.008*cos((k+1)*sqrt(2))+0.003*sin((k+1)*sqrt(3))"
+    },
+    {
+      "name": "bondwise_100",
+      "control_count": 100,
+      "basis": "one unit coefficient per periodic nearest-neighbour bond in ascending bond order",
+      "coefficient_point": "zero vector",
+      "target_coefficient_formula": "0.006*cos((k+1)*sqrt(2))+0.002*sin((k+1)*sqrt(5))"
+    }
+  ],
+  "consumer": {
+    "objective": "0.5 times the uniformly weighted squared difference between complete real correlation curves",
+    "target_generation": "the same independent forward model at the frozen target coefficients",
+    "weights": "901 identical positive weights normalized to unit sum",
+    "scientific_outputs": [
+      "complete_real_space_spectrum",
+      "complete_complex_and_real_correlation_curve",
+      "inverse_objective",
+      "complete_spatial_gradient",
+      "eigensystem_and_thermal_diagnostics"
+    ]
+  },
+  "strong_non_ad_reference": {
+    "name": "real_space_spectral_matrix_function_sensitivity",
+    "method": "accumulate first-divided-difference sensitivities of the Fermi-weighted forward propagator and reverse propagator into one loss-sensitivity matrix, then contract that matrix with every fixed bond direction without constructing a time-by-control Jacobian",
+    "finite_difference_role": "independent bounded all-coordinate and full-scale mixed-direction verification only"
+  },
+  "verification": {
+    "bounded_all_coordinate_case": {
+      "site_count": 16,
+      "control_count": 16,
+      "time_point_count": 61,
+      "time_stop": 6.0
+    },
+    "five_point_steps": [0.0002, 0.0001, 0.00005, 0.000025, 0.0000125],
+    "value_absolute_tolerance": 5e-11,
+    "bounded_gradient_absolute_tolerance": 2e-8,
+    "full_scale_mixed_direction_absolute_tolerance": 5e-8,
+    "fault_injection": "a sign-reversed or dropped spatial derivative must be rejected"
+  },
+  "nonclaims": [
+    "The spatial inverse problem is a downstream extension of the reproduced paper forward model, not a result reported in the source paper.",
+    "This construction is not a Candidate evaluation or a performance measurement.",
+    "Finite differences are not the registered performance comparator.",
+    "No acceleration, scaling advantage, or newly tractable capability is established by this contract."
+  ]
+}

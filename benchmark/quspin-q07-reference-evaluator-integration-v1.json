@@ -1,0 +1,250 @@
+{
+  "schema_version": "quspin-q07-reference-evaluator-integration-v1",
+  "manifest_id": "QUSPIN-Q07-REFERENCE-EVALUATOR-INTEGRATION-V1",
+  "purpose": "Bind the minimal Candidate-independent Q07 spatial reference and neutral evaluator projection onto the merged public-unit mechanics baseline.",
+  "integration_status": "candidate_independent_reference_and_neutral_evaluator_only",
+  "base": {
+    "repository": "https://git.gewu-lab.ai/matrixlab/sci-ad-shadows/ad-shadows-bench.git",
+    "commit": "267f2326fe815f1f34926508ae1ac12d9376e95f",
+    "tree": "ae4906cd172a9579ca8325f486155cdf1d707d38"
+  },
+  "source": {
+    "branch": "contrib/quspin/workflow-benchmark-20260826",
+    "commit": "3cd9d204ab25a4d951f7ede4fa2de213c1d3c9ff",
+    "tree": "6f7a7fb77dbdb95a46199f870ab896b54e98d331",
+    "selection_rule": "Only the exact current source blobs listed in allowlist are projected; source history is not merged, rebased, or cherry-picked. The one declared sanitized test projection removes a historical Candidate receipt fixture without changing the neutral evaluator implementation."
+  },
+  "base_dependencies": [
+    {
+      "path": "adapters/quspin_public_unit.py",
+      "mode": "100644",
+      "git_blob_oid": "c4b17f6648c850279ae0857fe8511ed3b2093d69",
+      "sha256": "9a17d41a1833f44e953aa5e851cd9826856c471f256d0d4c9932aa230226f4e7"
+    },
+    {
+      "path": "benchmark/quspin-ad-public-unit-integration-v1.json",
+      "mode": "100644",
+      "git_blob_oid": "1df4ece58a7dd15605d9a04e355804cbe0a6940c",
+      "sha256": "3b6201336a4bfb4c4fe61d322e09541cad16817d64746ed861dfe2d8c39b150b"
+    }
+  ],
+  "allowlist": [
+    {
+      "path": "adapters/quspin_q07_spatial_workflow.py",
+      "mode": "100644",
+      "projection": "exact_current_source_blob",
+      "source_git_blob_oid": "a5cf61e5c97c36a9ae1f53fc43cb4cf2294ecf40",
+      "source_sha256": "5c9aec4ef51165a501846e8755f1d5fef970260e3481e2e1400308be77d436b8",
+      "integrated_git_blob_oid": "a5cf61e5c97c36a9ae1f53fc43cb4cf2294ecf40",
+      "integrated_sha256": "5c9aec4ef51165a501846e8755f1d5fef970260e3481e2e1400308be77d436b8"
+    },
+    {
+      "path": "benchmark/adbc-quspin-07-spatial-candidate-correctness-v1.json",
+      "mode": "100644",
+      "projection": "exact_current_source_blob",
+      "source_git_blob_oid": "0541fe8e5eea88d3c365004fcd0ad90e3b27b611",
+      "source_sha256": "058d02b64bc15f4ab144050551c97ebc4a770f2c2018b139ddd1b6ebf631c1d1",
+      "integrated_git_blob_oid": "0541fe8e5eea88d3c365004fcd0ad90e3b27b611",
+      "integrated_sha256": "058d02b64bc15f4ab144050551c97ebc4a770f2c2018b139ddd1b6ebf631c1d1"
+    },
+    {
+      "path": "benchmark/adbc-quspin-07-spatial-candidate-correctness-v1.schema.json",
+      "mode": "100644",
+      "projection": "exact_current_source_blob",
+      "source_git_blob_oid": "503f419f4c606e247a3534b6d611922fb5ed7874",
+      "source_sha256": "872d7355fe453335134f398550b98c672390f377ed74074c9fb3457c8b50e66b",
+      "integrated_git_blob_oid": "503f419f4c606e247a3534b6d611922fb5ed7874",
+      "integrated_sha256": "872d7355fe453335134f398550b98c672390f377ed74074c9fb3457c8b50e66b"
+    },
+    {
+      "path": "benchmark/adbc-quspin-07-spatial-candidate-result-v1.schema.json",
+      "mode": "100644",
+      "projection": "exact_current_source_blob",
+      "source_git_blob_oid": "0c59ad9544e714547e26878ec4cdb421d555890b",
+      "source_sha256": "a6647a79c66d2a6b863ab3fc34dfa468d278c86c1843d04f61cc54900381b5fc",
+      "integrated_git_blob_oid": "0c59ad9544e714547e26878ec4cdb421d555890b",
+      "integrated_sha256": "a6647a79c66d2a6b863ab3fc34dfa468d278c86c1843d04f61cc54900381b5fc"
+    },
+    {
+      "path": "benchmark/adbc-quspin-07-spatial-v1.json",
+      "mode": "100644",
+      "projection": "exact_current_source_blob",
+      "source_git_blob_oid": "8d893a6034f4d8ebac18baaff88ab8b733eea4ac",
+      "source_sha256": "6994e640bc8feca83c62e6040a55c98b9a4b0a257b98d6191990720cfaf626f2",
+      "integrated_git_blob_oid": "8d893a6034f4d8ebac18baaff88ab8b733eea4ac",
+      "integrated_sha256": "6994e640bc8feca83c62e6040a55c98b9a4b0a257b98d6191990720cfaf626f2"
+    },
+    {
+      "path": "docs/performance/quspin/adbc-quspin-07-spatial-v1.md",
+      "mode": "100644",
+      "projection": "exact_current_source_blob",
+      "source_git_blob_oid": "2726500c4adfcf002b5bfd51c8417291167e0fa6",
+      "source_sha256": "6e85be22adc617c839efc1a05340dd4a19d12b4b169c7539472a391bff0436cb",
+      "integrated_git_blob_oid": "2726500c4adfcf002b5bfd51c8417291167e0fa6",
+      "integrated_sha256": "6e85be22adc617c839efc1a05340dd4a19d12b4b169c7539472a391bff0436cb"
+    },
+    {
+      "path": "evidence/inputs/adbc-quspin-07/input.json",
+      "mode": "100644",
+      "projection": "exact_current_source_blob",
+      "source_git_blob_oid": "5fc1983875a755589cfe57f8a7964ab56c88bd0e",
+      "source_sha256": "44175679466486043ae5e87fffbba7e5cb6283807d82c46bcf62a4bc5ea69716",
+      "integrated_git_blob_oid": "5fc1983875a755589cfe57f8a7964ab56c88bd0e",
+      "integrated_sha256": "44175679466486043ae5e87fffbba7e5cb6283807d82c46bcf62a4bc5ea69716"
+    },
+    {
+      "path": "evidence/probes/adbc-quspin-07/artifacts/independent-reference-outputs.npz",
+      "mode": "100644",
+      "projection": "exact_current_source_blob",
+      "source_git_blob_oid": "d1888d29cf805ea82a61e2027e089f2a6f838fa7",
+      "source_sha256": "16bb755ace9bcb387d4e231a3f7be3d1fce56e767f77f05502af0158be1ff413",
+      "integrated_git_blob_oid": "d1888d29cf805ea82a61e2027e089f2a6f838fa7",
+      "integrated_sha256": "16bb755ace9bcb387d4e231a3f7be3d1fce56e767f77f05502af0158be1ff413"
+    },
+    {
+      "path": "evidence/probes/adbc-quspin-07/external-review-20260827.json",
+      "mode": "100644",
+      "projection": "exact_current_source_blob",
+      "source_git_blob_oid": "4aa2d380e03df5f2df9fe359ed7dd2a9a95d1101",
+      "source_sha256": "0ea960d107da3bfb98e81dca61a0d4475e50650980e97a0b7752bceae3ee444c",
+      "integrated_git_blob_oid": "4aa2d380e03df5f2df9fe359ed7dd2a9a95d1101",
+      "integrated_sha256": "0ea960d107da3bfb98e81dca61a0d4475e50650980e97a0b7752bceae3ee444c"
+    },
+    {
+      "path": "evidence/probes/adbc-quspin-07/spatial-formal-20260828.json",
+      "mode": "100644",
+      "projection": "exact_current_source_blob",
+      "source_git_blob_oid": "5abbdf40abb547640507079263bf9d4073ab87bd",
+      "source_sha256": "b69013f60082fca98bf7765cb5905c91d3bb05df43251bebd47d45141a3a87c4",
+      "integrated_git_blob_oid": "5abbdf40abb547640507079263bf9d4073ab87bd",
+      "integrated_sha256": "b69013f60082fca98bf7765cb5905c91d3bb05df43251bebd47d45141a3a87c4"
+    },
+    {
+      "path": "evidence/probes/adbc-quspin-07/spatial-independent-review-20260828.json",
+      "mode": "100644",
+      "projection": "exact_current_source_blob",
+      "source_git_blob_oid": "e299c53d92f6fd81eaf9f2adc89522bfcb1a36d6",
+      "source_sha256": "9a851b12697e3dac635f7a94964175ec4d84b5928d28b5d7971d3f6d7e6c0080",
+      "integrated_git_blob_oid": "e299c53d92f6fd81eaf9f2adc89522bfcb1a36d6",
+      "integrated_sha256": "9a851b12697e3dac635f7a94964175ec4d84b5928d28b5d7971d3f6d7e6c0080"
+    },
+    {
+      "path": "src/ad_shadows_bench/quspin_performance_q07_spatial.py",
+      "mode": "100644",
+      "projection": "exact_current_source_blob",
+      "source_git_blob_oid": "f028e7061dcdf9299e021f5adcf00296902efce6",
+      "source_sha256": "8b0f00bac522720e0d51c10f7fafd7ad96992d5523a04ce2381829e4a0af8cd1",
+      "integrated_git_blob_oid": "f028e7061dcdf9299e021f5adcf00296902efce6",
+      "integrated_sha256": "8b0f00bac522720e0d51c10f7fafd7ad96992d5523a04ce2381829e4a0af8cd1"
+    },
+    {
+      "path": "src/ad_shadows_bench/quspin_workflow_07_independent.py",
+      "mode": "100644",
+      "projection": "exact_current_source_blob",
+      "source_git_blob_oid": "23f9a8fd66423620d4a125c15a77f410016c8d9c",
+      "source_sha256": "d214b1f57caf58875f687ecf5dbd156c3837e33530f96658e21c398ad00a326b",
+      "integrated_git_blob_oid": "23f9a8fd66423620d4a125c15a77f410016c8d9c",
+      "integrated_sha256": "d214b1f57caf58875f687ecf5dbd156c3837e33530f96658e21c398ad00a326b"
+    },
+    {
+      "path": "tests/test_adbc_quspin_07_spatial_independent_review.py",
+      "mode": "100644",
+      "projection": "exact_current_source_blob",
+      "source_git_blob_oid": "facd7808ff9d7bdf52760fbda7230cf0222baa3d",
+      "source_sha256": "2ec104a3c40933bfaa24a834b30351a883a14648ca6d966ed94416b4cefa4a64",
+      "integrated_git_blob_oid": "facd7808ff9d7bdf52760fbda7230cf0222baa3d",
+      "integrated_sha256": "2ec104a3c40933bfaa24a834b30351a883a14648ca6d966ed94416b4cefa4a64"
+    },
+    {
+      "path": "tests/test_quspin_performance_q07_spatial.py",
+      "mode": "100644",
+      "projection": "exact_current_source_blob",
+      "source_git_blob_oid": "a37a77ac3354109bb08117b5b1dc32fa65f1586a",
+      "source_sha256": "f4363cd806e49f5826aaf1342e4e1a70d3982853394f325ef8117980817d3534",
+      "integrated_git_blob_oid": "a37a77ac3354109bb08117b5b1dc32fa65f1586a",
+      "integrated_sha256": "f4363cd806e49f5826aaf1342e4e1a70d3982853394f325ef8117980817d3534"
+    },
+    {
+      "path": "tests/test_quspin_q07_spatial_candidate_runner.py",
+      "mode": "100644",
+      "projection": "sanitized_historical_candidate_fixture",
+      "source_git_blob_oid": "fe6a1ef3717e1f53c8f7a77a5222f5d137b63ade",
+      "source_sha256": "0123ee9759d488bcf4b53308e15d570ecc84882de8a07c294067655d41403b4a",
+      "integrated_git_blob_oid": "e5899542424d093489bdbd39ac50da96245cb21b",
+      "integrated_sha256": "1427a48bcf1672cb9d4b6c8be3bd59174bae7093884096206043d9ec8531369d",
+      "sanitization": "Replace the b53-bound formal unit receipt fixture with an in-test synthetic complete-release ledger, and replace the historical Candidate-adapter source inspection with neutral-source and merged public-unit protocol bindings. This exercises only generic mechanics and creates no Candidate observation or conclusion."
+    },
+    {
+      "path": "tests/test_quspin_q07_spatial_workflow.py",
+      "mode": "100644",
+      "projection": "exact_current_source_blob",
+      "source_git_blob_oid": "8aa50fe1c613eed83641b5303ba311f432603f77",
+      "source_sha256": "67a78dc00fae93d9405a419a15e244840c4b670bd74de2465bccd047cf6aae20",
+      "integrated_git_blob_oid": "8aa50fe1c613eed83641b5303ba311f432603f77",
+      "integrated_sha256": "67a78dc00fae93d9405a419a15e244840c4b670bd74de2465bccd047cf6aae20"
+    },
+    {
+      "path": "tools/check_quspin_performance_q07_spatial.py",
+      "mode": "100644",
+      "projection": "exact_current_source_blob",
+      "source_git_blob_oid": "65c731b8ec0e4a2dd83992ed462557fadfb3202f",
+      "source_sha256": "8e60944ddf5e2d87eb4ebdba090c1dc7fe530d36ca59c4e74533c89860b59898",
+      "integrated_git_blob_oid": "65c731b8ec0e4a2dd83992ed462557fadfb3202f",
+      "integrated_sha256": "8e60944ddf5e2d87eb4ebdba090c1dc7fe530d36ca59c4e74533c89860b59898"
+    },
+    {
+      "path": "tools/check_quspin_q07_spatial_candidate_correctness.py",
+      "mode": "100644",
+      "projection": "exact_current_source_blob",
+      "source_git_blob_oid": "5d4d9b517363cf56163302f6acddac0264e25f3b",
+      "source_sha256": "624e510afcb319ac6ddf4d99ffa565536538c87c81eee5741023f6f59365f58e",
+      "integrated_git_blob_oid": "5d4d9b517363cf56163302f6acddac0264e25f3b",
+      "integrated_sha256": "624e510afcb319ac6ddf4d99ffa565536538c87c81eee5741023f6f59365f58e"
+    }
+  ],
+  "verification_gate": {
+    "expected_test_count": 48,
+    "test_paths": [
+      "tests/test_adbc_quspin_07_spatial_independent_review.py",
+      "tests/test_quspin_performance_q07_spatial.py",
+      "tests/test_quspin_q07_spatial_candidate_runner.py",
+      "tests/test_quspin_q07_spatial_workflow.py"
+    ],
+    "frozen_environment": {
+      "python": "3.12.3",
+      "numpy": "2.3.3",
+      "scipy": "1.16.2"
+    }
+  },
+  "excluded": {
+    "paths": [
+      "adapters/candidates/quspin_ad_v012_q07.py",
+      "evidence/probes/adbc-quspin-07/spatial-candidate-execution-plan-b53d83f6-20260828.json",
+      "evidence/probes/adbc-quspin-07/spatial-evaluator-independent-review-20260828.json",
+      "evidence/probes/quspin-ad-v012-q07-spatial/"
+    ],
+    "categories": [
+      "historical Candidate PASS or FAIL receipts, result reviews, and raw-array archives",
+      "historical-commit-bound evaluator authorization",
+      "ADBC-QUSPIN-04",
+      "ADBC-QUSPIN-18",
+      "ADBC-QUSPIN-20",
+      "README and handoff files",
+      "benchmark/problems_extra.json",
+      "other workflow and performance pools"
+    ]
+  },
+  "nonclaims": {
+    "candidate_accessed": false,
+    "candidate_imported": false,
+    "candidate_executed": false,
+    "candidate_pass": false,
+    "candidate_fail": false,
+    "candidate_conclusion_available": false,
+    "performance_measured": false,
+    "performance_trial_count": 0,
+    "fresh_independent_integration_review": false,
+    "evaluator_execution_authorized": false,
+    "note": "This integration makes Candidate-independent reference and neutral evaluator mechanics reviewable. A future exact-head source review, accepted same-artifact public-unit result, provisioned Candidate artifact, and separately authorized execution are still required before any Candidate conclusion."
+  }
+}
