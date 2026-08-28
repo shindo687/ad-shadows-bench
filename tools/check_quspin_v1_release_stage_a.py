@@ -59,6 +59,16 @@ EXPECTED_ALL = (
     "gpe_rhs",
 )
 
+NEGATIVE_CONTROL_IDS = (
+    "missing-public-export",
+    "unexpected-public-export",
+    "wrong-release-version",
+    "wrong-wheel-digest",
+    "mutated-reference-snapshot",
+    "forbidden-candidate-import",
+    "invalid-stage-a-execution-state",
+)
+
 
 def load_json(path: Path) -> dict[str, Any]:
     payload = json.loads(path.read_text(encoding="utf-8"))
@@ -107,7 +117,7 @@ def validate_adapter_import_boundary(source: str | None = None) -> None:
     tree = ast.parse(source)
     forbidden_imports: list[str] = []
     top_level_assignment = False
-    dynamic_import = False
+    top_level_spec_lookup = False
     forbidden_literal = False
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
@@ -125,22 +135,29 @@ def validate_adapter_import_boundary(source: str | None = None) -> None:
         elif isinstance(node, ast.Call):
             if (
                 isinstance(node.func, ast.Attribute)
-                and isinstance(node.func.value, ast.Name)
-                and node.func.value.id == "importlib"
-                and node.func.attr == "import_module"
-                and len(node.args) == 1
+                and isinstance(node.func.value, ast.Attribute)
+                and isinstance(node.func.value.value, ast.Name)
+                and node.func.value.value.id == "machinery"
+                and node.func.value.attr == "PathFinder"
+                and node.func.attr == "find_spec"
+                and len(node.args) >= 1
                 and isinstance(node.args[0], ast.Name)
                 and node.args[0].id == "TOP_LEVEL_MODULE"
             ):
-                dynamic_import = True
+                top_level_spec_lookup = True
         elif isinstance(node, ast.Constant) and isinstance(node.value, str):
             if node.value.startswith("quspin_ad."):
                 forbidden_literal = True
-    if forbidden_imports or forbidden_literal or not top_level_assignment or not dynamic_import:
+    if (
+        forbidden_imports
+        or forbidden_literal
+        or not top_level_assignment
+        or not top_level_spec_lookup
+    ):
         raise AssertionError(
             "adapter Candidate import boundary failed: "
             f"forbidden_imports={forbidden_imports}, forbidden_literal={forbidden_literal}, "
-            f"top_level_assignment={top_level_assignment}, dynamic_import={dynamic_import}"
+            f"top_level_assignment={top_level_assignment}, top_level_spec_lookup={top_level_spec_lookup}"
         )
 
 
@@ -244,9 +261,158 @@ def validate_calibration(calibration: dict[str, Any]) -> None:
             raise AssertionError(f"reference calibration exceeds ceiling for {case_id}")
 
 
+def validate_negative_control_denominator(calibration: dict[str, Any]) -> None:
+    controls = calibration["negative_controls"]
+    control_ids = tuple(control["control_id"] for control in controls)
+    if control_ids != NEGATIVE_CONTROL_IDS:
+        raise AssertionError(
+            f"negative-control denominator mismatch: {control_ids!r}"
+        )
+    if len(control_ids) != len(set(control_ids)):
+        raise AssertionError("negative-control denominator contains duplicate identities")
+    if not all(control["detected"] is True for control in controls):
+        raise AssertionError("every authoritative negative control must be detected")
+
+
+def validate_call_accounting_receipt(
+    receipt: dict[str, Any], expected_entries: tuple[str, ...] = EXPECTED_ALL
+) -> None:
+    rows = receipt["entry_invocations"]
+    entries = tuple(row["entry"] for row in rows)
+    if entries != tuple(sorted(expected_entries)):
+        raise AssertionError("call-accounting entry denominator/order mismatch")
+    if len(entries) != len(set(entries)):
+        raise AssertionError("call-accounting contains duplicate entry identities")
+    calls = receipt["calls"]
+    if receipt["total_invocations"] != len(calls):
+        raise AssertionError("total_invocations does not equal retained call count")
+    if receipt["total_invocations"] != sum(row["count"] for row in rows):
+        raise AssertionError("total_invocations does not equal per-entry count sum")
+    seen_per_entry = {entry: 0 for entry in expected_entries}
+    for ordinal, call in enumerate(calls, start=1):
+        expected_call_id = f"call-{ordinal:06d}"
+        if call["ordinal"] != ordinal or call["call_id"] != expected_call_id:
+            raise AssertionError("call-accounting ordinal/call_id sequence mismatch")
+        entry = call["entry"]
+        if entry not in seen_per_entry:
+            raise AssertionError(f"call-accounting entry outside denominator: {entry}")
+        seen_per_entry[entry] += 1
+        if call["entry_invocation"] != seen_per_entry[entry]:
+            raise AssertionError("per-entry invocation sequence mismatch")
+        if call["outcome"] not in {"returned", "raised"}:
+            raise AssertionError("call-accounting outcome is not transport-only")
+    if {row["entry"]: row["count"] for row in rows} != seen_per_entry:
+        raise AssertionError("retained calls do not reproduce per-entry counts")
+
+
+def _minimal_candidate_observation() -> dict[str, Any]:
+    sha256 = "0" * 64
+    entry_counts = [
+        {"entry": entry, "count": int(entry == "assemble")}
+        for entry in sorted(EXPECTED_ALL)
+    ]
+    return {
+        "schema_version": "quspin-v1-release-candidate-observation-v1",
+        "execution_state": "requires_separate_post_stage_a_authorization",
+        "wheel_sha256": "41d30363883792d912eef6fe6cfd30d3734ee690cc400c75d65443d990d192af",
+        "installation_binding": {
+            "binding_state": "wheel_bytes_installed_distribution_module_origin_bound",
+            "wheel": {
+                "path": "/controlled/quspin_ad-0.1.0-py3-none-any.whl",
+                "sha256": "41d30363883792d912eef6fe6cfd30d3734ee690cc400c75d65443d990d192af",
+            },
+            "site_packages_root": "/controlled/site-packages",
+            "distribution": {
+                "name": "quspin-ad",
+                "normalized_name": "quspin-ad",
+                "version": "0.1.0",
+                "metadata_path": "quspin_ad-0.1.0.dist-info/METADATA",
+                "metadata_sha256": sha256,
+            },
+            "payload": {
+                "wheel_member_count": 4,
+                "verified_member_count": 4,
+                "manifest_sha256": sha256,
+            },
+            "module": {
+                "name": "quspin_ad",
+                "origin": "/controlled/site-packages/quspin_ad/__init__.py",
+                "origin_relative_path": "quspin_ad/__init__.py",
+                "origin_sha256": sha256,
+            },
+        },
+        "surface_observation": {
+            "observed_all": list(EXPECTED_ALL),
+            "observed_version": "0.1.0",
+        },
+        "case_observations": [
+            {
+                "case_id": "assemble-linear-combination",
+                "call_id": "call-000001",
+                "status": "returned",
+                "value": {"kind": "array", "shape": [1]},
+            }
+        ],
+        "call_accounting": {
+            "schema_version": "quspin-v1-call-accounting-v1",
+            "total_invocations": 1,
+            "entry_invocations": entry_counts,
+            "calls": [
+                {
+                    "call_id": "call-000001",
+                    "ordinal": 1,
+                    "entry": "assemble",
+                    "entry_invocation": 1,
+                    "outcome": "returned",
+                }
+            ],
+        },
+        "verdict_state": "raw_observation_only",
+        "timing_records": [],
+    }
+
+
+def exercise_observation_schema_status_controls() -> None:
+    schema_path = BUNDLE / "candidate-observation-v1.schema.json"
+    valid = _minimal_candidate_observation()
+    validate_schema(valid, schema_path)
+    validate_call_accounting_receipt(valid["call_accounting"])
+
+    mutations: list[dict[str, Any]] = []
+    returned_without_value = copy.deepcopy(valid)
+    returned_without_value["case_observations"][0].pop("value")
+    mutations.append(returned_without_value)
+
+    raised_without_error_type = copy.deepcopy(valid)
+    raised_without_error_type["case_observations"][0] = {
+        "case_id": "spectral-gap-reject-degenerate",
+        "call_id": "call-000001",
+        "status": "raised",
+    }
+    mutations.append(raised_without_error_type)
+
+    returned_with_error = copy.deepcopy(valid)
+    returned_with_error["case_observations"][0]["error_type"] = "ValueError"
+    mutations.append(returned_with_error)
+
+    raised_with_value = copy.deepcopy(valid)
+    raised_with_value["case_observations"][0] = {
+        "case_id": "spectral-gap-reject-degenerate",
+        "call_id": "call-000001",
+        "status": "raised",
+        "error_type": "ValueError",
+        "value": 0.0,
+    }
+    mutations.append(raised_with_value)
+
+    for mutation in mutations:
+        _must_raise(AssertionError, validate_schema, mutation, schema_path)
+
+
 def exercise_negative_controls(
     contract: dict[str, Any],
     cases: dict[str, Any],
+    calibration: dict[str, Any],
     adapter: Any,
 ) -> None:
     expected = tuple(contract["surface"]["expected_all"])
@@ -296,6 +462,30 @@ def exercise_negative_controls(
         BUNDLE / "case-bundle-v1.schema.json",
     )
 
+    missing_control = copy.deepcopy(calibration)
+    missing_control["negative_controls"].pop()
+    _must_raise(
+        AssertionError,
+        validate_negative_control_denominator,
+        missing_control,
+    )
+    duplicate_control = copy.deepcopy(calibration)
+    duplicate_control["negative_controls"][-1] = copy.deepcopy(
+        duplicate_control["negative_controls"][0]
+    )
+    _must_raise(
+        AssertionError,
+        validate_negative_control_denominator,
+        duplicate_control,
+    )
+    unexpected_control = copy.deepcopy(calibration)
+    unexpected_control["negative_controls"][-1]["control_id"] = "unbound-control"
+    _must_raise(
+        AssertionError,
+        validate_negative_control_denominator,
+        unexpected_control,
+    )
+
     array = adapter.decode_fixture(
         {
             "kind": "array",
@@ -328,9 +518,11 @@ def validate() -> dict[str, int]:
     validate_surface_contract(contract)
     validate_cases(cases, contract)
     validate_calibration(calibration)
+    validate_negative_control_denominator(calibration)
     validate_adapter_import_boundary()
     adapter = load_adapter()
-    exercise_negative_controls(contract, cases, adapter)
+    exercise_negative_controls(contract, cases, calibration, adapter)
+    exercise_observation_schema_status_controls()
 
     observation_instances = [
         path

@@ -17,10 +17,10 @@ Stage A publishes:
   Candidate-independent calibration receipt;
 - a thin exact-wheel adapter that imports only top-level `quspin_ad` and does
   not own scientific references, tolerances, verdicts, repairs, or timing; and
-- mechanical tests that use a fake top-level module, never the Candidate.
+- mechanical tests that build a harmless synthetic wheel/install/module fixture,
+  never the Candidate.
 
 `execution_authorized` is deliberately `false`.  No file in this Stage A
 change is a Candidate result, a Public Benchmark verdict, an Examiner result,
 or registration evidence.  A fresh Candidate-unseen source review is required
 before any exact-wheel execution route may be authorized.
-

@@ -8,12 +8,16 @@ repairs, or timing.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from email.parser import BytesParser
 import hashlib
-import importlib
+from importlib import machinery, util
 from pathlib import Path
+import re
+import sys
 from types import ModuleType
 from typing import Any, Mapping, Sequence
+import zipfile
 
 import numpy as np
 
@@ -23,6 +27,8 @@ EXPECTED_WHEEL_SHA256 = (
 )
 EXPECTED_VERSION = "0.1.0"
 TOP_LEVEL_MODULE = "quspin_ad"
+EXPECTED_DISTRIBUTION = "quspin-ad"
+BOUND_INSTALLATION_STATE = "wheel_bytes_installed_distribution_module_origin_bound"
 
 _ARRAY_DTYPES = {
     "bool": np.bool_,
@@ -59,10 +65,185 @@ def verify_exact_wheel(
     return {"path": str(artifact.resolve()), "sha256": actual}
 
 
-def import_top_level_candidate() -> ModuleType:
-    """Import the one permitted Candidate module."""
+def _normalized_distribution_name(name: str) -> str:
+    return re.sub(r"[-_.]+", "-", name).lower()
 
-    return importlib.import_module(TOP_LEVEL_MODULE)
+
+def _safe_wheel_member(name: str) -> Path:
+    member = Path(name)
+    if member.is_absolute() or ".." in member.parts or not member.parts:
+        raise ValueError(f"unsafe wheel member path: {name!r}")
+    return member
+
+
+def _payload_manifest_sha256(rows: Sequence[Mapping[str, Any]]) -> str:
+    digest = hashlib.sha256()
+    for row in rows:
+        digest.update(str(row["path"]).encode("utf-8"))
+        digest.update(b"\0")
+        digest.update(str(row["sha256"]).encode("ascii"))
+        digest.update(b"\0")
+        digest.update(str(row["size"]).encode("ascii"))
+        digest.update(b"\n")
+    return digest.hexdigest()
+
+
+def verify_installed_distribution(
+    wheel_path: str | Path,
+    site_packages_root: str | Path,
+    *,
+    expected_sha256: str = EXPECTED_WHEEL_SHA256,
+    expected_distribution: str = EXPECTED_DISTRIBUTION,
+    expected_version: str = EXPECTED_VERSION,
+) -> dict[str, Any]:
+    """Bind exact wheel payload bytes to a controlled installed tree.
+
+    Every regular wheel member must exist byte-for-byte below the supplied
+    site-packages root.  Distribution metadata and the top-level module origin
+    are then bound to that same payload.  Installers may add files, but added
+    files are not part of this receipt.
+    """
+
+    artifact = verify_exact_wheel(wheel_path, expected_sha256)
+    root = Path(site_packages_root).resolve()
+    if not root.is_dir():
+        raise FileNotFoundError(f"site-packages root is not a directory: {root}")
+
+    payload_rows: list[dict[str, Any]] = []
+    metadata_rows: list[tuple[str, bytes]] = []
+    module_member = f"{TOP_LEVEL_MODULE}/__init__.py"
+    with zipfile.ZipFile(artifact["path"], "r") as archive:
+        infos = [info for info in archive.infolist() if not info.is_dir()]
+        if not infos:
+            raise ValueError("wheel contains no regular payload members")
+        names = [info.filename for info in infos]
+        if len(names) != len(set(names)):
+            raise ValueError("wheel contains duplicate member paths")
+        if module_member not in names:
+            raise ValueError(f"wheel lacks top-level module origin {module_member}")
+        for info in sorted(infos, key=lambda item: item.filename):
+            relative = _safe_wheel_member(info.filename)
+            wheel_bytes = archive.read(info)
+            installed = root / relative
+            if installed.is_symlink() or not installed.is_file():
+                raise FileNotFoundError(
+                    f"wheel payload member is not a regular installed file: {relative}"
+                )
+            resolved = installed.resolve()
+            try:
+                resolved.relative_to(root)
+            except ValueError as error:
+                raise ValueError(f"installed payload escapes controlled root: {relative}") from error
+            installed_digest = sha256_file(resolved)
+            wheel_digest = hashlib.sha256(wheel_bytes).hexdigest()
+            if installed_digest != wheel_digest or resolved.stat().st_size != len(wheel_bytes):
+                raise ValueError(f"installed payload differs from exact wheel member: {relative}")
+            payload_rows.append(
+                {
+                    "path": relative.as_posix(),
+                    "sha256": wheel_digest,
+                    "size": len(wheel_bytes),
+                }
+            )
+            if relative.name == "METADATA" and relative.parent.name.endswith(".dist-info"):
+                metadata_rows.append((relative.as_posix(), wheel_bytes))
+
+    if len(metadata_rows) != 1:
+        raise ValueError(f"wheel must contain exactly one dist-info METADATA, found {len(metadata_rows)}")
+    metadata_path, metadata_bytes = metadata_rows[0]
+    metadata = BytesParser().parsebytes(metadata_bytes)
+    observed_distribution = metadata.get("Name")
+    observed_version = metadata.get("Version")
+    if _normalized_distribution_name(observed_distribution or "") != _normalized_distribution_name(
+        expected_distribution
+    ):
+        raise ValueError(
+            f"distribution mismatch: expected {expected_distribution!r}, observed {observed_distribution!r}"
+        )
+    if observed_version != expected_version:
+        raise ValueError(
+            f"installed distribution version mismatch: expected {expected_version!r}, observed {observed_version!r}"
+        )
+
+    origin = (root / module_member).resolve()
+    origin_row = next(row for row in payload_rows if row["path"] == module_member)
+    return {
+        "binding_state": BOUND_INSTALLATION_STATE,
+        "wheel": artifact,
+        "site_packages_root": str(root),
+        "distribution": {
+            "name": observed_distribution,
+            "normalized_name": _normalized_distribution_name(observed_distribution or ""),
+            "version": observed_version,
+            "metadata_path": metadata_path,
+            "metadata_sha256": hashlib.sha256(metadata_bytes).hexdigest(),
+        },
+        "payload": {
+            "wheel_member_count": len(payload_rows),
+            "verified_member_count": len(payload_rows),
+            "manifest_sha256": _payload_manifest_sha256(payload_rows),
+        },
+        "module": {
+            "name": TOP_LEVEL_MODULE,
+            "origin": str(origin),
+            "origin_relative_path": module_member,
+            "origin_sha256": origin_row["sha256"],
+        },
+    }
+
+
+@dataclass(frozen=True)
+class BoundTopLevelModule:
+    module: ModuleType
+    installation_binding: Mapping[str, Any]
+
+
+def load_bound_top_level_candidate(
+    wheel_path: str | Path,
+    site_packages_root: str | Path,
+    *,
+    expected_sha256: str = EXPECTED_WHEEL_SHA256,
+    expected_distribution: str = EXPECTED_DISTRIBUTION,
+    expected_version: str = EXPECTED_VERSION,
+) -> BoundTopLevelModule:
+    """Load only the top-level module from a byte-verified installed tree."""
+
+    binding = verify_installed_distribution(
+        wheel_path,
+        site_packages_root,
+        expected_sha256=expected_sha256,
+        expected_distribution=expected_distribution,
+        expected_version=expected_version,
+    )
+    if TOP_LEVEL_MODULE in sys.modules:
+        raise RuntimeError(
+            f"refusing provenance-ambiguous preloaded module: {TOP_LEVEL_MODULE}"
+        )
+    root = binding["site_packages_root"]
+    spec = machinery.PathFinder.find_spec(TOP_LEVEL_MODULE, [root])
+    if spec is None or spec.loader is None or spec.origin is None:
+        raise ImportError(f"cannot resolve top-level module below controlled root: {root}")
+    if str(Path(spec.origin).resolve()) != binding["module"]["origin"]:
+        raise ImportError(
+            f"resolved module origin differs from wheel-bound origin: {spec.origin}"
+        )
+    module = util.module_from_spec(spec)
+    sys.modules[TOP_LEVEL_MODULE] = module
+    try:
+        spec.loader.exec_module(module)
+    except Exception:
+        sys.modules.pop(TOP_LEVEL_MODULE, None)
+        raise
+    loaded_origin = Path(getattr(module, "__file__", "")).resolve()
+    if str(loaded_origin) != binding["module"]["origin"]:
+        sys.modules.pop(TOP_LEVEL_MODULE, None)
+        raise ImportError(
+            f"imported module origin differs from wheel-bound origin: {loaded_origin}"
+        )
+    if sha256_file(loaded_origin) != binding["module"]["origin_sha256"]:
+        sys.modules.pop(TOP_LEVEL_MODULE, None)
+        raise ImportError("imported module origin changed after installation binding")
+    return BoundTopLevelModule(module=module, installation_binding=binding)
 
 
 def validate_public_surface(
@@ -242,12 +423,27 @@ def encode_observation(value: Any) -> Any:
     return payload
 
 
-@dataclass(frozen=True)
+@dataclass
 class PublicUnitAdapter:
-    """Public-name dispatcher with no scientific or verdict policy."""
+    """Wheel-bound public dispatcher with deterministic call accounting."""
 
     module: ModuleType
     allowed_entries: frozenset[str]
+    installation_binding: Mapping[str, Any]
+    _entry_invocations: dict[str, int] = field(init=False, repr=False)
+    _calls: list[dict[str, Any]] = field(default_factory=list, init=False, repr=False)
+
+    def __post_init__(self) -> None:
+        if self.installation_binding.get("binding_state") != BOUND_INSTALLATION_STATE:
+            raise ValueError("adapter requires a wheel/install/module-origin binding receipt")
+        module_origin = Path(getattr(self.module, "__file__", "")).resolve()
+        if str(module_origin) != self.installation_binding["module"]["origin"]:
+            raise ValueError("adapter module origin differs from installation binding")
+        if sha256_file(module_origin) != self.installation_binding["module"]["origin_sha256"]:
+            raise ValueError("adapter module bytes differ from installation binding")
+        self._entry_invocations = {
+            entry: 0 for entry in sorted(self.allowed_entries)
+        }
 
     def resolve(self, entry: str) -> Any:
         if entry not in self.allowed_entries:
@@ -265,13 +461,49 @@ class PublicUnitAdapter:
         decoded_kwargs = {
             key: decode_fixture(value) for key, value in (kwargs or {}).items()
         }
+        ordinal = len(self._calls) + 1
+        self._entry_invocations[entry] += 1
+        call_id = f"call-{ordinal:06d}"
         try:
             returned = function(*decoded_args, **decoded_kwargs)
         except Exception as error:  # transport the Candidate error; do not classify it here
+            event = {
+                "call_id": call_id,
+                "ordinal": ordinal,
+                "entry": entry,
+                "entry_invocation": self._entry_invocations[entry],
+                "outcome": "raised",
+            }
+            self._calls.append(event)
             return {
                 "status": "raised",
                 "error_type": type(error).__name__,
                 "message": str(error),
+                "call_accounting": dict(event),
             }
-        return {"status": "returned", "value": encode_observation(returned)}
+        event = {
+            "call_id": call_id,
+            "ordinal": ordinal,
+            "entry": entry,
+            "entry_invocation": self._entry_invocations[entry],
+            "outcome": "returned",
+        }
+        self._calls.append(event)
+        return {
+            "status": "returned",
+            "value": encode_observation(returned),
+            "call_accounting": dict(event),
+        }
 
+    def accounting_receipt(self) -> dict[str, Any]:
+        """Return deterministic counts/events with no clocks or verdict fields."""
+
+        return {
+            "schema_version": "quspin-v1-call-accounting-v1",
+            "total_invocations": len(self._calls),
+            "entry_invocations": [
+                {"entry": entry, "count": self._entry_invocations[entry]}
+                for entry in sorted(self._entry_invocations)
+            ],
+            "calls": [dict(event) for event in self._calls],
+        }

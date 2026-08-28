@@ -91,6 +91,9 @@
         "import_target",
         "forbidden_candidate_import_prefix",
         "verifies_exact_wheel_sha256",
+        "binds_wheel_installation_module_origin",
+        "requires_controlled_site_packages_root",
+        "call_accounting_schema",
         "maps_only",
         "computes_science",
         "computes_oracle",
@@ -102,9 +105,12 @@
         "import_target": {"const": "quspin_ad"},
         "forbidden_candidate_import_prefix": {"const": "quspin_ad."},
         "verifies_exact_wheel_sha256": {"const": true},
+        "binds_wheel_installation_module_origin": {"const": true},
+        "requires_controlled_site_packages_root": {"const": true},
+        "call_accounting_schema": {"const": "benchmark/quspin-v1-release-public-unit/candidate-observation-v1.schema.json#/$defs/call_accounting"},
         "maps_only": {
           "type": "array",
-          "const": ["fixture_values", "shape", "dtype", "default_device", "batch_axes", "return_values", "errors"]
+          "const": ["fixture_values", "shape", "dtype", "default_device", "batch_axes", "return_values", "errors", "call_accounting", "wheel_installation_module_origin"]
         },
         "computes_science": {"const": false},
         "computes_oracle": {"const": false},

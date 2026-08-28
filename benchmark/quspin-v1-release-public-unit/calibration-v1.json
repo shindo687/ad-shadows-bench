@@ -11,7 +11,7 @@
   },
   "reference_program": {
     "path": "src/ad_shadows_bench/quspin_v1_release_reference.py",
-    "sha256": "866c1a2981d61b7bfba3064abcf18cd71820eb24e98089b2d44d0eeb1eaa4738",
+    "sha256": "7ea767555fde5a88ef4adac9d53f422c416cdf668703655415c101e5a7a09d30",
     "dependencies": ["python-stdlib", "numpy", "scipy"],
     "forbidden_imports": ["quspin_ad", "jax", "quspin"]
   },
@@ -50,7 +50,8 @@
     {"control_id": "wrong-release-version", "detected": true, "detection_boundary": "The adapter surface validator rejects a fake top-level module reporting a non-bound version."},
     {"control_id": "wrong-wheel-digest", "detected": true, "detection_boundary": "Exact-wheel verification rejects deterministic non-Candidate bytes with the wrong SHA-256."},
     {"control_id": "mutated-reference-snapshot", "detected": true, "detection_boundary": "The Stage A checker perturbs one independent reference value and observes a digest mismatch."},
-    {"control_id": "forbidden-candidate-import", "detected": true, "detection_boundary": "AST inspection rejects Candidate submodule imports and permits only the literal top-level import target."}
+    {"control_id": "forbidden-candidate-import", "detected": true, "detection_boundary": "AST inspection rejects Candidate submodule imports and permits only the literal top-level import target."},
+    {"control_id": "invalid-stage-a-execution-state", "detected": true, "detection_boundary": "The case-bundle schema rejects a mutation from execution_authorized false to true."}
   ],
   "nonclaims": [
     "Calibration checks only Candidate-independent reference mechanics and mutation sensitivity.",

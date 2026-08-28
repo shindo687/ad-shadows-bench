@@ -23,9 +23,11 @@
   6 documented error-boundary cases;
 - schemas for the surface contract, case bundle, independent calibration, and
   later raw exact-wheel observations;
-- a transport-only adapter that verifies the supplied wheel file's digest,
-  imports only top-level `quspin_ad`, maps fixture/return/error representations,
-  and owns no science, oracle, tolerance, verdict, repair, or timing logic;
+- a transport-only adapter that binds the verified wheel payload byte-for-byte
+  to a controlled installed distribution and top-level module origin, imports
+  only top-level `quspin_ad`, maps fixture/return/error representations, retains
+  deterministic per-call/per-entry/total accounting, and owns no science,
+  oracle, tolerance, verdict, repair, or timing logic;
 - NumPy/SciPy/analytic references with per-case and whole-snapshot digests;
 - mutation controls for missing/extra exports, wrong version, wrong artifact
   digest, altered references, forbidden Candidate submodule imports, and an
@@ -35,8 +37,8 @@
 
 - `python3 tools/check_quspin_v1_release_stage_a.py`: PASS; 25 surface items,
   20 cases, 7 negative controls, 0 Candidate executions.
-- `pytest -q tests/test_quspin_v1_release_stage_a.py`: `9 passed`.
-- `PYTHONPATH=.:src pytest -q`: `475 passed, 1 failed`.
+- `pytest -q tests/test_quspin_v1_release_stage_a.py`: `13 passed`.
+- `PYTHONPATH=.:src pytest -q`: `479 passed, 1 failed`.
 - The single full-suite failure is
   `tests/test_quspin_performance_q07_spatial.py::test_frozen_formal_receipt_recomputes_every_recorded_scientific_field`:
   the frozen unrelated Q07 receipt records NumPy `2.3.3`, while the author
@@ -60,4 +62,3 @@ The next valid action is a fresh Candidate-unseen source review of this exact
 branch/MR.  Stage A does not authorize exact-wheel execution, create a
 Candidate observation, or grant a Public Benchmark, Examiner, registration,
 or release verdict.
-
