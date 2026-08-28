@@ -1,0 +1,89 @@
+{
+  "candidate_calls": 0,
+  "candidate_imports": 0,
+  "max_rss_kib": 83784,
+  "software": {
+    "name": "FiPy",
+    "version": "4.0.3"
+  },
+  "status": "PASS",
+  "wall_seconds": 1.5928883390006376,
+  "workflow_count": 3,
+  "workflows": [
+    {
+      "rows": [
+        {
+          "objective": 0.018484741354706853,
+          "parameter_count": 4,
+          "scale_invariance_max_abs": 2.0095036745715333e-14
+        },
+        {
+          "objective": 0.016702954810888133,
+          "parameter_count": 8,
+          "scale_invariance_max_abs": 3.4416913763379853e-15
+        },
+        {
+          "objective": 0.014750552932205884,
+          "parameter_count": 16,
+          "scale_invariance_max_abs": 1.609823385706477e-14
+        },
+        {
+          "objective": 0.013838055905070704,
+          "parameter_count": 32,
+          "scale_invariance_max_abs": 1.021405182655144e-14
+        },
+        {
+          "objective": 0.013409594876267424,
+          "parameter_count": 64,
+          "scale_invariance_max_abs": 8.659739592076221e-15
+        }
+      ],
+      "status": "PASS",
+      "workflow": "FIPY-HOST-01-linear-inverse-diffusion",
+      "worst_scale_invariance_max_abs": 2.0095036745715333e-14
+    },
+    {
+      "functional": -5.020524933858437,
+      "solution_l2": 2.598859491800569,
+      "solver_record": {
+        "converged": true,
+        "final_residual": 8.302001916077891e-13,
+        "requested_sweep_tolerance": 1e-12,
+        "residual_history": [
+          24.006610050091112,
+          0.2567508790424616,
+          0.05256242704000275,
+          0.0063734281599123616,
+          0.0007490064713242696,
+          0.00010200254791865382,
+          1.1732294186489058e-05,
+          1.5565461103314823e-06,
+          1.8423879996949655e-07,
+          2.337857596274001e-08,
+          2.8990326605885e-09,
+          3.4977472636797825e-10,
+          4.540432548911815e-11,
+          5.278902246376354e-12,
+          8.302001916077891e-13
+        ],
+        "sweeps_run": 15
+      },
+      "status": "PASS",
+      "workflow": "FIPY-HOST-02-picard-fixed-point"
+    },
+    {
+      "geometry": {
+        "max_abs_normal_norm_deviation": 1.1102230246251565e-16,
+        "min_cell_volume": 0.010272828178120247,
+        "min_face_area": 0.04939529731435322
+      },
+      "objective": 0.6012962012456738,
+      "status": "PASS",
+      "translation_abs_errors": {
+        "x": 1.9984014443252818e-15,
+        "y": 1.5543122344752192e-15
+      },
+      "workflow": "FIPY-HOST-03-shape-flux"
+    }
+  ]
+}
