@@ -41,8 +41,10 @@ These are LKM-selected scientific workflows, not OpenPNM's bundled tests.
   this case is a paper-condition binary-mixture reconstruction rather than a
   strict paper-value reproduction.
 
-The paper graphs are retained under `literature/papers/`. All fresh numerical
-values are generated only by unmodified OpenPNM 3.6.4. No candidate is imported.
+The author record states that the numerical values were generated only by
+unmodified OpenPNM 3.6.4 and that no candidate was imported. The committed
+snapshots are author-stored and have **NOT been independently replayed** from a
+declared exact dependency environment; they are not independent verification.
 
 The methane Henry-law lookup was checked separately and is not used as positive
 ground truth: the OpenPNM 3.6.4 chemical-data path raises `ValueError` for a

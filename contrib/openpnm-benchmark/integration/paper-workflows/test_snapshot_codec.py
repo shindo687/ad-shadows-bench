@@ -9,6 +9,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from jsonschema import Draft202012Validator
+from jsonschema.exceptions import ValidationError
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
@@ -43,6 +46,12 @@ def load_strict_json(path: Path):
     )
 
 
+def snapshot_validator() -> Draft202012Validator:
+    schema = load_strict_json(HERE / "snapshot-schema.json")
+    Draft202012Validator.check_schema(schema)
+    return Draft202012Validator(schema)
+
+
 class SnapshotCodecTests(unittest.TestCase):
     def test_every_collection_json_file_is_strict_and_has_unique_keys(self):
         collection_root = HERE.parents[2]
@@ -63,6 +72,12 @@ class SnapshotCodecTests(unittest.TestCase):
                 self.assertTrue(math.isinf(restored["max"]) and restored["max"] > 0)
                 self.assertTrue(math.isinf(restored["mean"]) and restored["mean"] > 0)
 
+    def test_committed_snapshots_validate_against_shipped_schema(self):
+        validator = snapshot_validator()
+        for name in SNAPSHOTS:
+            with self.subTest(snapshot=name):
+                validator.validate(load_strict_json(HERE / name))
+
     def test_writer_uses_the_tag_and_never_a_finite_sentinel(self):
         with tempfile.TemporaryDirectory() as temporary_directory:
             path = Path(temporary_directory) / "snapshot.json"
@@ -78,6 +93,34 @@ class SnapshotCodecTests(unittest.TestCase):
             path.write_text('{"value": Infinity}\n', encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "non-standard JSON numeric constant"):
                 read_snapshot(path)
+
+    def test_reader_rejects_duplicate_ordinary_keys(self):
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            path = Path(temporary_directory) / "invalid.json"
+            path.write_text('{"value": 1, "value": 2}\n', encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "duplicate object key: value"):
+                read_snapshot(path)
+
+    def test_reader_rejects_duplicate_tagged_keys(self):
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            path = Path(temporary_directory) / "invalid.json"
+            path.write_text(
+                '{"value": {"$openpnm_nonfinite_float": "positive-infinity", '
+                '"$openpnm_nonfinite_float": "positive-infinity"}}\n',
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(
+                ValueError, r"duplicate object key: \$openpnm_nonfinite_float"
+            ):
+                read_snapshot(path)
+
+    def test_codec_reader_and_repository_schema_are_separate_contracts(self):
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            path = Path(temporary_directory) / "codec-only.json"
+            path.write_text('{"value": 1}\n', encoding="utf-8")
+            self.assertEqual(read_snapshot(path), {"value": 1})
+            with self.assertRaises(ValidationError):
+                snapshot_validator().validate(load_strict_json(path))
 
     def test_writer_rejects_nan_and_negative_infinity(self):
         with tempfile.TemporaryDirectory() as temporary_directory:

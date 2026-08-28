@@ -6,6 +6,11 @@ which is represented on disk by ``{\"$openpnm_nonfinite_float\":
 \"positive-infinity\"}``.  Readers recover ``math.inf`` so comparisons retain
 the original physical/result semantics rather than substituting a finite
 sentinel.
+
+This module enforces the encoding contract only: standard JSON syntax, unique
+object keys, and the single positive-infinity tag below.  It deliberately does
+not validate ``snapshot-schema.json``.  Repository verification applies that
+separate schema to the committed paper-workflow snapshots.
 """
 
 from __future__ import annotations
@@ -34,6 +39,17 @@ def _decode_special_float(value: dict[str, Any]) -> Any:
     return math.inf
 
 
+def _decode_object_pairs(pairs: list[tuple[str, Any]]) -> Any:
+    """Reject duplicate keys before decoding a special-float object."""
+
+    value: dict[str, Any] = {}
+    for key, item in pairs:
+        if key in value:
+            raise ValueError(f"duplicate object key: {key}")
+        value[key] = item
+    return _decode_special_float(value)
+
+
 def _encode_special_float(value: Any) -> Any:
     if isinstance(value, float):
         if math.isfinite(value):
@@ -51,12 +67,16 @@ def _encode_special_float(value: Any) -> Any:
 
 
 def read_snapshot(path: Path) -> Any:
-    """Read strict JSON and restore the explicit positive-infinity tag."""
+    """Read duplicate-free strict JSON and restore the positive-infinity tag.
+
+    This codec reader does not claim snapshot-schema validation; the shipped
+    repository verification test performs that check on committed snapshots.
+    """
 
     return json.loads(
         path.read_text(encoding="utf-8"),
         parse_constant=_reject_nonstandard_constant,
-        object_hook=_decode_special_float,
+        object_pairs_hook=_decode_object_pairs,
     )
 
 

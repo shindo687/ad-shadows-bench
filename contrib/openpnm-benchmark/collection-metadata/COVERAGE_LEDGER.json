@@ -3,6 +3,12 @@
     "calls": 0,
     "imports": 0
   },
+  "evidence_status": {
+    "classification": "author-stored",
+    "exact_dependency_environment_committed": false,
+    "independently_regenerated": false,
+    "note": "Coverage counts are NOT independently regenerated from a declared exact environment."
+  },
   "coverage": 0.7769516728624535,
   "coverage_counts": {
     "direct": 156,

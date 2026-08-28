@@ -10,6 +10,8 @@ official “Predicting absolute permeability” example, reduced to a determinis
 - Expected data generator: original OpenPNM only
 - Candidate imports/calls: zero
 
-The stored outputs are freshly executed values, not copied prose values. The
-linear unit-conductance case additionally has an analytic plane profile and
-total-rate invariant.
+The author record describes the stored outputs as executed values rather than
+copied prose values. They are author-stored and have **NOT been independently
+replayed** from a declared exact dependency environment. The linear
+unit-conductance case additionally has an analytic plane profile and total-rate
+invariant.
