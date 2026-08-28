@@ -8,10 +8,10 @@ DSW3.
 
 ## Exact authorities
 
-- Benchmark base: full remote
+- V2 successor base: full remote
   `https://git.gewu-lab.ai/matrixlab/sci-ad-shadows/ad-shadows-bench.git`,
-  `master@246594e6fa9b31f1cba5048468d1a2d7f4c4b9ec`, tree
-  `4910ad03e71e0594890c9d0ee64c03bf1df4a07f`.
+  `master@d861d9993a07aac4ca6714c3b5d3ee3e7066f53c`, tree
+  `2574cd3a7fe73e2f0ac5f42a55709a30fd1b230e`.
 - Problem: full remote
   `https://git.gewu-lab.ai/matrixlab/sci-ad-shadows/quspin-ad-problem-v1.git`,
   `main@7e6401a954adaaf760b21d38c23478d8af20d0a0`, tree
@@ -34,7 +34,12 @@ identity to the clean DSW3 benchmark checkout.
 
 The one job root is:
 
-`/mnt/data/pchou3/ADCT_public/quspin-v1-unit-cca965be-246594e6`
+`/mnt/data/pchou3/ADCT_public/quspin-v1-unit-cca965be-contract-v2`
+
+This root is a stable contract-version identity. It must never be derived from
+the current benchmark `master` tip or rewritten when unrelated commits land.
+The exact reviewed benchmark commit/tree and v2 contract SHA-256 are separate
+authorization fields.
 
 Its only declared subdirectories and allowed search roots are:
 
@@ -46,7 +51,7 @@ Its only declared subdirectories and allowed search roots are:
 - `.../receipts`
 
 The exact public-benchmark skill is
-`/mnt/data/pchou3/ADCT_public/quspin-v1-unit-cca965be-246594e6/bench/skills/adct-public-benchmark/SKILL.md`
+`/mnt/data/pchou3/ADCT_public/quspin-v1-unit-cca965be-contract-v2/bench/skills/adct-public-benchmark/SKILL.md`
 (`skills/adct-public-benchmark/SKILL.md` in the benchmark checkout).
 
 Do not recursively search `/`, `/home`, `/tmp`, undeclared `/mnt/data` paths,
@@ -63,7 +68,7 @@ substitute elsewhere.
    root and bind wheel bytes, distribution metadata and top-level module origin
    through the Stage A transport adapter.
 3. Perform exactly one raw observation sequence in the 20-case order frozen in
-   `post-stage-a-execution-contract-v1.json`: two surface, twelve science and
+   `post-stage-a-execution-contract-v2.json`: two surface, twelve science and
    six error cases. Retain every Candidate call in the case-to-call ledger.
    Preserve mismatched surface/version values, science exceptions, and
    unexpected error-case returns as genuine raw observations. Do not stop or
