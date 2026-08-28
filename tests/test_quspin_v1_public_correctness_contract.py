@@ -127,7 +127,7 @@ def _synthetic_observation(check):
         },
         "surface_observation": {
             "observed_all": list(check.expected_public_items()[:-1]),
-            "observed_version": "0.1.0",
+            "observed_version": copy.deepcopy(check.EXPECTED_VERSION_OBSERVATION),
         },
         "case_observations": case_observations,
         "call_accounting": {
@@ -268,6 +268,14 @@ def test_candidate_unseen_execution_contract_is_complete_and_candidate_free():
     ]
 
 
+def test_checker_rejects_nonfinite_json_before_schema(tmp_path: Path):
+    check = _load_checker()
+    path = tmp_path / "nonfinite.json"
+    path.write_text('{"observed_version": NaN}', encoding="utf-8")
+    with pytest.raises(AssertionError, match="strict finite JSON"):
+        check.load_json(path)
+
+
 def test_synthetic_raw_and_aggregate_receipts_cover_exact_20_in_order():
     check = _load_checker()
     observation = _synthetic_observation(check)
@@ -374,7 +382,11 @@ def test_wrong_surface_is_valid_raw_and_aggregates_to_fail(surface_mutation):
 def test_wrong_version_is_valid_raw_and_aggregates_to_fail():
     check = _load_checker()
     observation = _synthetic_observation(check)
-    observation["surface_observation"]["observed_version"] = "9.9.9"
+    observation["surface_observation"]["observed_version"] = {
+        "state": "json_scalar",
+        "json_type": "string",
+        "value": "9.9.9",
+    }
     check.validate_raw_observation(observation, verify_benchmark_checkout=False)
 
     result = _synthetic_result(check, observation)
@@ -412,6 +424,34 @@ def test_science_raise_is_valid_raw_and_aggregates_to_fail():
     check.validate_aggregate_result(
         result, observation, verify_benchmark_checkout=False
     )
+    assert result["result_state"] == "public_correctness_fail"
+
+
+def test_multi_entry_science_mixed_calls_are_valid_raw_and_aggregate_to_fail():
+    check = _load_checker()
+    observation = _synthetic_observation(check)
+    spectral = observation["case_observations"][5]
+    assert spectral["case_id"] == "spectral-eigensystem-isolated"
+    assert len(spectral["call_ids"]) == 2
+    spectral["status"] = "mixed"
+    returned_call_id, raised_call_id = spectral["call_ids"]
+    for call in observation["call_accounting"]["calls"]:
+        if call["call_id"] == returned_call_id:
+            call["outcome"] = "returned"
+        elif call["call_id"] == raised_call_id:
+            call["outcome"] = "raised"
+    check.validate_raw_observation(observation, verify_benchmark_checkout=False)
+
+    result = _synthetic_result(check, observation)
+    with pytest.raises(AssertionError, match="must be classified"):
+        check.validate_aggregate_result(
+            result, observation, verify_benchmark_checkout=False
+        )
+    _mark_case_failed(result, 5, check_index=2)
+    check.validate_aggregate_result(
+        result, observation, verify_benchmark_checkout=False
+    )
+    assert result["case_results"][5]["observation_state"] == "mixed"
     assert result["result_state"] == "public_correctness_fail"
 
 

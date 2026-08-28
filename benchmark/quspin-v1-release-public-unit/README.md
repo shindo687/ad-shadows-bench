@@ -58,6 +58,13 @@ classification occurs in aggregate public case evaluation and forces
 `public_correctness_fail`. Both the raw authorization and raw installation
 binding carry the exact QuSpin 1.0.1 Host commit/tree.
 
+For multi-entry cases, case status is derived from the retained per-call ledger:
+all returns are `returned`, all exceptions are `raised`, and a combination is
+`mixed`. Any raised call in a science case forces aggregate failure while
+preserving successful sibling calls. The module version is transported in a
+typed strict-JSON envelope, including missing, non-string, nonfinite, and
+unsupported-type observations; only the bound string `0.1.0` passes evaluation.
+
 Candidate-unseen contract validation is safe in an author/reviewer checkout:
 
 ```bash

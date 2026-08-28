@@ -12,6 +12,7 @@ from dataclasses import dataclass, field
 from email.parser import BytesParser
 import hashlib
 from importlib import machinery, util
+import math
 from pathlib import Path
 import re
 import sys
@@ -246,16 +247,47 @@ def load_bound_top_level_candidate(
     return BoundTopLevelModule(module=module, installation_binding=binding)
 
 
+def _observe_version(module: ModuleType) -> dict[str, Any]:
+    try:
+        value = getattr(module, "__version__")
+    except AttributeError:
+        return {"state": "missing"}
+    except Exception as error:
+        return {
+            "state": "access_error",
+            "error_type": type(error).__name__,
+        }
+    if value is None:
+        return {"state": "json_scalar", "json_type": "null", "value": None}
+    if isinstance(value, bool):
+        return {"state": "json_scalar", "json_type": "boolean", "value": value}
+    if isinstance(value, int):
+        return {"state": "json_scalar", "json_type": "integer", "value": value}
+    if isinstance(value, float):
+        if math.isfinite(value):
+            return {"state": "json_scalar", "json_type": "number", "value": value}
+        return {
+            "state": "nonfinite_number",
+            "value": "nan" if math.isnan(value) else "inf" if value > 0 else "-inf",
+        }
+    if isinstance(value, str):
+        return {"state": "json_scalar", "json_type": "string", "value": value}
+    value_type = type(value)
+    return {
+        "state": "unsupported_type",
+        "python_type": f"{value_type.__module__}.{value_type.__qualname__}",
+    }
+
+
 def observe_public_surface(module: ModuleType) -> dict[str, Any]:
     """Transport the top-level surface without deciding whether it is correct."""
 
     raw_all = getattr(module, "__all__", None)
     observed_all = list(raw_all) if isinstance(raw_all, (list, tuple)) else None
-    observed_version = getattr(module, "__version__", None)
     return {
         "module": TOP_LEVEL_MODULE,
         "observed_all": observed_all,
-        "observed_version": observed_version,
+        "observed_version": _observe_version(module),
     }
 
 
@@ -280,10 +312,17 @@ def validate_public_surface(
             "top-level public surface mismatch: "
             f"count={len(observed_all)}, missing={missing}, unexpected={unexpected}"
         )
-    observed_version = observation["observed_version"]
+    version_observation = observation["observed_version"]
+    observed_version = (
+        version_observation.get("value")
+        if version_observation.get("state") == "json_scalar"
+        and version_observation.get("json_type") == "string"
+        else None
+    )
     if observed_version != expected_version:
         raise ValueError(
-            f"version mismatch: expected {expected_version!r}, observed {observed_version!r}"
+            f"version mismatch: expected {expected_version!r}, "
+            f"observed {version_observation!r}"
         )
     noncallable = sorted(name for name in expected if not callable(getattr(module, name, None)))
     if noncallable:

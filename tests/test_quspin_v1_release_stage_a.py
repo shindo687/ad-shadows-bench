@@ -242,6 +242,11 @@ def test_adapter_observes_wrong_surface_and_accounts_missing_entry_as_raw_error(
         surface = transport.observe_public_surface(bound.module)
         assert surface["observed_all"][-1] == "unexpected_export"
         assert "assemble" not in surface["observed_all"]
+        assert surface["observed_version"] == {
+            "state": "json_scalar",
+            "json_type": "string",
+            "value": "0.1.0",
+        }
 
         delattr(bound.module, "assemble")
         unit = transport.PublicUnitAdapter(
@@ -256,6 +261,40 @@ def test_adapter_observes_wrong_surface_and_accounts_missing_entry_as_raw_error(
         checker().validate_call_accounting_receipt(unit.accounting_receipt())
     finally:
         sys.modules.pop("quspin_ad", None)
+
+
+def test_version_observation_is_typed_and_strict_json_safe():
+    transport = adapter()
+    module = ModuleType("quspin_ad")
+    module.__all__ = []
+
+    expected = [
+        (
+            "release",
+            {"state": "json_scalar", "json_type": "string", "value": "release"},
+        ),
+        (3, {"state": "json_scalar", "json_type": "integer", "value": 3}),
+        (
+            True,
+            {"state": "json_scalar", "json_type": "boolean", "value": True},
+        ),
+        (None, {"state": "json_scalar", "json_type": "null", "value": None}),
+        (float("nan"), {"state": "nonfinite_number", "value": "nan"}),
+        (
+            object(),
+            {"state": "unsupported_type", "python_type": "builtins.object"},
+        ),
+    ]
+    for value, version_observation in expected:
+        module.__version__ = value
+        observed = transport.observe_public_surface(module)["observed_version"]
+        assert observed == version_observation
+        json.dumps(observed, allow_nan=False)
+
+    delattr(module, "__version__")
+    assert transport.observe_public_surface(module)["observed_version"] == {
+        "state": "missing"
+    }
 
 
 def test_adapter_rejects_shape_device_batch_and_entry_drift():

@@ -67,7 +67,10 @@ substitute elsewhere.
    six error cases. Retain every Candidate call in the case-to-call ledger.
    Preserve mismatched surface/version values, science exceptions, and
    unexpected error-case returns as genuine raw observations. Do not stop or
-   repair them before aggregate evaluation. Timing and retry are forbidden.
+   repair them before aggregate evaluation. Preserve each call outcome in
+   multi-entry cases; derive case status as `returned`, `raised`, or `mixed`
+   from that ledger. Transport `__version__` through the typed strict-JSON
+   observation envelope. Timing and retry are forbidden.
 4. Validate the raw receipt against `candidate-observation-v2.schema.json` and
    `tools/check_quspin_v1_public_correctness_contract.py`.
 5. Independently evaluate the prepared public checks, write the aggregate

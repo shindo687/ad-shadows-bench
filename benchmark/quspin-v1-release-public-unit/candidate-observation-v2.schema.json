@@ -31,7 +31,7 @@
             {"type": "null"}
           ]
         },
-        "observed_version": {"type": ["string", "null"]}
+        "observed_version": {"$ref": "#/$defs/version_observation"}
       },
       "additionalProperties": false
     },
@@ -48,6 +48,93 @@
   "additionalProperties": false,
   "$defs": {
     "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "version_observation": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["state"],
+          "properties": {"state": {"const": "missing"}},
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["state", "json_type", "value"],
+          "properties": {
+            "state": {"const": "json_scalar"},
+            "json_type": {"const": "string"},
+            "value": {"type": "string"}
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["state", "json_type", "value"],
+          "properties": {
+            "state": {"const": "json_scalar"},
+            "json_type": {"const": "null"},
+            "value": {"type": "null"}
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["state", "json_type", "value"],
+          "properties": {
+            "state": {"const": "json_scalar"},
+            "json_type": {"const": "boolean"},
+            "value": {"type": "boolean"}
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["state", "json_type", "value"],
+          "properties": {
+            "state": {"const": "json_scalar"},
+            "json_type": {"const": "integer"},
+            "value": {"type": "integer"}
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["state", "json_type", "value"],
+          "properties": {
+            "state": {"const": "json_scalar"},
+            "json_type": {"const": "number"},
+            "value": {"type": "number"}
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["state", "value"],
+          "properties": {
+            "state": {"const": "nonfinite_number"},
+            "value": {"enum": ["nan", "inf", "-inf"]}
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["state", "python_type"],
+          "properties": {
+            "state": {"const": "unsupported_type"},
+            "python_type": {"type": "string", "minLength": 1}
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["state", "error_type"],
+          "properties": {
+            "state": {"const": "access_error"},
+            "error_type": {"type": "string", "minLength": 1}
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
     "git_identity": {
       "type": "object",
       "required": ["repository", "commit", "tree"],
@@ -216,7 +303,7 @@
           "items": {"type": "string", "pattern": "^call-[0-9]{6}$"},
           "uniqueItems": true
         },
-        "status": {"enum": ["observed", "returned", "raised"]},
+        "status": {"enum": ["observed", "returned", "raised", "mixed"]},
         "value": {},
         "error_type": {"type": "string", "minLength": 1},
         "message": {"type": "string"}

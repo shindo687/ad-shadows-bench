@@ -52,6 +52,11 @@ HOST_BINDING = {
     "commit": "f0a5bf4adeb84a12855760059ee20078d2aa0d63",
     "tree": "ff0516a4ef8a97222c470569bc83a80d9a8f3cfb",
 }
+EXPECTED_VERSION_OBSERVATION = {
+    "state": "json_scalar",
+    "json_type": "string",
+    "value": "0.1.0",
+}
 EXECUTION_ROOT = "/mnt/data/pchou3/ADCT_public/quspin-v1-unit-cca965be-246594e6"
 CONTROL_IDS = (
     "missing-public-export",
@@ -65,7 +70,15 @@ CONTROL_IDS = (
 
 
 def load_json(path: Path) -> dict[str, Any]:
-    payload = json.loads(path.read_text(encoding="utf-8"))
+    def reject_nonfinite(token: str) -> None:
+        raise ValueError(f"non-finite JSON token is forbidden: {token}")
+
+    try:
+        payload = json.loads(
+            path.read_text(encoding="utf-8"), parse_constant=reject_nonfinite
+        )
+    except ValueError as error:
+        raise AssertionError(f"{path} is not strict finite JSON: {error}") from error
     if not isinstance(payload, dict):
         raise AssertionError(f"{path} must contain a JSON object")
     return payload
@@ -203,6 +216,7 @@ def validate_execution_contract(contract: dict[str, Any]) -> None:
         ("partial_result_allowed", False),
         ("raw_surface_mismatch_is_transport_valid", True),
         ("raw_science_raise_is_transport_valid", True),
+        ("raw_mixed_call_outcomes_are_transport_valid", True),
         ("raw_error_return_is_transport_valid", True),
         ("expected_semantics_classified_in", "aggregate_public_case_evaluation"),
         ("exact_host_bound_in", ["raw_authorization", "raw_installation"]),
@@ -341,8 +355,8 @@ def validate_raw_observation(
         kind = specification["case_kind"]
         allowed_statuses = {
             "surface": {"observed"},
-            "science": {"returned", "raised"},
-            "error": {"returned", "raised"},
+            "science": {"returned", "raised", "mixed"},
+            "error": {"returned", "raised", "mixed"},
         }[kind]
         if observed["status"] not in allowed_statuses:
             raise AssertionError(
@@ -355,21 +369,31 @@ def validate_raw_observation(
         elif not call_ids:
             raise AssertionError(f"{observed['case_id']} has no assigned Candidate call")
         case_call_entries: list[str] = []
+        case_call_outcomes: list[str] = []
         for call_id in call_ids:
             if call_id not in calls_by_id:
                 raise AssertionError(f"{observed['case_id']} references unknown call_id {call_id}")
-            _assert_equal(
-                calls_by_id[call_id]["outcome"],
-                observed["status"],
-                f"{observed['case_id']} call outcome",
-            )
             case_call_entries.append(calls_by_id[call_id]["entry"])
+            case_call_outcomes.append(calls_by_id[call_id]["outcome"])
             assigned.append(call_id)
         if kind != "surface":
             _assert_equal(
                 set(case_call_entries),
                 set(specification["entries"]),
                 f"{observed['case_id']} called-entry coverage",
+            )
+            distinct_outcomes = set(case_call_outcomes)
+            derived_status = (
+                "returned"
+                if distinct_outcomes == {"returned"}
+                else "raised"
+                if distinct_outcomes == {"raised"}
+                else "mixed"
+            )
+            _assert_equal(
+                observed["status"],
+                derived_status,
+                f"{observed['case_id']} status derived from per-call outcomes",
             )
     _assert_equal(assigned, [call["call_id"] for call in calls], "case-to-call complete ordered assignment")
     if len(assigned) != len(set(assigned)):
@@ -438,11 +462,12 @@ def validate_aggregate_result(
             != list(expected_public_items()[:-1])
         ) or (
             case_id == "surface-version"
-            and observation["surface_observation"]["observed_version"] != "0.1.0"
+            and observation["surface_observation"]["observed_version"]
+            != EXPECTED_VERSION_OBSERVATION
         ) or (
-            specification["case_kind"] == "science" and raw["status"] == "raised"
+            specification["case_kind"] == "science" and raw["status"] != "returned"
         ) or (
-            specification["case_kind"] == "error" and raw["status"] == "returned"
+            specification["case_kind"] == "error" and raw["status"] != "raised"
         )
         if forced_failure and "fail" not in statuses:
             raise AssertionError(
