@@ -1,0 +1,18 @@
+receptor = protein.pdbqt
+ligand =   lig-rand.pdbqt
+
+center_x =  0
+center_y =  0
+center_z =  0
+
+size_x = 20
+size_y = 20
+size_z = 20
+
+cpu = 1
+exhaustiveness = 100
+num_modes = 100
+
+out = res.pdbqt
+
+energy_range = 100

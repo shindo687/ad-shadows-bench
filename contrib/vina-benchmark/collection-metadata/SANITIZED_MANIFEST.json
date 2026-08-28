@@ -1,0 +1,61 @@
+{
+  "schema_version": 2,
+  "base_commit": "246594e6fa9b31f1cba5048468d1a2d7f4c4b9ec",
+  "source_commit": "8e94556d371234a479acd6ba7513f3cd6685fed3",
+  "scope": "contrib/vina-benchmark",
+  "source_path_count": 183,
+  "proposal_path_count": 69,
+  "candidate_access": {
+    "imports": 0,
+    "calls": 0,
+    "runs": 0
+  },
+  "host_replay_during_sanitation": "NOT_RUN",
+  "stored_status_boundary": "PARTIAL_PRESERVED_NOT_REINTERPRETED",
+  "retained_source_roots": [
+    "integration/official-multiple-ligands",
+    "paper/paper-1162457460435320832-hthq-ten-target-screen",
+    "paper/paper-812599004821979136-webina-five-benchmarks",
+    "paper/paper-864979936962674891-vina-gpu2-ripk-screen",
+    "paper/paper-885126591464604320-ac2-vina-pdbbind"
+  ],
+  "removed_classes": [
+    "compiled_binary",
+    "embedded_archive",
+    "embedded_pdf",
+    "cache_or_build_output",
+    "duplicate_extracted_asset",
+    "missing_redistribution_license_pointer",
+    "candidate_vendored_source_dependency"
+  ],
+  "black_box_source_test_runs": [
+    {
+      "path": "paper/paper-1162457460435320832-hthq-ten-target-screen/runtests.py",
+      "exit_code": 1,
+      "blocker": "ModuleNotFoundError: rdkit"
+    },
+    {
+      "path": "paper/paper-812599004821979136-webina-five-benchmarks/runtests.py",
+      "exit_code": 1,
+      "blocker": "ModuleNotFoundError: rdkit"
+    },
+    {
+      "path": "paper/paper-864979936962674891-vina-gpu2-ripk-screen/runtests.py",
+      "exit_code": 1,
+      "blocker": "ModuleNotFoundError: vina"
+    },
+    {
+      "path": "paper/paper-885126591464604320-ac2-vina-pdbbind/runtests.py",
+      "exit_code": 1,
+      "blocker": "ModuleNotFoundError: vina"
+    }
+  ],
+  "full_suite": {
+    "passed": 607,
+    "failed": 2,
+    "failures": [
+      "pre-existing environment pin mismatch: recorded NumPy 2.3.3, local 2.1.2",
+      "QuSpin exact-delta test rejects every unrelated branch path"
+    ]
+  }
+}
