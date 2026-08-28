@@ -32,6 +32,6 @@ The Problem README.md acceptance boundary and the Candidate's support table.
 
 ## Output
 
-`ACCEPT`, `MUST_FIX` (Candidate-local defect with a bounded repair), `RESTART` (foundational mismatch), or `INSUFFICIENT_SCOPE` (implemented scope narrower than the frozen audit or the audit itself insufficient against the Host, without justification), bound to exact source/tree/artifacts and commands, with a per-row coverage statement. `BLOCKED_INPUT` and `BLOCKED_REVIEW_ENVIRONMENT` are non-verdict states and do not derive `engineering_accepted`.
+`ACCEPT`, `MUST_FIX` (Candidate-local defect with a bounded repair), `RESTART` (foundational mismatch), or canonical `INSUFFICIENT_SCOPE` (implemented scope narrower than the frozen audit or the audit itself insufficient against the Host, without justification), bound to exact source/tree/artifacts and commands, with a per-row coverage statement. Do not emit the legacy alias `INSUFFICIENT_RESEARCH_SCOPE`; Orchestrator intake normalizes older receipts. `BLOCKED_INPUT` and `BLOCKED_REVIEW_ENVIRONMENT` are non-verdict states and do not derive `engineering_accepted`.
 
 A gate `ACCEPT` derives `engineering_accepted`. Only `engineering_accepted + candidate_ci_pass` may produce `implementation_mr_merged`; verify the merged tree and artifact digests are unchanged and emit a merge-binding receipt.

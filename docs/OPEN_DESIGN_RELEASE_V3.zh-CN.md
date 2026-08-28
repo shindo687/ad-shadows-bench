@@ -116,8 +116,18 @@ identity_join_pass -> registrar proposal -> Registration Review
   nonclaim 或 exclusion。
 - 门的 `MUST_FIX` / `MUST_REVISE` 循环每门最多三轮，超过由 Orchestrator 路由到
   `RESTART` 或人工决定。自检轮次是被审者自己的预算。
-- **Tripwire**：某软件线的 Engineering 门一旦返回 `INSUFFICIENT_SCOPE`，该线后续
-  `scope_frozen` commit 需外部 Scope 门。
+- **Tripwire**：某软件线的 Engineering 门一旦返回规范状态
+  `INSUFFICIENT_SCOPE`，该线后续 `scope_frozen` commit 需外部 Scope 门。接收旧收据时，
+  将旧别名 `INSUFFICIENT_RESEARCH_SCOPE` 规范化为 `INSUFFICIENT_SCOPE`；两者触发同一
+  tripwire，新角色输出只使用规范状态名。
+- Candidate 冻结前的 scope-to-delivery 核对若改变审计、路线、纳入交付或真实 workflow
+  承诺，必须产生 successor `scope_frozen` identity，并刷新受影响的 public/hidden pools；
+  tripwire 已触发时，受影响实现恢复前必须由外部 Scope 门批准该 identity。
+- Successor Scope Review 采用 delta-aware 方式：输入包括 predecessor and successor
+  `scope_frozen` identities 与 exact diff。Reviewer 浏览完整 successor audit，重查 changed
+  rows 和受影响的 adjacent families；只有内容与 evidence identities 均未变化的行才复用。
+  影响边界不清或跨越产品主干时升级为 full scope review。收据记录
+  `reviewed_changed`、`checked_adjacent`、`reused_unchanged`、`not_checked`；不新增 delta schema。
 - 合并后验证 reviewed tree 与 artifact digests 未变并生成 merge-binding receipt；
   改变可执行字节的合并形成新 Candidate identity。
 - Utility 证据只追加，可在注册前后完成。负面或缺失 utility 不阻止有界正确性注册，
@@ -153,7 +163,8 @@ session；只有两者都不可用时才进入 `BLOCKED_INPUT`。bounded Problem
 自行执行，不要求独立上下文。engineering 自检不可用不阻断
 已经可派发的 binding Engineering 门，也不得用同上下文自审替代。
 `INSUFFICIENT_SCOPE` 指实现比冻结审计窄、或审计本身相对宿主
-不足且无理由；它路由到 Solver 范围修订并触发 tripwire。
+不足且无理由；它路由到 Solver 范围修订并触发 tripwire。旧收据可能写作
+`INSUFFICIENT_RESEARCH_SCOPE`；接收时只规范化状态名，不改变 verdict 语义或被审身份。
 
 ## 既有 Candidate
 
