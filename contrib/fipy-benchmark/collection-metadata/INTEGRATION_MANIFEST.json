@@ -1,0 +1,31 @@
+{
+  "schema_version": "fipy-integration-manifest-v1",
+  "collection_id": "fipy-original-host-integration",
+  "scope": "original-package deterministic integration fixtures",
+  "software": {
+    "name": "FiPy",
+    "version": "4.0.3",
+    "numpy_version": "2.5.2",
+    "scipy_version": "1.18.0"
+  },
+  "candidate_access": {
+    "imports": 0,
+    "calls": 0,
+    "accessed": false
+  },
+  "claims": {
+    "candidate_evaluation": false,
+    "paper_reproduction": false,
+    "scientific_result": false,
+    "performance_result": false,
+    "coverage_statement": false
+  },
+  "license_scope": {
+    "redistributed_fipy_source": false,
+    "dependency_install_only": true,
+    "repository_license_file": null
+  },
+  "runner": "contrib/fipy-benchmark/integration/fipy-host-workflows/runtests.py",
+  "stored_output": "contrib/fipy-benchmark/integration/fipy-host-workflows/fresh-output.json",
+  "requirements": "contrib/fipy-benchmark/environment/requirements.txt"
+}

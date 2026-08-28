@@ -1,0 +1,92 @@
+{
+  "schema_version": "source-to-sanitized-v1",
+  "source": {
+    "ref": "origin/fipy-benchmark",
+    "commit": "e61614312b5e24746a575bc83e4988e4eb2f0530",
+    "root": "contrib/fipy-benchmark"
+  },
+  "target": {
+    "base_ref": "origin/master",
+    "base_commit": "246594e6fa9b31f1cba5048468d1a2d7f4c4b9ec",
+    "root": "contrib/fipy-benchmark"
+  },
+  "history_imported": false,
+  "path_dispositions": [
+    {
+      "path": "README.md",
+      "disposition": "sanitized_scope_documentation",
+      "source_sha256": "078a8842183911c2ac28a18983f673a2d5e40e156627541d942ee5d83c4a3f18",
+      "sanitized_sha256": "d619a73c3908c9691df5b256fb04a9ea70a48bb7eba7613fa291966f30ffacaa"
+    },
+    {
+      "path": "environment/requirements.txt",
+      "disposition": "sanitized_exact_environment_pins",
+      "source_sha256": "0ab03d1dbd133a0aa89fdd5fdcbaf61618bcf507de469bd1327b9e43070292fb",
+      "sanitized_sha256": "7e0188481a56dfa833dc51ae57232c026136bb4c0f4719452832019cfc271bce"
+    },
+    {
+      "path": "integration/fipy-host-workflows/README.md",
+      "disposition": "sanitized_scope_documentation",
+      "source_sha256": "2b9ba1c3b1b049b408f4beda4f1785a47e3a50363dd5383a2d75b9e6e46bf9d9",
+      "sanitized_sha256": "3800d239a49fdb7534c62c834f7e63b8661302f1d95d65c940921526eee0d5af"
+    },
+    {
+      "path": "integration/fipy-host-workflows/fipy_fixture.py",
+      "disposition": "sanitized_to_original_host_runtime_surface",
+      "source_sha256": "a30df89de2e98eca63e30707139198f488d9ff10d1ccc6e03422889003e0dd66",
+      "sanitized_sha256": "7e32d97d25103165877b03d84e54193b325dfbb6571ef3dfa9accc3386fb7419"
+    },
+    {
+      "path": "integration/fipy-host-workflows/fresh-output.json",
+      "disposition": "preserved_exact",
+      "source_sha256": "6fae77f92287583322d474ee1518b4f335add9073d086e71592d4abcd0eb3a01",
+      "sanitized_sha256": "6fae77f92287583322d474ee1518b4f335add9073d086e71592d4abcd0eb3a01"
+    },
+    {
+      "path": "integration/fipy-host-workflows/runtests.py",
+      "disposition": "preserved_exact",
+      "source_sha256": "42a28947646b1e6ba0ebd6223af386daf4e5b62a196fbeb1b22fdbdda9964c45",
+      "sanitized_sha256": "42a28947646b1e6ba0ebd6223af386daf4e5b62a196fbeb1b22fdbdda9964c45"
+    },
+    {
+      "path": "integration/fipy-host-workflows/specs/adbc-fipy-01.md",
+      "disposition": "excluded_inherited_specification",
+      "source_sha256": "ca7fe736fe01fe68189947e80361b4f181f4e8180c1efe165989f5c7421ee84c",
+      "sanitized_sha256": null
+    },
+    {
+      "path": "integration/fipy-host-workflows/specs/adbc-fipy-02.md",
+      "disposition": "excluded_inherited_specification",
+      "source_sha256": "777163a9a0e55bd764826e03456cae2ccb425675a311aa030e06935f16e8b85e",
+      "sanitized_sha256": null
+    },
+    {
+      "path": "integration/fipy-host-workflows/specs/adbc-fipy-03.md",
+      "disposition": "excluded_inherited_specification",
+      "source_sha256": "d6ac06482ab6af7fe52d4d901bc46ed7af457fbe3d121b7438089f65312420e7",
+      "sanitized_sha256": null
+    },
+    {
+      "path": "paper/README.md",
+      "disposition": "sanitized_nonclaim_documentation",
+      "source_sha256": "6e40b1ec6957230481195575ac1410c832f6f34d3c91a1276f83e16328bebae6",
+      "sanitized_sha256": "046d83ba7c301ad2c3adb58788f4a89e078d3053683eda64457dc397f36223ca"
+    },
+    {
+      "path": "collection-metadata/INTEGRATION_MANIFEST.json",
+      "disposition": "added_sanitized_scope_metadata"
+    },
+    {
+      "path": "collection-metadata/SOURCE_TO_SANITIZED.json",
+      "disposition": "added_source_to_sanitized_manifest"
+    },
+    {
+      "path": "collection-metadata/TESTING_INSTRUCTIONS.md",
+      "disposition": "added_standalone_run_instructions"
+    },
+    {
+      "path": "integration/fipy-host-workflows/verify_stored_output.py",
+      "disposition": "added_stored_output_regression_verifier"
+    }
+  ]
+}
