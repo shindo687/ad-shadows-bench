@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:matrixlab:ad-shadows:quspin-v1-release-candidate-observation-v1",
+  "title": "Raw post-authorization exact-wheel observations; this schema is not an authorization or result",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "execution_state",
+    "wheel_sha256",
+    "installation_binding",
+    "surface_observation",
+    "case_observations",
+    "call_accounting",
+    "verdict_state",
+    "timing_records"
+  ],
+  "properties": {
+    "schema_version": {"const": "quspin-v1-release-candidate-observation-v1"},
+    "execution_state": {"const": "requires_separate_post_stage_a_authorization"},
+    "wheel_sha256": {"const": "41d30363883792d912eef6fe6cfd30d3734ee690cc400c75d65443d990d192af"},
+    "installation_binding": {"$ref": "#/$defs/installation_binding"},
+    "surface_observation": {
+      "type": "object",
+      "required": ["observed_all", "observed_version"],
+      "properties": {
+        "observed_all": {
+          "type": "array",
+          "minItems": 24,
+          "maxItems": 24,
+          "items": {"type": "string"},
+          "uniqueItems": true
+        },
+        "observed_version": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "case_observations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/case_observation"}
+    },
+    "call_accounting": {"$ref": "#/$defs/call_accounting"},
+    "verdict_state": {"const": "raw_observation_only"},
+    "timing_records": {"type": "array", "maxItems": 0}
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "installation_binding": {
+      "type": "object",
+      "required": ["binding_state", "wheel", "site_packages_root", "distribution", "payload", "module"],
+      "properties": {
+        "binding_state": {"const": "wheel_bytes_installed_distribution_module_origin_bound"},
+        "wheel": {
+          "type": "object",
+          "required": ["path", "sha256"],
+          "properties": {
+            "path": {"type": "string", "minLength": 1},
+            "sha256": {"const": "41d30363883792d912eef6fe6cfd30d3734ee690cc400c75d65443d990d192af"}
+          },
+          "additionalProperties": false
+        },
+        "site_packages_root": {"type": "string", "minLength": 1},
+        "distribution": {
+          "type": "object",
+          "required": ["name", "normalized_name", "version", "metadata_path", "metadata_sha256"],
+          "properties": {
+            "name": {"type": "string", "minLength": 1},
+            "normalized_name": {"const": "quspin-ad"},
+            "version": {"const": "0.1.0"},
+            "metadata_path": {"type": "string", "pattern": "^[^/]+\\.dist-info/METADATA$"},
+            "metadata_sha256": {"$ref": "#/$defs/sha256"}
+          },
+          "additionalProperties": false
+        },
+        "payload": {
+          "type": "object",
+          "required": ["wheel_member_count", "verified_member_count", "manifest_sha256"],
+          "properties": {
+            "wheel_member_count": {"type": "integer", "minimum": 1},
+            "verified_member_count": {"type": "integer", "minimum": 1},
+            "manifest_sha256": {"$ref": "#/$defs/sha256"}
+          },
+          "additionalProperties": false
+        },
+        "module": {
+          "type": "object",
+          "required": ["name", "origin", "origin_relative_path", "origin_sha256"],
+          "properties": {
+            "name": {"const": "quspin_ad"},
+            "origin": {"type": "string", "minLength": 1},
+            "origin_relative_path": {"const": "quspin_ad/__init__.py"},
+            "origin_sha256": {"$ref": "#/$defs/sha256"}
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "call_event": {
+      "type": "object",
+      "required": ["call_id", "ordinal", "entry", "entry_invocation", "outcome"],
+      "properties": {
+        "call_id": {"type": "string", "pattern": "^call-[0-9]{6}$"},
+        "ordinal": {"type": "integer", "minimum": 1},
+        "entry": {"type": "string", "minLength": 1},
+        "entry_invocation": {"type": "integer", "minimum": 1},
+        "outcome": {"enum": ["returned", "raised"]}
+      },
+      "additionalProperties": false
+    },
+    "call_accounting": {
+      "type": "object",
+      "required": ["schema_version", "total_invocations", "entry_invocations", "calls"],
+      "properties": {
+        "schema_version": {"const": "quspin-v1-call-accounting-v1"},
+        "total_invocations": {"type": "integer", "minimum": 1},
+        "entry_invocations": {
+          "type": "array",
+          "minItems": 24,
+          "maxItems": 24,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "required": ["entry", "count"],
+            "properties": {
+              "entry": {"type": "string", "minLength": 1},
+              "count": {"type": "integer", "minimum": 0}
+            },
+            "additionalProperties": false
+          }
+        },
+        "calls": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/call_event"}
+        }
+      },
+      "additionalProperties": false
+    },
+    "case_observation": {
+      "type": "object",
+      "required": ["case_id", "call_id", "status"],
+      "properties": {
+        "case_id": {"type": "string", "minLength": 1},
+        "call_id": {"type": "string", "pattern": "^call-[0-9]{6}$"},
+        "status": {"enum": ["returned", "raised"]},
+        "value": {},
+        "error_type": {"type": "string", "minLength": 1},
+        "message": {"type": "string"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"status": {"const": "returned"}}, "required": ["status"]},
+          "then": {
+            "required": ["value"],
+            "not": {"anyOf": [{"required": ["error_type"]}, {"required": ["message"]}]}
+          }
+        },
+        {
+          "if": {"properties": {"status": {"const": "raised"}}, "required": ["status"]},
+          "then": {
+            "required": ["error_type"],
+            "not": {"required": ["value"]}
+          }
+        }
+      ],
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:matrixlab:ad-shadows:quspin-v1-release-public-surface-v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "stage",
+    "execution_authorized",
+    "identities",
+    "surface",
+    "entries",
+    "adapter_contract",
+    "authoring_boundary",
+    "nonclaims"
+  ],
+  "properties": {
+    "schema_version": {"const": "quspin-v1-release-public-surface-v1"},
+    "stage": {"const": "candidate_unseen_stage_a"},
+    "execution_authorized": {"const": false},
+    "identities": {
+      "type": "object",
+      "required": ["benchmark_base", "problem", "candidate", "host"],
+      "properties": {
+        "benchmark_base": {"$ref": "#/$defs/git_identity"},
+        "problem": {"$ref": "#/$defs/git_identity"},
+        "candidate": {
+          "allOf": [
+            {"$ref": "#/$defs/git_identity"},
+            {
+              "type": "object",
+              "required": ["package_version", "wheel_sha256"],
+              "properties": {
+                "package_version": {"const": "0.1.0"},
+                "wheel_sha256": {"const": "41d30363883792d912eef6fe6cfd30d3734ee690cc400c75d65443d990d192af"}
+              }
+            }
+          ]
+        },
+        "host": {
+          "type": "object",
+          "required": ["name", "version", "commit", "tree"],
+          "properties": {
+            "name": {"const": "QuSpin"},
+            "version": {"const": "1.0.1"},
+            "commit": {"const": "f0a5bf4adeb84a12855760059ee20078d2aa0d63"},
+            "tree": {"const": "ff0516a4ef8a97222c470569bc83a80d9a8f3cfb"}
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "surface": {
+      "type": "object",
+      "required": [
+        "module",
+        "all_export_denominator",
+        "metadata_denominator",
+        "total_denominator",
+        "expected_all",
+        "version_export",
+        "expected_version"
+      ],
+      "properties": {
+        "module": {"const": "quspin_ad"},
+        "all_export_denominator": {"const": 24},
+        "metadata_denominator": {"const": 1},
+        "total_denominator": {"const": 25},
+        "expected_all": {
+          "type": "array",
+          "minItems": 24,
+          "maxItems": 24,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/public_name"}
+        },
+        "version_export": {"const": "__version__"},
+        "expected_version": {"const": "0.1.0"}
+      },
+      "additionalProperties": false
+    },
+    "entries": {
+      "type": "array",
+      "minItems": 25,
+      "maxItems": 25,
+      "items": {"$ref": "#/$defs/entry"}
+    },
+    "adapter_contract": {
+      "type": "object",
+      "required": [
+        "path",
+        "import_target",
+        "forbidden_candidate_import_prefix",
+        "verifies_exact_wheel_sha256",
+        "binds_wheel_installation_module_origin",
+        "requires_controlled_site_packages_root",
+        "call_accounting_schema",
+        "maps_only",
+        "computes_science",
+        "computes_oracle",
+        "owns_tolerances",
+        "owns_timing"
+      ],
+      "properties": {
+        "path": {"const": "adapters/quspin_v1_release_public_unit.py"},
+        "import_target": {"const": "quspin_ad"},
+        "forbidden_candidate_import_prefix": {"const": "quspin_ad."},
+        "verifies_exact_wheel_sha256": {"const": true},
+        "binds_wheel_installation_module_origin": {"const": true},
+        "requires_controlled_site_packages_root": {"const": true},
+        "call_accounting_schema": {"const": "benchmark/quspin-v1-release-public-unit/candidate-observation-v1.schema.json#/$defs/call_accounting"},
+        "maps_only": {
+          "type": "array",
+          "const": ["fixture_values", "shape", "dtype", "default_device", "batch_axes", "return_values", "errors", "call_accounting", "wheel_installation_module_origin"]
+        },
+        "computes_science": {"const": false},
+        "computes_oracle": {"const": false},
+        "owns_tolerances": {"const": false},
+        "owns_timing": {"const": false}
+      },
+      "additionalProperties": false
+    },
+    "authoring_boundary": {
+      "type": "object",
+      "required": ["allowed_inputs", "excluded_inputs"],
+      "properties": {
+        "allowed_inputs": {"$ref": "#/$defs/string_array"},
+        "excluded_inputs": {"$ref": "#/$defs/string_array"}
+      },
+      "additionalProperties": false
+    },
+    "nonclaims": {"$ref": "#/$defs/string_array"}
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "sha40": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "public_name": {"type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"},
+    "string_array": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "git_identity": {
+      "type": "object",
+      "required": ["repository", "commit", "tree"],
+      "properties": {
+        "repository": {"type": "string", "minLength": 1},
+        "commit": {"$ref": "#/$defs/sha40"},
+        "tree": {"$ref": "#/$defs/sha40"},
+        "package_version": {"type": "string", "minLength": 1},
+        "wheel_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      },
+      "additionalProperties": false
+    },
+    "entry": {
+      "type": "object",
+      "required": ["name", "denominator_source", "kind", "signature", "documentation_source", "case_ids"],
+      "properties": {
+        "name": {"$ref": "#/$defs/public_name"},
+        "denominator_source": {"enum": ["__all__", "module_metadata"]},
+        "kind": {"enum": ["callable", "record_type", "transform_alias", "metadata"]},
+        "signature": {"type": "string", "minLength": 1},
+        "documentation_source": {"enum": ["README.md", "docs/api.md", "docs/support.md"]},
+        "case_ids": {"$ref": "#/$defs/string_array"}
+      },
+      "additionalProperties": false
+    }
+  }
+}

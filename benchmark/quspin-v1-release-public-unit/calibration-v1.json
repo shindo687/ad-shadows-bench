@@ -1,0 +1,60 @@
+{
+  "schema_version": "quspin-v1-release-calibration-v1",
+  "stage": "candidate_unseen_stage_a",
+  "execution_authorized": false,
+  "calibration_status": "candidate_independent_references_calibrated",
+  "candidate_boundary": {
+    "candidate_executed": false,
+    "candidate_artifact_accessed": false,
+    "candidate_source_inspected": false,
+    "candidate_results_present": false
+  },
+  "reference_program": {
+    "path": "src/ad_shadows_bench/quspin_v1_release_reference.py",
+    "sha256": "7ea767555fde5a88ef4adac9d53f422c416cdf668703655415c101e5a7a09d30",
+    "dependencies": ["python-stdlib", "numpy", "scipy"],
+    "forbidden_imports": ["quspin_ad", "jax", "quspin"]
+  },
+  "reference_snapshot_sha256": "399e41ae9ddf6e026a080796d47f2d4f026d783f90912c873c535a2417706f27",
+  "case_sha256": {
+    "bridge-components-strict-subset": "1261e6bd2cbdb929b4fa9d85dd508534b72246c95bc3ac7a2db7783e7be39853",
+    "assemble-linear-combination": "ee87d54a963be6cffc1ebd7365d31e70863670c110e635cc0a089a02f6f4a887",
+    "coherent-state-formula": "321473da63de3bd69f085e4551da66a06bddfa26313721baf32cd04ae815d885",
+    "spectral-eigensystem-isolated": "cb2b0598ffa8c2eec5a94fc079cf576fe524934ae35043078aab0d8e5f612b10",
+    "ed-pure-and-mixed-propagation": "c7f3d3daab6f56c807f73810496405a39f77d2a7a47bda1c69aac2e38d9eab14",
+    "piecewise-unitary-floquet-order": "00750434cbb67fcd4b50837e1a6d777e1f01aabd9457e99ba1b8d10cd6d1cab7",
+    "observable-identities": "625fcb6a0b268a2ad9b837cce72e1601c944be395387b9397e0f42405a105222",
+    "bipartite-bell-reduction-entropy": "3b4f0d5464e860d7e13eefea80ce504fa916b2c324abbbf24f96031902890df8",
+    "diagonal-ensemble-two-level": "5f886410d08a9182b4ad8ee9727e39ae0d3faab4254aa3d3b83950dce5c2d264",
+    "lindblad-amplitude-damping": "5288c169aa27ea626c9f2802113a656f5f7b0af2319b592c21656678580570a2",
+    "rk4-gpe-fixed-grid": "9c2ac2a006c6a89903e0c537f4e2682e1afff2cd4eb9f9bc8081bbee7852d45b",
+    "jax-transform-quadratic": "7a074ab146c1a963e3ea0ff4b94fddecc20daa35d6e8c2e7008d03018196c297"
+  },
+  "metrics": [
+    {"case_id": "bridge-components-strict-subset", "observed_max": 0.0, "ceiling": 1e-12, "status": "calibrated"},
+    {"case_id": "assemble-linear-combination", "observed_max": 0.0, "ceiling": 1e-12, "status": "calibrated"},
+    {"case_id": "coherent-state-formula", "observed_max": 0.0, "ceiling": 1e-12, "status": "calibrated"},
+    {"case_id": "spectral-eigensystem-isolated", "observed_max": 4.440892098500626e-16, "ceiling": 1e-12, "status": "calibrated"},
+    {"case_id": "ed-pure-and-mixed-propagation", "observed_max": 0.0, "ceiling": 1e-12, "status": "calibrated"},
+    {"case_id": "piecewise-unitary-floquet-order", "observed_max": 6.206335383118183e-17, "ceiling": 1e-12, "status": "calibrated"},
+    {"case_id": "observable-identities", "observed_max": 2.220446049250313e-16, "ceiling": 1e-12, "status": "calibrated"},
+    {"case_id": "bipartite-bell-reduction-entropy", "observed_max": 0.0, "ceiling": 1e-12, "status": "calibrated"},
+    {"case_id": "diagonal-ensemble-two-level", "observed_max": 0.0, "ceiling": 1e-12, "status": "calibrated"},
+    {"case_id": "lindblad-amplitude-damping", "observed_max": 2.7755575615628914e-17, "ceiling": 1e-12, "status": "calibrated"},
+    {"case_id": "rk4-gpe-fixed-grid", "observed_max": 0.0, "ceiling": 1e-12, "status": "calibrated"},
+    {"case_id": "jax-transform-quadratic", "observed_max": 1.1102230246251565e-16, "ceiling": 1e-12, "status": "calibrated"}
+  ],
+  "negative_controls": [
+    {"control_id": "missing-public-export", "detected": true, "detection_boundary": "The adapter surface validator rejects a fake top-level module missing one bound export."},
+    {"control_id": "unexpected-public-export", "detected": true, "detection_boundary": "The adapter surface validator rejects a fake top-level module with one extra export."},
+    {"control_id": "wrong-release-version", "detected": true, "detection_boundary": "The adapter surface validator rejects a fake top-level module reporting a non-bound version."},
+    {"control_id": "wrong-wheel-digest", "detected": true, "detection_boundary": "Exact-wheel verification rejects deterministic non-Candidate bytes with the wrong SHA-256."},
+    {"control_id": "mutated-reference-snapshot", "detected": true, "detection_boundary": "The Stage A checker perturbs one independent reference value and observes a digest mismatch."},
+    {"control_id": "forbidden-candidate-import", "detected": true, "detection_boundary": "AST inspection rejects Candidate submodule imports and permits only the literal top-level import target."},
+    {"control_id": "invalid-stage-a-execution-state", "detected": true, "detection_boundary": "The case-bundle schema rejects a mutation from execution_authorized false to true."}
+  ],
+  "nonclaims": [
+    "Calibration checks only Candidate-independent reference mechanics and mutation sensitivity.",
+    "No Candidate observation, correctness verdict, utility result, timing result, Examiner result, registration evidence, or execution authorization is present."
+  ]
+}
