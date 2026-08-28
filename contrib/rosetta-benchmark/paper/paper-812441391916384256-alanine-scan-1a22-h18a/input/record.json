@@ -1,0 +1,15 @@
+{
+  "PDB_ID": "1A22",
+  "mutated_partner": "hGH",
+  "chain": "A",
+  "residue_number": 18,
+  "wild_type": "H",
+  "mutant": "A",
+  "published_rosetta_ddg": 1.84,
+  "experimental_ddg": -0.5,
+  "interface": true,
+  "PDBPosID": "1A2218",
+  "PubMedID": "7504735",
+  "source": "Kortemme-Lab/ddg input/csv/kortemme_baker.csv",
+  "source_sha256": "05ea5c9093bcf6bd65afa53bd722ce931afcf94f32506656de47cd5a6d020c4f"
+}
