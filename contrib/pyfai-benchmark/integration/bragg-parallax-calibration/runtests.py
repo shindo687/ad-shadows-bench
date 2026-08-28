@@ -10,4 +10,3 @@ assert fresh["cell_volume_abs_error"] < expected["cell_atol"]
 assert fresh["bragg_max_abs_error_rad"] < expected["bragg_atol_rad"]
 assert fresh["candidate_imports"] == fresh["candidate_calls"] == 0
 print(f"{fresh['workflow_id']} PASS")
-

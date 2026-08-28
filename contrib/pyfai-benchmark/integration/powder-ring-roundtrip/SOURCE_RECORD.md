@@ -9,4 +9,3 @@
 - Outputs: image, radial profile, reconstructed image, replay profile
 - Oracles: independent Bragg law and roundtrip correlation
 - Candidate imports/calls: 0/0
-

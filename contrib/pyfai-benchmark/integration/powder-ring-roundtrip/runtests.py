@@ -10,4 +10,3 @@ assert fresh["peak_abs_error_rad"] < expected["peak_abs_error_limit_rad"]
 assert fresh["roundtrip_profile_correlation"] > expected["roundtrip_correlation_min"]
 assert fresh["candidate_imports"] == fresh["candidate_calls"] == 0
 print(f"{fresh['workflow_id']} PASS")
-

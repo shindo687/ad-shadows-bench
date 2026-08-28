@@ -10,4 +10,3 @@ assert fresh["preprocess_manual_max_abs_error"] < expected["preprocess_atol"]
 assert fresh["rebin_vs_direct_max_abs_error"] < expected["rebin_direct_atol"]
 assert fresh["candidate_imports"] == fresh["candidate_calls"] == 0
 print(f"{fresh['workflow_id']} PASS")
-

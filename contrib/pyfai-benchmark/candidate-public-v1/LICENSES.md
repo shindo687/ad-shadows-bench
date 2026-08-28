@@ -12,7 +12,9 @@
 - Third-party paper/project inputs in the parent original-software collection
   retain their own source records, manifests, and embedded licenses. They are
   not inputs to the Candidate-bound correctness or utility run.
+- The unused XPAD-distortion and MX-Ceria notebook/data bundles are excluded
+  from this branch because their redistribution authority was not closed here;
+  no license or reproduction claim is made for those omitted assets.
 
 This file records provenance and dependency licenses; it does not broaden any
 upstream redistribution grant.
-

@@ -12,4 +12,3 @@
 - Outputs: volume, d-spacings, two-theta rings, FWHM, displacement/correction
 - Oracles: reciprocal-metric formula, Bragg law, positivity, monotonicity
 - Candidate imports/calls: 0/0
-

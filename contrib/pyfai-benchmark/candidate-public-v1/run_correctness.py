@@ -504,10 +504,95 @@ def probe_domain_negatives():
     }
 
 
+def probe_dtype_contracts():
+    config = make_config((7, 9))
+    shape = tuple(config["shape"])
+    parameters64 = np.array([
+        config["dist"], config["poni1"], config["poni2"], config["rot1"],
+        config["rot2"], config["rot3"], config["wavelength"],
+    ], dtype=np.float64)
+    parameters32 = parameters64.astype(np.float32)
+    geometry64 = pyfai_ad.planar_coordinates(
+        shape, config["pixel1"], config["pixel2"], parameters64
+    )
+    geometry32 = pyfai_ad.planar_coordinates(
+        shape, config["pixel1"], config["pixel2"], parameters32
+    )
+    raw_uint = np.arange(np.prod(shape), dtype=np.uint16).reshape(shape) + 1
+    raw_bool = raw_uint % 2 == 0
+    signal_uint, normalization_uint = pyfai_ad.preprocess(
+        raw_uint, flat=np.ones(shape, dtype=np.float32) * 1.25
+    )
+    signal_bool, normalization_bool = pyfai_ad.preprocess(
+        raw_bool, flat=np.ones(shape, dtype=np.float32) * 1.25
+    )
+    operator, engine = pyfai_ad.from_pyfai_1d(
+        _integrator(config), shape, 13, split="no"
+    )
+    integrated_uint = operator.integrate(
+        raw_uint, flat=np.ones(shape, dtype=np.float32) * 1.25
+    )
+    integrated_bool = operator.integrate(
+        raw_bool, flat=np.ones(shape, dtype=np.float32) * 1.25
+    )
+    host_uint = engine.integrate(
+        raw_uint.copy(), flat=np.ones(shape, dtype=np.float32) * 1.25
+    )
+    host_bool = engine.integrate(
+        raw_bool.copy(), flat=np.ones(shape, dtype=np.float32) * 1.25
+    )
+    weights = np.array([0.2, 0.3, 0.5], dtype=np.float64)
+    frames_uint = np.stack((raw_uint, raw_uint + 1, raw_uint + 2))
+    frames_bool = np.stack((raw_bool, ~raw_bool, raw_bool))
+    reduced_uint = pyfai_ad.reduce_frames(frames_uint, weights=weights, mode="mean")
+    reduced_bool = pyfai_ad.reduce_frames(frames_bool, weights=weights, mode="mean")
+    details = {
+        "geometry_float64_output": str(np.asarray(geometry64.q).dtype),
+        "geometry_float32_output": str(np.asarray(geometry32.q).dtype),
+        "preprocess_uint_signal": str(np.asarray(signal_uint).dtype),
+        "preprocess_uint_normalization": str(np.asarray(normalization_uint).dtype),
+        "preprocess_bool_signal": str(np.asarray(signal_bool).dtype),
+        "preprocess_bool_normalization": str(np.asarray(normalization_bool).dtype),
+        "integration_uint_intensity": str(np.asarray(integrated_uint.intensity).dtype),
+        "integration_bool_intensity": str(np.asarray(integrated_bool.intensity).dtype),
+        "frame_uint_mean": str(np.asarray(reduced_uint).dtype),
+        "frame_bool_mean": str(np.asarray(reduced_bool).dtype),
+        "integration_uint_host_max_abs": float(np.max(np.abs(
+            np.asarray(integrated_uint.intensity) - np.asarray(host_uint.intensity)
+        ))),
+        "integration_bool_host_max_abs": float(np.max(np.abs(
+            np.asarray(integrated_bool.intensity) - np.asarray(host_bool.intensity)
+        ))),
+    }
+    floating_fields = [
+        details["preprocess_uint_signal"],
+        details["preprocess_uint_normalization"],
+        details["preprocess_bool_signal"],
+        details["preprocess_bool_normalization"],
+        details["integration_uint_intensity"],
+        details["integration_bool_intensity"],
+        details["frame_uint_mean"],
+        details["frame_bool_mean"],
+    ]
+    passed = bool(
+        details["geometry_float64_output"] == "float64"
+        and details["geometry_float32_output"] == "float32"
+        and all(np.issubdtype(np.dtype(dtype), np.floating) for dtype in floating_fields)
+        and details["integration_uint_host_max_abs"] < 4e-6
+        and details["integration_bool_host_max_abs"] < 4e-6
+    )
+    return {"status": "pass" if passed else "fail", "details": details}
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--wheel", type=Path, required=True)
-    parser.add_argument("--output", type=Path, default=ROOT / "results" / "correctness.json")
+    parser.add_argument(
+        "--output", type=Path, default=ROOT / "results" / "correctness-v2.json"
+    )
+    parser.add_argument(
+        "--superseded-correctness", type=Path, action="append", default=[]
+    )
     args = parser.parse_args()
     wheel_sha256 = hashlib.sha256(args.wheel.read_bytes()).hexdigest()
     if wheel_sha256 != EXPECTED_WHEEL_SHA256:
@@ -558,6 +643,7 @@ def main():
     }
     derivative_evidence = probe_derivatives()
     domain_negatives = probe_domain_negatives()
+    dtype_evidence = probe_dtype_contracts()
     classification_codes = {
         "public_case_oracle_error": 1,
         "thin_adapter_serialization_invocation_error": 2,
@@ -588,20 +674,48 @@ def main():
         {"id": "r2_" + name.lower().replace(" ", "_").replace("/", "_"), "support_row": name, "oracle": probe_oracles[name], "definition_sha256": canonical_hash({"support_row": name, "oracle": probe_oracles[name]}), "status": probes[name]["status"]}
         for name in probes
     ]
+    sampled_rows = prior_checked + newly_checked
+    partial_rows = [
+        {
+            "support_row": "1D/2D coefficient backprojection",
+            "sampled": "2D coefficient transpose, SciPy CSR replay, and adjoint identity",
+            "not_established": "separate 1D coefficient-backprojection case",
+        },
+        {
+            "support_row": "Multi-geometry integration",
+            "sampled": "two-geometry bbox primal parity",
+            "not_established": "multi-geometry gradient, adjoint, native-mask, and explicit-mask matrix",
+        },
+        {
+            "support_row": "Frozen arbitrary Host detectors",
+            "sampled": "orientation-1 detector with nonempty native mask and split=no",
+            "not_established": "all declared orientations, all split modes, and explicit replacement masks",
+        },
+        {
+            "support_row": "End-to-end calibration/reduction/integration",
+            "sampled": "calibration convergence, frame reduction, and Host profile parity",
+            "not_established": "full workflow loss-gradient FD replay inside this correctness receipt",
+        },
+    ]
+    partial_names = {item["support_row"] for item in partial_rows}
     coverage = {
-        "checked": prior_checked + newly_checked,
-        "prior_checked": prior_checked,
-        "newly_checked": newly_checked,
-        "uncovered": [name for name, result in probes.items() if result["status"] != "pass"],
+        "scope": "bounded_partial_public_sampling",
+        "sampled_rows": sampled_rows,
+        "sampled_row_count": len(sampled_rows),
+        "fully_checked_rows": [name for name in sampled_rows if name not in partial_names],
+        "partially_checked_rows": partial_rows,
+        "not_sampled_rows": [],
+        "failed_rows": [name for name, result in probes.items() if result["status"] != "pass"],
         "probes": probes,
         "coverage_cases": coverage_cases,
     }
     applicable_pass = all(item["status"] == "pass" for item in corrected_results)
     correctness_pass = (
         applicable_pass
-        and not coverage["uncovered"]
+        and not coverage["failed_rows"]
         and derivative_evidence["status"] == "pass"
         and domain_negatives["status"] == "pass"
+        and dtype_evidence["status"] == "pass"
     )
     unsupported_gaps = [
         "inverse reciprocal-coordinate-to-pixel mapping",
@@ -619,9 +733,13 @@ def main():
         "OpenCL interoperation or backend performance generalization",
     ]
     receipt = {
-        "format": "adct-pyfai-public-correctness-v1",
+        "format": "adct-pyfai-public-correctness-v2",
         "result": "public_correctness_pass" if correctness_pass else "public_correctness_fail",
-        "reason": "all applicable corrected cases and independent support probes pass" if correctness_pass else "a corrected case or independent support probe failed; see triage and coverage",
+        "reason": (
+            "all applicable bounded cases pass; all 16 support rows are sampled, with four rows explicitly partial"
+            if correctness_pass
+            else "a bounded case, probe, derivative, domain-negative, or dtype check failed"
+        ),
         "problem_identity": {"commit": R1_CASES["problem_commit"], "tree": R1_CASES["problem_tree"]},
         "host_identity": {"commit": R1_CASES["host_commit"], "tree": R1_CASES["host_tree"]},
         "candidate_identity": CANDIDATE_IDENTITY,
@@ -634,13 +752,27 @@ def main():
         "coverage": coverage,
         "derivative_evidence": derivative_evidence,
         "domain_negatives": domain_negatives,
+        "dtype_evidence": dtype_evidence,
         "unsupported_gaps": unsupported_gaps,
-        "nonclaims": unsupported_gaps,
+        "nonclaims": unsupported_gaps + [
+            f"partial public evidence for {item['support_row']}: {item['not_established']}"
+            for item in partial_rows
+        ],
         "candidate_findings": (
             [item for item in corrected_results if item["status"] == "fail"]
             + ([] if derivative_evidence["status"] == "pass" else [derivative_evidence])
             + ([] if domain_negatives["status"] == "pass" else [domain_negatives])
+            + ([] if dtype_evidence["status"] == "pass" else [dtype_evidence])
         ),
+        "preserved_prior_results": [
+            {
+                "path": str(path),
+                "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                "classification": "superseded_overbroad_coverage_wording",
+                "reason": "The prior receipt remains append-only but described 16/16 coverage without distinguishing four partially sampled support rows.",
+            }
+            for path in args.superseded_correctness
+        ],
         "utility_evidence": [],
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -648,7 +780,13 @@ def main():
         json.dumps(receipt, indent=2, sort_keys=True, allow_nan=False) + "\n",
         encoding="utf-8",
     )
-    print(json.dumps({"result": receipt["result"], "cases": {item["id"]: item["status"] for item in corrected_results}, "coverage_checked": len(coverage["checked"]), "coverage_uncovered": len(coverage["uncovered"])}, sort_keys=True))
+    print(json.dumps({
+        "result": receipt["result"],
+        "cases": {item["id"]: item["status"] for item in corrected_results},
+        "coverage_scope": coverage["scope"],
+        "sampled_rows": coverage["sampled_row_count"],
+        "partial_rows": len(coverage["partially_checked_rows"]),
+    }, sort_keys=True))
 
 
 if __name__ == "__main__":

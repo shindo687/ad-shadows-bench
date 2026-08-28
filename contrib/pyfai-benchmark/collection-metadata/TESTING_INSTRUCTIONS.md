@@ -47,29 +47,13 @@ explicit commit/tree/hash update and complete fresh replay.
 The local environment is `.venv`; it is a working artifact and not committed
 scientific evidence.
 
-## Run order
+## Carried run order
 
 ```bash
-.venv/bin/python api/task-public-probe/runtests.py
-.venv/bin/python api/gap-callables/runtests.py
-.venv/bin/python api/known-gaps/runtests.py
-.venv/bin/python api/upstream-public-suite/runtests.py
-.venv/bin/python api/runtime-surface-gaps/runtests.py
-.venv/bin/python api/build_inventory.py
-.venv/bin/python api/build_full_inventory.py
-.venv/bin/python integration/runtests.py
-.venv/bin/python benchmarks/profile-reconstruction-fd/runtests.py
+python integration/runtests.py
 ```
 
-Then validate from the project root:
-
-```bash
-software-tests/pyfai/.venv/bin/python \
-  .claude/skills/scientific-ad-eval-harness/scripts/validate_harness.py \
-  software-tests/pyfai --expected-entries 35 --strict-status
-```
-
-The initial 8-runner suite has a passing `sichuan2` replay under
-`results/sichuan2/`. The expanded 10-runner/full-public-surface suite is queued
-for the campaign-wide cluster phase after all assigned software is locally
-complete.
+The original collection workspace also ran API-wide and profile-reconstruction
+runners, but their source and `sichuan2` results are absent from this branch.
+The recorded inventory/counts remain provenance metadata, not a runnable claim
+of this MR. Candidate-bound commands are in `candidate-public-v1/README.md`.

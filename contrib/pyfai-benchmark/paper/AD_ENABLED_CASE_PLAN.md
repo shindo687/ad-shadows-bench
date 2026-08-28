@@ -5,9 +5,7 @@
 | Priority | Scientific task | Continuous inputs | Continuous outputs/objectives | Evidence boundary |
 |---|---|---|---|---|
 | P0 | Pd-Si raw frame to fitted powder profile | raw intensity, solid-angle/polarization fields, normalization, fit intensities and scale | corrected pixels, 5001-point profile, Rwp, lattice/grain/strain parameters | strict paper/data source acquired |
-| P0 | Detector calibration and translated multi-geometry merge | shared geometry and per-image intensities | ring residuals, calibration loss, geometry, merged profile | existing strict paper case |
 | P1 | LightForm 1D integration and 36-sector caking | regular detector geometry, raw intensity, polarization and normalization | 1D curve, 2D cake, peak positions/intensities, strain or texture loss | public-project example; strict Ti-6Al-4V production subset deferred |
-| P1 | XPAD spatial correction | raw intensity under a frozen metrology map | corrected image and downstream image loss | existing strict paper case |
 
 ## Paper/public-project x original API evidence matrix
 
@@ -15,8 +13,11 @@
 |---|---|---|---|
 | Pd-Si profile/fit | `pyFAI.load`, preprocessing corrections, `AzimuthalIntegrator.integrate1d`, `pyFAI.utils.mathutil.rwp` | full 5001-point curve, archived observed/model fit, Rwp and fit anchors | source acquired |
 | LightForm caking | `pyFAI.load`, `AzimuthalIntegrator.integrate1d`, `integrate2d`; geometry is read from PONI | full 5000-point curve, 36 x 5000 cake and 72-sector product | public-project source acquired |
-| CeO2 translation calibration | `GeometryTransformation`, `GoniometerRefinement`, per-image `GeometryRefinement`, `MultiGeometry.integrate1d` | ring residuals, objective, six shared parameters, 10000-bin merge | pre-existing strict case |
-| XPAD distortion | `Xpad_flat`, `Distortion.correct`, fixed CSR redistribution | corrected full image, sum and shape | pre-existing strict case |
+
+XPAD distortion and MX-Ceria translation calibration remain useful discovery
+leads, but their downloaded assets are omitted from this branch because their
+source/license authority was not closed and they are unused by the bounded
+Candidate comparison.
 
 `calcfrom1d`, regular-detector geometry-coordinate derivatives and downstream
 peak sensitivities are derived extensions for the LightForm example unless

@@ -8,4 +8,3 @@
 The aggregate runner executes three materially different workflows: powder-ring
 generation/integration/reconstruction, detector preprocessing/2D cake/rebin,
 and crystallographic Bragg/resolution/parallax calibration.
-

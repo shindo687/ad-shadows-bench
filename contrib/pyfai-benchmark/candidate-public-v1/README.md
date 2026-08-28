@@ -5,16 +5,20 @@ utility evidence for the exact pyFAI-AD v1 merge tree. It layers a byte-frozen
 Candidate-independent pool and thin Adapter over the original-software
 collection in the parent directory.
 
-The correctness receipt covers all 16 rows in the Candidate support table with
-pinned pyFAI replay, independent NumPy/SciPy mathematics, directional finite
-differences, an adjoint identity, workflow outcomes, and deterministic domain
-negatives. Unsupported adjacent families remain explicit gaps.
+The bounded correctness receipt samples all 16 rows in the Candidate support
+table with pinned pyFAI replay, independent NumPy/SciPy mathematics,
+directional finite differences, an adjoint identity, workflow outcomes, dtype
+checks, and deterministic domain negatives. Twelve rows are fully checked in
+this public bundle; four remain explicitly partial. Unsupported adjacent
+families and unmeasured portions remain nonclaims.
 
 Utility compares the same scalar integrated-profile loss and full flat-field
 coefficient gradient. The AD arm uses JIT-compiled reverse mode through the
-static Candidate operator. The no-AD arm uses the pinned pyFAI CSR primal and a
-calibrated coordinate-wise central finite difference. Utility ran only after
-correctness passed and does not affect correctness.
+static Candidate operator. A separate Candidate/JAX-free process constructs the
+pinned pyFAI CSR directly with `setup_sparse_integrator` and evaluates the
+calibrated coordinate-wise central finite difference. An untimed exact
+topology/coefficient comparison gates each timed pair. Utility ran only after
+bounded correctness passed and does not affect correctness.
 
 ## Exact inputs
 
@@ -35,22 +39,27 @@ NumPy, and SciPy, then run:
 ```bash
 python run_correctness.py \
   --wheel /path/to/pyfai_ad-0.1.1-py3-none-any.whl \
-  --output results/correctness.json
+  --superseded-correctness results/correctness-r2-replay.json \
+  --superseded-correctness results/correctness.json \
+  --output results/correctness-v2.json
 
 python run_utility.py \
   --wheel /path/to/pyfai_ad-0.1.1-py3-none-any.whl \
-  --correctness results/correctness.json \
-  --output results/utility.json
+  --correctness results/correctness-v2.json \
+  --superseded-utility results/utility-attempt1.json \
+  --superseded-utility results/utility-attempt2.json \
+  --superseded-utility results/utility-prior-correctness.json \
+  --superseded-utility results/utility.json \
+  --output results/utility-v2.json
 
 python check_results.py
 ```
 
-The checked-in final utility receipt also records its preserved superseded
-attempts. Reproduction does not require those historical files as inputs.
+The checked-in v2 receipts reference all older receipts by hash. Historical
+files remain append-only and are not current correctness or utility evidence.
 
 ## Boundaries
 
 No Candidate source is modified. No custody path, hidden case, Examiner truth,
 or private receipt is read. This result does not approve Engineering, merge the
 Candidate, register it, release it, or establish universal performance.
-

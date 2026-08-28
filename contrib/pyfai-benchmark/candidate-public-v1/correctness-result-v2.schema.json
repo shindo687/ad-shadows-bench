@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:matrixlab:adct:pyfai-public-correctness-v2",
+  "additionalProperties": false,
+  "properties": {
+    "artifact": {"type": "object"},
+    "candidate_findings": {"type": "array", "maxItems": 0},
+    "candidate_identity": {"type": "object"},
+    "cases": {"type": "array", "minItems": 8, "maxItems": 8},
+    "coverage": {
+      "type": "object",
+      "required": ["scope", "sampled_rows", "sampled_row_count", "fully_checked_rows", "partially_checked_rows", "not_sampled_rows", "failed_rows", "probes", "coverage_cases"]
+    },
+    "derivative_evidence": {"type": "object"},
+    "domain_negatives": {"type": "object"},
+    "dtype_evidence": {"type": "object"},
+    "format": {"const": "adct-pyfai-public-correctness-v2"},
+    "host_identity": {"type": "object"},
+    "nonclaims": {"type": "array"},
+    "preserved_prior_results": {"type": "array", "minItems": 2, "maxItems": 2},
+    "problem_identity": {"type": "object"},
+    "r1_pool": {"type": "object"},
+    "r1_receipts": {"type": "object"},
+    "reason": {"type": "string"},
+    "result": {"const": "public_correctness_pass"},
+    "supersessions": {"type": "array"},
+    "triage": {"type": "array"},
+    "unsupported_gaps": {"type": "array", "minItems": 13, "maxItems": 13},
+    "utility_evidence": {"type": "array", "maxItems": 0}
+  },
+  "required": [
+    "artifact", "candidate_findings", "candidate_identity", "cases", "coverage",
+    "derivative_evidence", "domain_negatives", "dtype_evidence", "format",
+    "host_identity", "nonclaims", "preserved_prior_results", "problem_identity",
+    "r1_pool", "r1_receipts", "reason", "result", "supersessions", "triage",
+    "unsupported_gaps", "utility_evidence"
+  ],
+  "title": "pyFAI-AD v1 bounded partial public correctness result",
+  "type": "object"
+}

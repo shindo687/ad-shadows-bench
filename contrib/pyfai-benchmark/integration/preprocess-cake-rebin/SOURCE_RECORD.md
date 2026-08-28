@@ -10,4 +10,3 @@
 - Outputs: corrected image, 2D cake, rebinned and directly integrated profiles
 - Oracles: independent correction quotient and rebin/direct parity
 - Candidate imports/calls: 0/0
-

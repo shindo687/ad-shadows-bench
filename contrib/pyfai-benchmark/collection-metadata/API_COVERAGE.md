@@ -1,5 +1,10 @@
 # pyFAI API coverage
 
+These counts are stored source-collection metadata. The runner directories
+that produced the API-wide counts are not included in this branch, so MR !38
+does not independently reproduce or promote them as current qualification
+evidence. The Candidate-bound result uses its own bounded support-row ledger.
+
 ## Primary metric: original public numerical APIs
 
 - reconciled public callable surface: 603

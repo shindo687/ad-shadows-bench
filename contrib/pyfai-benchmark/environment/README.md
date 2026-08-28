@@ -9,4 +9,3 @@ The `sichuan2` build must install this file without modification and record the
 platform, wheel/source choice, and complete post-install freeze. A platform
 unable to resolve the same wheels must stop and report the difference rather
 than silently upgrading.
-
