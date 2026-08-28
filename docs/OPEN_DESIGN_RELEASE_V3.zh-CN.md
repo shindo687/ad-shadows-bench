@@ -128,6 +128,11 @@ identity_join_pass -> registrar proposal -> Registration Review
   rows 和受影响的 adjacent families；只有内容与 evidence identities 均未变化的行才复用。
   影响边界不清或跨越产品主干时升级为 full scope review。收据记录
   `reviewed_changed`、`checked_adjacent`、`reused_unchanged`、`not_checked`；不新增 delta schema。
+- Scope review 应结合有来源的 workflow，分别核对状态规模、参数维数、时间步数或迭代深度、
+  所需导数形式，以及时间和内存开销如何随规模增长；缩小切片或单一代表性维度不能证明其他
+  维度。Candidate 重实现主要数值核时，其审计应记录没有复用的明显可行 Host 资产或混合路线，
+  以及是否有语义、规模能力或生态兼容性无法保留；如有则说明，未发现也如实记录。本条不新增
+  artifact、schema、角色、框架要求或偏好路线。
 - 合并后验证 reviewed tree 与 artifact digests 未变并生成 merge-binding receipt；
   改变可执行字节的合并形成新 Candidate identity。
 - Utility 证据只追加，可在注册前后完成。负面或缺失 utility 不阻止有界正确性注册，

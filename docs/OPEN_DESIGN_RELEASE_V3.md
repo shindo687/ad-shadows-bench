@@ -155,6 +155,14 @@ Rules:
   unchanged. Unclear or product-spine-wide impact upgrades to a full review.
   The receipt records `reviewed_changed`, `checked_adjacent`,
   `reused_unchanged`, and `not_checked`; no new delta schema is required.
+- A Scope review checks the sourced workflow against state size, parameter
+  dimension, time or iteration depth, required derivative product, and how time
+  and memory costs grow with scale. A scaled-down slice or one representative
+  dimension does not establish the others. If the Candidate reimplements a main
+  numerical kernel, its audit records clearly feasible Host assets or hybrid
+  routes not reused and any loss of semantics, scale capability, or ecosystem
+  compatibility, or states that no such loss was identified. This adds no artifact, schema, role, framework
+  mandate, or preferred route.
 - After merge, verify that the reviewed tree and artifact digests are unchanged
   and emit a merge-binding receipt; a merge that changes executable bytes
   creates a new Candidate identity.
