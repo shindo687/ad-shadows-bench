@@ -22,3 +22,8 @@ added later, but it must not rewrite these original reference outputs.
 
 Paper PDFs and duplicate download archives are omitted when an identifier and
 the extracted runner input are already present.
+
+The later Candidate-bound public qualification is isolated under
+`candidate-public-v1/`. It consumes this collection as public provenance but
+does not rewrite any original-software oracle or make Candidate results part of
+the Candidate-independent collection.
