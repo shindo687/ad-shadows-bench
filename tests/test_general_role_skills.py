@@ -58,6 +58,17 @@ def skill(name: str) -> str:
     return (SKILLS / name / "SKILL.md").read_text(encoding="utf-8")
 
 
+def test_repository_agents_may_publish_but_must_not_merge_their_own_mr():
+    instructions = " ".join(
+        (ROOT / "AGENTS.md").read_text(encoding="utf-8").split()
+    )
+    for term in (
+        "agent 可以 commit、push 并创建 MR",
+        "不得自行 merge MR",
+    ):
+        assert term in instructions, term
+
+
 def _git_blobs(commit: str, prefix: str) -> dict[str, str]:
     listing = subprocess.run(
         ["git", "ls-tree", "-r", commit, "--", prefix],
@@ -280,6 +291,74 @@ def test_scope_review_closes_workflow_and_scope_to_delivery_gaps():
         "stop at that identity for Orchestrator routing",
     ):
         assert term in solver, term
+
+
+def test_problem_and_scope_join_route_to_representative_scale_and_derivative_product():
+    problem_zh = (ROOT / "templates/open-ad-problem-v1/README.md").read_text(
+        encoding="utf-8"
+    )
+    problem_en = (ROOT / "templates/open-ad-problem-v1/README.en.md").read_text(
+        encoding="utf-8"
+    )
+    solver = skill("adct-solver")
+    scope = skill("adct-scope-reviewer")
+
+    # The product contract must guide the Solver before implementation without
+    # prescribing a framework, API, or route and without advertising a
+    # small-scale implementation as an automatic fallback delivery.
+    for term in (
+        "状态规模",
+        "连续参数的数量",
+        "时间步数或迭代深度",
+        "实际需要的导数形式",
+        "时间和内存开销如何随规模增长",
+        "在缩小问题上完成的垂直切片",
+        "不能单独证明",
+        "不得仅因实现方便",
+        "主要数值核或资源瓶颈",
+        "主要数值核",
+        "没有复用",
+        "是否有原有数值语义、规模能力或生态兼容性无法保留",
+        "未发现也应如实记录",
+    ):
+        assert term in problem_zh, term
+    assert "小规模 companion 可以交付" not in problem_zh
+
+    for term in (
+        "state size",
+        "number of continuous parameters",
+        "time steps or iteration depth",
+        "derivative forms actually needed",
+        "how runtime and memory use grow with scale",
+        "vertical slice on a reduced problem",
+        "cannot by itself show",
+        "merely because a simpler route is easier to build",
+        "main numerical kernel or resource bottleneck",
+        "main numerical kernels",
+        "not reused",
+        "whether any existing numerical semantics, scale capabilities, or ecosystem compatibility cannot be preserved",
+        "states that none was found",
+    ):
+        assert term in problem_en, term
+
+    # Skills mirror the product rule only as execution and independent-check
+    # mechanics; they do not create a new artifact, schema, or reviewer role.
+    for text in (solver, scope):
+        for term in (
+            "state size",
+            "parameter dimension",
+            "time or iteration depth",
+            "required derivative product",
+            "how time and memory costs grow with scale",
+        ):
+            assert term in text, (term, text[:80])
+    combined = problem_zh + problem_en + solver + scope
+    for forbidden in (
+        "SCOPE_CONTRACT.json",
+        "route-decision artifact",
+        "adct-route-reviewer",
+    ):
+        assert forbidden not in combined
 
 
 def test_scope_tripwire_normalizes_the_legacy_research_scope_alias():

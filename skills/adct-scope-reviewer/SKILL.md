@@ -21,6 +21,7 @@ The exact `AUDIT.md` and slice evidence, read-only; the exact `problem_ready` co
 - Check that each included row maps to a planned public capability and planned verification or integration evidence. This is a delivery plan, not an API freeze or an implementation-prototype requirement.
 - Check that `non_goals` in `problem.toml` are narrow and were not used to skip auditing adjacent families.
 - Verify at least one workflow against a direct official, paper, or public-research source and its representative scale. Run the slice; confirm that it demonstrates the chosen route with independent verification rather than a toy.
+- Verify the route against state size, parameter dimension, time or iteration depth, required derivative product, and how time and memory costs grow with scale; a scaled-down slice or one representative dimension cannot establish the others. When the Candidate owns a main numerical kernel, check its stated reasons for not reusing obviously feasible Host assets or hybrid routes and any documented loss of semantics, scale capability, or ecosystem compatibility, or its explicit finding that none was identified. Apply the Problem's route-neutral standard; do not prescribe a framework or preferred route.
 - Time-box the review; report what was not checked instead of extending. If the required workflow source, scale, or included-row evidence mapping was not checked, the review cannot return `APPROVE`.
 
 ## Anchor
