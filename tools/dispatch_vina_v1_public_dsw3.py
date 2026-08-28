@@ -105,7 +105,6 @@ def main() -> None:
     parser.add_argument("--candidate-repo", required=True, type=Path)
     parser.add_argument("--collaborator-repo", required=True, type=Path)
     parser.add_argument("--paper-repo", required=True, type=Path)
-    parser.add_argument("--typed-fixture-dir", type=Path)
     parser.add_argument("--output-root", required=True, type=Path)
     args = parser.parse_args()
 
@@ -143,9 +142,6 @@ def main() -> None:
         "--utility-smoke",
         "--output", str(correctness_path),
     ]
-    if args.typed_fixture_dir is not None:
-        command.extend(["--typed-fixture-dir", str(args.typed_fixture_dir.resolve())])
-
     receipt: dict[str, Any] = {
         "correctness_command": command,
         "formal_timing": {

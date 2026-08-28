@@ -1,0 +1,28 @@
+{
+  "files": {
+    "record-0-explicit-local.json": {
+      "classification": "deterministic_derived_numerical_fixture",
+      "host_parser_and_source_license": "Apache-2.0",
+      "input_license_status": "NO_TOP_LEVEL_LICENSE_OBSERVED",
+      "notice": "The source PDBQT files are not vendored here. No upstream license grant is inferred for the public DeepRMSD repository; exact repository identity and input hashes are retained in the fixture.",
+      "source_input_repository": "https://github.com/zchwang/DeepRMSD-Vina_Optimization"
+    },
+    "tools/build_vina_v1_public_xs_fixture.py": {
+      "license": "Apache-2.0",
+      "license_marker": "SPDX-License-Identifier: Apache-2.0"
+    },
+    "tools/vina_v1_public_xs_fixture_host.cpp": {
+      "license": "Apache-2.0",
+      "license_marker": "SPDX-License-Identifier: Apache-2.0"
+    }
+  },
+  "host": {
+    "commit": "8eb40404f4f45608acb3b01427587ac049f27c1f",
+    "license": "Apache-2.0",
+    "license_file": "LICENSE",
+    "license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "repository": "https://github.com/ccsb-scripps/AutoDock-Vina",
+    "tree": "0652dd53597524a3f114d7b41d4356685bdd1203"
+  },
+  "schema_version": "vina-v1-public-xs-license-record-v1"
+}

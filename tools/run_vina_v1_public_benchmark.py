@@ -2,9 +2,10 @@
 """Run the Candidate-bound public Vina v1 compatibility/correctness gate.
 
 This runner checks every identifier in Sihan's 28-entry public value contract.
-Unsupported products remain explicit. The four potentially applicable explicit
-local-scalar entries run only when an independently produced XS-typed flat-edge
-fixture is provided; ordinary PDBQT is never typed by this runner or adapter.
+Unsupported products remain explicit. The four applicable explicit local-scalar
+entries use the frozen Candidate-independent XS-typed flat-edge fixture built by
+the exact original Host parser/source. Ordinary PDBQT is never typed by this
+runner or adapter.
 """
 
 from __future__ import annotations
@@ -139,7 +140,7 @@ def authority_calls(authority: dict[str, Any]) -> tuple[str, ...]:
 
 
 def _validate_manifest(manifest: dict[str, Any]) -> None:
-    if manifest.get("schema_version") != "adbc-vina-v1-public-adapter-manifest-v1":
+    if manifest.get("schema_version") != "adbc-vina-v1-public-adapter-manifest-v2":
         raise ContractError("unsupported adapter manifest schema_version")
     entries = manifest.get("entries")
     if not isinstance(entries, list) or len(entries) != 28:
@@ -147,6 +148,118 @@ def _validate_manifest(manifest: dict[str, Any]) -> None:
     identifiers = [entry.get("entry_id") for entry in entries]
     if len(set(identifiers)) != 28 or any(not isinstance(item, str) for item in identifiers):
         raise ContractError("adapter manifest entry_id values must be 28 unique strings")
+    counts: dict[str, int] = {}
+    for entry in entries:
+        counts[entry["status"]] = counts.get(entry["status"], 0) + 1
+    if counts != {
+        "applicable_public_fixture": 4,
+        "not_applicable_product_mismatch": 6,
+        "not_applicable_public_surface": 18,
+    }:
+        raise ContractError("adapter manifest support classification differs")
+
+
+def _verify_typed_fixture(
+    manifest: dict[str, Any],
+    groundtruth: dict[str, Any],
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    authority = manifest["authorities"]["public_xs_fixture"]
+    path = ROOT / authority["relative_path"]
+    if _sha256(path) != authority["sha256"]:
+        raise ContractError("public XS fixture SHA-256 differs from manifest")
+    fixture = _load_json(path)
+    if fixture.get("schema_version") != authority["schema_version"]:
+        raise ContractError("public XS fixture schema_version differs")
+    required = {
+        "atom_sources",
+        "graph_counts",
+        "host_oracle",
+        "pair_sources",
+        "pairs",
+        "provenance",
+        "torsions",
+        "xs_types",
+        "xyz",
+    }
+    missing = sorted(required - set(fixture))
+    if missing:
+        raise ContractError(f"public XS fixture is missing keys: {missing}")
+    counts = fixture["graph_counts"]
+    if counts != {
+        "active_edges": 1618,
+        "grid_typed_atoms": 4134,
+        "movable_typed_atoms": 19,
+        "typed_atoms": 4153,
+    }:
+        raise ContractError("public XS fixture graph counts differ")
+    if not (
+        len(fixture["xyz"])
+        == len(fixture["xs_types"])
+        == len(fixture["atom_sources"])
+        == counts["typed_atoms"]
+    ):
+        raise ContractError("public XS fixture atom array lengths differ")
+    if not (
+        len(fixture["pairs"])
+        == len(fixture["pair_sources"])
+        == counts["active_edges"]
+    ):
+        raise ContractError("public XS fixture edge array lengths differ")
+    if fixture["torsions"] != 0:
+        raise ContractError("local explicit fixture must not apply score normalization")
+
+    provenance = fixture["provenance"]
+    for label, expected in (
+        ("Host", manifest["authorities"]["host"]),
+        ("collaborator", manifest["authorities"]["collaborator"]),
+        ("paper fixture", manifest["authorities"]["paper_fixture"]),
+    ):
+        key = {
+            "Host": "host",
+            "collaborator": "collaborator_groundtruth",
+            "paper fixture": "paper_fixture",
+        }[label]
+        observed = provenance[key]
+        for field in ("commit", "tree"):
+            if observed[field] != expected[field]:
+                raise ContractError(f"fixture {label} {field} differs")
+
+    record = groundtruth["records"][0]
+    for family in ("vina", "vinardo"):
+        oracle = fixture["host_oracle"][family]
+        gradients = oracle["host_movable_cartesian_gradient"]
+        if len(gradients) != counts["movable_typed_atoms"]:
+            raise ContractError(f"fixture {family} Host gradient length differs")
+        indices = [item["fixture_index"] for item in gradients]
+        if len(set(indices)) != len(indices) or any(
+            not isinstance(index, int) or not 0 <= index < counts["typed_atoms"]
+            for index in indices
+        ):
+            raise ContractError(f"fixture {family} Host gradient indices differ")
+        for key in ("local_explicit", "left_local_explicit"):
+            expected = float(record["families_frozen"][family][key])
+            observed = float(
+                oracle[
+                    "frozen_groundtruth_local_explicit"
+                    if key == "local_explicit"
+                    else "frozen_groundtruth_left_local_explicit"
+                ]
+            )
+            if not math.isclose(observed, expected, rel_tol=0.0, abs_tol=1e-12):
+                raise ContractError(f"fixture {family} {key} oracle differs")
+        if not math.isclose(
+            float(oracle["host_table_eval_deriv_local_explicit"]),
+            float(record["families_frozen"][family]["local_explicit"]),
+            rel_tol=0.0,
+            abs_tol=1e-12,
+        ):
+            raise ContractError(f"fresh fixture {family} Host value differs")
+
+    return fixture, {
+        "relative_path": authority["relative_path"],
+        "schema_version": fixture["schema_version"],
+        "sha256": _sha256(path),
+    }
 
 
 def _verify_public_inputs(
@@ -154,7 +267,7 @@ def _verify_public_inputs(
     candidate_repo: Path,
     collaborator_repo: Path,
     paper_repo: Path,
-) -> tuple[dict[str, Any], dict[str, Any]]:
+) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
     authorities = manifest["authorities"]
     candidate_identity = _git_identity(candidate_repo)
     collaborator_identity = _git_identity(collaborator_repo)
@@ -187,6 +300,7 @@ def _verify_public_inputs(
     if _sha256(ligand) != record["ligand_sha256"]:
         raise ContractError("paper ligand SHA-256 differs from ground truth")
 
+    typed_fixture, fixture_identity = _verify_typed_fixture(manifest, groundtruth)
     inputs = {
         "candidate_repo": candidate_identity,
         "collaborator_repo": collaborator_identity,
@@ -195,14 +309,15 @@ def _verify_public_inputs(
         "paper_fixture_repo": paper_identity,
         "paper_ligand_sha256": _sha256(ligand),
         "paper_receptor_sha256": _sha256(receptor),
+        "public_xs_fixture": fixture_identity,
     }
-    return groundtruth, inputs
+    return groundtruth, inputs, typed_fixture
 
 
 def _run_entries(
     manifest: dict[str, Any],
     groundtruth: dict[str, Any],
-    typed_fixture_dir: Path | None,
+    typed_fixture: dict[str, Any],
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     from adapters import vina_v1_public
 
@@ -215,39 +330,82 @@ def _run_entries(
             "reason_code": entry["reason_code"],
             "status": entry["status"],
         }
-        if entry["status"] != "applicable_blocked_missing_public_fixture":
+        if entry["status"] != "applicable_public_fixture":
             results.append(result)
             continue
 
-        fixture_path = (
-            None if typed_fixture_dir is None
-            else typed_fixture_dir / entry["typed_fixture"]
+        observed, coordinate_gradient = (
+            vina_v1_public.score_and_coordinate_gradient(
+                typed_fixture, entry["family"]
+            )
         )
-        if fixture_path is None or not fixture_path.is_file():
-            result["fixture_path"] = None if fixture_path is None else str(fixture_path)
-            results.append(result)
-            continue
-
-        fixture = _load_json(fixture_path)
-        observed = vina_v1_public.score_explicit_graph(fixture, entry["family"])
         expected = float(
             record["families_frozen"][entry["family"]][entry["host_value_key"]]
         )
         absolute_error = abs(observed - expected)
-        passed = math.isclose(
+        value_passed = math.isclose(
             observed,
             expected,
             rel_tol=float(tolerance["applicable_rtol"]),
             abs_tol=float(tolerance["applicable_atol"]),
         )
+        host_gradient_rows = typed_fixture["host_oracle"][entry["family"]][
+            "host_movable_cartesian_gradient"
+        ]
+        gradient_indices = [
+            item["fixture_index"] for item in host_gradient_rows
+        ]
+        host_gradient = [item["gradient"] for item in host_gradient_rows]
+        selected_gradient = coordinate_gradient[gradient_indices]
+        gradient_delta = selected_gradient - host_gradient
+        gradient_max_abs_error = float(abs(gradient_delta).max())
+        gradient_rms_error = float((gradient_delta**2).mean() ** 0.5)
+        gradient_passed = bool(
+            all(
+                math.isclose(
+                    float(observed_component),
+                    float(expected_component),
+                    rel_tol=float(tolerance["applicable_gradient_rtol"]),
+                    abs_tol=float(tolerance["applicable_gradient_atol"]),
+                )
+                for observed_row, expected_row in zip(
+                    selected_gradient, host_gradient, strict=True
+                )
+                for observed_component, expected_component in zip(
+                    observed_row, expected_row, strict=True
+                )
+            )
+        )
+        passed = value_passed and gradient_passed
+        fixture_authority = manifest["authorities"]["public_xs_fixture"]
+        host_exact_direct = float(
+            typed_fixture["host_oracle"][entry["family"]][
+                "host_exact_direct_pair_value"
+            ]
+        )
         result.update({
             "absolute_error": absolute_error,
+            "candidate_minus_host_exact_direct_pair_value": (
+                observed - host_exact_direct
+            ),
             "candidate_value": observed,
-            "fixture_path": str(fixture_path),
-            "fixture_sha256": _sha256(fixture_path),
+            "fixture_path": fixture_authority["relative_path"],
+            "fixture_sha256": fixture_authority["sha256"],
+            "gradient_checked_coordinate_count": len(gradient_indices) * 3,
+            "gradient_max_abs_error": gradient_max_abs_error,
+            "gradient_pass": gradient_passed,
+            "gradient_rms_error": gradient_rms_error,
             "host_value": expected,
-            "reason_code": "value_within_frozen_window" if passed else "value_outside_frozen_window",
+            "host_exact_direct_pair_value": host_exact_direct,
+            "reason_code": "value_and_gradient_within_frozen_windows" if passed else (
+                "value_and_gradient_outside_frozen_windows"
+                if not value_passed and not gradient_passed
+                else "value_outside_frozen_window"
+                if not value_passed
+                else "gradient_outside_frozen_window"
+            ),
             "status": "pass" if passed else "fail",
+            "value_pass": value_passed,
         })
         results.append(result)
 
@@ -255,18 +413,21 @@ def _run_entries(
     for result in results:
         counts[result["status"]] = counts.get(result["status"], 0) + 1
     checked = counts.get("pass", 0) + counts.get("fail", 0)
-    applicable_blocked = counts.get("applicable_blocked_missing_public_fixture", 0)
-    correctness_pass = checked > 0 and counts.get("fail", 0) == 0 and applicable_blocked == 0
+    value_passed = sum(result.get("value_pass") is True for result in results)
+    gradient_passed = sum(
+        result.get("gradient_pass") is True for result in results
+    )
+    correctness_pass = checked == 4 and counts.get("fail", 0) == 0
     summary = {
-        "applicable_blocked": applicable_blocked,
+        "applicable": 4,
         "counts_by_status": counts,
+        "gradient_checked": checked,
+        "gradient_passed": gradient_passed,
         "public_correctness_pass": correctness_pass,
-        "status": "public_correctness_pass" if correctness_pass else (
-            "blocked_missing_candidate_neutral_typed_fixture"
-            if applicable_blocked else "public_correctness_fail"
-        ),
+        "status": "public_correctness_pass" if correctness_pass else "public_correctness_fail",
         "total_contract_entries": len(results),
         "value_checked": checked,
+        "value_passed": value_passed,
     }
     return results, summary
 
@@ -283,8 +444,8 @@ def _utility_result(manifest: dict[str, Any], correctness_pass: bool, requested:
     elif not correctness_pass:
         execution = "not_run_correctness_prerequisite_failed"
     else:
-        # A value-only typed graph does not yet provide the same-product Host
-        # central-FD derivative program required by the frozen utility spec.
+        # Correctness alone does not provide the paired same-product Host
+        # central-FD timing arm required by the frozen utility spec.
         execution = "not_run_same_product_host_fd_dispatch_not_ready"
     return {
         "execution": execution,
@@ -300,14 +461,13 @@ def main() -> None:
     parser.add_argument("--collaborator-repo", required=True, type=Path)
     parser.add_argument("--paper-repo", required=True, type=Path)
     parser.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
-    parser.add_argument("--typed-fixture-dir", type=Path)
     parser.add_argument("--utility-smoke", action="store_true")
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
 
     manifest = _load_json(args.manifest)
     _validate_manifest(manifest)
-    groundtruth, public_inputs = _verify_public_inputs(
+    groundtruth, public_inputs, typed_fixture = _verify_public_inputs(
         manifest,
         args.candidate_repo.resolve(),
         args.collaborator_repo.resolve(),
@@ -320,7 +480,7 @@ def main() -> None:
     entries, correctness = _run_entries(
         manifest,
         groundtruth,
-        None if args.typed_fixture_dir is None else args.typed_fixture_dir.resolve(),
+        typed_fixture,
     )
 
     payload = {
@@ -350,7 +510,7 @@ def main() -> None:
         "observed_at_utc": datetime.now(timezone.utc).isoformat(),
         "problem_id": manifest["problem_id"],
         "public_inputs": public_inputs,
-        "schema_version": "adbc-vina-v1-public-adapter-result-v1",
+        "schema_version": "adbc-vina-v1-public-adapter-result-v2",
         "utility": _utility_result(
             manifest,
             correctness["public_correctness_pass"],

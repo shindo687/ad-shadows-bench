@@ -29,7 +29,7 @@ def _require_mapping(payload: Mapping[str, Any]) -> Mapping[str, Any]:
     missing = sorted(required - set(payload))
     if missing:
         raise ValueError(f"typed fixture is missing keys: {missing}")
-    if payload["schema_version"] != "vina-v1-public-explicit-graph-v1":
+    if payload["schema_version"] != "vina-v1-public-xs-flat-edge-v1":
         raise ValueError("unsupported typed fixture schema_version")
     return payload
 
