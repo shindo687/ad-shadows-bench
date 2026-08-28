@@ -10,6 +10,7 @@
     {"mutation_id": "incoherent-status", "target": "raw.case_observations.status", "expected_boundary": "case_kind_status"},
     {"mutation_id": "wrong-wheel-binding", "target": "raw.installation_binding.wheel.sha256", "expected_boundary": "exact_artifact_schema"},
     {"mutation_id": "wrong-contract-binding", "target": "raw.authorization_binding.contract_sha256", "expected_boundary": "execution_contract_digest"},
+    {"mutation_id": "wrong-execution-root", "target": "raw.authorization_binding.execution_root", "expected_boundary": "stable_contract_root"},
     {"mutation_id": "wrong-host-binding", "target": "raw.authorization_binding.host.commit", "expected_boundary": "exact_host_identity"},
     {"mutation_id": "missing-check", "target": "aggregate.case_results.check_results", "expected_boundary": "exact_check_order"},
     {"mutation_id": "wrong-result-state", "target": "aggregate.result_state", "expected_boundary": "derived_verdict_state"},

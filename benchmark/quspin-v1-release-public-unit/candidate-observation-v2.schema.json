@@ -158,7 +158,7 @@
         "execution_root"
       ],
       "properties": {
-        "contract_path": {"const": "benchmark/quspin-v1-release-public-unit/post-stage-a-execution-contract-v1.json"},
+        "contract_path": {"const": "benchmark/quspin-v1-release-public-unit/post-stage-a-execution-contract-v2.json"},
         "contract_sha256": {"$ref": "#/$defs/sha256"},
         "review_verdict": {"const": "ACCEPT"},
         "benchmark": {"$ref": "#/$defs/git_identity"},
@@ -186,7 +186,7 @@
           "additionalProperties": false
         },
         "host": {"$ref": "#/$defs/host_binding"},
-        "execution_root": {"const": "/mnt/data/pchou3/ADCT_public/quspin-v1-unit-cca965be-246594e6"}
+        "execution_root": {"const": "/mnt/data/pchou3/ADCT_public/quspin-v1-unit-cca965be-contract-v2"}
       },
       "additionalProperties": false
     },
@@ -199,12 +199,12 @@
           "type": "object",
           "required": ["path", "sha256"],
           "properties": {
-            "path": {"const": "/mnt/data/pchou3/ADCT_public/quspin-v1-unit-cca965be-246594e6/artifact/quspin_ad-0.1.0-py3-none-any.whl"},
+            "path": {"const": "/mnt/data/pchou3/ADCT_public/quspin-v1-unit-cca965be-contract-v2/artifact/quspin_ad-0.1.0-py3-none-any.whl"},
             "sha256": {"const": "41d30363883792d912eef6fe6cfd30d3734ee690cc400c75d65443d990d192af"}
           },
           "additionalProperties": false
         },
-        "site_packages_root": {"const": "/mnt/data/pchou3/ADCT_public/quspin-v1-unit-cca965be-246594e6/site-packages"},
+        "site_packages_root": {"const": "/mnt/data/pchou3/ADCT_public/quspin-v1-unit-cca965be-contract-v2/site-packages"},
         "distribution": {
           "type": "object",
           "required": ["name", "normalized_name", "version", "metadata_path", "metadata_sha256"],
@@ -232,7 +232,7 @@
           "required": ["name", "origin", "origin_relative_path", "origin_sha256"],
           "properties": {
             "name": {"const": "quspin_ad"},
-            "origin": {"const": "/mnt/data/pchou3/ADCT_public/quspin-v1-unit-cca965be-246594e6/site-packages/quspin_ad/__init__.py"},
+            "origin": {"const": "/mnt/data/pchou3/ADCT_public/quspin-v1-unit-cca965be-contract-v2/site-packages/quspin_ad/__init__.py"},
             "origin_relative_path": {"const": "quspin_ad/__init__.py"},
             "origin_sha256": {"$ref": "#/$defs/sha256"}
           },

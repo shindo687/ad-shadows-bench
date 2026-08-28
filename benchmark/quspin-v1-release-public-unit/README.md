@@ -27,13 +27,20 @@ before any exact-wheel execution route may be authorized.
 
 ## Post-Stage-A successor
 
-The additive
-`post-stage-a-execution-contract-v1.json` authorizes exactly one complete,
+The active additive
+`post-stage-a-execution-contract-v2.json` authorizes exactly one complete,
 untimed 20-case raw observation only after a fresh Candidate-unseen review
 accepts the exact successor commit and that commit is the DSW3 benchmark
 checkout.  The historical Stage A `execution_authorized: false` fields remain
 correct for the Stage A assets themselves; they are not rewritten into a run
 receipt.
+
+Execution contract v1 remains historical and is superseded because its public
+root embedded a then-current benchmark commit prefix. V2 uses stable root
+`/mnt/data/pchou3/ADCT_public/quspin-v1-unit-cca965be-contract-v2`; unrelated
+later benchmark commits cannot change it. Exact reviewed benchmark commit/tree
+and exact v2 contract bytes are instead bound separately in every raw
+authorization receipt and rechecked against the clean execution checkout.
 
 The successor adds:
 
