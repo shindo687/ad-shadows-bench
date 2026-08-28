@@ -467,6 +467,22 @@ def test_benchmark_and_examiner_stage_cases_and_instantiate_against_support_tabl
     assert "does not publish hidden" in examiner
 
 
+def test_public_benchmark_keeps_execution_root_stable_across_repo_commits():
+    benchmark = skill("adct-public-benchmark")
+
+    for term in (
+        "code, data, and artifact commit, tree, and digest identities",
+        "receipt and authorization fields",
+        "stable job- and contract-version-scoped execution root",
+        "not derive the execution root from a moving branch tip or repository commit",
+        "Unrelated later repository commits do not invalidate that root",
+        "pre-start identity mismatch",
+        "non-consuming",
+        "fail closed",
+    ):
+        assert term in benchmark, term
+
+
 def test_registration_requires_independent_coverage_and_final_review():
     orchestrator = skill("adct-release-orchestrator")
     registration = skill("adct-registration-reviewer")
