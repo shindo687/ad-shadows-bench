@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "paper_original": "AutoDock Vina 1.2.5",
+  "protocol": {
+    "exhaustiveness": 32,
+    "protein_preparation": "YASARA 25.1.13 Clean > All at pH 7.4, followed by AutoDockTools 1.5.7 PDBQT conversion",
+    "ligand_preparation": "Open Babel 3.1.1 at pH 7.4 plus xTB 6.7.1 ALPB water optimization"
+  },
+  "redocking": [
+    {"target": "Acetylcholinesterase", "pdb": "6O4W", "chain": "B", "vina_pK": 7.61, "rmsd_A": 1.19},
+    {"target": "Tyrosine-protein kinase ABL2", "pdb": "2XYN", "chain": "C", "vina_pK": 5.99, "rmsd_A": 6.54},
+    {"target": "Carbonic anhydrase II", "pdb": "4HT2", "chain": "A", "vina_pK": 4.57, "rmsd_A": 6.78},
+    {"target": "SYK kinase", "pdb": "3EMG", "chain": "A", "vina_pK": 6.29, "rmsd_A": 1.04},
+    {"target": "Beta-secretase 1", "pdb": "4DJW", "chain": "B", "vina_pK": 5.95, "rmsd_A": 7.31},
+    {"target": "Cyclin-dependent kinase 2", "pdb": "1KE9", "chain": "A", "vina_pK": 6.52, "rmsd_A": 1.96},
+    {"target": "Adenosine A2a receptor", "pdb": "5OLH", "chain": "A", "vina_pK": 6.04, "rmsd_A": 8.33},
+    {"target": "Dopamine D3 receptor", "pdb": "7BVQ", "chain": "B", "vina_pK": 4.74, "rmsd_A": 6.23},
+    {"target": "HSP90alpha", "pdb": "4O09", "chain": "A", "vina_pK": 8.19, "rmsd_A": 0.95},
+    {"target": "HDAC 6", "pdb": "5EDU", "chain": "B", "vina_pK": 4.79, "rmsd_A": 7.30}
+  ],
+  "selected_syk": {
+    "pdb": "3EMG",
+    "chain": "A",
+    "ligand_resname": "685",
+    "center_A": [17.324, 40.930, 9.178],
+    "box_size_A": [22.0, 30.0, 26.0],
+    "experimental_ligands": 80,
+    "decoys": 400
+  },
+  "formal_acceptance": {
+    "near_native_rmsd_A_max": 2.0,
+    "vina_pK_abs_difference_max": 1.5,
+    "reason": "The prepared YASARA/AutoDockTools bytes were not published. This disclosed derived reconstruction uses Open Babel at pH 7.4 and therefore checks near-native recovery and bounded pK drift while retaining exact differences."
+  },
+  "published_csv_counts": {
+    "experimental_ligands": 13144,
+    "decoys": 4000,
+    "finite_vina_scores": 16960,
+    "observed_vina_failures": 184
+  },
+  "candidate_imports": 0,
+  "candidate_calls": 0
+}

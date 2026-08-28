@@ -1,0 +1,349 @@
+{
+  "absolute_confs": {
+    "A": {
+      "cache_score": [
+        10.718382528098712,
+        10.942843300399613,
+        -0.2244607723009014,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explicit_score": [
+        8.462848648091244,
+        8.687309420392145,
+        -0.2244607723009014,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "local_cache": 10.719091579618945,
+      "local_explicit": 8.404769635142863,
+      "positions": [
+        [
+          -18.977,
+          17.526,
+          131.73600000000002
+        ],
+        [
+          -11.795,
+          15.628,
+          127.23700000000001
+        ]
+      ],
+      "rotation_vectors": [
+        [
+          0.25,
+          -0.2,
+          0.15
+        ],
+        [
+          -0.2,
+          0.3,
+          0.1
+        ]
+      ]
+    },
+    "B": {
+      "cache_score": [
+        139.30880283955187,
+        139.45589465201002,
+        -0.14709181245812913,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explicit_score": [
+        138.19147634007902,
+        138.33856815253716,
+        -0.14709181245812913,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "local_cache": 139.3088018520619,
+      "local_explicit": 138.07684379304385,
+      "positions": [
+        [
+          -19.527,
+          18.076,
+          131.48600000000002
+        ],
+        [
+          -11.095,
+          15.378,
+          127.537
+        ]
+      ],
+      "rotation_vectors": [
+        [
+          0.5,
+          0.3,
+          0.4
+        ],
+        [
+          0.3,
+          -0.25,
+          0.5
+        ]
+      ]
+    },
+    "C": {
+      "cache_score": [
+        31.072914720713243,
+        32.61486689549052,
+        -1.5419521747772802,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explicit_score": [
+        28.789900473840973,
+        30.331852648618252,
+        -1.5419521747772802,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "local_cache": 31.072717951861087,
+      "local_explicit": 28.76994338274414,
+      "positions": [
+        [
+          -18.827,
+          18.176,
+          132.036
+        ],
+        [
+          -11.845,
+          14.878,
+          127.687
+        ]
+      ],
+      "rotation_vectors": [
+        [
+          -0.15,
+          0.25,
+          0.1
+        ],
+        [
+          0.2,
+          0.15,
+          -0.3
+        ]
+      ]
+    },
+    "initial": {
+      "cache_score": [
+        -19.471920357072452,
+        -18.49613722672605,
+        -0.9757831303464026,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explicit_score": [
+        -20.96417015968531,
+        -19.988387029338906,
+        -0.9757831303464026,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "local_cache": -19.471959142117502,
+      "local_explicit": -20.97394491806788,
+      "note": "initial pose: rotation vectors are exactly zero, outside the candidate absolute chart (norm > 1e-6 required); reproducible with the official vina==1.2.7 wheel by scoring the freshly parsed ligand pair",
+      "positions": [
+        [
+          -19.277,
+          17.726,
+          131.586
+        ],
+        [
+          -11.545,
+          15.278,
+          127.337
+        ]
+      ],
+      "rotation_vectors": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    }
+  },
+  "fixture": {
+    "coordinate_chart": "[lig0 position(3), lig0 rotation(3), lig1 position(3), lig1 rotation(3)]",
+    "force_even_voxels": false,
+    "initial_root_positions": [
+      [
+        -19.277,
+        17.726,
+        131.586
+      ],
+      [
+        -11.545,
+        15.278,
+        127.337
+      ]
+    ],
+    "ligand0_relative_path": "assets/5x72_ligand_p59_rigid.pdbqt",
+    "ligand0_sha256": "fb40e6af5745a0f0100a0dc358b24b458c25f384eafef3298dcfe80526e34d54",
+    "ligand1_relative_path": "assets/5x72_ligand_p69_rigid.pdbqt",
+    "ligand1_sha256": "98391668b297c3c36c4f9a6901b030bc564512b3a20e3bb018794e592a00cf92",
+    "map_center": [
+      -16.194111,
+      16.158132,
+      130.144553
+    ],
+    "map_rule": "union bbox of both ligands over initial pose + absolute confs A/B/C + left evaluation, +8 A padding, min 20 A per axis",
+    "map_size": [
+      34.050272,
+      27.321536,
+      25.431107
+    ],
+    "map_spacing": 0.5,
+    "receptor_relative_path": "assets/5x72_receptor_rigid.pdbqt",
+    "receptor_sha256": "f22dbfdd39288806b32e0467a5aef859e302a8baffe3013ed5de205fdc9d15ad",
+    "topology_stratum": "multiple_ligands"
+  },
+  "host": {
+    "build": "pristine vendored sources, -O2, gcc, vendored boost 1.85",
+    "commit": "8eb40404f4f45608acb3b01427587ac049f27c1f",
+    "probe": "host_probe.cpp (this directory)",
+    "software": "AutoDock Vina",
+    "tree": "0652dd53597524a3f114d7b41d4356685bdd1203",
+    "version": "1.2.7"
+  },
+  "left_conf": {
+    "base": [
+      {
+        "position": [
+          -19.177,
+          17.776,
+          131.506
+        ],
+        "rotation_vector": [
+          0.125,
+          -0.1,
+          0.075
+        ]
+      },
+      {
+        "position": [
+          -11.595,
+          15.178,
+          127.397
+        ],
+        "rotation_vector": [
+          -0.1,
+          0.15,
+          0.05
+        ]
+      }
+    ],
+    "cache_score": [
+      10.71838252809891,
+      10.942843300399812,
+      -0.2244607723009014,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "explicit_score": [
+      8.462848648091244,
+      8.687309420392145,
+      -0.2244607723009014,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "increment": [
+      {
+        "position": [
+          0.19999999999999998,
+          -0.25,
+          0.22999999999999998
+        ],
+        "rotation_vector": [
+          0.125,
+          -0.1,
+          0.075
+        ]
+      },
+      {
+        "position": [
+          -0.2,
+          0.44999999999999996,
+          -0.16
+        ],
+        "rotation_vector": [
+          -0.1,
+          0.15,
+          0.05
+        ]
+      }
+    ],
+    "local_cache": 10.71909157961906,
+    "local_explicit": 8.404769635142971
+  },
+  "purpose": "value-only functional preservation oracle (multiple_ligands stratum): original vina 1.2.7 scores at exact 12-coordinate configurations; no derivatives, no candidate code",
+  "sanity": {
+    "min_interligand_dist_by_pose": {
+      "absolute_A": 2.762,
+      "absolute_B": 6.05,
+      "absolute_C": 3.755,
+      "initial": 3.019,
+      "left": 2.762
+    },
+    "min_interligand_dist_initial": 3.019,
+    "min_ligand_receptor_heavy_dist": {
+      "p59": 2.538,
+      "p69": 2.796
+    }
+  },
+  "schema_version": "vina-paper-host-exact-conf-groundtruth-multi-v1",
+  "upstream": {
+    "commit": "3c65c0b3e6c2c1d183f6a175ecb65e3c5ba91645",
+    "license": "Apache-2.0 (repo root); PDB data public domain",
+    "path": "example/mulitple_ligands_docking/data",
+    "repository": "https://github.com/ccsb-scripps/AutoDock-Vina",
+    "sha256": {
+      "5x72_ligand_p59.sdf": "a476b0d62652664596801fc88024fbd756294e9e2faf9234c8d90c2288aaa373",
+      "5x72_ligand_p69.sdf": "e8c2df94d37439aa558f47eee8f20504d01d11b2d974bbb3cf3d9675a88b1ea1",
+      "5x72_receptorH.pdb": "0410354810d7f8ce6fa81d30747237c9c337fba977bb0b94b8f4e1e2a2d65b67"
+    },
+    "tutorial": "https://autodock-vina.readthedocs.io/en/latest/docking_multiple_ligands.html",
+    "urls": {
+      "5x72_ligand_p59.sdf": "https://raw.githubusercontent.com/ccsb-scripps/AutoDock-Vina/3c65c0b3e6c2c1d183f6a175ecb65e3c5ba91645/example/mulitple_ligands_docking/data/5x72_ligand_p59.sdf",
+      "5x72_ligand_p69.sdf": "https://raw.githubusercontent.com/ccsb-scripps/AutoDock-Vina/3c65c0b3e6c2c1d183f6a175ecb65e3c5ba91645/example/mulitple_ligands_docking/data/5x72_ligand_p69.sdf",
+      "5x72_receptorH.pdb": "https://raw.githubusercontent.com/ccsb-scripps/AutoDock-Vina/3c65c0b3e6c2c1d183f6a175ecb65e3c5ba91645/example/mulitple_ligands_docking/data/5x72_receptorH.pdb"
+    }
+  }
+}

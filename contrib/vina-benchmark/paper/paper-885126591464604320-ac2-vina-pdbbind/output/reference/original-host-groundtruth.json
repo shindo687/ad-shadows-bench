@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "case": "3udh",
+  "original_version": "1.2.7",
+  "original_commit": "8eb40404f4f45608acb3b01427587ac049f27c1f",
+  "original_tree": "0652dd53597524a3f114d7b41d4356685bdd1203",
+  "seed": 20260827,
+  "protocol": {
+    "cpu": 1,
+    "center_A": [0.0, 0.0, 0.0],
+    "box_size_A": [20.0, 20.0, 20.0],
+    "spacing_A": 0.375,
+    "exhaustiveness": 8,
+    "n_poses_requested": 100,
+    "energy_range_kcal_per_mol": 100.0
+  },
+  "fresh_metrics": {
+    "best_pose_rmsd_A": 0.364,
+    "best_cluster_min_rmsd_A": 0.364,
+    "best_five_clusters_min_rmsd_A": 0.364,
+    "all_poses_min_rmsd_A": 0.364,
+    "pose_count": 99,
+    "cluster_count": 72,
+    "best_affinity_kcal_per_mol": -7.393,
+    "native_total_score_kcal_per_mol": -7.464,
+    "best_score_minus_native_score_kcal_per_mol": 0.07100000000000062
+  },
+  "deterministic_result_sha256": {
+    "res.pdbqt": "7ac6e668d71b13195cfc79090543e3cfcbedef6fbb4239295697bc197d7883b1",
+    "result.dock4": "dadf0f69fdd0b456746ff901907d7b15173f31669a38b0329408e37b91cdd576",
+    "out-before-recluster.dock4": "e5cda4e93d1b52eacab7c90d882b03d106c3798ecf0a8388e3412987655a2f51",
+    "recl.dock4": "6f1c7eed6bfe6d69915c0946abf30a8d26c0b9a305b37d67a6e7dbbbd90e087d"
+  },
+  "repeat_validation": {
+    "runs": 2,
+    "res_pdbqt_hash_equal": true,
+    "fresh_metrics_equal": true
+  },
+  "candidate_imports": 0,
+  "candidate_calls": 0
+}

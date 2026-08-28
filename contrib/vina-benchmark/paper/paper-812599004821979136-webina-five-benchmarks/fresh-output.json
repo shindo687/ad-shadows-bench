@@ -1,0 +1,699 @@
+{
+  "candidate_calls": 0,
+  "candidate_imports": 0,
+  "doi": "10.1093/bioinformatics/btaa579",
+  "evidence_class": "strict_paper_reproduction",
+  "failed_or_drifted_system_count": 1,
+  "original": {
+    "commit": "8eb40404f4f45608acb3b01427587ac049f27c1f",
+    "software": "AutoDock Vina",
+    "tree": "0652dd53597524a3f114d7b41d4356685bdd1203",
+    "version": "1.2.7",
+    "wheel_sha256": "cfde01eae3b2163bd8b6e421659f0fabaa47794e868fcd0d29d9ed8292504d85"
+  },
+  "paper_id": "812599004821979136",
+  "passed_system_count": 4,
+  "resource": {
+    "peak_rss_KiB": 657832,
+    "process_cpu_seconds": 167.518526028,
+    "total_wall_seconds": 181.0251040869989
+  },
+  "rmsd_method": "element-labelled molecular-graph isomorphism heavy-atom RMSD without coordinate alignment in the fixed receptor frame; all crystal copies and automorphisms tested",
+  "schema_version": 1,
+  "scientific_task": "five clinical-drug protein-ligand redocking benchmarks",
+  "status": "PARTIAL",
+  "systems": [
+    {
+      "checks": {
+        "energies_sorted": true,
+        "finite": true,
+        "pose_count": true,
+        "rmsd_consistent": true,
+        "score_consistent": true
+      },
+      "fresh": {
+        "best_pose_graph_symmetry_rmsd_A": 0.6177271927116249,
+        "best_reference_chain": "A",
+        "best_reference_resid": "682",
+        "best_score_kcal_per_mol": -12.024,
+        "energies": [
+          [
+            -12.024,
+            -15.187,
+            -0.433,
+            3.163,
+            -0.433
+          ],
+          [
+            -10.666,
+            -13.084,
+            -0.822,
+            2.806,
+            -0.433
+          ],
+          [
+            -10.16,
+            -12.474,
+            -0.792,
+            2.673,
+            -0.433
+          ],
+          [
+            -9.439,
+            -12.267,
+            -0.088,
+            2.483,
+            -0.433
+          ],
+          [
+            -8.494,
+            -12.533,
+            1.372,
+            2.235,
+            -0.433
+          ],
+          [
+            -7.728,
+            -10.865,
+            0.671,
+            2.033,
+            -0.433
+          ],
+          [
+            -2.147,
+            -2.627,
+            -0.518,
+            0.565,
+            -0.433
+          ],
+          [
+            0.738,
+            0.292,
+            0.207,
+            -0.194,
+            -0.433
+          ],
+          [
+            2.079,
+            1.711,
+            0.482,
+            -0.547,
+            -0.433
+          ]
+        ],
+        "pose_count": 9,
+        "rmsd_atom_count": 26
+      },
+      "fresh_minus_published": {
+        "rmsd_A": 0.01772719271162493,
+        "score_kcal_per_mol": -0.023999999999999133
+      },
+      "ligand": "celecoxib",
+      "output_sha256": "45b161b7d4b4447e9c0c54e02f27827b946d8cd4c3747776e0fdec9610e0405a",
+      "pdb": "3LN1",
+      "protocol": {
+        "box_size_A": [
+          20.0,
+          20.0,
+          20.0
+        ],
+        "center_A": [
+          30.98857692,
+          -22.28361538,
+          -16.50723077
+        ],
+        "cpu": 1,
+        "exhaustiveness": 8,
+        "seed": 123456789,
+        "spacing_A": 0.375
+      },
+      "published": {
+        "ligand": "celecoxib",
+        "pdb": "3LN1",
+        "rmsd_A": 0.6,
+        "score_kcal_per_mol": -12.0,
+        "time_s": 8.9
+      },
+      "reference_comparisons": [
+        {
+          "atom_count": 26,
+          "chain": "A",
+          "isomorphism_count": 48,
+          "resid": "682",
+          "rmsd_A": 0.6177271927116249
+        },
+        {
+          "atom_count": 26,
+          "chain": "B",
+          "isomorphism_count": 48,
+          "resid": "682",
+          "rmsd_A": 48.39671252106029
+        },
+        {
+          "atom_count": 26,
+          "chain": "C",
+          "isomorphism_count": 48,
+          "resid": "682",
+          "rmsd_A": 74.9454573734998
+        },
+        {
+          "atom_count": 26,
+          "chain": "D",
+          "isomorphism_count": 48,
+          "resid": "682",
+          "rmsd_A": 77.79492943259912
+        }
+      ],
+      "resource": {
+        "dock_wall_seconds": 14.900396598000953,
+        "map_wall_seconds": 0.5144175039968104
+      },
+      "system_status": "PASS"
+    },
+    {
+      "checks": {
+        "energies_sorted": true,
+        "finite": true,
+        "pose_count": true,
+        "rmsd_consistent": false,
+        "score_consistent": false
+      },
+      "fresh": {
+        "best_pose_graph_symmetry_rmsd_A": 5.930743274621967,
+        "best_reference_chain": "C",
+        "best_reference_resid": "502",
+        "best_score_kcal_per_mol": -7.644,
+        "energies": [
+          [
+            -7.644,
+            -8.314,
+            1.085,
+            0.67,
+            1.085
+          ],
+          [
+            -7.643,
+            -6.773,
+            -0.455,
+            0.67,
+            1.085
+          ],
+          [
+            -7.443,
+            -6.551,
+            -0.459,
+            0.653,
+            1.085
+          ],
+          [
+            -7.432,
+            -6.543,
+            -0.455,
+            0.652,
+            1.085
+          ],
+          [
+            -7.309,
+            -6.418,
+            -0.447,
+            0.641,
+            1.085
+          ],
+          [
+            -7.257,
+            -6.339,
+            -0.469,
+            0.636,
+            1.085
+          ],
+          [
+            -6.966,
+            -6.059,
+            -0.432,
+            0.611,
+            1.085
+          ],
+          [
+            -6.937,
+            -6.012,
+            -0.448,
+            0.608,
+            1.085
+          ],
+          [
+            -6.897,
+            -6.002,
+            -0.415,
+            0.605,
+            1.085
+          ]
+        ],
+        "pose_count": 9,
+        "rmsd_atom_count": 19
+      },
+      "fresh_minus_published": {
+        "rmsd_A": 3.6307432746219668,
+        "score_kcal_per_mol": -1.1440000000000001
+      },
+      "ligand": "S-lenalidomide",
+      "output_sha256": "8aecdfd7d62dfe97f55737c91352e3201e223cb14c5710899de9441c2ff116fe",
+      "pdb": "4TZ4",
+      "protocol": {
+        "box_size_A": [
+          20.0,
+          20.0,
+          20.0
+        ],
+        "center_A": [
+          -45.4991,
+          55.52895,
+          -94.9417
+        ],
+        "cpu": 1,
+        "exhaustiveness": 8,
+        "seed": 123456789,
+        "spacing_A": 0.375
+      },
+      "published": {
+        "ligand": "S-lenalidomide",
+        "pdb": "4TZ4",
+        "rmsd_A": 2.3,
+        "score_kcal_per_mol": -6.5,
+        "time_s": 4.0
+      },
+      "reference_comparisons": [
+        {
+          "atom_count": 19,
+          "chain": "C",
+          "isomorphism_count": 1,
+          "resid": "502",
+          "rmsd_A": 5.930743274621967
+        }
+      ],
+      "resource": {
+        "dock_wall_seconds": 7.1611874279988115,
+        "map_wall_seconds": 0.30822792400067556
+      },
+      "system_status": "REPRODUCIBILITY_DRIFT"
+    },
+    {
+      "checks": {
+        "energies_sorted": true,
+        "finite": true,
+        "pose_count": true,
+        "rmsd_consistent": true,
+        "score_consistent": true
+      },
+      "fresh": {
+        "best_pose_graph_symmetry_rmsd_A": 1.3227176791831015,
+        "best_reference_chain": "A",
+        "best_reference_resid": "298",
+        "best_score_kcal_per_mol": -10.085,
+        "energies": [
+          [
+            -10.085,
+            -13.032,
+            -1.253,
+            2.948,
+            -1.253
+          ],
+          [
+            -8.279,
+            -10.801,
+            -1.15,
+            2.42,
+            -1.253
+          ],
+          [
+            -7.519,
+            -10.786,
+            -0.184,
+            2.198,
+            -1.253
+          ],
+          [
+            -7.432,
+            -9.587,
+            -1.27,
+            2.172,
+            -1.253
+          ],
+          [
+            -7.336,
+            -10.053,
+            -0.68,
+            2.144,
+            -1.253
+          ],
+          [
+            -7.286,
+            -9.758,
+            -0.91,
+            2.13,
+            -1.253
+          ],
+          [
+            -7.247,
+            -9.403,
+            -1.214,
+            2.118,
+            -1.253
+          ],
+          [
+            -7.203,
+            -9.461,
+            -1.1,
+            2.105,
+            -1.253
+          ],
+          [
+            -7.103,
+            -9.283,
+            -1.149,
+            2.076,
+            -1.253
+          ]
+        ],
+        "pose_count": 9,
+        "rmsd_atom_count": 34
+      },
+      "fresh_minus_published": {
+        "rmsd_A": 0.022717679183101414,
+        "score_kcal_per_mol": 0.014999999999998792
+      },
+      "ligand": "apixaban",
+      "output_sha256": "4f14986c4fb8db74065b86649d854d3dadeb0cbc1689efdaacd7752f976b9f21",
+      "pdb": "2P16",
+      "protocol": {
+        "box_size_A": [
+          20.0,
+          20.0,
+          20.0
+        ],
+        "center_A": [
+          7.48497143,
+          43.97488571,
+          62.17711429
+        ],
+        "cpu": 1,
+        "exhaustiveness": 8,
+        "seed": 123456789,
+        "spacing_A": 0.375
+      },
+      "published": {
+        "ligand": "apixaban",
+        "pdb": "2P16",
+        "rmsd_A": 1.3,
+        "score_kcal_per_mol": -10.1,
+        "time_s": 14.3
+      },
+      "reference_comparisons": [
+        {
+          "atom_count": 34,
+          "chain": "A",
+          "isomorphism_count": 4,
+          "resid": "298",
+          "rmsd_A": 1.3227176791831015
+        }
+      ],
+      "resource": {
+        "dock_wall_seconds": 25.421846432000166,
+        "map_wall_seconds": 0.36865545800174004
+      },
+      "system_status": "PASS"
+    },
+    {
+      "checks": {
+        "energies_sorted": true,
+        "finite": true,
+        "pose_count": true,
+        "rmsd_consistent": true,
+        "score_consistent": true
+      },
+      "fresh": {
+        "best_pose_graph_symmetry_rmsd_A": 0.9981651651754319,
+        "best_reference_chain": "A",
+        "best_reference_resid": "2",
+        "best_score_kcal_per_mol": -8.285,
+        "energies": [
+          [
+            -8.285,
+            -13.613,
+            -1.609,
+            5.328,
+            -1.609
+          ],
+          [
+            -7.996,
+            -12.684,
+            -2.063,
+            5.142,
+            -1.609
+          ],
+          [
+            -7.928,
+            -12.545,
+            -2.09,
+            5.098,
+            -1.609
+          ],
+          [
+            -7.537,
+            -11.97,
+            -2.022,
+            4.847,
+            -1.609
+          ],
+          [
+            -7.511,
+            -11.47,
+            -2.48,
+            4.83,
+            -1.609
+          ],
+          [
+            -7.218,
+            -11.531,
+            -1.938,
+            4.642,
+            -1.609
+          ],
+          [
+            -7.141,
+            -11.236,
+            -2.106,
+            4.592,
+            -1.609
+          ],
+          [
+            -6.92,
+            -10.918,
+            -2.06,
+            4.45,
+            -1.609
+          ],
+          [
+            -6.831,
+            -11.178,
+            -1.654,
+            4.393,
+            -1.609
+          ]
+        ],
+        "pose_count": 9,
+        "rmsd_atom_count": 33
+      },
+      "fresh_minus_published": {
+        "rmsd_A": 0.1981651651754318,
+        "score_kcal_per_mol": -0.1850000000000005
+      },
+      "ligand": "rosuvastatin",
+      "output_sha256": "be117f0ef1dfe88a348853a7b6c6adff3ef0adbad441003716dcdad8538b396e",
+      "pdb": "1HWL",
+      "protocol": {
+        "box_size_A": [
+          20.0,
+          20.0,
+          20.0
+        ],
+        "center_A": [
+          17.35687879,
+          7.5200303,
+          14.92545455
+        ],
+        "cpu": 1,
+        "exhaustiveness": 8,
+        "seed": 123456789,
+        "spacing_A": 0.375
+      },
+      "published": {
+        "ligand": "rosuvastatin",
+        "pdb": "1HWL",
+        "rmsd_A": 0.8,
+        "score_kcal_per_mol": -8.1,
+        "time_s": 22.3
+      },
+      "reference_comparisons": [
+        {
+          "atom_count": 33,
+          "chain": "A",
+          "isomorphism_count": 16,
+          "resid": "2",
+          "rmsd_A": 0.9981651651754319
+        },
+        {
+          "atom_count": 33,
+          "chain": "B",
+          "isomorphism_count": 16,
+          "resid": "1",
+          "rmsd_A": 34.82592549271652
+        },
+        {
+          "atom_count": 33,
+          "chain": "C",
+          "isomorphism_count": 16,
+          "resid": "4",
+          "rmsd_A": 41.65376300509773
+        },
+        {
+          "atom_count": 33,
+          "chain": "D",
+          "isomorphism_count": 16,
+          "resid": "3",
+          "rmsd_A": 47.817195885618766
+        }
+      ],
+      "resource": {
+        "dock_wall_seconds": 48.92879656600053,
+        "map_wall_seconds": 0.4193446050012426
+      },
+      "system_status": "PASS"
+    },
+    {
+      "checks": {
+        "energies_sorted": true,
+        "finite": true,
+        "pose_count": true,
+        "rmsd_consistent": true,
+        "score_consistent": true
+      },
+      "fresh": {
+        "best_pose_graph_symmetry_rmsd_A": 2.2595479636422855,
+        "best_reference_chain": "A",
+        "best_reference_resid": "201",
+        "best_score_kcal_per_mol": -9.842,
+        "energies": [
+          [
+            -9.842,
+            -17.321,
+            -1.617,
+            7.479,
+            -1.617
+          ],
+          [
+            -9.797,
+            -17.212,
+            -1.648,
+            7.446,
+            -1.617
+          ],
+          [
+            -9.697,
+            -15.973,
+            -2.712,
+            7.37,
+            -1.617
+          ],
+          [
+            -9.651,
+            -16.767,
+            -1.836,
+            7.335,
+            -1.617
+          ],
+          [
+            -9.565,
+            -16.557,
+            -1.894,
+            7.269,
+            -1.617
+          ],
+          [
+            -9.432,
+            -15.848,
+            -2.37,
+            7.168,
+            -1.617
+          ],
+          [
+            -9.23,
+            -15.409,
+            -2.453,
+            7.014,
+            -1.617
+          ],
+          [
+            -9.162,
+            -15.692,
+            -2.05,
+            6.963,
+            -1.617
+          ],
+          [
+            -9.105,
+            -15.391,
+            -2.25,
+            6.92,
+            -1.617
+          ]
+        ],
+        "pose_count": 9,
+        "rmsd_atom_count": 38
+      },
+      "fresh_minus_published": {
+        "rmsd_A": -0.04045203635771433,
+        "score_kcal_per_mol": 0.05799999999999983
+      },
+      "ligand": "darunavir",
+      "output_sha256": "8e3d0d34dba6bbbdf92462939a947f1a549566a10527ffc3bfe2fa9cd29232b2",
+      "pdb": "4LL3",
+      "protocol": {
+        "box_size_A": [
+          20.0,
+          20.0,
+          20.0
+        ],
+        "center_A": [
+          -9.81455263,
+          15.20044737,
+          26.96442105
+        ],
+        "cpu": 1,
+        "exhaustiveness": 8,
+        "seed": 123456789,
+        "spacing_A": 0.375
+      },
+      "published": {
+        "ligand": "darunavir",
+        "pdb": "4LL3",
+        "rmsd_A": 2.3,
+        "score_kcal_per_mol": -9.9,
+        "time_s": 45.0
+      },
+      "reference_comparisons": [
+        {
+          "atom_count": 38,
+          "chain": "A",
+          "isomorphism_count": 16,
+          "resid": "201",
+          "rmsd_A": 2.2595479636422855
+        }
+      ],
+      "resource": {
+        "dock_wall_seconds": 81.20670066000093,
+        "map_wall_seconds": 0.469878140000219
+      },
+      "system_status": "PASS"
+    }
+  ]
+}

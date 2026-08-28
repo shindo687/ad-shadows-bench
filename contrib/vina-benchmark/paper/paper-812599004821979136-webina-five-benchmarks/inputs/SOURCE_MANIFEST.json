@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "paper_id": "812599004821979136",
+  "doi": "10.1093/bioinformatics/btaa579",
+  "pmcid": "PMC7575045",
+  "source_repository": "https://github.com/durrantlab/webina",
+  "repository_commit": "3fd87d2c4bc469dd8f4737218e7c174060fdb49f",
+  "repository_commit_role": "First manuscript-assets commit; adds the example files from the paper",
+  "files": [
+    {
+      "path": "webina-paper-assets-3fd87d2c.tar.gz",
+      "bytes": 1268076,
+      "sha256": "a5cb9f033a1cb3f912d10e491f85e012300bc6d749ab6dcab1a296327cf1b45f",
+      "members": 38
+    },
+    {
+      "path": "PMC7575045-fullTextXML.xml",
+      "bytes": 31237,
+      "sha256": "604a6c56d82645a75142543d4a3d43bd493cfd76fec893aad920413c46c505e3"
+    },
+    {
+      "path": "btaa579-supplementary-data.pdf",
+      "bytes": 5871971,
+      "sha256": "fd6f5496ba8b9b28d442d3b87c1ecf13760fceff726e0dedc4e09a3e405c865f"
+    }
+  ],
+  "crystal_structures": {
+    "1HWL.pdb": "dbf8d06e48681293965fa9306eb2e01abec8c6567138c7c57a80bc8b7ba9d6cf",
+    "2P16.pdb": "00ee06bbd8635d732edc7a5acd3ba255d8489976a8a382fd51cf295cdb229905",
+    "3LN1.pdb": "0276c4466dd9b4d0a23439c7432f789ec8e4d983d7cc7a50cfaaf1c35fa05262",
+    "4LL3.pdb": "caa7b9657178921ecf4eaf2979d18c254d872b7ad11b98fdc4233ce689766416",
+    "4TZ4.pdb": "449e19826ad726070a1ac50fe660dfbc3aac2194f1997e7e5fdd9f689ce54020"
+  },
+  "versioned_4tz4_diagnostic": {
+    "source": "https://files-versioned.wwpdb.org/pdb_versioned/views/all/coordinates/mmcif/tz/pdb_00004tz4/pdb_00004tz4_xyz_v1.cif.gz",
+    "cif_gz_sha256": "c5f1443ad73d0a1034c819c77b0a296d56e0d897582f38f67bcf685d67436667",
+    "converted_pdb_sha256": "e4835044ab50f275be29a37f8850d8a187197e6aa84022eb56385ea3ca563f3c",
+    "lvY_heavy_atom_coordinate_max_abs_difference_vs_current_A": 0.0,
+    "lvY_heavy_atom_rmsd_vs_current_A": 0.0
+  },
+  "licence": "Apache-2.0 for the Webina repository; RCSB PDB structures retain their source terms",
+  "candidate_imports": 0,
+  "candidate_calls": 0
+}
