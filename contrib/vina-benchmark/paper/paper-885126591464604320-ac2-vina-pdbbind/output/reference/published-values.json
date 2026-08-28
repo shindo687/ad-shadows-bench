@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "paper_id": "885126591464604320",
+  "doi": "10.1021/acs.jcim.3c00054",
+  "data_doi": "10.5281/zenodo.7940100",
+  "source_member": "Results/PDBbind-core-v2016/VINA/redock/run_8e.csv",
+  "case": "3udh",
+  "published_software": {
+    "name": "AutoDock Vina",
+    "version": "1.2.3"
+  },
+  "published_protocol": {
+    "receptor": "protein.pdbqt",
+    "ligand": "lig-rand.pdbqt",
+    "reference_ligand": "lig.mol2",
+    "center_A": [0.0, 0.0, 0.0],
+    "box_size_A": [20.0, 20.0, 20.0],
+    "cpu": 1,
+    "exhaustiveness": 8,
+    "num_modes": 100,
+    "energy_range_kcal_per_mol": 100.0,
+    "random_seed": null
+  },
+  "published_values": {
+    "best_pose_rmsd_A": 0.34,
+    "best_cluster_min_rmsd_A": 0.34,
+    "best_five_clusters_min_rmsd_A": 0.34,
+    "all_poses_min_rmsd_A": 0.34,
+    "best_score_minus_native_score_kcal_per_mol": 0.06,
+    "pose_count": 98,
+    "cpu_time_min": 0.05
+  },
+  "formal_acceptance": {
+    "reason": "The paper did not publish its Vina random seed and used Vina 1.2.3, while this campaign pins 1.2.7. The formal scientific criterion is recovery of a near-native best pose, with exact numerical differences retained rather than hidden.",
+    "best_pose_rmsd_A_max": 2.0,
+    "best_cluster_min_rmsd_A_max": 2.0,
+    "best_five_clusters_min_rmsd_A_max": 2.0,
+    "all_poses_min_rmsd_A_max": 2.0,
+    "best_score_minus_native_abs_difference_kcal_per_mol_max": 1.0,
+    "pose_count_min": 80,
+    "pose_count_max": 100
+  },
+  "candidate_imports": 0,
+  "candidate_calls": 0
+}

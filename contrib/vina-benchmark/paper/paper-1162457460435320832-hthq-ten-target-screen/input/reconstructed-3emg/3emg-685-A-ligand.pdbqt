@@ -1,0 +1,61 @@
+REMARK  Name = 3emg-685-A-ligand.pdb
+REMARK  10 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: C1_1  and  C2_2
+REMARK    2  A    between atoms: C2_2  and  C4_3
+REMARK    3  A    between atoms: C2_2  and  N6_5
+REMARK    4  A    between atoms: C4_3  and  O5_4
+REMARK    5  A    between atoms: C7_6  and  C9_8
+REMARK    6  A    between atoms: C11_10  and  C15_14
+REMARK    7  A    between atoms: C13_12  and  C14_13
+REMARK    8  A    between atoms: N20_19  and  C21_20
+REMARK    9  A    between atoms: C23_22  and  C24_23
+REMARK   10  A    between atoms: C26_25  and  C27_26
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  C15 685 A 685      11.504  42.585  12.269  0.00  0.00    +0.000 C 
+ATOM      2  C16 685 A 685      10.430  42.718  13.144  0.00  0.00    +0.000 C 
+ATOM      3  C17 685 A 685      10.541  43.654  14.157  0.00  0.00    +0.000 C 
+ATOM      4  N18 685 A 685      11.627  44.410  14.327  0.00  0.00    +0.000 NA
+ATOM      5  C19 685 A 685      12.643  44.195  13.449  0.00  0.00    +0.000 C 
+ATOM      6  N20 685 A 685      13.766  44.952  13.634  0.00  0.00    +0.000 N 
+ATOM      7  N29 685 A 685      12.615  43.315  12.427  0.00  0.00    +0.000 NA
+ATOM      8  H   685 A 685      13.694  45.623  14.351  0.00  0.00    +0.000 HD
+ENDROOT
+BRANCH   6   9
+ATOM      9  C21 685 A 685      15.016  44.934  12.968  0.00  0.00    +0.000 A 
+ATOM     10  C22 685 A 685      15.315  44.164  11.848  0.00  0.00    +0.000 A 
+ATOM     11  C23 685 A 685      16.591  44.178  11.281  0.00  0.00    +0.000 A 
+ATOM     12  C24 685 A 685      16.890  43.341  10.059  0.00  0.00    +0.000 C 
+ATOM     13  C25 685 A 685      17.570  44.984  11.853  0.00  0.00    +0.000 A 
+ATOM     14  C26 685 A 685      17.305  45.764  12.970  0.00  0.00    +0.000 A 
+ATOM     15  C27 685 A 685      18.371  46.628  13.608  0.00  0.00    +0.000 C 
+ATOM     16  C28 685 A 685      16.026  45.720  13.517  0.00  0.00    +0.000 A 
+ENDBRANCH   6   9
+BRANCH   1  19
+ATOM     17  C9  685 A 685      12.126  40.215   9.285  0.00  0.00    +0.000 A 
+ATOM     18  S10 685 A 685      12.785  41.515  10.117  0.00  0.00    +0.000 S 
+ATOM     19  C11 685 A 685      11.496  41.610  11.179  0.00  0.00    +0.000 A 
+ATOM     20  N12 685 A 685      10.576  40.675  10.948  0.00  0.00    +0.000 NA
+ATOM     21  C13 685 A 685      10.899  39.899   9.828  0.00  0.00    +0.000 A 
+ATOM     22  C14 685 A 685       9.986  38.794   9.413  0.00  0.00    +0.000 C 
+BRANCH  17  24
+ATOM     23  N6  685 A 685      14.072  39.751   7.987  0.00  0.00    +0.000 N 
+ATOM     24  C7  685 A 685      12.753  39.612   8.104  0.00  0.00    +0.000 C 
+ATOM     25  O8  685 A 685      12.082  39.019   7.256  0.00  0.00    +0.000 OA
+ATOM     26  H   685 A 685      14.545  40.324   8.633  0.00  0.00    +0.000 HD
+BRANCH  23  28
+ATOM     27  C1  685 A 685      16.092  39.882   6.597  0.00  0.00    +0.000 C 
+ATOM     28  C2  685 A 685      14.847  39.087   6.938  0.00  0.00    +0.000 C 
+BRANCH  28  29
+ATOM     29  C4  685 A 685      15.199  37.691   7.365  0.00  0.00    +0.000 C 
+BRANCH  29  30
+ATOM     30  O5  685 A 685      15.383  36.928   6.182  0.00  0.00    +0.000 OA
+ATOM     31  H   685 A 685      16.088  37.326   5.647  0.00  0.00    +0.000 HD
+ENDBRANCH  29  30
+ENDBRANCH  28  29
+ENDBRANCH  23  28
+ENDBRANCH  17  24
+ENDBRANCH   1  19
+TORSDOF 6
