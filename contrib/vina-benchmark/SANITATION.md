@@ -10,6 +10,8 @@ the scientific content of the retained source files.
 - proposal paths: 69
 - Candidate imports/calls/runs during sanitation: `0/0/0`
 - original-Host replay during sanitation: `NOT_RUN`
+- delivery classification: `NON_RUNNABLE_HISTORICAL_EVIDENCE_SNAPSHOT`
+- runnable cases in the sanitized tree: `0`
 
 Removed classes: ELF executables, embedded PDF/archive files, caches/build
 outputs, duplicate extracted inputs, files with no retained redistribution
@@ -31,3 +33,6 @@ python contrib/vina-benchmark/tests/test_sanitized_collection.py
 ```
 
 The 11 checks are repository-hygiene checks, not scientific replay tests.
+They also assert that the three removed source runners and all declared missing
+runtime assets remain absent, and that no retained Python file is advertised as
+a runnable case.

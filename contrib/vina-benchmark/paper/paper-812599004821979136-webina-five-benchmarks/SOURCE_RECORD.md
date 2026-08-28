@@ -1,5 +1,10 @@
 # 来源记录：Webina 论文的五个原版 Vina 重对接基准
 
+> **Sanitized snapshot boundary:** non-runnable historical evidence only.
+> The retained `runtests.py` requires the removed
+> `inputs/webina-paper-assets-3fd87d2c.tar.gz`. The historical body below is
+> not a current replay or runnable-delivery claim.
+
 - Status: `partial_replay`
 - Evidence class: `strict_paper_reproduction_target`
 - Executor: `runtests.py`

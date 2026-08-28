@@ -1,5 +1,9 @@
 # 来源记录：AC2 论文中的 AutoDock Vina/PDBbind 基准
 
+> **Sanitized snapshot boundary:** non-runnable historical evidence only.
+> This tree omits this case's `runtests.py`, result archive, and compiled
+> post-processing helper. The historical body below is not a current replay.
+
 论文：DOI: 10.1021/acs.jcim.3c00054；paper ID: 885126591464604320
 
 - Status: `host_replayed`

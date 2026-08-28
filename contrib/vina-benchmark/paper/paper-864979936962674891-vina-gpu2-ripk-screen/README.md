@@ -1,5 +1,9 @@
 # 来源记录：Vina-GPU 2.0 论文的原版 Vina 大规模对照
 
+> **Sanitized snapshot boundary:** non-runnable historical evidence only.
+> This tree omits this case's `runtests.py` and required source archive. The
+> retained `case_runner.py` is not a runnable entry point in this snapshot.
+
 论文：DOI: 10.1021/acs.jcim.2c01504；paper ID: 864979936962674891
 
 - Status: `host_replayed`

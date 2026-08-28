@@ -1,5 +1,10 @@
 # 来源记录：HTHQ-GNINA 论文中的十靶点原版 Vina 筛选
 
+> **Sanitized snapshot boundary:** non-runnable historical evidence only.
+> This tree omits this case's `runtests.py` and required reconstruction manifest.
+> The historical body below is preserved as source evidence, not a current
+> replay or runnable-delivery claim.
+
 论文：DOI: 10.3390/molecules30163361；paper ID: 1162457460435320832
 
 - Status: `host_replayed`

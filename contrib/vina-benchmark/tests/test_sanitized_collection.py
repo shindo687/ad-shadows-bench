@@ -3,7 +3,6 @@
 
 from __future__ import annotations
 
-import hashlib
 import json
 from pathlib import Path
 import re
@@ -16,10 +15,6 @@ MANIFEST = ROOT / "collection-metadata" / "SANITIZED_MANIFEST.json"
 
 def files() -> list[Path]:
     return sorted(path for path in ROOT.rglob("*") if path.is_file())
-
-
-def sha256(relative: str) -> str:
-    return hashlib.sha256((ROOT / relative).read_bytes()).hexdigest()
 
 
 class SanitizedCollectionTests(unittest.TestCase):
@@ -78,25 +73,34 @@ class SanitizedCollectionTests(unittest.TestCase):
         ]
         self.assertTrue(all((ROOT / path).is_file() for path in required))
 
-    def test_09_selected_claim_files_match_source_bytes(self):
-        expected = {
-            "README.md": "366c31d8805d3c3b2d01d3d29c1d0ca03dd8a6fd00fdcde1e4f9ff7a19de3ba9",
-            "paper/paper-1162457460435320832-hthq-ten-target-screen/README.md": "6069973a5047e3357cc8dcfc191fa188e3074aaf45deb83d9fdc4d6a029489ef",
-            "paper/paper-812599004821979136-webina-five-benchmarks/SOURCE_RECORD.md": "faa04c6dc54ab49b4350479d6c9d9fc6d10dea6446434a9d6ecb26fa87f87234",
-            "paper/paper-864979936962674891-vina-gpu2-ripk-screen/README.md": "92266dd31991798f911afd508fe593fc2fa781c715f025f1b192a748a942ff1a",
-            "paper/paper-885126591464604320-ac2-vina-pdbbind/README.md": "2c9b2b6c1943aa095d02412987fdc3cca2c7483d83184a623fca541ee736f8f9"
-        }
-        self.assertEqual({path: sha256(path) for path in expected}, expected)
+    def test_09_case_claim_files_are_fail_closed(self):
+        claims = [
+            "README.md",
+            "paper/paper-1162457460435320832-hthq-ten-target-screen/README.md",
+            "paper/paper-812599004821979136-webina-five-benchmarks/SOURCE_RECORD.md",
+            "paper/paper-864979936962674891-vina-gpu2-ripk-screen/README.md",
+            "paper/paper-885126591464604320-ac2-vina-pdbbind/README.md"
+        ]
+        marker = "non-runnable historical evidence"
+        self.assertTrue(all(marker in (ROOT / path).read_text(encoding="utf-8").lower() for path in claims))
 
     def test_10_stored_partial_marker_is_preserved(self):
         path = ROOT / "paper/paper-812599004821979136-webina-five-benchmarks/fresh-output.json"
         self.assertEqual(json.loads(path.read_text(encoding="utf-8"))["status"], "PARTIAL")
 
-    def test_11_black_box_test_outcomes_are_recorded(self):
-        rows = json.loads(MANIFEST.read_text(encoding="utf-8"))["black_box_source_test_runs"]
+    def test_11_black_box_outcomes_and_non_runnable_contract(self):
+        data = json.loads(MANIFEST.read_text(encoding="utf-8"))
+        rows = data["black_box_source_test_runs"]
         self.assertEqual(len(rows), 4)
         self.assertTrue(all(row["exit_code"] == 1 for row in rows))
         self.assertTrue(all(row["blocker"].startswith("ModuleNotFoundError:") for row in rows))
+        contract = data["delivery_contract"]
+        self.assertEqual(contract["classification"], "NON_RUNNABLE_HISTORICAL_EVIDENCE_SNAPSHOT")
+        self.assertEqual(contract["runnable_cases"], [])
+        self.assertFalse(contract["retained_python_files_are_runnable_entrypoints"])
+        self.assertTrue(all(not (ROOT / path).exists() for path in contract["absent_runners"]))
+        self.assertTrue(all(not (ROOT / path).exists() for path in contract["absent_required_assets"]))
+        self.assertTrue(all((ROOT / path).is_file() for path in contract["retained_non_runnable_python"]))
 
 
 if __name__ == "__main__":
