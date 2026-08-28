@@ -1,0 +1,62 @@
+{
+  "problem_id": "ADBC-QUSPIN-07",
+  "workflow_id": "QUSPIN-WF-04",
+  "source_script": "examples/scripts/example5.py",
+  "source_commit": "f0a5bf4adeb84a12855760059ee20078d2aa0d63",
+  "source_script_sha256": "1c29fb8e981e0de181c264d6c25df18b06d5b2bd8a992a38c310ec0e6cec1337",
+  "source_tree": "ff0516a4ef8a97222c470569bc83a80d9a8f3cfb",
+  "paper_source": {
+    "doi": "10.21468/SciPostPhys.7.2.020",
+    "arxiv": "1804.06782v3",
+    "source_archive_sha256": "9dd0ead29d57aeb2b753584838acf0c625bffc44496c65269f0f8bd0026882c7",
+    "main_tex_sha256": "6721755beddb8b96c3232a37a9a750fead6abf493affb0c6768db76749b9a04b",
+    "ancillary_example5_sha256": "c2dfa2e8fd71e9017273c3c90bcc6cf329f590b5ec85b70dcdf5f1c9521667e9",
+    "ssh_spectrum_pdf_sha256": "fa41a191ff13083b08b336f573b1f7e5a25211b2c2f62b54cfcce7bb3b916350",
+    "ssh_correlator_pdf_sha256": "94b0cac3e847b3de047421a82aa51736848b1b3d94f2b054b652f355cee1bd75"
+  },
+  "source_task": {
+    "repo": "matrixlab/sci-ad-shadows/adct-quspin-research-v2",
+    "commit": "58ff6f125f05e0d8ac0a091d29912b5f81378752",
+    "tree": "6f97b2b59b1fb38c53f22e91d4ee579b85906eac",
+    "tag": "task-ready-v2-20260825-r3"
+  },
+  "not_scientific_evidence": false,
+  "deprecated_source_workflow": true,
+  "L": 100,
+  "J": 1.0,
+  "deltaJ": 0.1,
+  "Delta": 0.5,
+  "beta": 100.0,
+  "time_start": 0.0,
+  "time_stop": 90.0,
+  "time_num": 901,
+  "strict_qualification_protocol": {
+    "version": 1,
+    "candidate_accessed": false,
+    "independent_matrix_source": "paper_equation_only_no_quspin_matrix",
+    "paper_figure_reference": "evidence/inputs/adbc-quspin-07/paper-figure-reference.json",
+    "required_fresh_launches": 2,
+    "required_negative_mutations": [
+      "flip_periodic_boundary_bond_sign",
+      "remove_staggered_potential",
+      "replace_remote_density_projector_with_site_zero"
+    ],
+    "numeric_window_status": "FROZEN_AFTER_CANDIDATE_BLIND_TWO_LAUNCH_CALIBRATION",
+    "calibration_receipt": "evidence/probes/adbc-quspin-07/calibration-observations.json",
+    "tolerances": {
+      "site_matrix_max_abs": 5e-13,
+      "complete_spectrum_max_abs": 5e-13,
+      "fourier_representation_max_abs": 5e-13,
+      "thermal_correlator_max_abs": 5e-12,
+      "paper_vector_anchor_max_abs": 5e-8,
+      "state_norm_max_abs_from_one": 1e-10,
+      "half_filling_occupation_sum_abs": 5e-13,
+      "distinct_site_t0_correlator_abs": 5e-13
+    },
+    "mutation_minimum_separation": {
+      "flip_periodic_boundary_bond_sign_spectrum_max_abs": 0.001,
+      "remove_staggered_potential_spectrum_max_abs": 0.01,
+      "wrong_projector_correlator_max_abs": 0.01
+    }
+  }
+}

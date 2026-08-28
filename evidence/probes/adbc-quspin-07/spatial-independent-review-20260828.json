@@ -1,0 +1,225 @@
+{
+  "schema_version": "adbc-quspin-07-spatial-independent-review-v1",
+  "problem_id": "ADBC-QUSPIN-07",
+  "workflow_id": "QUSPIN-WF-04",
+  "review_date": "2026-08-28",
+  "reviewer_independence": {
+    "role": "independent_reviewer_not_involved_in_Q07_spatial_construction",
+    "candidate_accessed": false,
+    "candidate_call_count": 0,
+    "candidate_observations_used": false,
+    "existing_scientific_evidence_modified": false
+  },
+  "review_decision": {
+    "decision": "PASS",
+    "approved_scope": "Candidate-independent engineering correctness of the frozen Q07 spatial full-curve inverse objective and its complete matrix-function gradient at the registered construction scales",
+    "integral_release_ready": false,
+    "capability_release_ready": false,
+    "performance_release_ready": false
+  },
+  "artifact_bindings": [
+    {
+      "role": "spatial_scientific_contract",
+      "path": "benchmark/adbc-quspin-07-spatial-v1.json",
+      "size_bytes": 3665,
+      "sha256": "6994e640bc8feca83c62e6040a55c98b9a4b0a257b98d6191990720cfaf626f2"
+    },
+    {
+      "role": "spatial_reference_implementation",
+      "path": "src/ad_shadows_bench/quspin_performance_q07_spatial.py",
+      "size_bytes": 27857,
+      "sha256": "8b0f00bac522720e0d51c10f7fafd7ad96992d5523a04ce2381829e4a0af8cd1"
+    },
+    {
+      "role": "paper_model_independent_reference",
+      "path": "src/ad_shadows_bench/quspin_workflow_07_independent.py",
+      "size_bytes": 8174,
+      "sha256": "d214b1f57caf58875f687ecf5dbd156c3837e33530f96658e21c398ad00a326b"
+    },
+    {
+      "role": "construction_checker",
+      "path": "tools/check_quspin_performance_q07_spatial.py",
+      "size_bytes": 23161,
+      "sha256": "8e60944ddf5e2d87eb4ebdba090c1dc7fe530d36ca59c4e74533c89860b59898"
+    },
+    {
+      "role": "construction_test",
+      "path": "tests/test_quspin_performance_q07_spatial.py",
+      "size_bytes": 11088,
+      "sha256": "f4363cd806e49f5826aaf1342e4e1a70d3982853394f325ef8117980817d3534"
+    },
+    {
+      "role": "human_construction_specification",
+      "path": "docs/performance/quspin/adbc-quspin-07-spatial-v1.md",
+      "size_bytes": 2790,
+      "sha256": "6e85be22adc617c839efc1a05340dd4a19d12b4b169c7539472a391bff0436cb"
+    },
+    {
+      "role": "frozen_paper_workflow_input",
+      "path": "evidence/inputs/adbc-quspin-07/input.json",
+      "size_bytes": 2613,
+      "sha256": "44175679466486043ae5e87fffbba7e5cb6283807d82c46bcf62a4bc5ea69716"
+    },
+    {
+      "role": "prior_paper_workflow_independent_review",
+      "path": "evidence/probes/adbc-quspin-07/external-review-20260827.json",
+      "size_bytes": 25703,
+      "sha256": "0ea960d107da3bfb98e81dca61a0d4475e50650980e97a0b7752bceae3ee444c"
+    },
+    {
+      "role": "formal_construction_receipt",
+      "path": "evidence/probes/adbc-quspin-07/spatial-formal-20260828.json",
+      "size_bytes": 7689,
+      "sha256": "b69013f60082fca98bf7765cb5905c91d3bb05df43251bebd47d45141a3a87c4"
+    },
+    {
+      "role": "reviewed_paper_model_array_archive",
+      "path": "evidence/probes/adbc-quspin-07/artifacts/independent-reference-outputs.npz",
+      "size_bytes": 198972,
+      "sha256": "16bb755ace9bcb387d4e231a3f7be3d1fce56e767f77f05502af0158be1ff413"
+    },
+    {
+      "role": "independent_review_binding_test",
+      "path": "tests/test_adbc_quspin_07_spatial_independent_review.py",
+      "size_bytes": 5627,
+      "sha256": "2ec104a3c40933bfaa24a834b30351a883a14648ca6d966ed94416b4cefa4a64"
+    }
+  ],
+  "source_model_relationship": {
+    "host": "QuSpin 1.0.1",
+    "host_source_commit": "f0a5bf4adeb84a12855760059ee20078d2aa0d63",
+    "host_source_tree": "ff0516a4ef8a97222c470569bc83a80d9a8f3cfb",
+    "paper_doi": "10.21468/SciPostPhys.7.2.020",
+    "paper_arxiv": "1804.06782v3",
+    "author_example": "examples/scripts/example5.py",
+    "author_example_sha256": "1c29fb8e981e0de181c264d6c25df18b06d5b2bd8a992a38c310ec0e6cec1337",
+    "primary_source_hashes_verified": {
+      "source_archive_sha256": "9dd0ead29d57aeb2b753584838acf0c625bffc44496c65269f0f8bd0026882c7",
+      "main_tex_sha256": "6721755beddb8b96c3232a37a9a750fead6abf493affb0c6768db76749b9a04b",
+      "ancillary_example5_sha256": "c2dfa2e8fd71e9017273c3c90bcc6cf329f590b5ec85b70dcdf5f1c9521667e9",
+      "ssh_spectrum_pdf_sha256": "fa41a191ff13083b08b336f573b1f7e5a25211b2c2f62b54cfcce7bb3b916350",
+      "ssh_correlator_pdf_sha256": "94b0cac3e847b3de047421a82aa51736848b1b3d94f2b054b652f355cee1bd75"
+    },
+    "paper_forward_workflow_reproduced_previously": true,
+    "paper_reports_spatial_inverse_problem": false,
+    "spatial_inverse_is_downstream_extension": true,
+    "zero_control_recovers_reviewed_forward_curve": true,
+    "relationship": "The frozen spatial construction retains the paper's periodic 100-site SSH Hamiltonian, complete 901-time finite-temperature unequal-time density-correlation consumer, physical parameters, and correlation sites. It adds candidate-independent smooth or bondwise hopping controls and a synthetic curve-fitting target; that inverse problem is not a paper result."
+  },
+  "verification": {
+    "directed_test_command": [
+      "PYTHONDONTWRITEBYTECODE=1",
+      "PYTHONPATH=.:src",
+      "python",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "tests/test_quspin_performance_q07_spatial.py"
+    ],
+    "thread_limits_equal_one": true,
+    "shared_lock_basename": "codex-quspin-workflows-resource.lock",
+    "passed": 17,
+    "failed": 0,
+    "exit_status": 0,
+    "formal_receipt_recomputed_field_by_field": true,
+    "formal_receipt_resource_window_reviewed": true,
+    "construction_timing_used_as_performance_evidence": false,
+    "environment": {
+      "python": "3.12.3",
+      "numpy": "2.3.3",
+      "scipy": "1.16.2"
+    }
+  },
+  "independent_recomputation": {
+    "method": "A reviewer-written in-memory real-space SSH implementation rebuilt every bond, diagonalized the Hermitian matrix, evaluated the stable Fermi-Dirac spectral correlation, formed the same scalar curve-fitting objective, and used five-point finite differences independently of the repository derivative implementation.",
+    "candidate_accessed": false,
+    "bounded_all_coordinate_case": {
+      "site_count": 16,
+      "time_count": 61,
+      "control_count": 16,
+      "coordinate_count_checked": 16,
+      "finite_difference_step_count": 5,
+      "best_coordinate_maximum_absolute_error": 2.368803869961904e-16
+    },
+    "paper_forward_zero_control_complex_curve_maximum_absolute_difference": 4.0797229741465026e-16,
+    "formal_full_scale_best_mixed_direction_errors": [
+      1.1064452576804024e-16,
+      4.2860449466218834e-17
+    ],
+    "full_scale_checks": [
+      {
+        "site_count": 100,
+        "time_count": 901,
+        "control_count": 16,
+        "gradient_coordinate_count": 16,
+        "finite_difference_step_count": 5,
+        "objective": 6.271787196087513e-08,
+        "analytic_mixed_direction": 5.866428955737474e-06,
+        "best_mixed_direction_absolute_error": 1.1064452576804024e-16,
+        "matches_formal_receipt": true
+      },
+      {
+        "site_count": 100,
+        "time_count": 901,
+        "control_count": 100,
+        "gradient_coordinate_count": 100,
+        "finite_difference_step_count": 5,
+        "objective": 8.898394828486823e-08,
+        "analytic_mixed_direction": -3.673919915765308e-07,
+        "best_mixed_direction_absolute_error": 4.2860449466218834e-17,
+        "matches_formal_receipt": true
+      }
+    ]
+  },
+  "execution_scope": {
+    "paper_forward_scale": {
+      "site_count": 100,
+      "time_count": 901
+    },
+    "formal_full_scale_control_counts": [
+      16,
+      100
+    ],
+    "formal_full_scale_objective_gradient_computed": true,
+    "formal_full_scale_curve_jacobian_constructed": false,
+    "bounded_all_coordinate_derivative_check_complete": true,
+    "full_scale_independent_derivative_check": "one frozen mixed direction at each full scale over five preregistered finite-difference steps",
+    "candidate_call_count": 0,
+    "official_performance_trial_count": 0
+  },
+  "resource_and_portability_review": {
+    "formal_lock_uses_local_temporary_directory_and_public_receipt_records_only_its_basename": true,
+    "formal_monotonic_observation_interval_seconds": 16.005220650999945,
+    "formal_observation_count": 2,
+    "both_formal_load_observations_below_one_sustained_logical_cpu": true,
+    "both_formal_large_unrelated_process_lists_empty": true,
+    "formal_swap_pages_written_between_observations": 0,
+    "all_six_recorded_thread_limits_equal_one": true,
+    "construction_elapsed_time_is_not_performance_evidence": true
+  },
+  "remaining_limitations": [
+    "The spatial inverse target is synthetic and candidate-independent; it is not an inverse result reported by the source paper.",
+    "The earlier paper-forward workflow review remains workflow_release_ready=false pending exact immutable Git commit and tree binding, a clean-checkout release rerun, and release-scope decisions.",
+    "The formal full-scale path computes every scalar-objective gradient coordinate but independently checks one frozen mixed direction at each full scale; it does not construct or formally verify the full 901-by-control curve Jacobian at those scales.",
+    "Final parameter-recovery targets, weights, optimizer, acceptance windows, release scope, interface mapping, standard machine, warm-up, repetitions, and paired measurement policy remain pending.",
+    "The MatrixLab governance documents and thouless format reference named by the repository instructions were unavailable in this workspace and remain a release-time audit requirement."
+  ],
+  "public_data_audit": {
+    "repository_relative_paths_only": true,
+    "local_absolute_path_findings": [],
+    "username_findings": [],
+    "credential_marker_findings": [],
+    "portable": true
+  },
+  "nonclaims": [
+    "This review does not claim that the spatial inverse problem or synthetic target appears in the source paper.",
+    "This review does not newly reproduce or release the paper workflow; it binds the earlier independently reviewed paper-forward evidence.",
+    "This review does not claim a full-scale all-coordinate finite-difference verification or a full-scale curve-Jacobian construction.",
+    "No Candidate was read, imported, run, timed, or scored.",
+    "No acceleration, scaling improvement, or newly tractable capability is claimed.",
+    "No construction or review runtime is an official performance result.",
+    "This review does not freeze release scope, Candidate interface mapping, optimization acceptance windows, or standard-runner calibration."
+  ]
+}
