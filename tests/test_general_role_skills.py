@@ -636,6 +636,8 @@ def test_root_readme_is_current_human_readable_navigation():
         "添加公开 benchmark",
         "审查或注册一个软件包",
         "templates/open-ad-problem-v1/",
+        "<software>-ad-problem-v1",
+        "<software>-ad-package-v1",
         "docs/OPEN_DESIGN_RELEASE_V3.zh-CN.md",
         "Engineering Review",
         "Public Benchmark",
