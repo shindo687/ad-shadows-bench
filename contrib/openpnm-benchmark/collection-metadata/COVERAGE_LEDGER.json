@@ -1,0 +1,2249 @@
+{
+  "candidate": {
+    "calls": 0,
+    "imports": 0
+  },
+  "coverage": 0.7769516728624535,
+  "coverage_counts": {
+    "direct": 156,
+    "transitive_only": 53,
+    "uncovered": 60,
+    "union": 209
+  },
+  "included_numerical_api_denominator": 269,
+  "paper_derived_increment": {
+    "after": 209,
+    "before": 34,
+    "new_original_api_ids": [
+      "openpnm.algorithms.AdvectionDiffusion",
+      "openpnm.algorithms.AdvectionDiffusion.set_outflow_BC",
+      "openpnm.algorithms.Algorithm.clear_BCs",
+      "openpnm.algorithms.Drainage",
+      "openpnm.algorithms.Drainage.apply_trapping",
+      "openpnm.algorithms.Drainage.pc_curve",
+      "openpnm.algorithms.Drainage.reset",
+      "openpnm.algorithms.Drainage.run",
+      "openpnm.algorithms.Drainage.set_inlet_BC",
+      "openpnm.algorithms.Drainage.set_outlet_BC",
+      "openpnm.algorithms.InvasionPercolation",
+      "openpnm.algorithms.InvasionPercolation.apply_trapping",
+      "openpnm.algorithms.InvasionPercolation.pc_curve",
+      "openpnm.algorithms.InvasionPercolation.reset",
+      "openpnm.algorithms.InvasionPercolation.run",
+      "openpnm.algorithms.InvasionPercolation.set_inlet_BC",
+      "openpnm.algorithms.InvasionPercolation.set_outlet_BC",
+      "openpnm.algorithms.ReactiveTransport.set_source",
+      "openpnm.algorithms.TransientAdvectionDiffusion",
+      "openpnm.algorithms.TransientFickianDiffusion",
+      "openpnm.algorithms.TransientFourierConduction",
+      "openpnm.algorithms.TransientReactiveTransport",
+      "openpnm.algorithms.TransientReactiveTransport.run",
+      "openpnm.algorithms.Transport.clear_rate_BCs",
+      "openpnm.algorithms.Transport.clear_value_BCs",
+      "openpnm.algorithms.Transport.set_rate_BC",
+      "openpnm.integrators.ScipyRK45",
+      "openpnm.integrators.ScipyRK45.solve",
+      "openpnm.models.geometry.conduit_lengths.circles_and_rectangles",
+      "openpnm.models.geometry.conduit_lengths.cones_and_cylinders",
+      "openpnm.models.geometry.conduit_lengths.cubes_and_cuboids",
+      "openpnm.models.geometry.conduit_lengths.pyramids_and_cuboids",
+      "openpnm.models.geometry.conduit_lengths.squares_and_rectangles",
+      "openpnm.models.geometry.conduit_lengths.trapezoids_and_rectangles",
+      "openpnm.models.geometry.diffusive_size_factors.circles_and_rectangles",
+      "openpnm.models.geometry.diffusive_size_factors.cones_and_cylinders",
+      "openpnm.models.geometry.diffusive_size_factors.cubes_and_cuboids",
+      "openpnm.models.geometry.diffusive_size_factors.ncylinders_in_series",
+      "openpnm.models.geometry.diffusive_size_factors.pyramids_and_cuboids",
+      "openpnm.models.geometry.diffusive_size_factors.spheres_and_cylinders",
+      "openpnm.models.geometry.diffusive_size_factors.squares_and_rectangles",
+      "openpnm.models.geometry.diffusive_size_factors.trapezoids_and_rectangles",
+      "openpnm.models.geometry.hydraulic_size_factors.circles_and_rectangles",
+      "openpnm.models.geometry.hydraulic_size_factors.cones_and_cylinders",
+      "openpnm.models.geometry.hydraulic_size_factors.cubes_and_cuboids",
+      "openpnm.models.geometry.hydraulic_size_factors.ncylinders_in_series",
+      "openpnm.models.geometry.hydraulic_size_factors.pyramids_and_cuboids",
+      "openpnm.models.geometry.hydraulic_size_factors.squares_and_rectangles",
+      "openpnm.models.geometry.hydraulic_size_factors.trapezoids_and_rectangles",
+      "openpnm.models.geometry.pore_cross_sectional_area.circle",
+      "openpnm.models.geometry.pore_cross_sectional_area.cone",
+      "openpnm.models.geometry.pore_cross_sectional_area.cube",
+      "openpnm.models.geometry.pore_cross_sectional_area.sphere",
+      "openpnm.models.geometry.pore_cross_sectional_area.square",
+      "openpnm.models.geometry.pore_seed.random",
+      "openpnm.models.geometry.pore_seed.spatially_correlated",
+      "openpnm.models.geometry.pore_size.equivalent_diameter",
+      "openpnm.models.geometry.pore_size.from_neighbor_throats",
+      "openpnm.models.geometry.pore_size.generic_distribution",
+      "openpnm.models.geometry.pore_size.largest_sphere",
+      "openpnm.models.geometry.pore_size.normal",
+      "openpnm.models.geometry.pore_size.random",
+      "openpnm.models.geometry.pore_size.weibull",
+      "openpnm.models.geometry.pore_surface_area.circle",
+      "openpnm.models.geometry.pore_surface_area.cube",
+      "openpnm.models.geometry.pore_surface_area.sphere",
+      "openpnm.models.geometry.pore_surface_area.square",
+      "openpnm.models.geometry.pore_volume.circle",
+      "openpnm.models.geometry.pore_volume.cube",
+      "openpnm.models.geometry.pore_volume.effective",
+      "openpnm.models.geometry.pore_volume.square",
+      "openpnm.models.geometry.throat_capillary_shape_factor.jenkins_rao",
+      "openpnm.models.geometry.throat_capillary_shape_factor.mason_morrow",
+      "openpnm.models.geometry.throat_centroid.pore_coords",
+      "openpnm.models.geometry.throat_cross_sectional_area.cuboid",
+      "openpnm.models.geometry.throat_cross_sectional_area.rectangle",
+      "openpnm.models.geometry.throat_length.circles_and_rectangles",
+      "openpnm.models.geometry.throat_length.cones_and_cylinders",
+      "openpnm.models.geometry.throat_length.cubes_and_cuboids",
+      "openpnm.models.geometry.throat_length.pyramids_and_cuboids",
+      "openpnm.models.geometry.throat_length.squares_and_rectangles",
+      "openpnm.models.geometry.throat_length.trapezoids_and_rectangles",
+      "openpnm.models.geometry.throat_perimeter.cuboid",
+      "openpnm.models.geometry.throat_perimeter.cylinder",
+      "openpnm.models.geometry.throat_perimeter.rectangle",
+      "openpnm.models.geometry.throat_seed.from_neighbor_pores",
+      "openpnm.models.geometry.throat_seed.random",
+      "openpnm.models.geometry.throat_size.equivalent_diameter",
+      "openpnm.models.geometry.throat_size.from_neighbor_pores",
+      "openpnm.models.geometry.throat_size.generic_distribution",
+      "openpnm.models.geometry.throat_size.normal",
+      "openpnm.models.geometry.throat_size.random",
+      "openpnm.models.geometry.throat_size.weibull",
+      "openpnm.models.geometry.throat_surface_area.cuboid",
+      "openpnm.models.geometry.throat_surface_area.cylinder",
+      "openpnm.models.geometry.throat_surface_area.extrusion",
+      "openpnm.models.geometry.throat_surface_area.rectangle",
+      "openpnm.models.geometry.throat_vector.pore_to_pore",
+      "openpnm.models.geometry.throat_volume.cuboid",
+      "openpnm.models.geometry.throat_volume.cylinder",
+      "openpnm.models.geometry.throat_volume.extrusion",
+      "openpnm.models.geometry.throat_volume.lens",
+      "openpnm.models.geometry.throat_volume.rectangle",
+      "openpnm.models.misc.difference",
+      "openpnm.models.misc.fraction",
+      "openpnm.models.misc.from_neighbor_throats",
+      "openpnm.models.misc.generic_distribution",
+      "openpnm.models.misc.invert",
+      "openpnm.models.misc.linear",
+      "openpnm.models.misc.normal",
+      "openpnm.models.misc.polynomial",
+      "openpnm.models.misc.product",
+      "openpnm.models.misc.random",
+      "openpnm.models.misc.scaled",
+      "openpnm.models.misc.summation",
+      "openpnm.models.misc.weibull",
+      "openpnm.models.network.bidirectional_throats",
+      "openpnm.models.network.cluster_number",
+      "openpnm.models.network.cluster_size",
+      "openpnm.models.network.count_coincident_pores",
+      "openpnm.models.network.distance_to_furthest_neighbor",
+      "openpnm.models.network.distance_to_nearest_neighbor",
+      "openpnm.models.network.distance_to_nearest_pore",
+      "openpnm.models.network.duplicate_throats",
+      "openpnm.models.network.find_coincident_pores",
+      "openpnm.models.network.gabriel_edges",
+      "openpnm.models.network.headless_throats",
+      "openpnm.models.network.isolated_pores",
+      "openpnm.models.network.looped_throats",
+      "openpnm.models.network.reversed_throats",
+      "openpnm.models.phase.density.ideal_gas",
+      "openpnm.models.phase.density.liquid_pure_COSTALD",
+      "openpnm.models.phase.diffusivity.gas_mixture_ce",
+      "openpnm.models.phase.heat_capacity.gas_mixture_yweighted",
+      "openpnm.models.phase.heat_capacity.gas_pure_TRC",
+      "openpnm.models.phase.heat_capacity.liquid_pure_rp",
+      "openpnm.models.phase.mixtures.mixing_rule",
+      "openpnm.models.phase.mixtures.mole_summation",
+      "openpnm.models.phase.surface_tension.liquid_pure_bb",
+      "openpnm.models.phase.thermal_conductivity.gas_mixture_whz",
+      "openpnm.models.phase.thermal_conductivity.gas_pure_gismr",
+      "openpnm.models.phase.thermal_conductivity.liquid_pure_gismr",
+      "openpnm.models.phase.thermal_conductivity.liquid_pure_sr",
+      "openpnm.models.phase.vapor_pressure.liquid_pure_lk",
+      "openpnm.models.phase.viscosity.gas_mixture_hz",
+      "openpnm.models.phase.viscosity.gas_pure_gesmr",
+      "openpnm.models.phase.viscosity.gas_pure_st",
+      "openpnm.models.phase.viscosity.liquid_pure_ls",
+      "openpnm.models.physics.ad_dif_conductance.ad_dif",
+      "openpnm.models.physics.capillary_pressure.purcell",
+      "openpnm.models.physics.capillary_pressure.washburn",
+      "openpnm.models.physics.diffusive_conductance.generic_diffusive",
+      "openpnm.models.physics.diffusive_conductance.mixed_diffusion",
+      "openpnm.models.physics.diffusive_conductance.ordinary_diffusion",
+      "openpnm.models.physics.diffusive_conductance.taylor_aris_diffusion",
+      "openpnm.models.physics.electrical_conductance.generic_electrical",
+      "openpnm.models.physics.electrical_conductance.series_resistors",
+      "openpnm.models.physics.hydraulic_conductance.hagen_poiseuille",
+      "openpnm.models.physics.hydraulic_conductance.valvatne_blunt",
+      "openpnm.models.physics.meniscus.general_toroidal",
+      "openpnm.models.physics.meniscus.purcell",
+      "openpnm.models.physics.meniscus.sinusoidal",
+      "openpnm.models.physics.multiphase.conduit_conductance",
+      "openpnm.models.physics.multiphase.late_filling",
+      "openpnm.models.physics.source_terms.butler_volmer_conc",
+      "openpnm.models.physics.source_terms.butler_volmer_voltage",
+      "openpnm.models.physics.source_terms.linear",
+      "openpnm.models.physics.source_terms.power_law",
+      "openpnm.models.physics.source_terms.standard_kinetics",
+      "openpnm.models.physics.thermal_conductance.generic_thermal",
+      "openpnm.models.physics.thermal_conductance.series_resistors",
+      "openpnm.solvers.IterativeSolver",
+      "openpnm.solvers.PardisoSpsolve.solve",
+      "openpnm.solvers.PyamgRugeStubenSolver.solve",
+      "openpnm.solvers.ScipyCG.solve"
+    ],
+    "paper_ids": [
+      "paper:812643038491836417",
+      "paper:812710520472731648",
+      "paper:811169541919866880",
+      "paper:812755568333684736",
+      "paper:841100936381202432",
+      "paper:814591640948703234",
+      "paper:813115876298457088",
+      "paper:812541461558984708",
+      "paper:814508946856345601",
+      "paper:812808405046525953",
+      "paper:811961078371057664",
+      "paper:812451699359744001",
+      "paper:812596822282338305",
+      "paper:1277121221477007366"
+    ]
+  },
+  "records": [
+    {
+      "api_id": "openpnm.algorithms.AdvectionDiffusion",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public numerical algorithm/solver class"
+    },
+    {
+      "api_id": "openpnm.algorithms.AdvectionDiffusion.set_outflow_BC",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public numerical method/property defined on class"
+    },
+    {
+      "api_id": "openpnm.algorithms.Algorithm",
+      "classification": "included_numerical",
+      "coverage_kind": "transitive",
+      "reason": "public numerical algorithm/solver class"
+    },
+    {
+      "api_id": "openpnm.algorithms.Algorithm.clear_BCs",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public numerical method/property defined on class"
+    },
+    {
+      "api_id": "openpnm.algorithms.Algorithm.iterative_props",
+      "classification": "included_numerical",
+      "coverage_kind": "transitive",
+      "reason": "public numerical method/property defined on class"
+    },
+    {
+      "api_id": "openpnm.algorithms.Algorithm.set_BC",
+      "classification": "included_numerical",
+      "coverage_kind": "transitive",
+      "reason": "public numerical method/property defined on class"
+    },
+    {
+      "api_id": "openpnm.algorithms.Drainage",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public numerical algorithm/solver class"
+    },
+    {
+      "api_id": "openpnm.algorithms.Drainage.apply_trapping",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public numerical method/property defined on class"
+    },
+    {
+      "api_id": "openpnm.algorithms.Drainage.pc_curve",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public numerical method/property defined on class"
+    },
+    {
+      "api_id": "openpnm.algorithms.Drainage.reset",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public numerical method/property defined on class"
+    },
+    {
+      "api_id": "openpnm.algorithms.Drainage.run",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public numerical method/property defined on class"
+    },
+    {
+      "api_id": "openpnm.algorithms.Drainage.set_inlet_BC",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public numerical method/property defined on class"
+    },
+    {
+      "api_id": "openpnm.algorithms.Drainage.set_outlet_BC",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public numerical method/property defined on class"
+    },
+    {
+      "api_id": "openpnm.algorithms.FickianDiffusion",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public numerical algorithm/solver class"
+    },
+    {
+      "api_id": "openpnm.algorithms.FourierConduction",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public numerical algorithm/solver class"
+    },
+    {
+      "api_id": "openpnm.algorithms.InvasionPercolation",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public numerical algorithm/solver class"
+    },
+    {
+      "api_id": "openpnm.algorithms.InvasionPercolation.apply_trapping",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public numerical method/property defined on class"
+    },
+    {
+      "api_id": "openpnm.algorithms.InvasionPercolation.pc_curve",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public numerical method/property defined on class"
+    },
+    {
+      "api_id": "openpnm.algorithms.InvasionPercolation.reset",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public numerical method/property defined on class"
+    },
+    {
+      "api_id": "openpnm.algorithms.InvasionPercolation.run",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public numerical method/property defined on class"
+    },
+    {
+      "api_id": "openpnm.algorithms.InvasionPercolation.set_inlet_BC",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public numerical method/property defined on class"
+    },
+    {
+      "api_id": "openpnm.algorithms.InvasionPercolation.set_outlet_BC",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public numerical method/property defined on class"
+    },
+    {
+      "api_id": "openpnm.algorithms.OhmicConduction",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public numerical algorithm/solver class"
+    },
+    {
+      "api_id": "openpnm.algorithms.ReactiveTransport",
+      "classification": "included_numerical",
+      "coverage_kind": "transitive",
+      "reason": "public numerical algorithm/solver class"
+    },
+    {
+      "api_id": "openpnm.algorithms.ReactiveTransport.set_BC",
+      "classification": "included_numerical",
+      "coverage_kind": "transitive",
+      "reason": "public numerical method/property defined on class"
+    },
+    {
+      "api_id": "openpnm.algorithms.ReactiveTransport.set_source",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public numerical method/property defined on class"
+    },
+    {
+      "api_id": "openpnm.algorithms.StokesFlow",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public numerical algorithm/solver class"
+    },
+    {
+      "api_id": "openpnm.algorithms.TransientAdvectionDiffusion",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public numerical algorithm/solver class"
+    },
+    {
+      "api_id": "openpnm.algorithms.TransientFickianDiffusion",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public numerical algorithm/solver class"
+    },
+    {
+      "api_id": "openpnm.algorithms.TransientFourierConduction",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public numerical algorithm/solver class"
+    },
+    {
+      "api_id": "openpnm.algorithms.TransientReactiveTransport",
+      "classification": "included_numerical",
+      "coverage_kind": "transitive",
+      "reason": "public numerical algorithm/solver class"
+    },
+    {
+      "api_id": "openpnm.algorithms.TransientReactiveTransport.run",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public numerical method/property defined on class"
+    },
+    {
+      "api_id": "openpnm.algorithms.Transport",
+      "classification": "included_numerical",
+      "coverage_kind": "transitive",
+      "reason": "public numerical algorithm/solver class"
+    },
+    {
+      "api_id": "openpnm.algorithms.Transport.A",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public numerical method/property defined on class"
+    },
+    {
+      "api_id": "openpnm.algorithms.Transport.b",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public numerical method/property defined on class"
+    },
+    {
+      "api_id": "openpnm.algorithms.Transport.clear_rate_BCs",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public numerical method/property defined on class"
+    },
+    {
+      "api_id": "openpnm.algorithms.Transport.clear_value_BCs",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public numerical method/property defined on class"
+    },
+    {
+      "api_id": "openpnm.algorithms.Transport.rate",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public numerical method/property defined on class"
+    },
+    {
+      "api_id": "openpnm.algorithms.Transport.run",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public numerical method/property defined on class"
+    },
+    {
+      "api_id": "openpnm.algorithms.Transport.set_rate_BC",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public numerical method/property defined on class"
+    },
+    {
+      "api_id": "openpnm.algorithms.Transport.set_value_BC",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public numerical method/property defined on class"
+    },
+    {
+      "api_id": "openpnm.algorithms.Transport.x",
+      "classification": "included_numerical",
+      "coverage_kind": "transitive",
+      "reason": "public numerical method/property defined on class"
+    },
+    {
+      "api_id": "openpnm.integrators.Integrator",
+      "classification": "included_numerical",
+      "coverage_kind": "uncovered",
+      "reason": "public numerical algorithm/solver class"
+    },
+    {
+      "api_id": "openpnm.integrators.ScipyRK45",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public numerical algorithm/solver class"
+    },
+    {
+      "api_id": "openpnm.integrators.ScipyRK45.solve",
+      "classification": "included_numerical",
+      "coverage_kind": "transitive",
+      "reason": "public numerical method/property defined on class"
+    },
+    {
+      "api_id": "openpnm.models.geometry.conduit_lengths.circles_and_rectangles",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.conduit_lengths.cones_and_cylinders",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.conduit_lengths.cubes_and_cuboids",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.conduit_lengths.hybrid_cones_and_cylinders",
+      "classification": "included_numerical",
+      "coverage_kind": "uncovered",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.conduit_lengths.hybrid_pyramids_and_cuboids",
+      "classification": "included_numerical",
+      "coverage_kind": "uncovered",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.conduit_lengths.hybrid_trapezoids_and_rectangles",
+      "classification": "included_numerical",
+      "coverage_kind": "uncovered",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.conduit_lengths.intersecting_cones",
+      "classification": "included_numerical",
+      "coverage_kind": "uncovered",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.conduit_lengths.intersecting_pyramids",
+      "classification": "included_numerical",
+      "coverage_kind": "uncovered",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.conduit_lengths.intersecting_trapezoids",
+      "classification": "included_numerical",
+      "coverage_kind": "uncovered",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.conduit_lengths.pyramids_and_cuboids",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.conduit_lengths.spheres_and_cylinders",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.conduit_lengths.squares_and_rectangles",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.conduit_lengths.trapezoids_and_rectangles",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.diffusive_size_factors.circles_and_rectangles",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.diffusive_size_factors.cones_and_cylinders",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.diffusive_size_factors.cubes_and_cuboids",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.diffusive_size_factors.hybrid_cones_and_cylinders",
+      "classification": "included_numerical",
+      "coverage_kind": "uncovered",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.diffusive_size_factors.hybrid_pyramids_and_cuboids",
+      "classification": "included_numerical",
+      "coverage_kind": "uncovered",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.diffusive_size_factors.hybrid_trapezoids_and_rectangles",
+      "classification": "included_numerical",
+      "coverage_kind": "uncovered",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.diffusive_size_factors.intersecting_cones",
+      "classification": "included_numerical",
+      "coverage_kind": "uncovered",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.diffusive_size_factors.intersecting_pyramids",
+      "classification": "included_numerical",
+      "coverage_kind": "uncovered",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.diffusive_size_factors.intersecting_trapezoids",
+      "classification": "included_numerical",
+      "coverage_kind": "uncovered",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.diffusive_size_factors.ncylinders_in_series",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.diffusive_size_factors.pyramids_and_cuboids",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.diffusive_size_factors.spheres_and_cylinders",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.diffusive_size_factors.squares_and_rectangles",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.diffusive_size_factors.trapezoids_and_rectangles",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.hydraulic_size_factors.circles_and_rectangles",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.hydraulic_size_factors.cones_and_cylinders",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.hydraulic_size_factors.cubes_and_cuboids",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.hydraulic_size_factors.hybrid_cones_and_cylinders",
+      "classification": "included_numerical",
+      "coverage_kind": "uncovered",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.hydraulic_size_factors.hybrid_pyramids_and_cuboids",
+      "classification": "included_numerical",
+      "coverage_kind": "uncovered",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.hydraulic_size_factors.hybrid_trapezoids_and_rectangles",
+      "classification": "included_numerical",
+      "coverage_kind": "uncovered",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.hydraulic_size_factors.intersecting_cones",
+      "classification": "included_numerical",
+      "coverage_kind": "uncovered",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.hydraulic_size_factors.intersecting_pyramids",
+      "classification": "included_numerical",
+      "coverage_kind": "uncovered",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.hydraulic_size_factors.intersecting_trapezoids",
+      "classification": "included_numerical",
+      "coverage_kind": "uncovered",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.hydraulic_size_factors.ncylinders_in_series",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.hydraulic_size_factors.pyramids_and_cuboids",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.hydraulic_size_factors.spheres_and_cylinders",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.hydraulic_size_factors.squares_and_rectangles",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.hydraulic_size_factors.trapezoids_and_rectangles",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.pore_cross_sectional_area.circle",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.pore_cross_sectional_area.cone",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.pore_cross_sectional_area.cube",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.pore_cross_sectional_area.sphere",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.pore_cross_sectional_area.square",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.pore_seed.random",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.pore_seed.spatially_correlated",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.pore_size.equivalent_diameter",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.pore_size.from_neighbor_throats",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.pore_size.generic_distribution",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.pore_size.largest_sphere",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.pore_size.normal",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.pore_size.random",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.pore_size.weibull",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.pore_surface_area.circle",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.pore_surface_area.cube",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.pore_surface_area.sphere",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.pore_surface_area.square",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.pore_volume.circle",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.pore_volume.cube",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.pore_volume.effective",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.pore_volume.sphere",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.pore_volume.square",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.throat_capillary_shape_factor.jenkins_rao",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.throat_capillary_shape_factor.mason_morrow",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.throat_centroid.pore_coords",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.throat_cross_sectional_area.cuboid",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.throat_cross_sectional_area.cylinder",
+      "classification": "included_numerical",
+      "coverage_kind": "transitive",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.throat_cross_sectional_area.rectangle",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.throat_endpoints.spheres_and_cylinders",
+      "classification": "included_numerical",
+      "coverage_kind": "uncovered",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.throat_length.circles_and_rectangles",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.throat_length.cones_and_cylinders",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.throat_length.cubes_and_cuboids",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.throat_length.hybrid_cones_and_cylinders",
+      "classification": "included_numerical",
+      "coverage_kind": "uncovered",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.throat_length.hybrid_pyramids_and_cuboids",
+      "classification": "included_numerical",
+      "coverage_kind": "uncovered",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.throat_length.hybrid_trapezoids_and_rectangles",
+      "classification": "included_numerical",
+      "coverage_kind": "uncovered",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.throat_length.intersecting_cones",
+      "classification": "included_numerical",
+      "coverage_kind": "uncovered",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.throat_length.intersecting_pyramids",
+      "classification": "included_numerical",
+      "coverage_kind": "uncovered",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.throat_length.intersecting_trapezoids",
+      "classification": "included_numerical",
+      "coverage_kind": "uncovered",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.throat_length.pyramids_and_cuboids",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.throat_length.spheres_and_cylinders",
+      "classification": "included_numerical",
+      "coverage_kind": "transitive",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.throat_length.squares_and_rectangles",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.throat_length.trapezoids_and_rectangles",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.throat_perimeter.cuboid",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.throat_perimeter.cylinder",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.throat_perimeter.rectangle",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.throat_seed.from_neighbor_pores",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.throat_seed.random",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.throat_size.equivalent_diameter",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.throat_size.from_neighbor_pores",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.throat_size.generic_distribution",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.throat_size.normal",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.throat_size.random",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.throat_size.weibull",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.throat_surface_area.cuboid",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.throat_surface_area.cylinder",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.throat_surface_area.extrusion",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.throat_surface_area.rectangle",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.throat_vector.pore_to_pore",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.throat_volume.cuboid",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.throat_volume.cylinder",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.throat_volume.extrusion",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.throat_volume.lens",
+      "classification": "included_numerical",
+      "coverage_kind": "transitive",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.throat_volume.pendular_ring",
+      "classification": "included_numerical",
+      "coverage_kind": "uncovered",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.geometry.throat_volume.rectangle",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.misc.blank",
+      "classification": "included_numerical",
+      "coverage_kind": "uncovered",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.misc.clip",
+      "classification": "included_numerical",
+      "coverage_kind": "uncovered",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.misc.constant",
+      "classification": "included_numerical",
+      "coverage_kind": "transitive",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.misc.difference",
+      "classification": "included_numerical",
+      "coverage_kind": "transitive",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.misc.fraction",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.misc.from_neighbor_pores",
+      "classification": "included_numerical",
+      "coverage_kind": "transitive",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.misc.from_neighbor_throats",
+      "classification": "included_numerical",
+      "coverage_kind": "transitive",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.misc.generic_distribution",
+      "classification": "included_numerical",
+      "coverage_kind": "transitive",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.misc.generic_function",
+      "classification": "included_numerical",
+      "coverage_kind": "uncovered",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.misc.invert",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.misc.linear",
+      "classification": "included_numerical",
+      "coverage_kind": "transitive",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.misc.match_histogram",
+      "classification": "included_numerical",
+      "coverage_kind": "uncovered",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.misc.normal",
+      "classification": "included_numerical",
+      "coverage_kind": "transitive",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.misc.normalize",
+      "classification": "included_numerical",
+      "coverage_kind": "uncovered",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.misc.polynomial",
+      "classification": "included_numerical",
+      "coverage_kind": "transitive",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.misc.product",
+      "classification": "included_numerical",
+      "coverage_kind": "transitive",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.misc.random",
+      "classification": "included_numerical",
+      "coverage_kind": "transitive",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.misc.scaled",
+      "classification": "included_numerical",
+      "coverage_kind": "transitive",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.misc.summation",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.misc.weibull",
+      "classification": "included_numerical",
+      "coverage_kind": "transitive",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.network.bidirectional_throats",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.network.cluster_number",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.network.cluster_size",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.network.coordination_number",
+      "classification": "included_numerical",
+      "coverage_kind": "transitive",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.network.count_coincident_pores",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.network.distance_to_furthest_neighbor",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.network.distance_to_nearest_neighbor",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.network.distance_to_nearest_pore",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.network.duplicate_throats",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.network.find_coincident_pores",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.network.gabriel_edges",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.network.headless_throats",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.network.isolated_pores",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.network.looped_throats",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.network.pore_to_pore_distance",
+      "classification": "included_numerical",
+      "coverage_kind": "transitive",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.network.reversed_throats",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.phase.chemicals_wrapper",
+      "classification": "included_numerical",
+      "coverage_kind": "uncovered",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.phase.density.ideal_gas",
+      "classification": "included_numerical",
+      "coverage_kind": "transitive",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.phase.density.liquid_mixture_COSTALD",
+      "classification": "included_numerical",
+      "coverage_kind": "uncovered",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.phase.density.liquid_pure_COSTALD",
+      "classification": "included_numerical",
+      "coverage_kind": "transitive",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.phase.density.mass_to_molar",
+      "classification": "included_numerical",
+      "coverage_kind": "transitive",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.phase.density.water_correlation",
+      "classification": "included_numerical",
+      "coverage_kind": "transitive",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.phase.diffusivity.gas_mixture_ce",
+      "classification": "included_numerical",
+      "coverage_kind": "transitive",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.phase.diffusivity.gas_mixture_fesg",
+      "classification": "included_numerical",
+      "coverage_kind": "uncovered",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.phase.diffusivity.liquid_mixture_tc",
+      "classification": "included_numerical",
+      "coverage_kind": "uncovered",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.phase.heat_capacity.gas_mixture_yweighted",
+      "classification": "included_numerical",
+      "coverage_kind": "transitive",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.phase.heat_capacity.gas_pure_TRC",
+      "classification": "included_numerical",
+      "coverage_kind": "transitive",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.phase.heat_capacity.liquid_mixture_xweighted",
+      "classification": "included_numerical",
+      "coverage_kind": "uncovered",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.phase.heat_capacity.liquid_pure_rp",
+      "classification": "included_numerical",
+      "coverage_kind": "transitive",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.phase.misc.mix_and_match",
+      "classification": "included_numerical",
+      "coverage_kind": "uncovered",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.phase.misc.mole_to_mass_fraction",
+      "classification": "included_numerical",
+      "coverage_kind": "uncovered",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.phase.mixtures.from_component",
+      "classification": "included_numerical",
+      "coverage_kind": "uncovered",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.phase.mixtures.mixing_rule",
+      "classification": "included_numerical",
+      "coverage_kind": "transitive",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.phase.mixtures.mole_summation",
+      "classification": "included_numerical",
+      "coverage_kind": "transitive",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.phase.mixtures.mole_to_mass_fraction",
+      "classification": "included_numerical",
+      "coverage_kind": "uncovered",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.phase.mixtures.salinity",
+      "classification": "included_numerical",
+      "coverage_kind": "uncovered",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.phase.partition_coefficient.gaseous_species_in_water",
+      "classification": "included_numerical",
+      "coverage_kind": "uncovered",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.phase.surface_tension.liquid_mixture_wsd",
+      "classification": "included_numerical",
+      "coverage_kind": "uncovered",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.phase.surface_tension.liquid_pure_bb",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.phase.surface_tension.water_correlation",
+      "classification": "included_numerical",
+      "coverage_kind": "transitive",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.phase.thermal_conductivity.gas_mixture_whz",
+      "classification": "included_numerical",
+      "coverage_kind": "transitive",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.phase.thermal_conductivity.gas_pure_gismr",
+      "classification": "included_numerical",
+      "coverage_kind": "transitive",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.phase.thermal_conductivity.liquid_mixture_DIPPR9H",
+      "classification": "included_numerical",
+      "coverage_kind": "uncovered",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.phase.thermal_conductivity.liquid_pure_gismr",
+      "classification": "included_numerical",
+      "coverage_kind": "transitive",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.phase.thermal_conductivity.liquid_pure_sr",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.phase.thermal_conductivity.water_correlation",
+      "classification": "included_numerical",
+      "coverage_kind": "transitive",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.phase.vapor_pressure.liquid_pure_antoine",
+      "classification": "included_numerical",
+      "coverage_kind": "transitive",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.phase.vapor_pressure.liquid_pure_lk",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.phase.vapor_pressure.water_correlation",
+      "classification": "included_numerical",
+      "coverage_kind": "uncovered",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.phase.viscosity.gas_mixture_hz",
+      "classification": "included_numerical",
+      "coverage_kind": "transitive",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.phase.viscosity.gas_pure_gesmr",
+      "classification": "included_numerical",
+      "coverage_kind": "transitive",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.phase.viscosity.gas_pure_st",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.phase.viscosity.liquid_mixture_xweighted",
+      "classification": "included_numerical",
+      "coverage_kind": "uncovered",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.phase.viscosity.liquid_pure_ls",
+      "classification": "included_numerical",
+      "coverage_kind": "transitive",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.phase.viscosity.water_correlation",
+      "classification": "included_numerical",
+      "coverage_kind": "transitive",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.physics.ad_dif_conductance.ad_dif",
+      "classification": "included_numerical",
+      "coverage_kind": "transitive",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.physics.capillary_pressure.purcell",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.physics.capillary_pressure.washburn",
+      "classification": "included_numerical",
+      "coverage_kind": "transitive",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.physics.diffusive_conductance.generic_diffusive",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.physics.diffusive_conductance.mixed_diffusion",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.physics.diffusive_conductance.ordinary_diffusion",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.physics.diffusive_conductance.taylor_aris_diffusion",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.physics.electrical_conductance.generic_electrical",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.physics.electrical_conductance.series_resistors",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.physics.hydraulic_conductance.generic_hydraulic",
+      "classification": "included_numerical",
+      "coverage_kind": "transitive",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.physics.hydraulic_conductance.hagen_poiseuille",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.physics.hydraulic_conductance.valvatne_blunt",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.physics.meniscus.general_toroidal",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.physics.meniscus.purcell",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.physics.meniscus.sinusoidal",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.physics.multiphase.conduit_conductance",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.physics.multiphase.late_filling",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.physics.source_terms.butler_volmer_conc",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.physics.source_terms.butler_volmer_voltage",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.physics.source_terms.exponential",
+      "classification": "included_numerical",
+      "coverage_kind": "uncovered",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.physics.source_terms.general_symbolic",
+      "classification": "included_numerical",
+      "coverage_kind": "uncovered",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.physics.source_terms.linear",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.physics.source_terms.logarithm",
+      "classification": "included_numerical",
+      "coverage_kind": "uncovered",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.physics.source_terms.natural_exponential",
+      "classification": "included_numerical",
+      "coverage_kind": "uncovered",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.physics.source_terms.natural_logarithm",
+      "classification": "included_numerical",
+      "coverage_kind": "uncovered",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.physics.source_terms.power_law",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.physics.source_terms.standard_kinetics",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.physics.thermal_conductance.generic_thermal",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.models.physics.thermal_conductance.series_resistors",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public pore-scale model function"
+    },
+    {
+      "api_id": "openpnm.network.BodyCenteredCubic",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "object construction and discrete topology/model plumbing are not AD targets"
+    },
+    {
+      "api_id": "openpnm.network.Cubic",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "object construction and discrete topology/model plumbing are not AD targets"
+    },
+    {
+      "api_id": "openpnm.network.CubicTemplate",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "object construction and discrete topology/model plumbing are not AD targets"
+    },
+    {
+      "api_id": "openpnm.network.Delaunay",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "object construction and discrete topology/model plumbing are not AD targets"
+    },
+    {
+      "api_id": "openpnm.network.DelaunayVoronoiDual",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "object construction and discrete topology/model plumbing are not AD targets"
+    },
+    {
+      "api_id": "openpnm.network.Demo",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "object construction and discrete topology/model plumbing are not AD targets"
+    },
+    {
+      "api_id": "openpnm.network.FaceCenteredCubic",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "object construction and discrete topology/model plumbing are not AD targets"
+    },
+    {
+      "api_id": "openpnm.network.Network",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "object construction and discrete topology/model plumbing are not AD targets"
+    },
+    {
+      "api_id": "openpnm.network.Voronoi",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "object construction and discrete topology/model plumbing are not AD targets"
+    },
+    {
+      "api_id": "openpnm.phase.Air",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "object construction and discrete topology/model plumbing are not AD targets"
+    },
+    {
+      "api_id": "openpnm.phase.BinaryGas",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "object construction and discrete topology/model plumbing are not AD targets"
+    },
+    {
+      "api_id": "openpnm.phase.GasMixture",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "object construction and discrete topology/model plumbing are not AD targets"
+    },
+    {
+      "api_id": "openpnm.phase.LiquidMixture",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "object construction and discrete topology/model plumbing are not AD targets"
+    },
+    {
+      "api_id": "openpnm.phase.Mercury",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "object construction and discrete topology/model plumbing are not AD targets"
+    },
+    {
+      "api_id": "openpnm.phase.Mixture",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "object construction and discrete topology/model plumbing are not AD targets"
+    },
+    {
+      "api_id": "openpnm.phase.Phase",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "object construction and discrete topology/model plumbing are not AD targets"
+    },
+    {
+      "api_id": "openpnm.phase.Species",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "object construction and discrete topology/model plumbing are not AD targets"
+    },
+    {
+      "api_id": "openpnm.phase.StandardGas",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "object construction and discrete topology/model plumbing are not AD targets"
+    },
+    {
+      "api_id": "openpnm.phase.StandardGasMixture",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "object construction and discrete topology/model plumbing are not AD targets"
+    },
+    {
+      "api_id": "openpnm.phase.StandardLiquid",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "object construction and discrete topology/model plumbing are not AD targets"
+    },
+    {
+      "api_id": "openpnm.phase.StandardLiquidMixture",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "object construction and discrete topology/model plumbing are not AD targets"
+    },
+    {
+      "api_id": "openpnm.phase.Water",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "object construction and discrete topology/model plumbing are not AD targets"
+    },
+    {
+      "api_id": "openpnm.solvers.BaseSolver",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public numerical algorithm/solver class"
+    },
+    {
+      "api_id": "openpnm.solvers.BaseSolver.solve",
+      "classification": "included_numerical",
+      "coverage_kind": "uncovered",
+      "reason": "public numerical method/property defined on class"
+    },
+    {
+      "api_id": "openpnm.solvers.DirectSolver",
+      "classification": "included_numerical",
+      "coverage_kind": "uncovered",
+      "reason": "public numerical algorithm/solver class"
+    },
+    {
+      "api_id": "openpnm.solvers.IterativeSolver",
+      "classification": "included_numerical",
+      "coverage_kind": "direct",
+      "reason": "public numerical algorithm/solver class"
+    },
+    {
+      "api_id": "openpnm.solvers.PETScLinearSolver",
+      "classification": "included_numerical",
+      "coverage_kind": "uncovered",
+      "reason": "public numerical algorithm/solver class"
+    },
+    {
+      "api_id": "openpnm.solvers.PETScLinearSolver.solve",
+      "classification": "included_numerical",
+      "coverage_kind": "uncovered",
+      "reason": "public numerical method/property defined on class"
+    },
+    {
+      "api_id": "openpnm.solvers.PardisoSpsolve",
+      "classification": "included_numerical",
+      "coverage_kind": "uncovered",
+      "reason": "public numerical algorithm/solver class"
+    },
+    {
+      "api_id": "openpnm.solvers.PardisoSpsolve.solve",
+      "classification": "included_numerical",
+      "coverage_kind": "transitive",
+      "reason": "public numerical method/property defined on class"
+    },
+    {
+      "api_id": "openpnm.solvers.PyamgRugeStubenSolver",
+      "classification": "included_numerical",
+      "coverage_kind": "uncovered",
+      "reason": "public numerical algorithm/solver class"
+    },
+    {
+      "api_id": "openpnm.solvers.PyamgRugeStubenSolver.solve",
+      "classification": "included_numerical",
+      "coverage_kind": "transitive",
+      "reason": "public numerical method/property defined on class"
+    },
+    {
+      "api_id": "openpnm.solvers.ScipyCG",
+      "classification": "included_numerical",
+      "coverage_kind": "uncovered",
+      "reason": "public numerical algorithm/solver class"
+    },
+    {
+      "api_id": "openpnm.solvers.ScipyCG.solve",
+      "classification": "included_numerical",
+      "coverage_kind": "transitive",
+      "reason": "public numerical method/property defined on class"
+    },
+    {
+      "api_id": "openpnm.solvers.ScipySpsolve",
+      "classification": "included_numerical",
+      "coverage_kind": "uncovered",
+      "reason": "public numerical algorithm/solver class"
+    },
+    {
+      "api_id": "openpnm.solvers.ScipySpsolve.solve",
+      "classification": "included_numerical",
+      "coverage_kind": "transitive",
+      "reason": "public numerical method/property defined on class"
+    },
+    {
+      "api_id": "openpnm.topotools.add_boundary_pores",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "discrete topology mutation/query"
+    },
+    {
+      "api_id": "openpnm.topotools.add_reservoir_pore",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "discrete topology mutation/query"
+    },
+    {
+      "api_id": "openpnm.topotools.bond_percolation",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "discrete topology mutation/query"
+    },
+    {
+      "api_id": "openpnm.topotools.clone_pores",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "discrete topology mutation/query"
+    },
+    {
+      "api_id": "openpnm.topotools.connect_pores",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "discrete topology mutation/query"
+    },
+    {
+      "api_id": "openpnm.topotools.conns_to_am",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "discrete topology mutation/query"
+    },
+    {
+      "api_id": "openpnm.topotools.dimensionality",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "discrete topology mutation/query"
+    },
+    {
+      "api_id": "openpnm.topotools.drop_sites",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "discrete topology mutation/query"
+    },
+    {
+      "api_id": "openpnm.topotools.extend",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "discrete topology mutation/query"
+    },
+    {
+      "api_id": "openpnm.topotools.filter_pores_by_z",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "discrete topology mutation/query"
+    },
+    {
+      "api_id": "openpnm.topotools.find_clusters",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "discrete topology mutation/query"
+    },
+    {
+      "api_id": "openpnm.topotools.find_connected_sites",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "discrete topology mutation/query"
+    },
+    {
+      "api_id": "openpnm.topotools.find_connecting_bonds",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "discrete topology mutation/query"
+    },
+    {
+      "api_id": "openpnm.topotools.find_interface_throats",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "discrete topology mutation/query"
+    },
+    {
+      "api_id": "openpnm.topotools.find_isolated_clusters",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "discrete topology mutation/query"
+    },
+    {
+      "api_id": "openpnm.topotools.find_neighbor_bonds",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "discrete topology mutation/query"
+    },
+    {
+      "api_id": "openpnm.topotools.find_neighbor_sites",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "discrete topology mutation/query"
+    },
+    {
+      "api_id": "openpnm.topotools.find_path",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "discrete topology mutation/query"
+    },
+    {
+      "api_id": "openpnm.topotools.find_surface_pores",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "discrete topology mutation/query"
+    },
+    {
+      "api_id": "openpnm.topotools.generate_base_points",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "discrete topology mutation/query"
+    },
+    {
+      "api_id": "openpnm.topotools.get_domain_area",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "discrete topology mutation/query"
+    },
+    {
+      "api_id": "openpnm.topotools.get_domain_length",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "discrete topology mutation/query"
+    },
+    {
+      "api_id": "openpnm.topotools.get_shape",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "discrete topology mutation/query"
+    },
+    {
+      "api_id": "openpnm.topotools.get_spacing",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "discrete topology mutation/query"
+    },
+    {
+      "api_id": "openpnm.topotools.hull_centroid",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "discrete topology mutation/query"
+    },
+    {
+      "api_id": "openpnm.topotools.is_fully_connected",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "discrete topology mutation/query"
+    },
+    {
+      "api_id": "openpnm.topotools.iscoplanar",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "discrete topology mutation/query"
+    },
+    {
+      "api_id": "openpnm.topotools.isoutside",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "discrete topology mutation/query"
+    },
+    {
+      "api_id": "openpnm.topotools.ispercolating",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "discrete topology mutation/query"
+    },
+    {
+      "api_id": "openpnm.topotools.issymmetric",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "discrete topology mutation/query"
+    },
+    {
+      "api_id": "openpnm.topotools.istriangular",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "discrete topology mutation/query"
+    },
+    {
+      "api_id": "openpnm.topotools.istril",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "discrete topology mutation/query"
+    },
+    {
+      "api_id": "openpnm.topotools.istriu",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "discrete topology mutation/query"
+    },
+    {
+      "api_id": "openpnm.topotools.label_faces",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "discrete topology mutation/query"
+    },
+    {
+      "api_id": "openpnm.topotools.merge_networks",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "discrete topology mutation/query"
+    },
+    {
+      "api_id": "openpnm.topotools.merge_pores",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "discrete topology mutation/query"
+    },
+    {
+      "api_id": "openpnm.topotools.reduce_coordination",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "discrete topology mutation/query"
+    },
+    {
+      "api_id": "openpnm.topotools.reflect_base_points",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "discrete topology mutation/query"
+    },
+    {
+      "api_id": "openpnm.topotools.rotate_coords",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "discrete topology mutation/query"
+    },
+    {
+      "api_id": "openpnm.topotools.shear_coords",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "discrete topology mutation/query"
+    },
+    {
+      "api_id": "openpnm.topotools.site_percolation",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "discrete topology mutation/query"
+    },
+    {
+      "api_id": "openpnm.topotools.stitch",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "discrete topology mutation/query"
+    },
+    {
+      "api_id": "openpnm.topotools.template_cylinder_annulus",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "discrete topology mutation/query"
+    },
+    {
+      "api_id": "openpnm.topotools.template_sphere_shell",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "discrete topology mutation/query"
+    },
+    {
+      "api_id": "openpnm.topotools.tri_to_am",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "discrete topology mutation/query"
+    },
+    {
+      "api_id": "openpnm.topotools.trim",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "discrete topology mutation/query"
+    },
+    {
+      "api_id": "openpnm.topotools.trim_disconnected_clusters",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "discrete topology mutation/query"
+    },
+    {
+      "api_id": "openpnm.topotools.vor_to_am",
+      "classification": "excluded_discrete_or_support",
+      "coverage_kind": "excluded",
+      "reason": "discrete topology mutation/query"
+    }
+  ],
+  "schema_version": "openpnm-original-api-coverage-ledger-v1",
+  "status": "FIRST_PASS_PARTIAL"
+}

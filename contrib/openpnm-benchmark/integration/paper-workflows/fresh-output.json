@@ -1,0 +1,1736 @@
+{
+  "angular_vs_round_grain_geometry": {
+    "angular_shape_sensitivity": {
+      "cones_and_cylinders": {
+        "conduit_lengths": {
+          "finite": true,
+          "max": 6.000000000000004e-05,
+          "mean": 3.3333333333333335e-05,
+          "min": 2e-05,
+          "sha256_float64_le": "8418a520824b1ea93c4d313c61fdc1b8352117e22f6e22125c822ca3962f88d2",
+          "shape": [
+            37,
+            3
+          ]
+        },
+        "diffusive_size_factors": {
+          "finite": true,
+          "max": 3.141592653589793e-05,
+          "mean": 2.268928027592628e-05,
+          "min": 5.235987755982985e-06,
+          "sha256_float64_le": "bc47abe344aabd7fd250c5ed7dc835cb610672da3533d5e1143fd52b30d0c277",
+          "shape": [
+            37,
+            3
+          ]
+        },
+        "flow_rate": 2.3483666015206053e-09,
+        "hydraulic_size_factors": {
+          "finite": true,
+          "max": 6.731984257692417e-16,
+          "mean": 4.70615566162757e-16,
+          "min": 6.544984694978733e-17,
+          "sha256_float64_le": "c4ce2a903872440187fc45a81d8b677d48a2a2c3767be36e8b6c4143571ad97f",
+          "shape": [
+            37,
+            3
+          ]
+        },
+        "throat_length": {
+          "finite": true,
+          "max": 6.000000000000004e-05,
+          "mean": 5.999999999999998e-05,
+          "min": 5.9999999999999934e-05,
+          "sha256_float64_le": "738399c6d52f9d2899215fa319f279f8831fdb0adb4ec1b58e42b4212bc90758",
+          "shape": [
+            37
+          ]
+        }
+      },
+      "pyramids_and_cuboids": {
+        "conduit_lengths": {
+          "finite": true,
+          "max": 6.000000000000004e-05,
+          "mean": 3.3333333333333335e-05,
+          "min": 2e-05,
+          "sha256_float64_le": "8418a520824b1ea93c4d313c61fdc1b8352117e22f6e22125c822ca3962f88d2",
+          "shape": [
+            37,
+            3
+          ]
+        },
+        "diffusive_size_factors": {
+          "finite": true,
+          "max": 4e-05,
+          "mean": 2.88888888888889e-05,
+          "min": 6.666666666666662e-06,
+          "sha256_float64_le": "a95c20a5d77f4b02abcc6dcdd1ba4ce1a839dc3ed2080e1069e35809bd638955",
+          "shape": [
+            37,
+            3
+          ]
+        },
+        "flow_rate": 3.6354444629144535e-09,
+        "hydraulic_size_factors": {
+          "finite": true,
+          "max": 1.042160746035475e-15,
+          "mean": 7.285475585710962e-16,
+          "min": 1.0132118364233775e-16,
+          "sha256_float64_le": "3b245badcbf47d84f2a0fcd450a7af8632ba060730dd134244f9a53ff4bec08c",
+          "shape": [
+            37,
+            3
+          ]
+        },
+        "throat_length": {
+          "finite": true,
+          "max": 6.000000000000004e-05,
+          "mean": 5.999999999999998e-05,
+          "min": 5.9999999999999934e-05,
+          "sha256_float64_le": "738399c6d52f9d2899215fa319f279f8831fdb0adb4ec1b58e42b4212bc90758",
+          "shape": [
+            37
+          ]
+        }
+      }
+    },
+    "cube_conduit_lengths": {
+      "finite": true,
+      "max": 6.000000000000004e-05,
+      "mean": 3.3333333333333335e-05,
+      "min": 2e-05,
+      "sha256_float64_le": "8418a520824b1ea93c4d313c61fdc1b8352117e22f6e22125c822ca3962f88d2",
+      "shape": [
+        37,
+        3
+      ]
+    },
+    "cube_diffusive_size_factors": {
+      "finite": true,
+      "max": 8e-05,
+      "mean": 5.5555555555555565e-05,
+      "min": 6.666666666666662e-06,
+      "sha256_float64_le": "8edcf5ec1de65aac2b35f601aab43a6a7a9dec2ae0bcf4bdf9a8127320771915",
+      "shape": [
+        37,
+        3
+      ]
+    },
+    "cube_hydraulic_size_factors": {
+      "finite": true,
+      "max": 4.863416814832216e-15,
+      "mean": 3.2760516044355887e-15,
+      "min": 1.0132118364233775e-16,
+      "sha256_float64_le": "29f309b46dc040809d03c2e949e7d596c8f20a1a45d0f15c112ea12f3c1242eb",
+      "shape": [
+        37,
+        3
+      ]
+    },
+    "cube_pore_area": {
+      "finite": true,
+      "max": 1.6000000000000003e-09,
+      "mean": 1.6000000000000003e-09,
+      "min": 1.6000000000000003e-09,
+      "sha256_float64_le": "87b6aa2992192ba3f76b0f5d1a6295c01f08de1e3e835136ff95654791a8e06f",
+      "shape": [
+        24
+      ]
+    },
+    "cube_pore_surface": {
+      "finite": true,
+      "max": 8.800000000000001e-09,
+      "mean": 8.366666666666667e-09,
+      "min": 8e-09,
+      "sha256_float64_le": "e01d90559ae04329dc807ab282558aa917817d04efc87a439ae97c35e0964e7c",
+      "shape": [
+        24
+      ]
+    },
+    "cube_pore_volume": {
+      "finite": true,
+      "max": 6.400000000000002e-14,
+      "mean": 6.400000000000002e-14,
+      "min": 6.400000000000002e-14,
+      "sha256_float64_le": "1a6bae5a65071793962fea874fb1d41e35b477bee6e2638272235270b797ee5d",
+      "shape": [
+        24
+      ]
+    },
+    "cube_throat_area": {
+      "finite": true,
+      "max": 4.0000000000000007e-10,
+      "mean": 4.000000000000001e-10,
+      "min": 4.0000000000000007e-10,
+      "sha256_float64_le": "722db997e25b166438cb078835a593ae3d54851f2e2a56500780c7f48bf9b4d2",
+      "shape": [
+        37
+      ]
+    },
+    "cube_throat_length": {
+      "finite": true,
+      "max": 6.000000000000004e-05,
+      "mean": 5.999999999999998e-05,
+      "min": 5.9999999999999934e-05,
+      "sha256_float64_le": "738399c6d52f9d2899215fa319f279f8831fdb0adb4ec1b58e42b4212bc90758",
+      "shape": [
+        37
+      ]
+    },
+    "cube_throat_perimeter": {
+      "finite": true,
+      "max": 8e-05,
+      "mean": 8.000000000000003e-05,
+      "min": 8e-05,
+      "sha256_float64_le": "51709783b7afc157c0080592925f9c306ac80472985ac49350fb4abc0fe88979",
+      "shape": [
+        37
+      ]
+    },
+    "cube_throat_surface": {
+      "finite": true,
+      "max": 4.800000000000004e-09,
+      "mean": 4.800000000000001e-09,
+      "min": 4.799999999999995e-09,
+      "sha256_float64_le": "46da98d34e2cf2bd07eb7a484728a813ea740bb4af87d0ea8b066291a13c1d7f",
+      "shape": [
+        37
+      ]
+    },
+    "cube_throat_volume": {
+      "finite": true,
+      "max": 2.400000000000002e-14,
+      "mean": 2.4000000000000008e-14,
+      "min": 2.3999999999999977e-14,
+      "sha256_float64_le": "acc144e4295127e39357e83258d1115f43ab99f0c6f0800423f15aa1805a606f",
+      "shape": [
+        37
+      ]
+    },
+    "diffusive_rate": 2.448979591836729e-15,
+    "flow_rate": 4.168642984141903e-09,
+    "round_conduit_lengths": {
+      "finite": true,
+      "max": 6.53589838486225e-05,
+      "mean": 3.333333333333333e-05,
+      "min": 1.7320508075688774e-05,
+      "sha256_float64_le": "f24ba3bfd9b5a151fd3e634217b3a283bfffbff0cc2d174ba6f47ebc8bc91c8d",
+      "shape": [
+        37,
+        3
+      ]
+    },
+    "round_diffusive_size_factors": {
+      "finite": true,
+      "max": 4.770984191560898e-05,
+      "mean": 3.340878562257655e-05,
+      "min": 4.806673036511728e-06,
+      "sha256_float64_le": "6be4e0237f1783075657ea088611a4ecd737d94f498cd687b49d1bb9a6b61b63",
+      "shape": [
+        37,
+        3
+      ]
+    },
+    "round_hydraulic_size_factors": {
+      "finite": true,
+      "max": 1.3141826181680377e-15,
+      "mean": 8.961495497641577e-16,
+      "min": 6.008341295639661e-17,
+      "sha256_float64_le": "26857b4b146f622cfef1029f91212303e785ea19de769b8013fab3b77a9f70a0",
+      "shape": [
+        37,
+        3
+      ]
+    },
+    "valvatne_blunt_conductance": {
+      "finite": true,
+      "max": 1.0159061684154307e-13,
+      "mean": 8.877184491989376e-14,
+      "min": 7.416573601197568e-14,
+      "sha256_float64_le": "6033d6da25bd43de909c798d49670d6b2af3491097367eead36f8d3705204d97",
+      "shape": [
+        37
+      ]
+    },
+    "valvatne_blunt_flow_rate": 3.788047886725069e-09
+  },
+  "candidate": {
+    "calls": 0,
+    "imports": 0
+  },
+  "charged_and_salinity_transport": {
+    "diffusion_limit": {
+      "finite": true,
+      "max": 1.0,
+      "mean": 0.13866175917889867,
+      "min": -2.940381734390928e-10,
+      "sha256_float64_le": "cfecbef5895e83588666d9897f5af48c31e3c188abcac9b610fb232b38d8ca61",
+      "shape": [
+        10,
+        21
+      ]
+    },
+    "steady_concentration": {
+      "finite": true,
+      "max": 1.0000000000000009,
+      "mean": 1.0000000000000004,
+      "min": 1.0,
+      "sha256_float64_le": "d9989c21327403434f826504f3863e0fef07b8316c8b8a92daa859b0c742354c",
+      "shape": [
+        10
+      ]
+    },
+    "terminal_concentration": [
+      1.0,
+      0.8887785206330806,
+      0.6664044910596444,
+      0.41416397659180193,
+      0.21508926236046744,
+      0.09486965328397866,
+      0.036144928482592945,
+      0.012078297691569706,
+      0.0035873083423971453,
+      0.0009781786818068808
+    ],
+    "transient_concentration": {
+      "finite": true,
+      "max": 1.0,
+      "mean": 0.218465598063684,
+      "min": 0.0,
+      "sha256_float64_le": "ed25ddd82d42308d475553555b7c8e81c2ab0e1cbc39e79ab85acb53d010f812",
+      "shape": [
+        10,
+        41
+      ]
+    },
+    "transient_times": {
+      "finite": true,
+      "max": 20.0,
+      "mean": 10.0,
+      "min": 0.0,
+      "sha256_float64_le": "8f515d27d3e9ed071442c37e47e4e2101bfabc784e7a1ec63faec2cabcd1c48c",
+      "shape": [
+        41
+      ]
+    },
+    "voltage_profile": [
+      0.09999999999999999,
+      0.0888888888888889,
+      0.07777777777777778,
+      0.06666666666666667,
+      0.055555555555555566,
+      0.04444444444444446,
+      0.03333333333333335,
+      0.022222222222222233,
+      0.011111111111111117,
+      0.0
+    ]
+  },
+  "co2_methane_binary_gas": {
+    "binary_diffusivity": {
+      "finite": true,
+      "max": 8.408349381829211e-08,
+      "mean": 7.35691565689843e-08,
+      "min": 6.572806109778866e-08,
+      "sha256_float64_le": "ec96d238eaa13a23f68a7069a7e6777b828cd1e6006c8d3ff0bbda45818f2f46",
+      "shape": [
+        8
+      ]
+    },
+    "co2_mole_fraction": [
+      0.2,
+      0.28571428571428575,
+      0.37142857142857144,
+      0.4571428571428572,
+      0.5428571428571429,
+      0.6285714285714287,
+      0.7142857142857144,
+      0.8
+    ],
+    "mixture_density": {
+      "finite": true,
+      "max": 499.5020385365605,
+      "mean": 340.89490230950116,
+      "min": 197.13612104556933,
+      "sha256_float64_le": "65d8a504e507daf5ac5d84845c26c6ff3e12cde436ecf1e55439477894fe61b0",
+      "shape": [
+        8
+      ]
+    },
+    "mixture_heat_capacity": {
+      "finite": true,
+      "max": 34.46041550671284,
+      "mean": 33.80444497308221,
+      "min": 33.33942745553784,
+      "sha256_float64_le": "cc5473befe8da79d789ba8787174ba2a8c2a668559c3d4f2c7bba6357df0aea9",
+      "shape": [
+        8
+      ]
+    },
+    "mixture_thermal_conductivity": {
+      "finite": true,
+      "max": 0.03050036107332886,
+      "mean": 0.028107595232211215,
+      "min": 0.025761477797888226,
+      "sha256_float64_le": "6a4155e5d00fcc04adb36783147b2de0b026f1ecf978b268945461fa2e34a83e",
+      "shape": [
+        8
+      ]
+    },
+    "mixture_viscosity": {
+      "finite": true,
+      "max": 1.905713200237029e-05,
+      "mean": 1.6929243398560367e-05,
+      "min": 1.4616684137919322e-05,
+      "sha256_float64_le": "40c22771efb69e08fdab06702ef3d532e8f4b4c141951927d9aa0332d5db09f2",
+      "shape": [
+        8
+      ]
+    },
+    "transport_profile": [
+      0.8,
+      0.7237541405207114,
+      0.6439405061993411,
+      0.560825998502621,
+      0.4746564776487317,
+      0.3856586980518011,
+      0.29404203036978743,
+      0.2
+    ]
+  },
+  "direct_ad_geometry_case_matrix": {
+    "capillary_shape_factors": {
+      "jenkins_rao": {
+        "finite": true,
+        "max": 0.25,
+        "mean": 0.25,
+        "min": 0.25,
+        "sha256_float64_le": "0737f69f48d4220575a8c0e8c80a19db7744b5be4faf05b859274cb8837a2096",
+        "shape": [
+          52
+        ]
+      },
+      "mason_morrow": {
+        "finite": true,
+        "max": 1e-05,
+        "mean": 1e-05,
+        "min": 1e-05,
+        "sha256_float64_le": "f9c21351d8bc33d335fec759f7f43c8d7e1407d04912595148b6f90fb7a42649",
+        "shape": [
+          52
+        ]
+      }
+    },
+    "effective_pore_volume": {
+      "finite": true,
+      "max": 1.2000335103216384e-09,
+      "mean": 9.750335103216382e-10,
+      "min": 6.000335103216384e-10,
+      "sha256_float64_le": "cc74315935d03f7a446004b3b3f26df5ebe58b5fb47a12417943de4fb2ea513e",
+      "shape": [
+        32
+      ]
+    },
+    "ncylinders_diffusive_size_factors": {
+      "finite": true,
+      "max": 1.8148765597222754e-05,
+      "mean": 1.2526463952695745e-05,
+      "min": 1.2818606636417275e-06,
+      "sha256_float64_le": "bd2c67a6bcb566467397fbd490311f4aa33b1d574555379ec190e50b120cb67b",
+      "shape": [
+        52,
+        3
+      ]
+    },
+    "ncylinders_hydraulic_size_factors": {
+      "finite": true,
+      "max": 8.345313298958382e-17,
+      "mean": 5.697069351768268e-17,
+      "min": 4.0058145738803996e-18,
+      "sha256_float64_le": "648bbcf77da0dd4c46098c205f86ec2b4a7f38a31ed2789f3e64f985102781c1",
+      "shape": [
+        52,
+        3
+      ]
+    },
+    "pore_cross_sections": {
+      "circle": {
+        "finite": true,
+        "max": 4e-05,
+        "mean": 4e-05,
+        "min": 4e-05,
+        "sha256_float64_le": "07c383929b48d6d283b2e12e34747c4c5d831a9427d7a69df72c232d7e587e04",
+        "shape": [
+          32
+        ]
+      },
+      "cone": {
+        "finite": true,
+        "max": 1.2566370614359174e-09,
+        "mean": 1.2566370614359174e-09,
+        "min": 1.2566370614359174e-09,
+        "sha256_float64_le": "6a1383dd0be4483ce08b48765fe17eb9b80ed18b08d829e6a98ba5c98148d0a9",
+        "shape": [
+          32
+        ]
+      },
+      "sphere": {
+        "finite": true,
+        "max": 1.2566370614359174e-09,
+        "mean": 1.2566370614359174e-09,
+        "min": 1.2566370614359174e-09,
+        "sha256_float64_le": "6a1383dd0be4483ce08b48765fe17eb9b80ed18b08d829e6a98ba5c98148d0a9",
+        "shape": [
+          32
+        ]
+      },
+      "square": {
+        "finite": true,
+        "max": 4e-05,
+        "mean": 4e-05,
+        "min": 4e-05,
+        "sha256_float64_le": "07c383929b48d6d283b2e12e34747c4c5d831a9427d7a69df72c232d7e587e04",
+        "shape": [
+          32
+        ]
+      }
+    },
+    "pore_surface_areas": {
+      "circle": {
+        "finite": true,
+        "max": 0.00010566370614359174,
+        "mean": 9.316370614359174e-05,
+        "min": 8.566370614359174e-05,
+        "sha256_float64_le": "4e696002a1408eddf2fe0a327bd08b75975d0f29c14214257faa293fff465a42",
+        "shape": [
+          32
+        ]
+      },
+      "sphere": {
+        "finite": true,
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "sha256_float64_le": "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1",
+        "shape": [
+          32
+        ]
+      },
+      "square": {
+        "finite": true,
+        "max": 0.00014000000000000001,
+        "mean": 0.0001275,
+        "min": 0.00012000000000000002,
+        "sha256_float64_le": "58c433a281c786ecae61f28a6ce76d2c42137cfe0603ec7c006e5fe67b97f80f",
+        "shape": [
+          32
+        ]
+      }
+    },
+    "pore_volumes": {
+      "circle": {
+        "finite": true,
+        "max": 1.2566370614359174e-09,
+        "mean": 1.2566370614359174e-09,
+        "min": 1.2566370614359174e-09,
+        "sha256_float64_le": "6a1383dd0be4483ce08b48765fe17eb9b80ed18b08d829e6a98ba5c98148d0a9",
+        "shape": [
+          32
+        ]
+      },
+      "square": {
+        "finite": true,
+        "max": 1.6000000000000003e-09,
+        "mean": 1.6000000000000003e-09,
+        "min": 1.6000000000000003e-09,
+        "sha256_float64_le": "0e9a9e2e90848fc8954ef410aa7c23a2693a4ecbcb4be9c1a078a40f0fd95662",
+        "shape": [
+          32
+        ]
+      }
+    },
+    "shape_family_transport": {
+      "circles_and_rectangles": {
+        "conduit_lengths": {
+          "finite": true,
+          "max": 6.127016653792588e-05,
+          "mean": 3.3333333333333335e-05,
+          "min": 1.9364916731037086e-05,
+          "sha256_float64_le": "80d1996ac7a96f76789600aa9ee59d5ab3ce23cd3a1939435bae24ac1dd99a6e",
+          "shape": [
+            52,
+            3
+          ]
+        },
+        "diffusive_rate": 7.675196568028755e-11,
+        "diffusive_size_factors": {
+          "finite": true,
+          "max": 1.517317058043417,
+          "mean": 1.065948561621915,
+          "min": 0.16321156877891066,
+          "sha256_float64_le": "50581a6627382ac6f891d83aaa3c8c1b0196b5ac4f8dcca729000d3489d8975d",
+          "shape": [
+            52,
+            3
+          ]
+        },
+        "flow_rate": 7.476599717370565e-05,
+        "hydraulic_size_factors": {
+          "finite": true,
+          "max": 6.885303726590967e-11,
+          "mean": 4.6355390312770086e-11,
+          "min": 1.3600964064909226e-12,
+          "sha256_float64_le": "2f5957fc208288b8e2e8d6ea50fca11ff3a95158a7e8d84f623b4beb864425ff",
+          "shape": [
+            52,
+            3
+          ]
+        },
+        "throat_length": {
+          "finite": true,
+          "max": 6.127016653792588e-05,
+          "mean": 6.127016653792584e-05,
+          "min": 6.127016653792577e-05,
+          "sha256_float64_le": "f3f937206bc79c271fcb3ee18a9d745e89e7fab2d69410bdb3f8f332ba93c7bf",
+          "shape": [
+            52
+          ]
+        }
+      },
+      "squares_and_rectangles": {
+        "conduit_lengths": {
+          "finite": true,
+          "max": 6.000000000000004e-05,
+          "mean": 3.3333333333333335e-05,
+          "min": 2e-05,
+          "sha256_float64_le": "d21cb8f8b9d409367605d3e1b791d8129dcffd2c04f9632be9e2ea5f951d3cd3",
+          "shape": [
+            52,
+            3
+          ]
+        },
+        "diffusive_rate": 8.163265306122443e-11,
+        "diffusive_size_factors": {
+          "finite": true,
+          "max": 2.0,
+          "mean": 1.3888888888888888,
+          "min": 0.16666666666666657,
+          "sha256_float64_le": "0afe15a234201ba443d4212078fdd88f9ce3cd8c83e039c0ad6596120985ea9b",
+          "shape": [
+            52,
+            3
+          ]
+        },
+        "flow_rate": 7.85468826705942e-05,
+        "hydraulic_size_factors": {
+          "finite": true,
+          "max": 2.6666666666666673e-10,
+          "mean": 1.7824074074074082e-10,
+          "min": 1.3888888888888885e-12,
+          "sha256_float64_le": "5d3f9b68147458f79fdef4c0dc467dac6933814253b973b89b161aba8d52d8a7",
+          "shape": [
+            52,
+            3
+          ]
+        },
+        "throat_length": {
+          "finite": true,
+          "max": 6.000000000000004e-05,
+          "mean": 5.999999999999998e-05,
+          "min": 5.9999999999999934e-05,
+          "sha256_float64_le": "9a803c788f67f0f2590fa4334c7076a602db4635acac4b07854a11e17904b01a",
+          "shape": [
+            52
+          ]
+        }
+      },
+      "trapezoids_and_rectangles": {
+        "conduit_lengths": {
+          "finite": true,
+          "max": 6.000000000000004e-05,
+          "mean": 3.3333333333333335e-05,
+          "min": 2e-05,
+          "sha256_float64_le": "d21cb8f8b9d409367605d3e1b791d8129dcffd2c04f9632be9e2ea5f951d3cd3",
+          "shape": [
+            52,
+            3
+          ]
+        },
+        "diffusive_rate": 7.280835824355408e-11,
+        "diffusive_size_factors": {
+          "finite": true,
+          "max": 1.0820212806667227,
+          "mean": 0.7769030760000374,
+          "min": 0.16666666666666657,
+          "sha256_float64_le": "81d2bced8607ebf378feccfcc4f842a1039f19bcf5773b819961c9b4a5add573",
+          "shape": [
+            52,
+            3
+          ]
+        },
+        "flow_rate": 7.187780772686437e-05,
+        "hydraulic_size_factors": {
+          "finite": true,
+          "max": 2.6666666666666678e-11,
+          "mean": 1.8240740740740746e-11,
+          "min": 1.3888888888888885e-12,
+          "sha256_float64_le": "d9050900f6fab4a2820f691bbac12e25162b0ef2053ce180bc9cee70c15be414",
+          "shape": [
+            52,
+            3
+          ]
+        },
+        "throat_length": {
+          "finite": true,
+          "max": 6.000000000000004e-05,
+          "mean": 5.999999999999998e-05,
+          "min": 5.9999999999999934e-05,
+          "sha256_float64_le": "9a803c788f67f0f2590fa4334c7076a602db4635acac4b07854a11e17904b01a",
+          "shape": [
+            52
+          ]
+        }
+      }
+    },
+    "throat_centroid": {
+      "finite": true,
+      "max": 0.00075,
+      "mean": 0.00021666666666666668,
+      "min": 5e-05,
+      "sha256_float64_le": "97074d9467523bac4ff41114af31bada5d18b0e64c19b5cdaf9bae735b525c7e",
+      "shape": [
+        52,
+        3
+      ]
+    },
+    "throat_perimeters": {
+      "cylinder": {
+        "finite": true,
+        "max": 3.1415926535897935e-05,
+        "mean": 3.141592653589793e-05,
+        "min": 3.1415926535897935e-05,
+        "sha256_float64_le": "de1127ed49857e65b9ba7984580ff58032bf2dbc772af2dadce88fa5d06183bd",
+        "shape": [
+          52
+        ]
+      },
+      "rectangle": {
+        "finite": true,
+        "max": 1.0,
+        "mean": 1.0,
+        "min": 1.0,
+        "sha256_float64_le": "29f8bd54bdfbb21c8d31840b300a4d0ca2ce956f66b405cc027b8f980bad7251",
+        "shape": [
+          52
+        ]
+      }
+    },
+    "throat_surface_areas": {
+      "cylinder": {
+        "finite": true,
+        "max": 1.8849555921538762e-09,
+        "mean": 1.8849555921538766e-09,
+        "min": 1.8849555921538762e-09,
+        "sha256_float64_le": "ae2a2d67c38e7563e5045e7fb44c0ea8cd90cd45e13f9af96e4078c5178d9fad",
+        "shape": [
+          52
+        ]
+      },
+      "extrusion": {
+        "finite": true,
+        "max": 6e-05,
+        "mean": 6.0000000000000015e-05,
+        "min": 6e-05,
+        "sha256_float64_le": "ae4ffade8385dcbed0d0965e5e6f57498afd3479e2e8c366d93185f0289f38cc",
+        "shape": [
+          52
+        ]
+      },
+      "rectangle": {
+        "finite": true,
+        "max": 0.00012,
+        "mean": 0.00012000000000000003,
+        "min": 0.00012,
+        "sha256_float64_le": "e3948c36325f9e5a830638481c45d962aa8ad33e0121e265083c137a618a3395",
+        "shape": [
+          52
+        ]
+      }
+    },
+    "throat_vector": {
+      "finite": true,
+      "max": 1.0,
+      "mean": 0.3333333333333333,
+      "min": 0.0,
+      "sha256_float64_le": "57b9f4b5972f00047eb8da7b4f9f38f68aec45a2dffb0e94d48821c97360ae54",
+      "shape": [
+        52,
+        3
+      ]
+    },
+    "throat_volumes": {
+      "extrusion": {
+        "finite": true,
+        "max": 6.000000000000001e-10,
+        "mean": 6e-10,
+        "min": 6.000000000000001e-10,
+        "sha256_float64_le": "1a9c4a58d282e11c4a8d87a7e21d867251dd92af0ec35498b9d97eb4cbfaf95e",
+        "shape": [
+          52
+        ]
+      },
+      "rectangle": {
+        "finite": true,
+        "max": 6.000000000000001e-10,
+        "mean": 6e-10,
+        "min": 6.000000000000001e-10,
+        "sha256_float64_le": "1a9c4a58d282e11c4a8d87a7e21d867251dd92af0ec35498b9d97eb4cbfaf95e",
+        "shape": [
+          52
+        ]
+      }
+    }
+  },
+  "fuel_cell_drainage_and_invasion": {
+    "drainage_pc_pa": {
+      "finite": false,
+      "max": Infinity,
+      "mean": Infinity,
+      "min": 43332.254012492296,
+      "sha256_float64_le": "8772c9e6f0fc6670f1be39620b14740ca3dd1768ab6ae451273890f46c328ea5",
+      "shape": [
+        16
+      ]
+    },
+    "drainage_saturation": [
+      0.044964398288319656,
+      0.06310109109465026,
+      0.11065043603472184,
+      0.15025032289536797,
+      0.16139536235778615,
+      0.1888280066921018,
+      0.19839777918566853,
+      0.2784782607767768,
+      0.6983553439856172,
+      0.7534171562375104,
+      0.8453785377538061,
+      0.8582734672158211,
+      0.8626655932885771,
+      0.8658220767187477,
+      0.8696911404398807,
+      1.0
+    ],
+    "entry_pressure_pa": {
+      "finite": true,
+      "max": 146800.34074906886,
+      "mean": 93983.3573629693,
+      "min": 42996.11005876612,
+      "sha256_float64_le": "45bbdcc2f8a7df7713fb5fd2380f798878b36c9915b285f98623bfd490f35be0",
+      "shape": [
+        172
+      ]
+    },
+    "invasion_pc_pa": {
+      "finite": true,
+      "max": 146800.34375,
+      "mean": 87501.67941056436,
+      "min": 0.0,
+      "sha256_float64_le": "9b43b5d4f1328df0d6cfcf7af2e72b3a509d95868f73b057414a2d0d9f78672d",
+      "shape": [
+        268
+      ]
+    },
+    "invasion_saturation": {
+      "finite": true,
+      "max": 1.000000238418579,
+      "mean": 0.6795620204309182,
+      "min": 0.0020670031663030386,
+      "sha256_float64_le": "7907d57ff1b22adc49725fc94b311cf93ab1f0890d9e31535c283a9d24ceea52",
+      "shape": [
+        268
+      ]
+    }
+  },
+  "methane_water_phase_properties": {
+    "gas_flow_rate_m3_s": 2.6195259302204263e-05,
+    "known_boundary": "methane Henry-law lookup is not used because OpenPNM 3.6.4 contains a malformed Unicode exponent for CH4",
+    "methane_density": {
+      "finite": true,
+      "max": 346.80244048849084,
+      "mean": 233.63433996394144,
+      "min": 126.15396728951481,
+      "sha256_float64_le": "e42362e74cfd731489c30c21f461cc39e9eb2d2730322ae39c9d5d0b60e07ad7",
+      "shape": [
+        6
+      ]
+    },
+    "methane_heat_capacity": {
+      "finite": true,
+      "max": 33.257850472,
+      "mean": 33.257850472,
+      "min": 33.257850472,
+      "sha256_float64_le": "85565f499fbcc40dac492a1117df45f9a903dc3cf4c90525aeb94f9e0e1fa112",
+      "shape": [
+        6
+      ]
+    },
+    "methane_thermal_conductivity": {
+      "finite": true,
+      "max": 0.03944576065072207,
+      "mean": 0.03537725203004879,
+      "min": 0.03141984317032634,
+      "sha256_float64_le": "a38780c9bfe57ed13f389f3397407ff20f651755d6f884b0e3c1e1a84d753ff6",
+      "shape": [
+        6
+      ]
+    },
+    "methane_viscosity": {
+      "finite": true,
+      "max": 1.3378686546936416e-05,
+      "mean": 1.260850815698223e-05,
+      "min": 1.1832468508974197e-05,
+      "sha256_float64_le": "c41c2d9fa7bacc9d059921416a3021f92adf817994daed9326e751d38b252af6",
+      "shape": [
+        6
+      ]
+    },
+    "methane_viscosity_st": {
+      "finite": true,
+      "max": 1.2028847482314639e-05,
+      "mean": 1.1357870489695388e-05,
+      "min": 1.0673952556612812e-05,
+      "sha256_float64_le": "6507ea911d2f764556d555c5f6872348334f46e2eb0385ea3357b66bc26b45d6",
+      "shape": [
+        6
+      ]
+    },
+    "pressure_Pa": [
+      21900000.0,
+      27900000.0,
+      33900000.0,
+      39900000.0,
+      45900000.0,
+      51900000.0
+    ],
+    "temperature_K": [
+      288.75,
+      297.99,
+      307.23,
+      316.46999999999997,
+      325.71,
+      334.95
+    ],
+    "water_density": {
+      "finite": true,
+      "max": 1001.9543619012488,
+      "mean": 980.1328332703346,
+      "min": 958.1464981558485,
+      "sha256_float64_le": "f54cdadc7346ffe10cf7674c4c83286785c81af8a478e1e652c4fbc408c56a8c",
+      "shape": [
+        6
+      ]
+    },
+    "water_surface_tension_bb": {
+      "finite": true,
+      "max": 0.11003831328393798,
+      "mean": 0.101462323454878,
+      "min": 0.09295613840078898,
+      "sha256_float64_le": "f7f5967391d9ac8c33ecad90619334fb4019a6ee2a9b92124524b92997825729",
+      "shape": [
+        6
+      ]
+    },
+    "water_temperature_profile_K": [
+      334.95,
+      325.76194605655985,
+      316.54806530668696,
+      307.30821214732146,
+      298.0422397406292,
+      288.75
+    ],
+    "water_thermal_conductivity_sr": {
+      "finite": true,
+      "max": 0.30072665136033344,
+      "mean": 0.28997951570460306,
+      "min": 0.2790997743747512,
+      "sha256_float64_le": "45df28d31b4e08030cbd4c6d0082836dcf8107355383371f5bec5413cdb1c684",
+      "shape": [
+        6
+      ]
+    },
+    "water_vapor_pressure": {
+      "finite": true,
+      "max": 21667.55364471217,
+      "mean": 9150.242974112203,
+      "min": 1775.4717234315342,
+      "sha256_float64_le": "3d25fd6e60a0693fdf9e1cdbe9d693f0f767079d9fd989029997d46288cce22f",
+      "shape": [
+        6
+      ]
+    },
+    "water_vapor_pressure_lk": {
+      "finite": true,
+      "max": 17754.554574479804,
+      "mean": 7189.808920477332,
+      "min": 1219.817219001809,
+      "sha256_float64_le": "fb885f45029b6fdc82ecc1782dfdafae3edea4ad318f0a7ea58e69808884bdf5",
+      "shape": [
+        6
+      ]
+    },
+    "water_viscosity": {
+      "finite": true,
+      "max": 0.0006441795350281794,
+      "mean": 0.000588833775992333,
+      "min": 0.000535056805789983,
+      "sha256_float64_le": "8ff8262caad9dbc2a063131c89b18b8d464192ef74adb9e9a9858fdc9dbf1794",
+      "shape": [
+        6
+      ]
+    }
+  },
+  "paper_sources": [
+    {
+      "doi": "10.1016/j.cageo.2020.104505",
+      "paper_id": "paper:812643038491836417"
+    },
+    {
+      "doi": "10.1016/j.jconhyd.2019.103578",
+      "paper_id": "paper:812710520472731648"
+    },
+    {
+      "doi": "10.1002/fuce.201500168",
+      "paper_id": "paper:811169541919866880"
+    },
+    {
+      "doi": "10.1016/j.petrol.2019.106253",
+      "paper_id": "paper:812755568333684736"
+    },
+    {
+      "doi": "10.1016/j.ces.2023.118577",
+      "paper_id": "paper:841100936381202432"
+    },
+    {
+      "doi": "10.1149/06917.0121ecst",
+      "paper_id": "paper:814591640948703234"
+    },
+    {
+      "doi": "10.1016/j.cej.2017.07.139",
+      "paper_id": "paper:813115876298457088"
+    },
+    {
+      "doi": "10.1149/1945-7111/ac5e46",
+      "paper_id": "paper:812541461558984708"
+    },
+    {
+      "doi": "10.1016/j.electacta.2016.06.121",
+      "paper_id": "paper:814508946856345601"
+    },
+    {
+      "doi": "10.1016/j.petrol.2019.01.081",
+      "paper_id": "paper:812808405046525953"
+    },
+    {
+      "doi": "10.1016/j.advwatres.2021.104014",
+      "paper_id": "paper:811961078371057664"
+    },
+    {
+      "doi": "10.1016/j.jhydrol.2021.126427",
+      "paper_id": "paper:812451699359744001"
+    },
+    {
+      "doi": "10.1149/1945-7111/ab9d61",
+      "paper_id": "paper:812596822282338305"
+    },
+    {
+      "doi": "10.1016/j.ijggc.2026.104716",
+      "paper_id": "paper:1277121221477007366"
+    }
+  ],
+  "patterned_wettability_relative_diffusivity": {
+    "base_diffusive_conductance": {
+      "finite": true,
+      "max": 7.28047712292324e-11,
+      "mean": 7.280477122923238e-11,
+      "min": 7.280477122923234e-11,
+      "sha256_float64_le": "21e92cd944c3ef3c4f7bc8572c35ea33a94c941306a7564f37f68800cf1662ff",
+      "shape": [
+        103
+      ]
+    },
+    "loose_conductance": {
+      "finite": true,
+      "max": 7.28047712292324e-11,
+      "mean": 6.573635390646915e-11,
+      "min": 7.280477122923234e-17,
+      "sha256_float64_le": "f6dce3f3cfd6a35171b75b1e279834bc61c9ff5171ae36e38d843a4f1ce68b3b",
+      "shape": [
+        103
+      ]
+    },
+    "medium_conductance": {
+      "finite": true,
+      "max": 7.28047712292324e-11,
+      "mean": 6.573635390646915e-11,
+      "min": 7.280477122923234e-17,
+      "sha256_float64_le": "f6dce3f3cfd6a35171b75b1e279834bc61c9ff5171ae36e38d843a4f1ce68b3b",
+      "shape": [
+        103
+      ]
+    },
+    "relative_diffusivity": {
+      "loose": 0.770723022348367,
+      "medium": 0.770723022348367,
+      "strict": 0.770723022348367
+    },
+    "sinusoidal_max_pa": {
+      "finite": true,
+      "max": 28861.2495515283,
+      "mean": 22236.590569834007,
+      "min": 16225.325938296606,
+      "sha256_float64_le": "486adbc19bb240740a28bd119a675fd01f1ecfd90f2da37f490af0cf71fd299f",
+      "shape": [
+        103
+      ]
+    },
+    "sinusoidal_touch_pa": {
+      "finite": true,
+      "max": 23919.83564268487,
+      "mean": 17419.816293309148,
+      "min": 11521.650587394126,
+      "sha256_float64_le": "7c8349d13f9ef5e15d20812b6bf1bbdf15782366f253c053fba6afc4b57b66c0",
+      "shape": [
+        103
+      ]
+    },
+    "strict_conductance": {
+      "finite": true,
+      "max": 7.28047712292324e-11,
+      "mean": 6.573635390646915e-11,
+      "min": 7.280477122923234e-17,
+      "sha256_float64_le": "f6dce3f3cfd6a35171b75b1e279834bc61c9ff5171ae36e38d843a4f1ce68b3b",
+      "shape": [
+        103
+      ]
+    },
+    "strict_relative_via_model": {
+      "finite": true,
+      "max": 0.770723022348367,
+      "mean": 0.7707230223483668,
+      "min": 0.770723022348367,
+      "sha256_float64_le": "18736f366217fa082b0f72986cf9d8ba228b4f39dc8ff5777e7e2c6c488f0664",
+      "shape": [
+        60
+      ]
+    }
+  },
+  "purcell_toroid_invasion": {
+    "capillary_pressure_pa": {
+      "finite": true,
+      "max": 26054.793701974406,
+      "mean": 20104.446923497548,
+      "min": 15933.895668128042,
+      "sha256_float64_le": "215f5398da52c51c3c7c1217975d19192543d7cada979038b57887faeb894b80",
+      "shape": [
+        126
+      ]
+    },
+    "invaded_pores_local_fixture": 72,
+    "invasion_pc_pa": {
+      "finite": true,
+      "max": 26054.79296875,
+      "mean": 18708.41354955808,
+      "min": 0.0,
+      "sha256_float64_le": "03e66625f5c4621df84a265ff37fe267677faf823c0bf3dcd4ab5a57c8f94a46",
+      "shape": [
+        198
+      ]
+    },
+    "invasion_saturation": {
+      "finite": true,
+      "max": 1.0000004768371582,
+      "mean": 0.6029777716882904,
+      "min": 0.009087670594453812,
+      "sha256_float64_le": "31e75e6b9b35401d3ab86738cc5c5921c8015dc3a4210e7ed92d21cb80155da4",
+      "shape": [
+        198
+      ]
+    },
+    "late_filling_fraction": {
+      "finite": true,
+      "max": 0.91394113698046,
+      "mean": 0.8139409435148222,
+      "min": 0.6237360477000418,
+      "sha256_float64_le": "972326c91caca98f3194c128e8067cf84072b84f296691f5e7a83e6be7308ca4",
+      "shape": [
+        72
+      ]
+    },
+    "meniscus_max_pa": {
+      "finite": true,
+      "max": 26054.793670918112,
+      "mean": 20104.437541828283,
+      "min": 15933.89560856642,
+      "sha256_float64_le": "5db3946efd63b58bdab1b8fe3df27593b2154fb2dc3f6ec7e8489c0b5436b9c5",
+      "shape": [
+        126
+      ]
+    },
+    "meniscus_touch_pa": {
+      "finite": true,
+      "max": 20278.777775635586,
+      "mean": 13713.991398734948,
+      "min": 9355.066386875998,
+      "sha256_float64_le": "9a5709f464243b3ae6ee66ce26dbe04db3ef6859362f56bc8eb81fd2e49f29e2",
+      "shape": [
+        126
+      ]
+    },
+    "paper_parameter_capillary_number": 5.1839038607074477e-05
+  },
+  "random_network_size_ensemble": {
+    "correlated_seed": {
+      "finite": true,
+      "max": 0.9929843354218757,
+      "mean": 0.49876160922378415,
+      "min": 0.015165616376702763,
+      "sha256_float64_le": "404fe7044026c94e6026960e8d4bfaf28e79d613dfc82acd5b936ba7364484e9",
+      "shape": [
+        100
+      ]
+    },
+    "equivalent_pore_diameter": {
+      "finite": true,
+      "max": 4.997967264916852e-05,
+      "mean": 3.491556228814705e-05,
+      "min": 2.016537235710772e-05,
+      "sha256_float64_le": "598a63c391a109d5fe076525f854d8fbbfb6d0e00ac98bcd60c2479bd4472704",
+      "shape": [
+        100
+      ]
+    },
+    "equivalent_throat_diameter": {
+      "finite": true,
+      "max": 1.999800938935819e-05,
+      "mean": 1.302267323238931e-05,
+      "min": 5.030349088910874e-06,
+      "sha256_float64_le": "448b0e0f1207d23a3feef121e0b90d1f36419a3b2f2bdc7acd24913c5d1d10a6",
+      "shape": [
+        180
+      ]
+    },
+    "flow_rate_coefficient_of_variation": 0.5431929793594552,
+    "flow_rate_mean": 8.235866679963956e-10,
+    "flow_rates_m3_s": {
+      "lognormal": 1.4650749824786337e-09,
+      "normal": 2.4069667661571636e-10,
+      "uniform": 9.484987988158939e-10,
+      "weibull": 6.400762140753381e-10
+    },
+    "largest_sphere": {
+      "finite": true,
+      "max": 0.00010000000000000003,
+      "mean": 9.999999999999991e-05,
+      "min": 9.999999999999994e-05,
+      "sha256_float64_le": "6cde9f30d7ba18acbb6d350ce6c3da4b5cc578bdc5bf827b165ef4ba5de96a4b",
+      "shape": [
+        100
+      ]
+    },
+    "pore_size_from_neighbor_throats": {
+      "finite": true,
+      "max": 1.999800938935819e-05,
+      "mean": 1.6994282708450397e-05,
+      "min": 7.04816869735287e-06,
+      "sha256_float64_le": "d16e2426d56f63a4c054a004c43a963761c719bf367a200c032fd48c5562a1b1",
+      "shape": [
+        100
+      ]
+    },
+    "pore_sizes": {
+      "lognormal": {
+        "finite": true,
+        "max": 4.287722619269524e-05,
+        "mean": 3.085938321181716e-05,
+        "min": 2.0722728756969e-05,
+        "sha256_float64_le": "cc0e166c32666be4829efd692cd23c1a9751bf63e4d8d951b36427ef0a27abd5",
+        "shape": [
+          100
+        ]
+      },
+      "normal": {
+        "finite": true,
+        "max": 4.1428590250806406e-05,
+        "mean": 3.039985901318996e-05,
+        "min": 1.8161079162329033e-05,
+        "sha256_float64_le": "7273e9883629d36d70c88ef7d7d777606eba09bddef0430372392b0dd21d3f55",
+        "shape": [
+          100
+        ]
+      },
+      "uniform": {
+        "finite": true,
+        "max": 4.997967264916852e-05,
+        "mean": 3.491556228814705e-05,
+        "min": 2.016537235710772e-05,
+        "sha256_float64_le": "a38fcf5212d805c01a743c7a43811724bbafe9cc2383b888adf6dacfd5c18931",
+        "shape": [
+          100
+        ]
+      },
+      "weibull": {
+        "finite": true,
+        "max": 3.603008512322339e-05,
+        "mean": 2.8839431175720053e-05,
+        "min": 2.2682991612028465e-05,
+        "sha256_float64_le": "5c1d7eaa9fdf0de0aae6b3c1df841e1d7d179059a77537c2ad17624ead68e4cf",
+        "shape": [
+          100
+        ]
+      }
+    },
+    "random_throat_seed": {
+      "finite": true,
+      "max": 0.9985866810937334,
+      "mean": 0.48088245569386473,
+      "min": 0.0005288111692760555,
+      "sha256_float64_le": "6a3808a7190aa58a8de03d820fb48632dcc1e3650caac96dda6f8fb7bf52ab4e",
+      "shape": [
+        180
+      ]
+    },
+    "throat_sizes": {
+      "lognormal": {
+        "finite": true,
+        "max": 1.8577545049842125e-05,
+        "mean": 1.4151315408641058e-05,
+        "min": 1.1157112424628004e-05,
+        "sha256_float64_le": "8ec3d2a9436fd1af416159fa30ddb6c3f9a6f11ee2bdebb26b2a36ab13f469bc",
+        "shape": [
+          180
+        ]
+      },
+      "neighbor": {
+        "finite": true,
+        "max": 1.9278067898245776e-05,
+        "mean": 1.3690405763814454e-05,
+        "min": 9.080539581164517e-06,
+        "sha256_float64_le": "ee3b021a8b22c6d9cb1011db14aac9ad0f8fe08b5c0c32ac906cda455dd02cf8",
+        "shape": [
+          180
+        ]
+      },
+      "normal": {
+        "finite": true,
+        "max": 1.4278067898245777e-05,
+        "mean": 8.690405763814458e-06,
+        "min": 4.080539581164516e-06,
+        "sha256_float64_le": "b4524082d7bff36e18f9dc66d737cb4afa8111d50e474e8945dd5f6da3f28f27",
+        "shape": [
+          180
+        ]
+      },
+      "uniform": {
+        "finite": true,
+        "max": 1.999800938935819e-05,
+        "mean": 1.302267323238931e-05,
+        "min": 5.030349088910874e-06,
+        "sha256_float64_le": "eac1a198b0a8c3367e1df0b5950342b2abe8f88adeea6d060f2b69f8d73723c6",
+        "shape": [
+          180
+        ]
+      },
+      "weibull": {
+        "finite": true,
+        "max": 1.4980304667735948e-05,
+        "mean": 1.1518374888172967e-05,
+        "min": 9.341495806014232e-06,
+        "sha256_float64_le": "e5acdca40762a2ffe1f8dd6adc7b1540b0c83c546b8715669dce1f9fa2bfd742",
+        "shape": [
+          180
+        ]
+      }
+    }
+  },
+  "reaction_diffusion": {
+    "concentration": [
+      1.0,
+      0.7276254260691537,
+      0.5280133947452228,
+      0.38120270289581426,
+      0.27251228133598715,
+      0.1910730879097589,
+      0.12874120327450658,
+      0.07928343896670492,
+      0.037754018555573775,
+      0.0
+    ],
+    "inlet_rate": 0.2723745739308463,
+    "power_law_first_order_rate": {
+      "finite": true,
+      "max": 0.0,
+      "mean": -0.03346205553752722,
+      "min": -0.1,
+      "sha256_float64_le": "f425a4b92d10d0a863061aa61a6e8810c4f0d2215fee16e46e64a7bc318e0471",
+      "shape": [
+        10
+      ]
+    }
+  },
+  "reactive_pore_merging_topology_audit": {
+    "cluster_number": {
+      "finite": true,
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "sha256_float64_le": "67042dfda5683aead81b6055d19c4dba238341f9dd82f49c0e7cc0c19c5f10d1",
+      "shape": [
+        100
+      ]
+    },
+    "cluster_size": {
+      "finite": true,
+      "max": 100.0,
+      "mean": 100.0,
+      "min": 100.0,
+      "sha256_float64_le": "a834355c81c965e2005f9b16baa6a5285e5e0b1fdba1a5f22b460ad530bce456",
+      "shape": [
+        100
+      ]
+    },
+    "coincident_indices": [
+      [],
+      [
+        7
+      ],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [
+        1
+      ]
+    ],
+    "delaunay_pores": 100,
+    "delaunay_throats": 535,
+    "furthest_neighbor": {
+      "finite": true,
+      "max": 0.6455314655699125,
+      "mean": 0.4154454025804571,
+      "min": 0.21563176835037168,
+      "sha256_float64_le": "500734950b47cbcf77715c26f38a7edf0cf46dc6c66efba9163a64cf15074ebd",
+      "shape": [
+        100
+      ]
+    },
+    "gabriel_edge_count": 276,
+    "health_boolean_counts": {
+      "bidirectional": 0,
+      "coincident_count": 2,
+      "duplicate": 3,
+      "headless": 1,
+      "isolated": 1,
+      "looped": 1,
+      "reversed": 0
+    },
+    "nearest_neighbor": {
+      "finite": true,
+      "max": 0.36768070096632793,
+      "mean": 0.12658040353481786,
+      "min": 0.016984399638673684,
+      "sha256_float64_le": "6ff7bc65dce306809b1d442857ba7f9849c4b83218e08e0819d8ff4de3babd81",
+      "shape": [
+        100
+      ]
+    },
+    "nearest_pore": {
+      "finite": true,
+      "max": 0.36768070096632793,
+      "mean": 0.12658040353481786,
+      "min": 0.016984399638673684,
+      "sha256_float64_le": "6ff7bc65dce306809b1d442857ba7f9849c4b83218e08e0819d8ff4de3babd81",
+      "shape": [
+        100
+      ]
+    }
+  },
+  "redox_flow_battery_electrochemistry": {
+    "butler_volmer_concentration_rate": {
+      "finite": true,
+      "max": 3.3530981437400827e-11,
+      "mean": 3.3530981437400827e-11,
+      "min": 3.3530981437400827e-11,
+      "sha256_float64_le": "7bf31f30a59c016221bb72ce1130da61bdb8f26ba0fec7734317235fadda124c",
+      "shape": [
+        24
+      ]
+    },
+    "butler_volmer_voltage_rate": {
+      "finite": true,
+      "max": 3.2352478804081615e-06,
+      "mean": 3.235247880408162e-06,
+      "min": 3.2352478804081615e-06,
+      "sha256_float64_le": "38f7ff24e6f5a0d9f9cf5ca9938d6466d2d41a1e169fdd6aa36453322bbdceb3",
+      "shape": [
+        24
+      ]
+    },
+    "electrical_conductance": {
+      "finite": true,
+      "max": 8.00114643859207e-06,
+      "mean": 8.001146438592064e-06,
+      "min": 8.001146438592059e-06,
+      "sha256_float64_le": "024002ab6499b95bf97b85f78e86f59c5cf3302da9de822a38a03f781f588974",
+      "shape": [
+        37
+      ]
+    },
+    "flow_rate_m3_s": 9.830312330463256e-11,
+    "hydraulic_conductance": {
+      "finite": true,
+      "max": 2.2937395437747513e-15,
+      "mean": 2.2937395437747493e-15,
+      "min": 2.293739543774748e-15,
+      "sha256_float64_le": "02aa917c8ae12b94d2884c8c4a42ba1794ad1653afdd21c0330e3e0687112db1",
+      "shape": [
+        37
+      ]
+    },
+    "linearized_voltage_source_rate": {
+      "finite": true,
+      "max": 3.2352478804081615e-06,
+      "mean": 3.235247880408162e-06,
+      "min": 3.2352478804081615e-06,
+      "sha256_float64_le": "38f7ff24e6f5a0d9f9cf5ca9938d6466d2d41a1e169fdd6aa36453322bbdceb3",
+      "shape": [
+        24
+      ]
+    },
+    "ordinary_diffusive_conductance": {
+      "finite": true,
+      "max": 2.0002866096480176e-15,
+      "mean": 2.0002866096480164e-15,
+      "min": 2.000286609648015e-15,
+      "sha256_float64_le": "23b0824cf1edc23d127b73ed01b89aa3517614387a837c97e7954677d9f20a1f",
+      "shape": [
+        37
+      ]
+    },
+    "reactant_concentration": [
+      1000.0,
+      1000.0,
+      1000.0,
+      970.1922286384004,
+      970.1922286384004,
+      970.1922286384004,
+      940.8181484282226,
+      940.8181484282226,
+      940.8181484282225,
+      911.8646286946455,
+      911.8646286946455,
+      911.8646286946454,
+      883.3187267599804,
+      883.3187267599806,
+      883.3187267599804,
+      855.1676821580927,
+      855.1676821580927,
+      855.1676821580925,
+      827.3989109302704,
+      827.3989109302704,
+      827.3989109302704,
+      800.0,
+      800.0,
+      800.0
+    ],
+    "total_series_resistance": {
+      "finite": true,
+      "max": 131231.1939368486,
+      "mean": 131231.19393684855,
+      "min": 131231.1939368484,
+      "sha256_float64_le": "42cd1ff67fcc2908386a2cb0d1ca9f5844d86acb16def9134b21a00e73ea3cc9",
+      "shape": [
+        37
+      ]
+    },
+    "voltage": {
+      "finite": true,
+      "max": 0.10087487462624567,
+      "mean": 0.10043743731312282,
+      "min": 0.1,
+      "sha256_float64_le": "8ea8d1c170d925df2eba7474ca68005a731ea0d1eca400b7706ae842c2fca71b",
+      "shape": [
+        24
+      ]
+    }
+  },
+  "schema_version": "openpnm-paper-derived-original-v1",
+  "software": {
+    "name": "openpnm",
+    "version": "3.6.4"
+  },
+  "sparse_solver_consistency": {
+    "network_pores": 2000,
+    "network_throats": 5400,
+    "petsc_status": "not_run: petsc4py is absent; PETSc solve is not counted as covered",
+    "reference": {
+      "finite": true,
+      "max": 1.0,
+      "mean": 0.5000000000000003,
+      "min": 0.0,
+      "sha256_float64_le": "5293f17637e7d01bafc1596b766bab3156035816873799e38404e39c5f7f3fc9",
+      "shape": [
+        2000
+      ]
+    },
+    "reference_residual_inf": 4.440892098500626e-15,
+    "solvers": {
+      "pardiso": {
+        "max_abs_error_vs_spsolve": 1.6653345369377348e-15,
+        "residual_inf": 1.7763568394002505e-15,
+        "solution": {
+          "finite": true,
+          "max": 1.0,
+          "mean": 0.4999999999999999,
+          "min": 0.0,
+          "sha256_float64_le": "baaf008c32da0cdcc91ba94f86545a10db8fb2806ff2a49829152f95c26e510b",
+          "shape": [
+            2000
+          ]
+        }
+      },
+      "pyamg": {
+        "max_abs_error_vs_spsolve": 7.57282569985307e-10,
+        "residual_inf": 1.1639844643696051e-10,
+        "solution": {
+          "finite": true,
+          "max": 1.0,
+          "mean": 0.49999999975612486,
+          "min": 0.0,
+          "sha256_float64_le": "6575e9023f5ca8d8e27c9facfa927410c34b5f1fa1a4b31843756a8eacb5d757",
+          "shape": [
+            2000
+          ]
+        }
+      },
+      "scipy_cg": {
+        "max_abs_error_vs_spsolve": 2.7987723250078034e-11,
+        "residual_inf": 1.6498891142191496e-10,
+        "solution": {
+          "finite": true,
+          "max": 0.9999999999720123,
+          "mean": 0.49999999999860084,
+          "min": 0.0,
+          "sha256_float64_le": "4c458eda23980458098dda761266664a54950a2659e6ebaa1a324f471bd2c2b1",
+          "shape": [
+            2000
+          ]
+        }
+      }
+    }
+  },
+  "status": "PASS",
+  "taylor_aris_dispersion": {
+    "concentration": {
+      "finite": true,
+      "max": 1.0,
+      "mean": 0.49999999999999784,
+      "min": 0.0,
+      "sha256_float64_le": "167de69d37ec34f0c4dc3b5e32ba74e74604dd5e2778ea035be8d9bca9d33567",
+      "shape": [
+        24
+      ]
+    },
+    "enhancement_ratio": {
+      "finite": true,
+      "max": 3517166.351503227,
+      "mean": 2275813.874502035,
+      "min": 1.0,
+      "sha256_float64_le": "888034538f45fbdbbb58e1b62c72797d3434f4befa1d113a3d96f0f9f4598696",
+      "shape": [
+        34
+      ]
+    },
+    "ordinary_conductance": {
+      "finite": true,
+      "max": 4.000573219296041e-15,
+      "mean": 4.000573219296031e-15,
+      "min": 4.000573219296025e-15,
+      "sha256_float64_le": "e68cc7f9a8a3681d737670bcb9de510eb18c83a1138992c99e946783773f20e2",
+      "shape": [
+        34
+      ]
+    },
+    "taylor_aris_conductance": {
+      "finite": true,
+      "max": 1.4070681513632956e-08,
+      "mean": 9.104560038435184e-09,
+      "min": 4.000573219296031e-15,
+      "sha256_float64_le": "2c237cef40ebbd08be9ab15ec666a12bb6bb54c209dd93a69ee93d721a970ab7",
+      "shape": [
+        34
+      ]
+    }
+  },
+  "thermal_and_knudsen_transport": {
+    "mixed_bulk_knudsen_conductance": {
+      "finite": true,
+      "max": 3.0574915568603175e-13,
+      "mean": 3.057491556860316e-13,
+      "min": 3.0574915568603155e-13,
+      "sha256_float64_le": "371f6e0d754330a2a29b33d87a10fdbe4d1892de9309d56e8569449590cf67bc",
+      "shape": [
+        22
+      ]
+    },
+    "steady_temperature": [
+      350.0,
+      350.0,
+      342.8571428571429,
+      342.8571428571429,
+      335.7142857142858,
+      335.7142857142858,
+      328.57142857142856,
+      328.57142857142856,
+      321.42857142857133,
+      321.4285714285713,
+      314.2857142857142,
+      314.2857142857142,
+      307.1428571428571,
+      307.1428571428571,
+      300.0,
+      300.0
+    ],
+    "thermal_conductance": {
+      "finite": true,
+      "max": 2.4003439315776193e-08,
+      "mean": 2.4003439315776183e-08,
+      "min": 2.4003439315776177e-08,
+      "sha256_float64_le": "062f840ff22f309cdf16ece401b78e6308b9a9a91f17e756fdfc1e2d065427c7",
+      "shape": [
+        22
+      ]
+    },
+    "thermal_series_conductance": {
+      "finite": true,
+      "max": 2.4003439315776193e-08,
+      "mean": 2.4003439315776183e-08,
+      "min": 2.4003439315776177e-08,
+      "sha256_float64_le": "062f840ff22f309cdf16ece401b78e6308b9a9a91f17e756fdfc1e2d065427c7",
+      "shape": [
+        22
+      ]
+    },
+    "transient_temperature": {
+      "finite": true,
+      "max": 350.0,
+      "mean": 317.2897149738462,
+      "min": 300.0,
+      "sha256_float64_le": "e967187c93175dd1c1443006ac5e0ddb50ba23fbed23fd0bd457719fccdfe3dc",
+      "shape": [
+        16,
+        21
+      ]
+    }
+  }
+}

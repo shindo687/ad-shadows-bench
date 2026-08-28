@@ -1,0 +1,31 @@
+{
+  "schema_version": "scientific-paper-case-collector-inventory-receipt-v1",
+  "software_root": "software-tests/openpnm",
+  "command": "python .claude/skills/scientific-paper-case-collector/scripts/inventory_existing_cases.py software-tests/openpnm",
+  "run_date": "2026-08-27",
+  "pre_acquisition": {
+    "source_record_count": 2,
+    "collected_paper_ids": [
+      "812643038491836417"
+    ],
+    "complete_case_count": 0,
+    "strict_paper_complete_count": 0,
+    "coverage_status": "FIRST_PASS_PARTIAL"
+  },
+  "post_acquisition": {
+    "source_record_count": 5,
+    "source_kind_counts": {
+      "integration_unclassified": 2,
+      "paper_derived": 1,
+      "public_project": 1,
+      "strict_paper": 1
+    },
+    "complete_case_count": 0,
+    "strict_paper_complete_count": 0,
+    "coverage_status": "FIRST_PASS_PARTIAL"
+  },
+  "audit_conclusion": "Existing integration workflows had fresh outputs but lacked the complete provenance, tolerance, original-only boundary, run-metadata, and setup-signature fields required by the skill. They were not treated as complete paper cases.",
+  "candidate_source_read": false,
+  "candidate_imports": 0,
+  "candidate_calls": 0
+}
