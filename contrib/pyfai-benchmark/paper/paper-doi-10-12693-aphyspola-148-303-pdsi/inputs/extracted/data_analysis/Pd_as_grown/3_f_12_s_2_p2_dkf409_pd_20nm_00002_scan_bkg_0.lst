@@ -1,0 +1,32 @@
+Rietveld refinement to file(s) 3_f_12_s_2_p2_dkf409_pd_20nm_00002_scan_bkg_0.xy
+BGMN version 4.2.22, 3117 measured points, 34 peaks, 70 parameters
+Start: Tue Jun 23 11:05:17 2026; End: Tue Jun 23 11:05:21 2026
+39 iteration steps
+
+Rp=5.07%  Rpb=8.48%  R=4.42%  Rwp=6.78% Rexp=7.14%
+Durbin-Watson d=0.01
+1-rho=0.724%
+
+Global parameters and GOALs
+****************************
+QPalladium=ERROR
+
+Local parameters and GOALs for phase Palladium
+******************************************************
+SpacegroupNo=225
+HermannMauguin=F4/m-32/m
+XrayDensity=11.990
+Rphase=6.00%
+UNIT=NM
+A=0.389169+-0.000011
+k1=1.00000
+GrainSize(1,1,1)=15.34+-0.31
+GrainSize(1,0,0)=15.34+-0.31
+sqrt(k2(1,1,1))=0.00860+-0.00017
+sqrt(k2(1,0,0))=0.01854+-0.00013
+GEWICHT=SPHAR8, MeanValue(GEWICHT)=0.0135158
+B1=ANISOLIN, MeanValue(B1)=0.0207478, sqrt3(det(B1))=0.0207478
+k2=ANISO4, MeanValue(k2)=0.000181769
+Atomic positions for phase Palladium
+---------------------------------------------
+  4     0.0000  0.0000  0.0000     E=(PD(1.0000))

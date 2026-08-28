@@ -1,0 +1,134 @@
+{
+  "schema_version": "scientific-source-manifest-v1",
+  "case_id": "public-project-zenodo-7579679-lightform-caking",
+  "retrieved_at": "2026-08-27T01:45:00+08:00",
+  "complete_case": false,
+  "source_records": {
+    "software_doi": "10.5281/zenodo.7579679",
+    "paper_doi": "10.1016/j.matchar.2023.112769",
+    "paper_full_text": "Open CC BY publisher/ResearchGate text was inspected, but no stable direct PDF URL was exposed; DOI/Crossref metadata and paper-linked Zenodo identities are frozen locally",
+    "paper_data_doi": "10.5281/zenodo.7311323",
+    "repository": "https://github.com/LightForm-group/pyFAI-integration-caking",
+    "commit": "1270cb2ea52609a7a0e2069e8a8ab581f356d04c",
+    "code_license": "MIT",
+    "paper_data_license": "CC-BY-4.0"
+  },
+  "artifacts": [
+    {
+      "path": "metadata/crossref-10.1016-j.matchar.2023.112769.json",
+      "source_url": "https://api.crossref.org/works/10.1016/j.matchar.2023.112769",
+      "size_bytes": 25651,
+      "sha256": "d268dce383b6c127b2e54fe56b15d0baa0d5e6523c8b7e7c94fd165602c34177",
+      "role": "peer-reviewed publication metadata"
+    },
+    {
+      "path": "metadata/zenodo-7579679.json",
+      "source_url": "https://zenodo.org/api/records/7579679",
+      "size_bytes": 7910,
+      "sha256": "00706be82318912e0354c4ee0d9c8d43ee04d46fcb86102d0447b005379dfaf9",
+      "role": "public project metadata"
+    },
+    {
+      "path": "metadata/zenodo-7311323.json",
+      "source_url": "https://zenodo.org/api/records/7311323",
+      "size_bytes": 16954,
+      "sha256": "45f7738a846f551c6b7eabe112a0e33304c019eb64144d57ac793d303ec8134e",
+      "role": "paper-linked raw data identities and deferred scale"
+    },
+    {
+      "path": "extracted/LightForm-group-pyFAI-integration-caking-1270cb2/LICENSE",
+      "source_url": "https://raw.githubusercontent.com/LightForm-group/pyFAI-integration-caking/1270cb2ea52609a7a0e2069e8a8ab581f356d04c/LICENSE",
+      "size_bytes": 1066,
+      "sha256": "2b18122d610e6ced18eb134ce137a484a3cd841369f0e4b5eb6e971f2255a5be",
+      "role": "code licence"
+    },
+    {
+      "path": "extracted/LightForm-group-pyFAI-integration-caking-1270cb2/README.md",
+      "source_url": "https://raw.githubusercontent.com/LightForm-group/pyFAI-integration-caking/1270cb2ea52609a7a0e2069e8a8ab581f356d04c/README.md",
+      "size_bytes": 6185,
+      "sha256": "17325bf2db01f543750aea28c59b917850826058f03b6584fd5059c3cd9d1441",
+      "role": "explicit pyFAI workflow and scientific-use statement"
+    },
+    {
+      "path": "extracted/LightForm-group-pyFAI-integration-caking-1270cb2/pyFAI-caking-example.ipynb",
+      "source_url": "https://raw.githubusercontent.com/LightForm-group/pyFAI-integration-caking/1270cb2ea52609a7a0e2069e8a8ab581f356d04c/pyFAI-caking-example.ipynb",
+      "size_bytes": 18854,
+      "sha256": "8722a01ef4aaf8f01748ea373ac16b3e01725366d58b59cbdd14ee243620d763",
+      "role": "author integration/caking code"
+    },
+    {
+      "path": "extracted/LightForm-group-pyFAI-integration-caking-1270cb2/notebooks/pyFAI_analysis_functions.py",
+      "source_url": "https://raw.githubusercontent.com/LightForm-group/pyFAI-integration-caking/1270cb2ea52609a7a0e2069e8a8ab581f356d04c/notebooks/pyFAI_analysis_functions.py",
+      "size_bytes": 13170,
+      "sha256": "3042f72d59abeac2d0821a817c9ba8a963aa3fc327b6ce20d71f5e0b38755384",
+      "role": "author batch analysis code"
+    },
+    {
+      "path": "extracted/LightForm-group-pyFAI-integration-caking-1270cb2/requirements.txt",
+      "source_url": "https://raw.githubusercontent.com/LightForm-group/pyFAI-integration-caking/1270cb2ea52609a7a0e2069e8a8ab581f356d04c/requirements.txt",
+      "size_bytes": 39,
+      "sha256": "b83d7585f33622ef3eccee5647091395e34d2dfc7d735a6b1f083ed13338c984",
+      "role": "author dependency list"
+    },
+    {
+      "path": "extracted/LightForm-group-pyFAI-integration-caking-1270cb2/example-data/pixium_03150.tif",
+      "source_url": "https://raw.githubusercontent.com/LightForm-group/pyFAI-integration-caking/1270cb2ea52609a7a0e2069e8a8ab581f356d04c/example-data/pixium_03150.tif",
+      "size_bytes": 4150286,
+      "sha256": "5a1af809da61b4426385d4c38849e6b5bbcabe565076c8ea6bf677f8d0d57357",
+      "role": "experimental 2D diffraction input"
+    },
+    {
+      "path": "extracted/LightForm-group-pyFAI-integration-caking-1270cb2/example-calibration/DLS_CeO2_1200mm.poni",
+      "size_bytes": 406,
+      "sha256": "cc86c153378933a09f7fa1a608bad3714ec20ad1afd995de09081056b39c2550",
+      "role": "published-output geometry"
+    },
+    {
+      "path": "extracted/LightForm-group-pyFAI-integration-caking-1270cb2/example-calibration/DLS_CeO2_1200mm_pyFAI.poni",
+      "size_bytes": 407,
+      "sha256": "9059bda954449435ffebd86f892a88c0fe23eec0ebd3e3a13ea3354770c9fd1d",
+      "role": "current author pyFAI geometry"
+    },
+    {
+      "path": "extracted/LightForm-group-pyFAI-integration-caking-1270cb2/example-calibration/DLS_CeO2_1200mm.mask",
+      "size_bytes": 10970,
+      "sha256": "6e9ae370a88f504277264afc8f5d36a716b30c5a823d9cc83ea1137a05f6634c",
+      "role": "fixed detector mask"
+    },
+    {
+      "path": "extracted/LightForm-group-pyFAI-integration-caking-1270cb2/example-analysis/integrated.dat",
+      "size_bytes": 155728,
+      "sha256": "a34a2fe53e7f5653673419c1c55981c5b394ff5d887e493aa6344528b76206d6",
+      "role": "published 5000-point 1D curve"
+    },
+    {
+      "path": "extracted/LightForm-group-pyFAI-integration-caking-1270cb2/example-analysis/integrated.edf",
+      "size_bytes": 721536,
+      "sha256": "8dcdec08ed62f635a7c675259ad873e839b9c36b430697ca2956882adcc912db",
+      "role": "published 36 x 5000 cake"
+    },
+    {
+      "path": "extracted/LightForm-group-pyFAI-integration-caking-1270cb2/example-analysis/example_caked_spectrum.txt",
+      "size_bytes": 1825000,
+      "sha256": "13963259d7ae30c2f3d4b277df3028bf14610540552ab29a7ab6c1b8f7d4a5f3",
+      "role": "published 72-sector text profile"
+    }
+  ],
+  "deferred_paper_data": [
+    {
+      "name": "103852-calibration.zip",
+      "size_bytes": 23074525,
+      "reported_md5": "dd2eb90db6ef2873abfbd76cb3ea0142"
+    },
+    {
+      "name": "103840.zip",
+      "size_bytes": 73233163,
+      "reported_md5": "951f559df598bd82bc0d7871eb705c66"
+    },
+    {
+      "name": "103845.zip",
+      "size_bytes": 11167842260,
+      "reported_md5": "3cc1e5e3e458b3fa3b80c3b71c0f14c4"
+    }
+  ]
+}

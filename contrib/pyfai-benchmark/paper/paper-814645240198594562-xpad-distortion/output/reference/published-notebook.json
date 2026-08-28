@@ -1,0 +1,21 @@
+{
+  "paper": {
+    "paper_id": "814645240198594562",
+    "doi": "10.1107/S1600576715004306",
+    "title": "pyFAI: a Python library for high performance azimuthal integration on GPU"
+  },
+  "published_xpad_example": {
+    "input_shape": [960, 560],
+    "output_shape": [1153, 578],
+    "input_sum": 11120798.0,
+    "output_sum": 11120797.978917753
+  },
+  "tolerances": {
+    "published_sum_abs": 1e-6,
+    "intensity_conservation_abs": 0.03,
+    "csr_forward_max_abs": 0.02,
+    "adjoint_identity_abs": 1e-8,
+    "directional_derivative_relative": 1e-6,
+    "fresh_numeric_abs": 1e-12
+  }
+}

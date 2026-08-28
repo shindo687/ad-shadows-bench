@@ -1,0 +1,11 @@
+{
+  "candidate_calls": 0,
+  "candidate_imports": 0,
+  "max_rss_kib": 149672,
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "python": "3.13.12",
+  "status": "PASS",
+  "wall_seconds": 0.08451425800012657,
+  "workflow_count": 3,
+  "workflow_id": "PYFAI-WF3-bragg-parallax-calibration"
+}

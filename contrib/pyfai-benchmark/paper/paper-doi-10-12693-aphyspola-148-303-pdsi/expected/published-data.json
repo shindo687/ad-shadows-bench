@@ -1,0 +1,38 @@
+{
+  "paper": {
+    "doi": "10.12693/APhysPolA.148.303",
+    "title": "Ultrafast Pulsed Laser Annealing of Pd100-xSix Thin Films"
+  },
+  "dataset": {
+    "doi": "10.5281/zenodo.20798555",
+    "license": "CC-BY-4.0",
+    "sample": "as-grown 20 nm pure Pd, DKF409, scan 0",
+    "detector": "PilatusCdTe2M",
+    "wavelength_m": 1.6874600149488282e-11,
+    "distance_m": 0.28286462142069235,
+    "polarization_factor": 0.99,
+    "solid_angle_correction": true,
+    "flat_applied": false,
+    "dark_applied": false,
+    "published_profile_points": 5001,
+    "published_profile_first_two_theta_deg": 0.957081,
+    "published_profile_last_two_theta_deg": 31.429839,
+    "bgmn_profile_points": 3117,
+    "bgmn_rwp_percent": 6.78,
+    "bgmn_lattice_a_nm": 0.389169,
+    "bgmn_grain_size_nm": 15.34
+  },
+  "tolerances": {
+    "published_profile_pyfai_rwp_upper": 0.21,
+    "published_profile_correlation_lower": 0.9999,
+    "published_profile_normalized_rmse_upper": 0.006,
+    "histogram_csr_intensity_max_abs": 0.001,
+    "preprocess_adjoint_relative": 1e-11,
+    "preprocess_fd_relative": 1e-5,
+    "integration_adjoint_relative": 1e-11,
+    "integration_raw_fd_relative": 1e-5,
+    "profile_gradient_fd_relative": 1e-6,
+    "profile_hvp_step_halving_relative": 1e-4,
+    "fresh_numeric_abs": 1e-11
+  }
+}

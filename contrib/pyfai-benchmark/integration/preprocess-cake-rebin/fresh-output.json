@@ -1,0 +1,19 @@
+{
+  "assertions": [
+    "preprocessing equals the independent correction quotient",
+    "2D cake is finite with the frozen radial/azimuthal topology",
+    "cake rebin agrees with direct 1D integration"
+  ],
+  "cake_max": 39.14154052734375,
+  "cake_shape": [
+    36,
+    32
+  ],
+  "candidate_calls": 0,
+  "candidate_imports": 0,
+  "preprocess_manual_max_abs_error": 1.4210854715202004e-14,
+  "rebin_vs_direct_correlation": 0.999999999999999,
+  "rebin_vs_direct_max_abs_error": 9.304139680921253e-07,
+  "status": "PASS",
+  "workflow_id": "PYFAI-WF2-preprocess-cake-rebin"
+}

@@ -1,0 +1,138 @@
+{
+  "schema_version": "scientific-source-manifest-v1",
+  "case_id": "paper-doi-10-12693-aphyspola-148-303-pdsi",
+  "retrieved_at": "2026-08-27T01:45:00+08:00",
+  "complete_case": false,
+  "source_records": {
+    "paper_doi": "10.12693/APhysPolA.148.303",
+    "dataset_doi": "10.5281/zenodo.20798555",
+    "dataset_license": "CC-BY-4.0",
+    "zenodo_raw_archive": {
+      "source_url": "https://zenodo.org/api/records/20798555/files/raw_data.zip/content",
+      "size_bytes": 192198607,
+      "reported_md5": "fcb86ef511986608c92895d97814e8fc",
+      "retention": "one required HDF5 member only"
+    }
+  },
+  "artifacts": [
+    {
+      "path": "paper/app148z4p05.pdf",
+      "source_url": "https://appol.ifpan.edu.pl/index.php/appa/article/download/148_303/148_303",
+      "size_bytes": 4065163,
+      "sha256": "2c8e572070cd890825c8738dddfcb12305fc332d9885b0faa1ee3fb81fea03c9",
+      "license": "CC BY",
+      "integrity": "pdfinfo parsed 10 pages",
+      "role": "open publication PDF"
+    },
+    {
+      "path": "metadata/crossref-10.12693-aphyspola.148.303.json",
+      "source_url": "https://api.crossref.org/works/10.12693/APhysPolA.148.303",
+      "size_bytes": 13006,
+      "sha256": "d23fe57ccf41f33b39cd380c0166144b1deca58a55b87229500f761c20574364",
+      "role": "publication metadata"
+    },
+    {
+      "path": "metadata/zenodo-20798555.json",
+      "source_url": "https://zenodo.org/api/records/20798555",
+      "size_bytes": 8959,
+      "sha256": "f0ffa276d05cc4bfb53f709b17febb1aaed950f368088ee6f1ea95b0b31decb8",
+      "role": "dataset metadata and file identities"
+    },
+    {
+      "path": "downloads/README.txt",
+      "source_url": "https://zenodo.org/api/records/20798555/files/README.txt/content",
+      "size_bytes": 11774,
+      "reported_md5": "4d7c23fc126a10594aa4b890b0178657",
+      "sha256": "522f7c2307383ad791af6285e34de19bda5571c4d2ad963e35fd5691f88ac10a",
+      "role": "software-use, file map, beamline metadata and licence"
+    },
+    {
+      "path": "downloads/calibration.zip",
+      "source_url": "https://zenodo.org/api/records/20798555/files/calibration.zip/content",
+      "size_bytes": 8311357,
+      "reported_md5": "91e321917c090848a44b5592efa1a101",
+      "sha256": "f1015f8fab8025cd4acd6aa02d8f8963170d3c25c5b37577ae8dbb8c5e827b85",
+      "integrity": "ZIP listing passed",
+      "role": "CeO2 image, PONI and global mask source archive"
+    },
+    {
+      "path": "downloads/integrated_1D_patterns.zip",
+      "source_url": "https://zenodo.org/api/records/20798555/files/integrated_1D_patterns.zip/content",
+      "size_bytes": 7291975,
+      "reported_md5": "f378f7ddb0449c330882b955ed9bcf92",
+      "sha256": "81d70012134064a059835b5b36f7bcb26d18ad15480d55fc3d325fc6eb48460b",
+      "integrity": "ZIP listing passed",
+      "role": "published profiles, masks and pyFAI configuration"
+    },
+    {
+      "path": "downloads/data_analysis.zip",
+      "source_url": "https://zenodo.org/api/records/20798555/files/data_analysis.zip/content",
+      "size_bytes": 292604,
+      "reported_md5": "35ff81d306aa58340528e8de2524af42",
+      "sha256": "eb3d1dc60bc28f5e37b4cb2badbd4c901610e17c8b41e7174a73374a9e5afc6f",
+      "integrity": "ZIP listing passed",
+      "role": "BGMN/Profex fit products"
+    },
+    {
+      "path": "extracted/raw_data/Pilatus/f_12_s_2_p2_dkf409_pd_20nm_00002/f_12_s_2_p2_dkf409_pd_20nm_00002_00001.h5",
+      "source_url": "https://zenodo.org/api/records/20798555/files/raw_data.zip/content#raw_data/Pilatus/f_12_s_2_p2_dkf409_pd_20nm_00002/f_12_s_2_p2_dkf409_pd_20nm_00002_00001.h5",
+      "size_bytes": 2458229,
+      "sha256": "01048a070a473553d9a1c6ecbcf1c3c83747be86c56610fc20e5e6f8652d0b21",
+      "role": "selected raw detector frame"
+    },
+    {
+      "path": "extracted/calibration/CeO2_PyFAI_calibration.poni",
+      "size_bytes": 379,
+      "sha256": "3a8646e13b4ac6f5401f5788a6aadfe28932167afc1110ea50c5f4c7cbf498cf",
+      "role": "pyFAI geometry"
+    },
+    {
+      "path": "extracted/calibration/mask_exp.edf",
+      "size_bytes": 2477549,
+      "sha256": "2131ae80d0e7691e30dded73456ba4988799143d9391f4c7902f2d1a47965961",
+      "role": "global fixed mask"
+    },
+    {
+      "path": "extracted/integrated_1D_patterns/2D_masks_for_integration/f_12_s_2_p2_dkf409_pd_20nm_00002.edf",
+      "size_bytes": 2477549,
+      "sha256": "3bc00f1a0e5201259b823f0e340c44f402ac912b65ca84b4076c365e3b3cff52",
+      "role": "run-specific fixed mask"
+    },
+    {
+      "path": "extracted/integrated_1D_patterns/Integration_JSON.json",
+      "size_bytes": 1080,
+      "sha256": "fd1500ede0eadc2d4670e02b7d61db7a8cbbf53fcf106e2ffe2b011cb3ca6fce",
+      "role": "published pyFAI integration configuration"
+    },
+    {
+      "path": "extracted/integrated_1D_patterns/as_grown_samples/1_f_12_s_2_p2_dkf409_pd_20nm_00002_scan_0.dat",
+      "size_bytes": 113636,
+      "sha256": "76ee2a2eb3c9a08800e15e2bbb3c3d109a4188f1c96380007b48e5f33459c8f4",
+      "role": "published 1D profile"
+    },
+    {
+      "path": "extracted/integrated_1D_patterns/as_grown_samples_bkg/3_f_12_s_2_p2_dkf409_pd_20nm_00002_scan_bkg_0.dat",
+      "size_bytes": 110199,
+      "sha256": "6ef6214652c001f304a3d0ce2c36c19c629607728b9e9582471244ba65a9f598",
+      "role": "published background-subtracted profile"
+    },
+    {
+      "path": "extracted/data_analysis/Pd_as_grown/3_f_12_s_2_p2_dkf409_pd_20nm_00002_scan_bkg_0.dia",
+      "size_bytes": 143587,
+      "sha256": "06fc10b736ce6a30296a4492f02e16bb2280c99127981cb497c3182a19e3ca9b",
+      "role": "archived observed/model fit curve"
+    },
+    {
+      "path": "extracted/data_analysis/Pd_as_grown/3_f_12_s_2_p2_dkf409_pd_20nm_00002_scan_bkg_0.lst",
+      "size_bytes": 1041,
+      "sha256": "ba1381c64953439cc0463236289635e5c45761e3753ded89d0c35ac580ddcd8b",
+      "role": "published fit report"
+    },
+    {
+      "path": "extracted/data_analysis/Pd_as_grown/3_f_12_s_2_p2_dkf409_pd_20nm_00002_scan_bkg_0.xy",
+      "size_bytes": 65998,
+      "sha256": "3f28588686604ff679682ecc4756dbe37dbd7771aa4e5d2453f8768a99de8e76",
+      "role": "fit input profile"
+    }
+  ]
+}

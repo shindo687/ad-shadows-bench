@@ -1,0 +1,2353 @@
+{
+  "coverage_records": [
+    {
+      "api_id": "pyFAI.average.Average.get_image_reduction",
+      "assertions": [
+        "runtime call trace proves execution and a downstream numerical assertion depends on the result"
+      ],
+      "call_path": [
+        "official/task numerical test",
+        "pyFAI.average.Average.get_image_reduction"
+      ],
+      "coverage_kind": "transitive",
+      "test_id": "api/upstream-public-suite/runtests.py",
+      "trace_artifact": "results/upstream-public-callable-trace.json"
+    },
+    {
+      "api_id": "pyFAI.average.AverageDarkFilter",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/gap-callables/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.average.ImageAccumulatorFilter.add_image",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/upstream-public-suite/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.average.ImageAccumulatorFilter.get_result",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/upstream-public-suite/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.average.ImageStackFilter.add_image",
+      "assertions": [
+        "runtime call trace proves execution and a downstream numerical assertion depends on the result"
+      ],
+      "call_path": [
+        "official/task numerical test",
+        "pyFAI.average.ImageStackFilter.add_image"
+      ],
+      "coverage_kind": "transitive",
+      "test_id": "api/upstream-public-suite/runtests.py",
+      "trace_artifact": "results/upstream-public-callable-trace.json"
+    },
+    {
+      "api_id": "pyFAI.average.ImageStackFilter.get_result",
+      "assertions": [
+        "runtime call trace proves execution and a downstream numerical assertion depends on the result"
+      ],
+      "call_path": [
+        "official/task numerical test",
+        "pyFAI.average.ImageStackFilter.get_result"
+      ],
+      "coverage_kind": "transitive",
+      "test_id": "api/upstream-public-suite/runtests.py",
+      "trace_artifact": "results/upstream-public-callable-trace.json"
+    },
+    {
+      "api_id": "pyFAI.average.MaxAveraging",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/gap-callables/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.average.MeanAveraging",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/gap-callables/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.average.MeanAveraging.get_result",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/upstream-public-suite/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.average.MinAveraging",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/gap-callables/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.average.SumAveraging",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/gap-callables/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.average.average_dark",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.average.average_images",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/upstream-public-suite/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.containers.Integrate1dFiberResult.integrated",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.containers.Integrate1dFiberResult.intensity",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.containers.Integrate1dResult.calc_spottiness",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/upstream-public-suite/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.containers.Integrate1dResult.intensity",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/upstream-public-suite/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.containers.Integrate1dResult.radial",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/upstream-public-suite/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.containers.Integrate1dResult.sigma",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/upstream-public-suite/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.containers.Integrate2dFiberResult.inplane",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.containers.Integrate2dFiberResult.intensity",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.containers.Integrate2dFiberResult.outofplane",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.containers.Integrate2dResult.azimuthal",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/upstream-public-suite/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.containers.Integrate2dResult.intensity",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/upstream-public-suite/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.containers.Integrate2dResult.radial",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/upstream-public-suite/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.containers.Integrate2dResult.rebin1d",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.containers.Integrate2dResult.sigma",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/upstream-public-suite/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.containers.IntegrateResult.polarization_factor",
+      "assertions": [
+        "runtime call trace proves execution and a downstream numerical assertion depends on the result"
+      ],
+      "call_path": [
+        "official/task numerical test",
+        "pyFAI.containers.IntegrateResult.polarization_factor"
+      ],
+      "coverage_kind": "transitive",
+      "test_id": "api/upstream-public-suite/runtests.py",
+      "trace_artifact": "results/upstream-public-callable-trace.json"
+    },
+    {
+      "api_id": "pyFAI.containers.IntegrateResult.renormalize",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.containers.IntegrateResult.sem",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/upstream-public-suite/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.containers.IntegrateResult.std",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/upstream-public-suite/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.containers.IntegrateResult.sum",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/upstream-public-suite/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.containers.IntegrateResult.sum_normalization",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/upstream-public-suite/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.containers.IntegrateResult.sum_normalization2",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/upstream-public-suite/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.containers.IntegrateResult.sum_signal",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/upstream-public-suite/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.containers.IntegrateResult.sum_variance",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/upstream-public-suite/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.containers.IntegrateResult.union",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.containers.SeparateResult.intensity",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/upstream-public-suite/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.containers.SeparateResult.radial",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/upstream-public-suite/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.containers.SeparateResult.sum",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.containers.SeparateResult.sum_normalization",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.containers.SeparateResult.sum_signal",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.containers.SeparateResult.sum_variance",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.containers.SparseFrame",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.containers.SparseFrame.intensity",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.containers.SparseFrame.x",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.containers.SparseFrame.y",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.containers.rebin1d",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/upstream-public-suite/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.containers.symmetrize",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/upstream-public-suite/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.crystallography.calibrant.Calibrant.dSpacing",
+      "assertions": [
+        "runtime call trace proves execution and a downstream numerical assertion depends on the result"
+      ],
+      "call_path": [
+        "official/task numerical test",
+        "pyFAI.crystallography.calibrant.Calibrant.dSpacing"
+      ],
+      "coverage_kind": "transitive",
+      "test_id": "api/upstream-public-suite/runtests.py",
+      "trace_artifact": "results/upstream-public-callable-trace.json"
+    },
+    {
+      "api_id": "pyFAI.crystallography.calibrant.Calibrant.dspacing",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/upstream-public-suite/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.crystallography.calibrant.Calibrant.energy",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/upstream-public-suite/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.crystallography.calibrant.Calibrant.fake_calibration_image",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/gap-callables/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.crystallography.calibrant.Calibrant.fake_xrpdp",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.crystallography.calibrant.Calibrant.get_2th",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.crystallography.calibrant.Calibrant.get_max_wavelength",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.crystallography.calibrant.Calibrant.get_peaks",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/upstream-public-suite/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.crystallography.calibrant.Calibrant.wavelength",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/upstream-public-suite/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.crystallography.cell.Cell.calculate_dspacing",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/upstream-public-suite/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.crystallography.cell.Cell.d",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.crystallography.cell.Cell.volume",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.crystallography.resolution.Caglioti.fwhm",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.crystallography.resolution.Caglioti.fwhm2",
+      "assertions": [
+        "runtime call trace proves execution and a downstream numerical assertion depends on the result"
+      ],
+      "call_path": [
+        "official/task numerical test",
+        "pyFAI.crystallography.resolution.Caglioti.fwhm2"
+      ],
+      "coverage_kind": "transitive",
+      "test_id": "api/upstream-public-suite/runtests.py",
+      "trace_artifact": "results/upstream-public-callable-trace.json"
+    },
+    {
+      "api_id": "pyFAI.crystallography.resolution.Chernyshov.fwhm",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.crystallography.resolution.Chernyshov.fwhm2",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.crystallography.resolution.Constant.fwhm2",
+      "assertions": [
+        "runtime call trace proves execution and a downstream numerical assertion depends on the result"
+      ],
+      "call_path": [
+        "official/task numerical test",
+        "pyFAI.crystallography.resolution.Constant.fwhm2"
+      ],
+      "coverage_kind": "transitive",
+      "test_id": "api/upstream-public-suite/runtests.py",
+      "trace_artifact": "results/upstream-public-callable-trace.json"
+    },
+    {
+      "api_id": "pyFAI.crystallography.resolution.Langford.fwhm",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.crystallography.resolution.Langford.fwhm2",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.detectors.CylindricalDetector.calc_cartesian_positions",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/upstream-public-suite/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.detectors.Detector.binning",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/upstream-public-suite/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.detectors.Detector.calc_cartesian_positions",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.detectors.Detector.delta_dummy",
+      "assertions": [
+        "runtime call trace proves execution and a downstream numerical assertion depends on the result"
+      ],
+      "call_path": [
+        "official/task numerical test",
+        "pyFAI.detectors.Detector.delta_dummy"
+      ],
+      "coverage_kind": "transitive",
+      "test_id": "api/upstream-public-suite/runtests.py",
+      "trace_artifact": "results/upstream-public-callable-trace.json"
+    },
+    {
+      "api_id": "pyFAI.detectors.Detector.set_dx",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.detectors.Detector.set_dy",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.detectors.Eiger.calc_cartesian_positions",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/upstream-public-suite/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.detectors.ImXPadS10.calc_cartesian_positions",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/upstream-public-suite/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.detectors.ImXPadS10.calc_pixels_edges",
+      "assertions": [
+        "runtime call trace proves execution and a downstream numerical assertion depends on the result"
+      ],
+      "call_path": [
+        "official/task numerical test",
+        "pyFAI.detectors.ImXPadS10.calc_pixels_edges"
+      ],
+      "coverage_kind": "transitive",
+      "test_id": "api/upstream-public-suite/runtests.py",
+      "trace_artifact": "results/upstream-public-callable-trace.json"
+    },
+    {
+      "api_id": "pyFAI.detectors.Jungfrau.calc_cartesian_positions",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/upstream-public-suite/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.detectors.Jungfrau.calc_pixels_edges",
+      "assertions": [
+        "runtime call trace proves execution and a downstream numerical assertion depends on the result"
+      ],
+      "call_path": [
+        "official/task numerical test",
+        "pyFAI.detectors.Jungfrau.calc_pixels_edges"
+      ],
+      "coverage_kind": "transitive",
+      "test_id": "api/upstream-public-suite/runtests.py",
+      "trace_artifact": "results/upstream-public-callable-trace.json"
+    },
+    {
+      "api_id": "pyFAI.detectors.Pilatus.calc_cartesian_positions",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/upstream-public-suite/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.detectors.Pilatus100k.calc_cartesian_positions",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.detectors.Xpad_flat.calc_cartesian_positions",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/upstream-public-suite/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.distortion.Distortion.calc_LUT",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.distortion.Distortion.calc_LUT_regular",
+      "assertions": [
+        "runtime call trace proves execution and a downstream numerical assertion depends on the result"
+      ],
+      "call_path": [
+        "official/task numerical test",
+        "pyFAI.distortion.Distortion.calc_LUT_regular"
+      ],
+      "coverage_kind": "transitive",
+      "test_id": "api/upstream-public-suite/runtests.py",
+      "trace_artifact": "results/upstream-public-callable-trace.json"
+    },
+    {
+      "api_id": "pyFAI.distortion.Distortion.calc_init",
+      "assertions": [
+        "runtime call trace proves execution and a downstream numerical assertion depends on the result"
+      ],
+      "call_path": [
+        "official/task numerical test",
+        "pyFAI.distortion.Distortion.calc_init"
+      ],
+      "coverage_kind": "transitive",
+      "test_id": "api/upstream-public-suite/runtests.py",
+      "trace_artifact": "results/upstream-public-callable-trace.json"
+    },
+    {
+      "api_id": "pyFAI.distortion.Distortion.calc_pos",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.distortion.Distortion.calc_size",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.distortion.Distortion.correct",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.distortion.Distortion.correct_ng",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/gap-callables/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.distortion.Quad.calc_area_AB",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.distortion.Quad.calc_area_BC",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.distortion.Quad.calc_area_CD",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.distortion.Quad.calc_area_DA",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.distortion.Quad.calc_area_old",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.distortion.Quad.integrateAB",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.engines.preproc.preproc",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.geometry.Geometry.array_from_unit",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/upstream-public-suite/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.geometry.Geometry.calc_pos_zyx",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/upstream-public-suite/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.geometry.Geometry.calc_transmission",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.geometry.Geometry.calcfrom1d",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.geometry.Geometry.calcfrom2d",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/gap-callables/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.geometry.Geometry.center_array",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.geometry.Geometry.chi",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/upstream-public-suite/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.geometry.Geometry.chiArray",
+      "assertions": [
+        "runtime call trace proves execution and a downstream numerical assertion depends on the result"
+      ],
+      "call_path": [
+        "official/task numerical test",
+        "pyFAI.geometry.Geometry.chiArray"
+      ],
+      "coverage_kind": "transitive",
+      "test_id": "api/upstream-public-suite/runtests.py",
+      "trace_artifact": "results/upstream-public-callable-trace.json"
+    },
+    {
+      "api_id": "pyFAI.geometry.Geometry.chi_corner",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.geometry.Geometry.cornerArray",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.geometry.Geometry.cornerQArray",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.geometry.Geometry.cornerRArray",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.geometry.Geometry.cornerRd2Array",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.geometry.Geometry.corner_array",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.geometry.Geometry.delta2Theta",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.geometry.Geometry.deltaChi",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/upstream-public-suite/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.geometry.Geometry.deltaQ",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.geometry.Geometry.deltaR",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.geometry.Geometry.deltaRd2",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/upstream-public-suite/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.geometry.Geometry.delta_array",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.geometry.Geometry.energy",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/upstream-public-suite/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.geometry.Geometry.polarization",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.geometry.Geometry.positionArray",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.geometry.Geometry.position_array",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/upstream-public-suite/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.geometry.Geometry.rotation_matrix",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/upstream-public-suite/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.geometry.Geometry.solidAngleArray",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.geometry.Geometry.tth",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/upstream-public-suite/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.geometry.Geometry.tth_corner",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.geometry.Geometry.ttha",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.geometry.Geometry.twoThetaArray",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.geometry.Geometry.wavelength",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/upstream-public-suite/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.geometryRefinement.GeometryRefinement.calc_2th",
+      "assertions": [
+        "runtime call trace proves execution and a downstream numerical assertion depends on the result"
+      ],
+      "call_path": [
+        "official/task numerical test",
+        "pyFAI.geometryRefinement.GeometryRefinement.calc_2th"
+      ],
+      "coverage_kind": "transitive",
+      "test_id": "api/upstream-public-suite/runtests.py",
+      "trace_artifact": "results/upstream-public-callable-trace.json"
+    },
+    {
+      "api_id": "pyFAI.geometryRefinement.GeometryRefinement.calc_param7",
+      "assertions": [
+        "runtime call trace proves execution and a downstream numerical assertion depends on the result"
+      ],
+      "call_path": [
+        "official/task numerical test",
+        "pyFAI.geometryRefinement.GeometryRefinement.calc_param7"
+      ],
+      "coverage_kind": "transitive",
+      "test_id": "api/upstream-public-suite/runtests.py",
+      "trace_artifact": "results/upstream-public-callable-trace.json"
+    },
+    {
+      "api_id": "pyFAI.geometryRefinement.GeometryRefinement.refine2",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/gap-callables/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.geometryRefinement.GeometryRefinement.refine3",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/gap-callables/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.geometryRefinement.GeometryRefinement.residu1",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.geometryRefinement.GeometryRefinement.residu2",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.geometryRefinement.GeometryRefinement.residu3",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/gap-callables/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.goniometer.ExtendedTransformation.__call__",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.goniometer.GeometryTransformation.__call__",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.goniometer.Goniometer.wavelength",
+      "assertions": [
+        "runtime call trace proves execution and a downstream numerical assertion depends on the result"
+      ],
+      "call_path": [
+        "official/task numerical test",
+        "pyFAI.goniometer.Goniometer.wavelength"
+      ],
+      "coverage_kind": "transitive",
+      "test_id": "api/upstream-public-suite/runtests.py",
+      "trace_artifact": "results/upstream-public-callable-trace.json"
+    },
+    {
+      "api_id": "pyFAI.integrator.azimuthal.AzimuthalIntegrator.guess_polarization",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.integrator.azimuthal.AzimuthalIntegrator.inpainting",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/gap-callables/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.integrator.azimuthal.AzimuthalIntegrator.integrate1d",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.integrator.azimuthal.AzimuthalIntegrator.integrate2d_ng",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.integrator.azimuthal.AzimuthalIntegrator.integrate_radial",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/upstream-public-suite/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.integrator.azimuthal.AzimuthalIntegrator.medfilt1d_ng",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.integrator.azimuthal.AzimuthalIntegrator.separate",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/gap-callables/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.integrator.azimuthal.AzimuthalIntegrator.sigma_clip",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.integrator.fiber.FiberIntegrator.integrate1d_exitangles",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.integrator.fiber.FiberIntegrator.integrate1d_polar",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.integrator.fiber.FiberIntegrator.integrate2d_exitangles",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.integrator.fiber.FiberIntegrator.integrate2d_fiber",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.integrator.fiber.FiberIntegrator.integrate2d_polar",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.integrator.fiber.FiberIntegrator.integrate_fiber",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.massif.Massif.peaks_from_area",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.multi_geometry.MultiGeometry.integrate1d",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.multi_geometry.MultiGeometry.integrate2d",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/gap-callables/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.parallax.BaseSensor.measure_displacement",
+      "assertions": [
+        "runtime call trace proves execution and a downstream numerical assertion depends on the result"
+      ],
+      "call_path": [
+        "official/task numerical test",
+        "pyFAI.parallax.BaseSensor.measure_displacement"
+      ],
+      "coverage_kind": "transitive",
+      "test_id": "api/upstream-public-suite/runtests.py",
+      "trace_artifact": "results/upstream-public-callable-trace.json"
+    },
+    {
+      "api_id": "pyFAI.parallax.Beam.gaussian",
+      "assertions": [
+        "runtime call trace proves execution and a downstream numerical assertion depends on the result"
+      ],
+      "call_path": [
+        "official/task numerical test",
+        "pyFAI.parallax.Beam.gaussian"
+      ],
+      "coverage_kind": "transitive",
+      "test_id": "api/upstream-public-suite/runtests.py",
+      "trace_artifact": "results/upstream-public-callable-trace.json"
+    },
+    {
+      "api_id": "pyFAI.parallax.Parallax.calc_corrections",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.parallax.Parallax.correct",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.parallax.Parallax.displace",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.parallax.ThinSensor.absorption",
+      "assertions": [
+        "runtime call trace proves execution and a downstream numerical assertion depends on the result"
+      ],
+      "call_path": [
+        "official/task numerical test",
+        "pyFAI.parallax.ThinSensor.absorption"
+      ],
+      "coverage_kind": "transitive",
+      "test_id": "api/upstream-public-suite/runtests.py",
+      "trace_artifact": "results/upstream-public-callable-trace.json"
+    },
+    {
+      "api_id": "pyFAI.parallax.ThinSensor.convolve",
+      "assertions": [
+        "runtime call trace proves execution and a downstream numerical assertion depends on the result"
+      ],
+      "call_path": [
+        "official/task numerical test",
+        "pyFAI.parallax.ThinSensor.convolve"
+      ],
+      "coverage_kind": "transitive",
+      "test_id": "api/upstream-public-suite/runtests.py",
+      "trace_artifact": "results/upstream-public-callable-trace.json"
+    },
+    {
+      "api_id": "pyFAI.parallax.ThinSensor.efficiency",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/upstream-public-suite/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.parallax.ThinSensor.integrate",
+      "assertions": [
+        "runtime call trace proves execution and a downstream numerical assertion depends on the result"
+      ],
+      "call_path": [
+        "official/task numerical test",
+        "pyFAI.parallax.ThinSensor.integrate"
+      ],
+      "coverage_kind": "transitive",
+      "test_id": "api/upstream-public-suite/runtests.py",
+      "trace_artifact": "results/upstream-public-callable-trace.json"
+    },
+    {
+      "api_id": "pyFAI.parallax.ThinSensor.measure_displacement",
+      "assertions": [
+        "runtime call trace proves execution and a downstream numerical assertion depends on the result"
+      ],
+      "call_path": [
+        "official/task numerical test",
+        "pyFAI.parallax.ThinSensor.measure_displacement"
+      ],
+      "coverage_kind": "transitive",
+      "test_id": "api/upstream-public-suite/runtests.py",
+      "trace_artifact": "results/upstream-public-callable-trace.json"
+    },
+    {
+      "api_id": "pyFAI.parallax.ThinSensor.measure_displacement_convolve",
+      "assertions": [
+        "runtime call trace proves execution and a downstream numerical assertion depends on the result"
+      ],
+      "call_path": [
+        "official/task numerical test",
+        "pyFAI.parallax.ThinSensor.measure_displacement_convolve"
+      ],
+      "coverage_kind": "transitive",
+      "test_id": "api/upstream-public-suite/runtests.py",
+      "trace_artifact": "results/upstream-public-callable-trace.json"
+    },
+    {
+      "api_id": "pyFAI.parallax.ThinSensor.measure_displacement_integrate",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.units.eq_2th",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.units.eq_chi",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.units.eq_chi_gi",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.units.eq_exit_angle_horz",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.units.eq_exit_angle_vert",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.units.eq_q",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.units.eq_q_total",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.units.eq_qbeam",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.units.eq_qhorz",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.units.eq_qip",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.units.eq_qvert",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.units.eq_r",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/upstream-public-suite/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.units.eq_scattering_angle_horz",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.units.eq_scattering_angle_vertical",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.units.q_lab",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.units.q_lab_beam",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.units.q_lab_horz",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.units.q_lab_vert",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.units.q_sample",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.units.rotate_cartesian",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.units.rotate_q_lab",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.units.rotate_sample_orientation",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.units.rotation_incident_angle",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.units.rotation_tilt_angle",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.utils.mathutil.LongestRunOfHeads.A",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.utils.mathutil.LongestRunOfHeads.B",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.utils.mathutil.LongestRunOfHeads.probaHeadOrTail",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.utils.mathutil.LongestRunOfHeads.probaLongerRun",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.utils.mathutil.allclose_mod",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/upstream-public-suite/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.utils.mathutil.binning",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/upstream-public-suite/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.utils.mathutil.center_of_mass",
+      "assertions": [
+        "runtime call trace proves execution and a downstream numerical assertion depends on the result"
+      ],
+      "call_path": [
+        "official/task numerical test",
+        "pyFAI.utils.mathutil.center_of_mass"
+      ],
+      "coverage_kind": "transitive",
+      "test_id": "api/upstream-public-suite/runtests.py",
+      "trace_artifact": "results/upstream-public-callable-trace.json"
+    },
+    {
+      "api_id": "pyFAI.utils.mathutil.chi_square",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.utils.mathutil.cormap",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.utils.mathutil.dog",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.utils.mathutil.dog_filter",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/runtime-surface-gaps/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.utils.mathutil.expand",
+      "assertions": [
+        "runtime call trace proves execution and a downstream numerical assertion depends on the result"
+      ],
+      "call_path": [
+        "official/task numerical test",
+        "pyFAI.utils.mathutil.expand"
+      ],
+      "coverage_kind": "transitive",
+      "test_id": "api/upstream-public-suite/runtests.py",
+      "trace_artifact": "results/upstream-public-callable-trace.json"
+    },
+    {
+      "api_id": "pyFAI.utils.mathutil.expand2d",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/upstream-public-suite/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.utils.mathutil.gaussian",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.utils.mathutil.gaussian_filter",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/gap-callables/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.utils.mathutil.interp_filter",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/upstream-public-suite/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.utils.mathutil.is_far_from_group_python",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/upstream-public-suite/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.utils.mathutil.maximum_position",
+      "assertions": [
+        "runtime call trace proves execution and a downstream numerical assertion depends on the result"
+      ],
+      "call_path": [
+        "official/task numerical test",
+        "pyFAI.utils.mathutil.maximum_position"
+      ],
+      "coverage_kind": "transitive",
+      "test_id": "api/upstream-public-suite/runtests.py",
+      "trace_artifact": "results/upstream-public-callable-trace.json"
+    },
+    {
+      "api_id": "pyFAI.utils.mathutil.measure_offset",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/upstream-public-suite/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.utils.mathutil.nan_equal",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/upstream-public-suite/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.utils.mathutil.quality_of_fit",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/upstream-public-suite/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.utils.mathutil.round_fft",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/upstream-public-suite/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.utils.mathutil.rwp",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.utils.mathutil.shift",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/upstream-public-suite/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.utils.mathutil.shift_fft",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/task-public-probe/runtests.py"
+    },
+    {
+      "api_id": "pyFAI.utils.mathutil.unbinning",
+      "assertions": [
+        "the public numerical API is directly invoked by a passing original-implementation test",
+        "the returned or observed scientific behavior is asserted"
+      ],
+      "coverage_kind": "direct",
+      "test_id": "api/upstream-public-suite/runtests.py"
+    }
+  ],
+  "numerical_api_ids": [
+    "pyFAI.average.Average.get_image_reduction",
+    "pyFAI.average.AverageDarkFilter",
+    "pyFAI.average.ImageAccumulatorFilter.add_image",
+    "pyFAI.average.ImageAccumulatorFilter.get_result",
+    "pyFAI.average.ImageReductionFilter.add_image",
+    "pyFAI.average.ImageReductionFilter.get_result",
+    "pyFAI.average.ImageStackFilter.add_image",
+    "pyFAI.average.ImageStackFilter.get_result",
+    "pyFAI.average.MaxAveraging",
+    "pyFAI.average.MeanAveraging",
+    "pyFAI.average.MeanAveraging.get_result",
+    "pyFAI.average.MinAveraging",
+    "pyFAI.average.SumAveraging",
+    "pyFAI.average.average_dark",
+    "pyFAI.average.average_images",
+    "pyFAI.average.remove_saturated_pixel",
+    "pyFAI.containers.Integrate1dFiberResult.integrated",
+    "pyFAI.containers.Integrate1dFiberResult.intensity",
+    "pyFAI.containers.Integrate1dResult.calc_spottiness",
+    "pyFAI.containers.Integrate1dResult.intensity",
+    "pyFAI.containers.Integrate1dResult.radial",
+    "pyFAI.containers.Integrate1dResult.sigma",
+    "pyFAI.containers.Integrate2dFiberResult.inplane",
+    "pyFAI.containers.Integrate2dFiberResult.intensity",
+    "pyFAI.containers.Integrate2dFiberResult.outofplane",
+    "pyFAI.containers.Integrate2dResult.azimuthal",
+    "pyFAI.containers.Integrate2dResult.intensity",
+    "pyFAI.containers.Integrate2dResult.radial",
+    "pyFAI.containers.Integrate2dResult.rebin1d",
+    "pyFAI.containers.Integrate2dResult.sigma",
+    "pyFAI.containers.IntegrateResult.polarization_factor",
+    "pyFAI.containers.IntegrateResult.renormalize",
+    "pyFAI.containers.IntegrateResult.sem",
+    "pyFAI.containers.IntegrateResult.std",
+    "pyFAI.containers.IntegrateResult.sum",
+    "pyFAI.containers.IntegrateResult.sum_normalization",
+    "pyFAI.containers.IntegrateResult.sum_normalization2",
+    "pyFAI.containers.IntegrateResult.sum_signal",
+    "pyFAI.containers.IntegrateResult.sum_variance",
+    "pyFAI.containers.IntegrateResult.union",
+    "pyFAI.containers.SeparateResult.amorphous",
+    "pyFAI.containers.SeparateResult.bragg",
+    "pyFAI.containers.SeparateResult.intensity",
+    "pyFAI.containers.SeparateResult.polarization_factor",
+    "pyFAI.containers.SeparateResult.radial",
+    "pyFAI.containers.SeparateResult.sigma",
+    "pyFAI.containers.SeparateResult.sum",
+    "pyFAI.containers.SeparateResult.sum_normalization",
+    "pyFAI.containers.SeparateResult.sum_signal",
+    "pyFAI.containers.SeparateResult.sum_variance",
+    "pyFAI.containers.SparseFrame",
+    "pyFAI.containers.SparseFrame.background_avg",
+    "pyFAI.containers.SparseFrame.background_std",
+    "pyFAI.containers.SparseFrame.intensity",
+    "pyFAI.containers.SparseFrame.noise",
+    "pyFAI.containers.SparseFrame.radius",
+    "pyFAI.containers.SparseFrame.x",
+    "pyFAI.containers.SparseFrame.y",
+    "pyFAI.containers.rebin1d",
+    "pyFAI.containers.symmetrize",
+    "pyFAI.crystallography.calibrant.Calibrant.dSpacing",
+    "pyFAI.crystallography.calibrant.Calibrant.dspacing",
+    "pyFAI.crystallography.calibrant.Calibrant.energy",
+    "pyFAI.crystallography.calibrant.Calibrant.fake_calibration_image",
+    "pyFAI.crystallography.calibrant.Calibrant.fake_xrpdp",
+    "pyFAI.crystallography.calibrant.Calibrant.get_2th",
+    "pyFAI.crystallography.calibrant.Calibrant.get_max_wavelength",
+    "pyFAI.crystallography.calibrant.Calibrant.get_peaks",
+    "pyFAI.crystallography.calibrant.Calibrant.wavelength",
+    "pyFAI.crystallography.cell.Cell.calculate_dspacing",
+    "pyFAI.crystallography.cell.Cell.d",
+    "pyFAI.crystallography.cell.Cell.volume",
+    "pyFAI.crystallography.resolution.Caglioti.fwhm",
+    "pyFAI.crystallography.resolution.Caglioti.fwhm2",
+    "pyFAI.crystallography.resolution.Chernyshov.fwhm",
+    "pyFAI.crystallography.resolution.Chernyshov.fwhm2",
+    "pyFAI.crystallography.resolution.Constant.fwhm2",
+    "pyFAI.crystallography.resolution.Langford.fwhm",
+    "pyFAI.crystallography.resolution.Langford.fwhm2",
+    "pyFAI.detectors.Cirpad.calc_cartesian_positions",
+    "pyFAI.detectors.CylindricalDetector.calc_cartesian_positions",
+    "pyFAI.detectors.Detector.binning",
+    "pyFAI.detectors.Detector.calc_cartesian_positions",
+    "pyFAI.detectors.Detector.delta_dummy",
+    "pyFAI.detectors.Detector.set_dx",
+    "pyFAI.detectors.Detector.set_dy",
+    "pyFAI.detectors.Eiger.calc_cartesian_positions",
+    "pyFAI.detectors.ImXPadS10.calc_cartesian_positions",
+    "pyFAI.detectors.ImXPadS10.calc_pixels_edges",
+    "pyFAI.detectors.Jungfrau.calc_cartesian_positions",
+    "pyFAI.detectors.Jungfrau.calc_pixels_edges",
+    "pyFAI.detectors.Pilatus.calc_cartesian_positions",
+    "pyFAI.detectors.Pilatus100k.calc_cartesian_positions",
+    "pyFAI.detectors.Xpad_flat.calc_cartesian_positions",
+    "pyFAI.detectors.Xpad_flat.calc_pixels_edges",
+    "pyFAI.distortion.Distortion.calc_LUT",
+    "pyFAI.distortion.Distortion.calc_LUT_regular",
+    "pyFAI.distortion.Distortion.calc_init",
+    "pyFAI.distortion.Distortion.calc_pos",
+    "pyFAI.distortion.Distortion.calc_size",
+    "pyFAI.distortion.Distortion.correct",
+    "pyFAI.distortion.Distortion.correct_ng",
+    "pyFAI.distortion.Quad.calc_area_AB",
+    "pyFAI.distortion.Quad.calc_area_BC",
+    "pyFAI.distortion.Quad.calc_area_CD",
+    "pyFAI.distortion.Quad.calc_area_DA",
+    "pyFAI.distortion.Quad.calc_area_old",
+    "pyFAI.distortion.Quad.calc_area_vectorial",
+    "pyFAI.distortion.Quad.integrateAB",
+    "pyFAI.engines.preproc.preproc",
+    "pyFAI.geometry.Geometry.array_from_unit",
+    "pyFAI.geometry.Geometry.calc_pos_zyx",
+    "pyFAI.geometry.Geometry.calc_transmission",
+    "pyFAI.geometry.Geometry.calcfrom1d",
+    "pyFAI.geometry.Geometry.calcfrom2d",
+    "pyFAI.geometry.Geometry.center_array",
+    "pyFAI.geometry.Geometry.chi",
+    "pyFAI.geometry.Geometry.chiArray",
+    "pyFAI.geometry.Geometry.chi_corner",
+    "pyFAI.geometry.Geometry.cornerArray",
+    "pyFAI.geometry.Geometry.cornerQArray",
+    "pyFAI.geometry.Geometry.cornerRArray",
+    "pyFAI.geometry.Geometry.cornerRd2Array",
+    "pyFAI.geometry.Geometry.corner_array",
+    "pyFAI.geometry.Geometry.delta2Theta",
+    "pyFAI.geometry.Geometry.deltaChi",
+    "pyFAI.geometry.Geometry.deltaQ",
+    "pyFAI.geometry.Geometry.deltaR",
+    "pyFAI.geometry.Geometry.deltaRd2",
+    "pyFAI.geometry.Geometry.delta_array",
+    "pyFAI.geometry.Geometry.energy",
+    "pyFAI.geometry.Geometry.polarization",
+    "pyFAI.geometry.Geometry.positionArray",
+    "pyFAI.geometry.Geometry.position_array",
+    "pyFAI.geometry.Geometry.rotation_matrix",
+    "pyFAI.geometry.Geometry.solidAngleArray",
+    "pyFAI.geometry.Geometry.tth",
+    "pyFAI.geometry.Geometry.tth_corner",
+    "pyFAI.geometry.Geometry.ttha",
+    "pyFAI.geometry.Geometry.twoThetaArray",
+    "pyFAI.geometry.Geometry.wavelength",
+    "pyFAI.geometryRefinement.GeometryRefinement.calc_2th",
+    "pyFAI.geometryRefinement.GeometryRefinement.calc_param7",
+    "pyFAI.geometryRefinement.GeometryRefinement.chi2",
+    "pyFAI.geometryRefinement.GeometryRefinement.chi2_wavelength",
+    "pyFAI.geometryRefinement.GeometryRefinement.confidence",
+    "pyFAI.geometryRefinement.GeometryRefinement.refine1",
+    "pyFAI.geometryRefinement.GeometryRefinement.refine2",
+    "pyFAI.geometryRefinement.GeometryRefinement.refine2_wavelength",
+    "pyFAI.geometryRefinement.GeometryRefinement.refine3",
+    "pyFAI.geometryRefinement.GeometryRefinement.residu1",
+    "pyFAI.geometryRefinement.GeometryRefinement.residu1_wavelength",
+    "pyFAI.geometryRefinement.GeometryRefinement.residu2",
+    "pyFAI.geometryRefinement.GeometryRefinement.residu2_wavelength",
+    "pyFAI.geometryRefinement.GeometryRefinement.residu2_wavelength_weighted",
+    "pyFAI.geometryRefinement.GeometryRefinement.residu2_weighted",
+    "pyFAI.geometryRefinement.GeometryRefinement.residu3",
+    "pyFAI.goniometer.ExtendedTransformation.__call__",
+    "pyFAI.goniometer.GeometryTransformation.__call__",
+    "pyFAI.goniometer.Goniometer.wavelength",
+    "pyFAI.goniometer.GoniometerRefinement.calc_param3",
+    "pyFAI.goniometer.GoniometerRefinement.chi2",
+    "pyFAI.goniometer.GoniometerRefinement.refine2",
+    "pyFAI.goniometer.GoniometerRefinement.refine3",
+    "pyFAI.goniometer.GoniometerRefinement.residu2",
+    "pyFAI.goniometer.GoniometerRefinement.residu3",
+    "pyFAI.goniometer.GoniometerRefinement.wavelength",
+    "pyFAI.goniometer.SingleGeometry.wavelength",
+    "pyFAI.integrator.azimuthal.AzimuthalIntegrator.guess_polarization",
+    "pyFAI.integrator.azimuthal.AzimuthalIntegrator.inpainting",
+    "pyFAI.integrator.azimuthal.AzimuthalIntegrator.integrate1d",
+    "pyFAI.integrator.azimuthal.AzimuthalIntegrator.integrate2d_ng",
+    "pyFAI.integrator.azimuthal.AzimuthalIntegrator.integrate_radial",
+    "pyFAI.integrator.azimuthal.AzimuthalIntegrator.medfilt1d_ng",
+    "pyFAI.integrator.azimuthal.AzimuthalIntegrator.separate",
+    "pyFAI.integrator.azimuthal.AzimuthalIntegrator.sigma_clip",
+    "pyFAI.integrator.fiber.FiberIntegrator.integrate1d_exitangles",
+    "pyFAI.integrator.fiber.FiberIntegrator.integrate1d_polar",
+    "pyFAI.integrator.fiber.FiberIntegrator.integrate2d_exitangles",
+    "pyFAI.integrator.fiber.FiberIntegrator.integrate2d_fiber",
+    "pyFAI.integrator.fiber.FiberIntegrator.integrate2d_polar",
+    "pyFAI.integrator.fiber.FiberIntegrator.integrate_fiber",
+    "pyFAI.massif.Massif.peaks_from_area",
+    "pyFAI.multi_geometry.MultiGeometry.integrate1d",
+    "pyFAI.multi_geometry.MultiGeometry.integrate2d",
+    "pyFAI.multi_geometry.MultiGeometryFiber.integrate2d_fiber",
+    "pyFAI.multi_geometry.MultiGeometryFiber.integrate_fiber",
+    "pyFAI.opencl.azim_csr",
+    "pyFAI.opencl.preproc",
+    "pyFAI.parallax.BaseSensor.measure_displacement",
+    "pyFAI.parallax.Beam.gaussian",
+    "pyFAI.parallax.Parallax.calc_corrections",
+    "pyFAI.parallax.Parallax.correct",
+    "pyFAI.parallax.Parallax.displace",
+    "pyFAI.parallax.ThinSensor.absorption",
+    "pyFAI.parallax.ThinSensor.convolve",
+    "pyFAI.parallax.ThinSensor.efficiency",
+    "pyFAI.parallax.ThinSensor.integrate",
+    "pyFAI.parallax.ThinSensor.measure_displacement",
+    "pyFAI.parallax.ThinSensor.measure_displacement_convolve",
+    "pyFAI.parallax.ThinSensor.measure_displacement_integrate",
+    "pyFAI.units.eq_2th",
+    "pyFAI.units.eq_chi",
+    "pyFAI.units.eq_chi_gi",
+    "pyFAI.units.eq_exit_angle_horz",
+    "pyFAI.units.eq_exit_angle_vert",
+    "pyFAI.units.eq_q",
+    "pyFAI.units.eq_q_total",
+    "pyFAI.units.eq_qbeam",
+    "pyFAI.units.eq_qhorz",
+    "pyFAI.units.eq_qip",
+    "pyFAI.units.eq_qvert",
+    "pyFAI.units.eq_r",
+    "pyFAI.units.eq_scattering_angle_horz",
+    "pyFAI.units.eq_scattering_angle_vertical",
+    "pyFAI.units.q_lab",
+    "pyFAI.units.q_lab_beam",
+    "pyFAI.units.q_lab_horz",
+    "pyFAI.units.q_lab_vert",
+    "pyFAI.units.q_sample",
+    "pyFAI.units.rotate_cartesian",
+    "pyFAI.units.rotate_q_lab",
+    "pyFAI.units.rotate_sample_orientation",
+    "pyFAI.units.rotation_incident_angle",
+    "pyFAI.units.rotation_tilt_angle",
+    "pyFAI.utils.mathutil.LongestRunOfHeads.A",
+    "pyFAI.utils.mathutil.LongestRunOfHeads.B",
+    "pyFAI.utils.mathutil.LongestRunOfHeads.probaHeadOrTail",
+    "pyFAI.utils.mathutil.LongestRunOfHeads.probaLongerRun",
+    "pyFAI.utils.mathutil.allclose_mod",
+    "pyFAI.utils.mathutil.binning",
+    "pyFAI.utils.mathutil.center_of_mass",
+    "pyFAI.utils.mathutil.chi_square",
+    "pyFAI.utils.mathutil.cormap",
+    "pyFAI.utils.mathutil.dog",
+    "pyFAI.utils.mathutil.dog_filter",
+    "pyFAI.utils.mathutil.expand",
+    "pyFAI.utils.mathutil.expand2d",
+    "pyFAI.utils.mathutil.gaussian",
+    "pyFAI.utils.mathutil.gaussian_filter",
+    "pyFAI.utils.mathutil.interp_filter",
+    "pyFAI.utils.mathutil.is_far_from_group_python",
+    "pyFAI.utils.mathutil.maximum_position",
+    "pyFAI.utils.mathutil.measure_offset",
+    "pyFAI.utils.mathutil.nan_equal",
+    "pyFAI.utils.mathutil.quality_of_fit",
+    "pyFAI.utils.mathutil.round_fft",
+    "pyFAI.utils.mathutil.rwp",
+    "pyFAI.utils.mathutil.shift",
+    "pyFAI.utils.mathutil.shift_fft",
+    "pyFAI.utils.mathutil.unbinning"
+  ],
+  "schema_version": "scientific-original-api-coverage-v2",
+  "software": "pyFAI",
+  "status": "PASS_WITH_DOCUMENTED_GAPS",
+  "summary": {
+    "comprehensive": 216,
+    "coverage_percent": 86.055777,
+    "direct": 190,
+    "required": 251,
+    "transitive_only": 26
+  },
+  "uncovered_api_ids": [
+    "pyFAI.average.ImageReductionFilter.add_image",
+    "pyFAI.average.ImageReductionFilter.get_result",
+    "pyFAI.average.remove_saturated_pixel",
+    "pyFAI.containers.SeparateResult.amorphous",
+    "pyFAI.containers.SeparateResult.bragg",
+    "pyFAI.containers.SeparateResult.polarization_factor",
+    "pyFAI.containers.SeparateResult.sigma",
+    "pyFAI.containers.SparseFrame.background_avg",
+    "pyFAI.containers.SparseFrame.background_std",
+    "pyFAI.containers.SparseFrame.noise",
+    "pyFAI.containers.SparseFrame.radius",
+    "pyFAI.detectors.Cirpad.calc_cartesian_positions",
+    "pyFAI.detectors.Xpad_flat.calc_pixels_edges",
+    "pyFAI.distortion.Quad.calc_area_vectorial",
+    "pyFAI.geometryRefinement.GeometryRefinement.chi2",
+    "pyFAI.geometryRefinement.GeometryRefinement.chi2_wavelength",
+    "pyFAI.geometryRefinement.GeometryRefinement.confidence",
+    "pyFAI.geometryRefinement.GeometryRefinement.refine1",
+    "pyFAI.geometryRefinement.GeometryRefinement.refine2_wavelength",
+    "pyFAI.geometryRefinement.GeometryRefinement.residu1_wavelength",
+    "pyFAI.geometryRefinement.GeometryRefinement.residu2_wavelength",
+    "pyFAI.geometryRefinement.GeometryRefinement.residu2_wavelength_weighted",
+    "pyFAI.geometryRefinement.GeometryRefinement.residu2_weighted",
+    "pyFAI.goniometer.GoniometerRefinement.calc_param3",
+    "pyFAI.goniometer.GoniometerRefinement.chi2",
+    "pyFAI.goniometer.GoniometerRefinement.refine2",
+    "pyFAI.goniometer.GoniometerRefinement.refine3",
+    "pyFAI.goniometer.GoniometerRefinement.residu2",
+    "pyFAI.goniometer.GoniometerRefinement.residu3",
+    "pyFAI.goniometer.GoniometerRefinement.wavelength",
+    "pyFAI.goniometer.SingleGeometry.wavelength",
+    "pyFAI.multi_geometry.MultiGeometryFiber.integrate2d_fiber",
+    "pyFAI.multi_geometry.MultiGeometryFiber.integrate_fiber",
+    "pyFAI.opencl.azim_csr",
+    "pyFAI.opencl.preproc"
+  ],
+  "version": "2026.5.0"
+}

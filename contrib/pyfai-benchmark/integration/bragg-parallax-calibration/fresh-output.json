@@ -1,0 +1,42 @@
+{
+  "assertions": [
+    "cubic-cell spacings agree with the reciprocal-metric analytic formula",
+    "Bragg angles agree with independent Bragg law",
+    "resolution is positive and sensor displacement is monotonic"
+  ],
+  "bragg_max_abs_error_rad": 2.7755575615628914e-17,
+  "candidate_calls": 0,
+  "candidate_imports": 0,
+  "cell_volume_abs_error": 0.0,
+  "cell_volume_angstrom3": 157.46400000000003,
+  "dspacing_angstrom": [
+    5.4,
+    3.818376618407357,
+    3.1176914536239795
+  ],
+  "dspacing_max_abs_error": 4.440892098500626e-16,
+  "parallax_correction_m": [
+    -2.2168172864867076e-05,
+    -6.151192932644046e-05,
+    -0.00012021392192900807,
+    -0.00018897538994687156
+  ],
+  "resolution_fwhm_rad": [
+    0.057205414312085576,
+    0.058639791670947385,
+    0.05990782827974962
+  ],
+  "sensor_displacement_m": [
+    2.218421303502565e-05,
+    6.155189050256815e-05,
+    0.00012026519350702617,
+    0.0001889829753182251
+  ],
+  "status": "PASS",
+  "two_theta_rad": [
+    0.1854508220473134,
+    0.26264566723176014,
+    0.3221412691692828
+  ],
+  "workflow_id": "PYFAI-WF3-bragg-parallax-calibration"
+}

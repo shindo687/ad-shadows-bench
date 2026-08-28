@@ -1,0 +1,6 @@
+{
+  "peak_abs_error_limit_rad": 0.01,
+  "roundtrip_correlation_min": 0.95,
+  "workflow_id": "PYFAI-WF1-powder-ring-roundtrip"
+}
+
