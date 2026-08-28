@@ -18,4 +18,3 @@ transport; the paper's discrete invasion order is only an oracle component.
 
 See each `SOURCE_RECORD.md`, `REPRO_PLAN.md`, `manifest.json`, and
 `published-values.json` for provenance, exact gaps, and future replay tiers.
-
