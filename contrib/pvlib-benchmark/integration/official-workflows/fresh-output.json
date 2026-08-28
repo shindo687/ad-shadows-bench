@@ -1,0 +1,60 @@
+{
+  "candidate": {
+    "calls": 0,
+    "imports": 0
+  },
+  "cases": {
+    "irradiance_transposition": {
+      "samples_per_day": 144,
+      "summer_ghi_sum": 55704.532058952405,
+      "summer_poa_sum": 53481.410206336914,
+      "summer_poa_to_ghi_ratio": 0.9600908261779715,
+      "winter_ghi_sum": 16361.639028613497,
+      "winter_poa_sum": 29388.358341499516,
+      "winter_poa_to_ghi_ratio": 1.7961744718915191
+    },
+    "modelchain_temperature_variants": {
+      "faiman_ac_energy_wh": 225864.01343573997,
+      "maximum_ac_difference_w": 8.694996272021399,
+      "maximum_cell_temperature_difference_c": 0.925650454245698,
+      "sample_count": 168,
+      "sapm_ac_energy_wh": 225657.51783916345
+    },
+    "singlediode_iv_curves": {
+      "case_count": 6,
+      "i_sc": [
+        5.235560765466226,
+        4.1907808898749375,
+        3.144836809479043,
+        2.043319412934886,
+        2.070523040483841,
+        2.097726595120735
+      ],
+      "maximum_pmp_identity_error_w": 0.0,
+      "p_mp": [
+        187.86847337227167,
+        151.725756544557,
+        114.35537986554377,
+        89.20437658528513,
+        82.67679088501254,
+        75.97765556711217
+      ],
+      "v_oc": [
+        52.12978302581928,
+        51.48303343471184,
+        50.64922772808677,
+        56.98747844490026,
+        53.238566986487285,
+        49.474043703521374
+      ]
+    }
+  },
+  "ground_truth_policy": "pinned original pvlib only; Candidate imports/calls are zero",
+  "schema_version": "pvlib-official-workflow-replay-v1",
+  "source": {
+    "commit": "8cc4e838298734b46067e40f00bc24ddb653e5ec",
+    "tree": "ae48415f1b371e61eb7c5b48e4aea611a9899b2b",
+    "version": "0.15.2"
+  },
+  "status": "PASS"
+}

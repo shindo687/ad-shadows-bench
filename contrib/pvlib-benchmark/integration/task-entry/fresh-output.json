@@ -1,0 +1,534 @@
+{
+  "base_case": {
+    "invariants": {
+      "maximum_stationarity_abs": 1.5987211554602254e-14,
+      "minimum_ac_w": 1957.1680118971615,
+      "minimum_pmp_w": 65.23628677883663,
+      "minimum_voc_minus_diode_voltage_v": 4.595144655994673,
+      "sample_count": 8
+    },
+    "parameters": [
+      0.0045,
+      1.5,
+      9.5,
+      1e-10,
+      400.0,
+      0.35
+    ],
+    "sensitivity": {
+      "basis": [
+        {
+          "ladder": [
+            {
+              "product": 2.959571423086042,
+              "step": 0.01
+            },
+            {
+              "product": 2.9595714231618326,
+              "step": 0.003
+            },
+            {
+              "product": 2.959571422782877,
+              "step": 0.001
+            },
+            {
+              "product": 2.959571424728185,
+              "step": 0.0003
+            },
+            {
+              "product": 2.959571418917524,
+              "step": 0.0001
+            }
+          ],
+          "parameter": "alpha_sc",
+          "scale": 0.0002,
+          "selected_product": 2.959571422782877,
+          "selected_step": 0.001,
+          "step_refinement_abs_delta": 1.9453079147524477e-09
+        },
+        {
+          "ladder": [
+            {
+              "product": 99.5148441991887,
+              "step": 0.01
+            },
+            {
+              "product": 99.5148441989689,
+              "step": 0.003
+            },
+            {
+              "product": 99.51484419866574,
+              "step": 0.001
+            },
+            {
+              "product": 99.51484419742782,
+              "step": 0.0003
+            },
+            {
+              "product": 99.51484419995418,
+              "step": 0.0001
+            }
+          ],
+          "parameter": "a_ref",
+          "scale": 0.02,
+          "selected_product": 99.51484419866574,
+          "selected_step": 0.001,
+          "step_refinement_abs_delta": 1.2379217650959617e-09
+        },
+        {
+          "ladder": [
+            {
+              "product": 75.04386397107132,
+              "step": 0.01
+            },
+            {
+              "product": 75.04386397090455,
+              "step": 0.003
+            },
+            {
+              "product": 75.0438639705256,
+              "step": 0.001
+            },
+            {
+              "product": 75.04386397588152,
+              "step": 0.0003
+            },
+            {
+              "product": 75.04386397613416,
+              "step": 0.0001
+            }
+          ],
+          "parameter": "I_L_ref",
+          "scale": 0.1,
+          "selected_product": 75.0438639705256,
+          "selected_step": 0.001,
+          "step_refinement_abs_delta": 5.355914822757768e-09
+        },
+        {
+          "ladder": [
+            {
+              "product": -40.289193954890834,
+              "step": 0.01
+            },
+            {
+              "product": -40.289193954852934,
+              "step": 0.003
+            },
+            {
+              "product": -40.28919395553506,
+              "step": 0.001
+            },
+            {
+              "product": -40.289193953968706,
+              "step": 0.0003
+            },
+            {
+              "product": -40.28919394537903,
+              "step": 0.0001
+            }
+          ],
+          "parameter": "I_o_ref",
+          "scale": 1e-11,
+          "selected_product": -40.28919395553506,
+          "selected_step": 0.001,
+          "step_refinement_abs_delta": 1.5663559338463529e-09
+        },
+        {
+          "ladder": [
+            {
+              "product": 0.6950999822493031,
+              "step": 0.01
+            },
+            {
+              "product": 0.6950999822947778,
+              "step": 0.003
+            },
+            {
+              "product": 0.6950999821431955,
+              "step": 0.001
+            },
+            {
+              "product": 0.6950999825979428,
+              "step": 0.0003
+            },
+            {
+              "product": 0.6950999932087142,
+              "step": 0.0001
+            }
+          ],
+          "parameter": "R_sh_ref",
+          "scale": 5.0,
+          "selected_product": 0.6950999821431955,
+          "selected_step": 0.001,
+          "step_refinement_abs_delta": 4.547473508864641e-10
+        },
+        {
+          "ladder": [
+            {
+              "product": -11.170911676784575,
+              "step": 0.01
+            },
+            {
+              "product": -11.170911677027105,
+              "step": 0.003
+            },
+            {
+              "product": -11.170911675890238,
+              "step": 0.001
+            },
+            {
+              "product": -11.17091167947769,
+              "step": 0.0003
+            },
+            {
+              "product": -11.170911679225052,
+              "step": 0.0001
+            }
+          ],
+          "parameter": "R_s",
+          "scale": 0.01,
+          "selected_product": -11.170911675890238,
+          "selected_step": 0.001,
+          "step_refinement_abs_delta": 3.5874521131518122e-09
+        }
+      ],
+      "gradient": [
+        14797.857113914384,
+        4975.742209933287,
+        750.438639705256,
+        -4028919395553.5063,
+        0.1390199964286391,
+        -1117.0911675890238
+      ],
+      "gradient_dot_direction": 126.75327394269212,
+      "jvp": 126.7532739428437,
+      "jvp_direction": [
+        0.0002,
+        0.02,
+        0.1,
+        1e-11,
+        5.0,
+        0.01
+      ],
+      "jvp_ladder": [
+        {
+          "product": 126.75327394381384,
+          "step": 0.01
+        },
+        {
+          "product": 126.75327394362687,
+          "step": 0.003
+        },
+        {
+          "product": 126.7532739428437,
+          "step": 0.001
+        },
+        {
+          "product": 126.75327394491534,
+          "step": 0.0003
+        },
+        {
+          "product": 126.75327394087313,
+          "step": 0.0001
+        }
+      ],
+      "jvp_linearity_abs_error": 1.5158718724705977e-10
+    },
+    "task_public_value_wh": 6982.866892163303,
+    "value_abs_error": 1.9963408703915775e-08,
+    "value_tolerance_wh": 5e-08,
+    "value_wh": 6982.866892183267
+  },
+  "candidate": {
+    "gradient_calls": 0,
+    "imports": 0,
+    "jvp_calls": 0,
+    "scientific_calls": 0,
+    "value_calls": 0
+  },
+  "degradation_case": {
+    "invariants": {
+      "maximum_stationarity_abs": 1.0658141036401503e-14,
+      "minimum_ac_w": 1866.928796526011,
+      "minimum_pmp_w": 62.351763267089325,
+      "minimum_voc_minus_diode_voltage_v": 4.586599919250123,
+      "sample_count": 8
+    },
+    "parameters": [
+      0.004365,
+      1.5,
+      9.12,
+      1e-10,
+      360.0,
+      0.378
+    ],
+    "sensitivity": {
+      "basis": [
+        {
+          "ladder": [
+            {
+              "product": 2.9413264233501955,
+              "step": 0.01
+            },
+            {
+              "product": 2.9413264234487237,
+              "step": 0.003
+            },
+            {
+              "product": 2.9413264230697678,
+              "step": 0.001
+            },
+            {
+              "product": 2.941326422640284,
+              "step": 0.0003
+            },
+            {
+              "product": 2.941326432998418,
+              "step": 0.0001
+            }
+          ],
+          "parameter": "alpha_sc",
+          "scale": 0.0002,
+          "selected_product": 2.9413264230697678,
+          "selected_step": 0.001,
+          "step_refinement_abs_delta": 4.294835598273039e-10
+        },
+        {
+          "ladder": [
+            {
+              "product": 95.13915947244035,
+              "step": 0.01
+            },
+            {
+              "product": 95.13915947205632,
+              "step": 0.003
+            },
+            {
+              "product": 95.13915947172791,
+              "step": 0.001
+            },
+            {
+              "product": 95.13915947031315,
+              "step": 0.0003
+            },
+            {
+              "product": 95.13915948521874,
+              "step": 0.0001
+            }
+          ],
+          "parameter": "a_ref",
+          "scale": 0.02,
+          "selected_product": 95.13915947172791,
+          "selected_step": 0.001,
+          "step_refinement_abs_delta": 1.4147616411719355e-09
+        },
+        {
+          "ladder": [
+            {
+              "product": 74.59828356399309,
+              "step": 0.01
+            },
+            {
+              "product": 74.59828356347012,
+              "step": 0.003
+            },
+            {
+              "product": 74.5982835645312,
+              "step": 0.001
+            },
+            {
+              "product": 74.59828356685547,
+              "step": 0.0003
+            },
+            {
+              "product": 74.59828355573941,
+              "step": 0.0001
+            }
+          ],
+          "parameter": "I_L_ref",
+          "scale": 0.1,
+          "selected_product": 74.5982835645312,
+          "selected_step": 0.001,
+          "step_refinement_abs_delta": 2.324270553799579e-09
+        },
+        {
+          "ladder": [
+            {
+              "product": -38.594731689681794,
+              "step": 0.01
+            },
+            {
+              "product": -38.59473168957568,
+              "step": 0.003
+            },
+            {
+              "product": -38.594731689651475,
+              "step": 0.001
+            },
+            {
+              "product": -38.594731691874685,
+              "step": 0.0003
+            },
+            {
+              "product": -38.594731686316656,
+              "step": 0.0001
+            }
+          ],
+          "parameter": "I_o_ref",
+          "scale": 1e-11,
+          "selected_product": -38.594731689651475,
+          "selected_step": 0.001,
+          "step_refinement_abs_delta": 2.22321006049242e-09
+        },
+        {
+          "ladder": [
+            {
+              "product": 0.8513522900557291,
+              "step": 0.01
+            },
+            {
+              "product": 0.8513522899294103,
+              "step": 0.003
+            },
+            {
+              "product": 0.8513522910410151,
+              "step": 0.001
+            },
+            {
+              "product": 0.8513522900304654,
+              "step": 0.0003
+            },
+            {
+              "product": 0.8513522955884885,
+              "step": 0.0001
+            }
+          ],
+          "parameter": "R_sh_ref",
+          "scale": 5.0,
+          "selected_product": 0.8513522910410151,
+          "selected_step": 0.001,
+          "step_refinement_abs_delta": 1.0105496439649642e-09
+        },
+        {
+          "ladder": [
+            {
+              "product": -10.27012032877792,
+              "step": 0.01
+            },
+            {
+              "product": -10.270120328717287,
+              "step": 0.003
+            },
+            {
+              "product": -10.2701203294752,
+              "step": 0.001
+            },
+            {
+              "product": -10.270120329146772,
+              "step": 0.0003
+            },
+            {
+              "product": -10.270120337736442,
+              "step": 0.0001
+            }
+          ],
+          "parameter": "R_s",
+          "scale": 0.01,
+          "selected_product": -10.2701203294752,
+          "selected_step": 0.001,
+          "step_refinement_abs_delta": 3.284270633230335e-10
+        }
+      ],
+      "gradient": [
+        14706.632115348839,
+        4756.957973586395,
+        745.982835645312,
+        -3859473168965.148,
+        0.17027045820820302,
+        -1027.0120329475199
+      ],
+      "gradient_dot_direction": 124.66526973124321,
+      "jvp": 124.66526973078847,
+      "jvp_direction": [
+        0.0002,
+        0.02,
+        0.1,
+        1e-11,
+        5.0,
+        0.01
+      ],
+      "jvp_ladder": [
+        {
+          "product": 124.66526973127354,
+          "step": 0.01
+        },
+        {
+          "product": 124.6652697312432,
+          "step": 0.003
+        },
+        {
+          "product": 124.66526973078847,
+          "step": 0.001
+        },
+        {
+          "product": 124.6652697348812,
+          "step": 0.0003
+        },
+        {
+          "product": 124.66526973336536,
+          "step": 0.0001
+        }
+      ],
+      "jvp_linearity_abs_error": 4.547473508864641e-10
+    },
+    "value_wh": 6660.407444105557
+  },
+  "environment": {
+    "numpy": "2.5.2",
+    "python": "3.12.3 (main, Jun 19 2026, 12:46:00) [GCC 13.3.0]",
+    "scipy": "1.18.1"
+  },
+  "ground_truth_policy": "pinned original pvlib only; Candidate imports and calls are zero",
+  "no_ad_baseline": {
+    "central_fd_value_calls": 12,
+    "fd_workload_ratio": 19.23078928541026,
+    "full_central_fd_gradient_seconds": {
+      "maximum": 0.024845991999882244,
+      "median": 0.01939800100035427,
+      "minimum": 0.018152954000015598
+    },
+    "one_value_seconds": {
+      "maximum": 0.0011086520003118494,
+      "median": 0.001008695000109583,
+      "minimum": 0.000972890999946685
+    },
+    "parameter_count": 6
+  },
+  "schema_version": "pvlib-original-task-entry-evidence-v1",
+  "source": {
+    "commit": "8cc4e838298734b46067e40f00bc24ddb653e5ec",
+    "module_sha256": {
+      "inverter.py": "78b25bc11905ffae65876da2dee455db5cdef4527860c139c8bf47a831cc2dd0",
+      "pvsystem.py": "668afd274e69dd4741854f643640fc5d9052b86feba1b94da7ecebbaccfef8f3",
+      "singlediode.py": "6b234389db9478a3170db48c141d226e70d1a87682ff0682a5e8bc6f64435d67"
+    },
+    "package_root": "/home/hsh/code/ML/Matrix-lab/lcm-benchmark/software-tests/pvlib/upstream/pvlib",
+    "tree": "ae48415f1b371e61eb7c5b48e4aea611a9899b2b",
+    "version": "0.15.2"
+  },
+  "status": "PASS",
+  "task": {
+    "entry_id": "desoto_mpp_pvwatts_ac_energy",
+    "products_covered": [
+      "value",
+      "gradient",
+      "jvp"
+    ],
+    "task_commit": "75dc7765599b6e5083c465aa47044626dc5bbb4b",
+    "workflows_covered": [
+      "energy-yield-local-sensitivity",
+      "directional-parameter-sensitivity",
+      "degradation-state-energy-impact"
+    ]
+  }
+}

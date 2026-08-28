@@ -1,0 +1,9 @@
+# Task-author observed versions. The current local compatibility run is
+# separately recorded in results/run-metadata.json.
+pvlib==0.15.2
+numpy==2.1.2
+pandas==2.2.3
+scipy==1.14.1
+h5py==3.16.0
+jsonschema==4.25.1
+tzdata
