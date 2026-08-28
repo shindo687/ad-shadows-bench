@@ -1,0 +1,156 @@
+{
+  "schema_version": "quspin-ad-unit-evaluator-independent-review-v1",
+  "review_id": "QUSPIN-AD-V012-UNIT-EVALUATOR-IR-20260828",
+  "created_at_utc": "2026-08-27T18:40:35Z",
+  "decision": "BLOCKED",
+  "review_scope": "Static and simulated review of the QuSpin AD 0.1.2 public unit evaluator; no Candidate package or artifact was read, imported, or executed.",
+  "candidate_accessed": false,
+  "candidate_repository_accessed": false,
+  "candidate_artifact_accessed": false,
+  "candidate_imported": false,
+  "candidate_executed": false,
+  "candidate_scientific_outcome": "not_run",
+  "reviewed_repository_identity": {
+    "head_commit": "fc63f0e0bc46bd38d65b5ba739172c5c84936911",
+    "head_tree": "680613783e866eec9e017ba24d8721f8df2ece07",
+    "reviewed_files_are_uncommitted": true
+  },
+  "reviewed_files": [
+    {
+      "path": "benchmark/quspin-ad-public-surface-v1.json",
+      "sha256": "584276d5c3d553ce571380c3f48ba42e90f5468664a15c6010595390b156c8e4"
+    },
+    {
+      "path": "benchmark/quspin-ad-public-surface-v1.schema.json",
+      "sha256": "c7199960c779ce493381cbb82659df5a56f236db839cb909a80ec28cc71969a8"
+    },
+    {
+      "path": "adapters/quspin_public_unit.py",
+      "sha256": "952451a199e7d53eb2293adc032f14bba893d7388f1d8ab6d61e0b8b437f9433"
+    },
+    {
+      "path": "adapters/candidates/quspin_ad_v012.py",
+      "sha256": "7e644c60bae1c0de59759a75eb825c1d0f941b758b77dcb0cf9f986a1fb35663"
+    },
+    {
+      "path": "tools/check_quspin_ad_v012_unit.py",
+      "sha256": "aab02955da072550bb5fd6b1ee39b9fc047406fa4640b6b1e4a8d27cac259fa4"
+    },
+    {
+      "path": "tests/test_quspin_ad_public_unit_evaluator.py",
+      "sha256": "f88dc276f5e27b533e4e38921e4f448b33648abe1900c00406cf50e7922bbc17"
+    },
+    {
+      "path": "docs/quspin-ad-v012-unit-evaluation.md",
+      "sha256": "fdc065d146b6bb9446bc36f15f889bc671d4e82509dbda4037f2a4a224f29cfc"
+    }
+  ],
+  "mechanically_confirmed": {
+    "ordered_operation_count": 15,
+    "ordered_names_match_contract_and_adapter": true,
+    "execution_requirement_count": 186,
+    "execution_requirement_ids_unique": true,
+    "required_evidence_check_count": 331,
+    "required_structural_protocol_group_count": 139,
+    "requirement_kind_counts": {
+      "operation-value": 15,
+      "valid-domain": 15,
+      "error-boundary": 15,
+      "stratum": 30,
+      "active-input-product": 75,
+      "jit-product": 36
+    },
+    "pending_calibration_blocks_before_adapter_module_import": true,
+    "case_level_candidate_exception_produces_failure_records": true,
+    "case_level_candidate_exception_cannot_claim_structural_completion": true,
+    "artifact_manifest_exact_payload_check_is_present": true,
+    "artifact_byte_size_and_sha256_checks_are_present": true,
+    "resource_interval_uses_monotonic_clock": true,
+    "local_absolute_path_checks_are_recursive": true
+  },
+  "test_runs": [
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python -m pytest -q -p no:cacheprovider tests/test_quspin_ad_public_unit_evaluator.py -k 'not independent_review'",
+      "exit_status": 0,
+      "result": "17 passed, 8 deselected"
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python -m pytest -q -p no:cacheprovider tests/test_quspin_ad_public_unit_evaluator.py -k independent_review",
+      "exit_status": 1,
+      "result": "8 failed, 17 deselected",
+      "interpretation": "Expected independent-review failures that reproduce evaluator defects; no Candidate was called."
+    }
+  ],
+  "blocking_findings": [
+    {
+      "finding_id": "IR-01",
+      "classification": "benchmark_evaluator_engineering_defect",
+      "test": "test_independent_review_rejects_forged_structural_protocol_members",
+      "observed": "The aggregator accepted structural_coverage=true and structural_complete=true even when member_check_ids was empty and the recorded member counts were contradictory.",
+      "impact": "A result record can claim execution of a derivative or JIT protocol group without proving that its member checks exist and passed.",
+      "required_repair": "Recompute structural completeness from present member check identifiers, expected counts, observed counts, uniqueness, and member outcomes inside the aggregator."
+    },
+    {
+      "finding_id": "IR-02",
+      "classification": "benchmark_evaluator_engineering_defect",
+      "test": "test_independent_review_rejects_nonpartition_coordinate_ranges",
+      "observed": "The aggregator accepted the correct active-input name with the impossible coordinate interval [999,1000] for a three-coordinate input.",
+      "impact": "Named inputs do not mechanically prove that all real coordinates were covered exactly once.",
+      "required_repair": "Validate integer half-open intervals, ordered contiguity from zero, positive widths, and equality between the final stop and active_real_coordinates."
+    },
+    {
+      "finding_id": "IR-03",
+      "classification": "benchmark_scientific_semantics_test_defect",
+      "test": "test_independent_review_checks_native_operator_family_immutability",
+      "observed": "The family.immutable check calls setattr on the neutral frozen OperatorFamilyHandle rather than the Candidate's public OperatorFamily object.",
+      "impact": "A mutable Candidate public object would pass the declared immutability check.",
+      "required_repair": "Challenge the public native OperatorFamily object exposed for the pytree protocol and bind that check to the operation-value requirement."
+    },
+    {
+      "finding_id": "IR-04",
+      "classification": "benchmark_coverage_defect",
+      "test": "test_independent_review_binds_missing_numeric_stratum_dtype_checks",
+      "observed": "Seven declared numerical strata lack a bound dtype check: complex-zero-term, two from_quspin strata, evolve complex-unsorted, piecewise inverse-zero-empty, and two Lindblad strata.",
+      "impact": "Numerically close values with an incorrect output dtype can pass those declared strata or remain outside the mechanically required ledger.",
+      "required_repair": "Execute explicit dtype assertions for every listed stratum and bind their check identifiers into the corresponding stratum ledger rows."
+    },
+    {
+      "finding_id": "IR-05",
+      "classification": "benchmark_state_model_defect",
+      "test": "test_independent_review_calibrated_state_rejects_unresolved_blockers",
+      "observed": "The schema accepts status=calibrated while the nonempty blocking_requirements list still declares unresolved work.",
+      "impact": "The contract can represent mutually inconsistent readiness states.",
+      "required_repair": "Require an empty unresolved-blocker list for calibrated status, or rename and separate completed calibration requirements from active blockers."
+    },
+    {
+      "finding_id": "IR-06",
+      "classification": "benchmark_provenance_gate_defect",
+      "test": "test_independent_review_formal_gate_verifies_calibration_evidence_bytes",
+      "observed": "The formal runner checks only readiness_status=calibrated and does not open, hash, or validate the calibration receipt and independent-review evidence named by the contract.",
+      "impact": "Changing contract fields can authorize Candidate execution without proving that candidate-independent calibration and independent review exist.",
+      "required_repair": "Open and rehash both repository-relative evidence files before importing the Candidate, validate their schema and decision, and bind the observed hashes in the evaluation receipt."
+    },
+    {
+      "finding_id": "IR-07",
+      "classification": "evaluation_receipt_audit_defect",
+      "test": "test_independent_review_receipt_records_evaluation_start_and_completion",
+      "observed": "The receipt has a creation timestamp but no explicit evaluation start and completion timestamps.",
+      "impact": "The Candidate execution interval cannot be audited directly against the resource observations and process result.",
+      "required_repair": "Record evaluation_started_at_utc immediately before Candidate execution and evaluation_completed_at_utc immediately after all cases finish."
+    },
+    {
+      "finding_id": "IR-08",
+      "classification": "public_receipt_information_safety_defect",
+      "test": "test_independent_review_hygiene_rejects_private_token_query_parameter",
+      "observed": "A repository URL containing the common private_token query parameter passes the public-receipt hygiene check.",
+      "impact": "A Git access credential could be written into a public evidence receipt.",
+      "required_repair": "Reject the private_token parameter and retain recursive checks for URL user information and other credential forms."
+    }
+  ],
+  "nonclaims": [
+    "This review does not determine whether QuSpin AD 0.1.2 is scientifically correct.",
+    "This review does not execute any Candidate unit, workflow, capability, or performance test.",
+    "The 17 passing baseline tests establish existing contract and rejection behavior only; they do not override the eight blocking findings.",
+    "No speed, scaling, or high-impact application claim is made."
+  ]
+}
