@@ -1,0 +1,518 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://matrixlab.example/schemas/quspin-ad-public-surface-v1.schema.json",
+  "title": "QuSpin AD 0.1.2 public-surface unit-evaluation contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "contract_id",
+    "scope",
+    "scope_authority",
+    "readiness",
+    "host_binding",
+    "problem_authority",
+    "mapping_policy",
+    "numerical_policy",
+    "coverage",
+    "interfaces",
+    "formal_result_manifest",
+    "outcome_dimension_classification",
+    "nonclaims"
+  ],
+  "properties": {
+    "schema_version": {"const": "quspin-ad-public-operations-v1"},
+    "contract_id": {"const": "QUSPIN-AD-OPERATIONS-V1"},
+    "scope": {"type": "string", "minLength": 20},
+    "scope_authority": {"$ref": "#/$defs/scopeAuthority"},
+    "readiness": {"$ref": "#/$defs/readiness"},
+    "host_binding": {"$ref": "#/$defs/hostBinding"},
+    "problem_authority": {"$ref": "#/$defs/gitBinding"},
+    "mapping_policy": {"type": "string", "minLength": 40},
+    "numerical_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "jax_x64",
+        "coordinate_encoding",
+        "finite_difference_formula",
+        "finite_difference_steps",
+        "mixed_direction_rule",
+        "value_tolerance",
+        "derivative_tolerance",
+        "jit_required_for",
+        "thread_variables",
+        "shared_lock",
+        "resource_policy"
+      ],
+      "properties": {
+        "jax_x64": {"const": true},
+        "coordinate_encoding": {"type": "string", "minLength": 10},
+        "finite_difference_formula": {"const": "five-point-centered"},
+        "finite_difference_steps": {
+          "type": "array",
+          "prefixItems": [
+            {"const": 0.01},
+            {"const": 0.005623413251903491},
+            {"const": 0.0031622776601683794},
+            {"const": 0.0017782794100389228},
+            {"const": 0.001}
+          ],
+          "items": false
+        },
+        "mixed_direction_rule": {"type": "string", "minLength": 10},
+        "value_tolerance": {"$ref": "#/$defs/tolerance"},
+        "derivative_tolerance": {"$ref": "#/$defs/tolerance"},
+        "jit_required_for": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "thread_variables": {
+          "type": "object",
+          "minProperties": 6,
+          "maxProperties": 6,
+          "additionalProperties": {"const": "1"}
+        },
+        "shared_lock": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "resource_policy": {"$ref": "#/$defs/resourcePolicy"}
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "denominator_definition",
+        "operation_denominator",
+        "mapped_numerator",
+        "execution_requirement_denominator",
+        "required_evidence_check_denominator",
+        "operation_names"
+      ],
+      "properties": {
+        "denominator_definition": {"type": "string", "minLength": 20},
+        "operation_denominator": {"const": 15},
+        "mapped_numerator": {"const": 15},
+        "execution_requirement_denominator": {"type": "integer", "minimum": 1},
+        "required_evidence_check_denominator": {"type": "integer", "minimum": 1},
+        "operation_names": {
+          "type": "array",
+          "minItems": 15,
+          "maxItems": 15,
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "interfaces": {
+      "type": "array",
+      "minItems": 15,
+      "maxItems": 15,
+      "items": {"$ref": "#/$defs/interface"}
+    },
+    "formal_result_manifest": {
+      "$ref": "#/$defs/formalResultManifest"
+    },
+    "outcome_dimension_classification": {
+      "$ref": "#/$defs/outcomeDimensionClassification"
+    },
+    "nonclaims": {
+      "type": "array",
+      "minItems": 4,
+      "items": {"type": "string", "minLength": 10}
+    }
+  },
+  "$defs": {
+    "readiness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "candidate_accessed",
+        "calibration_receipt",
+        "blocking_requirements"
+      ],
+      "properties": {
+        "status": {"enum": ["pending_calibration", "calibrated"]},
+        "candidate_accessed": {"const": false},
+        "calibration_receipt": {
+          "oneOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "path",
+                "sha256",
+                "independent_review_path",
+                "independent_review_sha256"
+              ],
+              "properties": {
+                "path": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]*$"},
+                "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+                "independent_review_path": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]*$"},
+                "independent_review_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+              }
+            }
+          ]
+        },
+        "blocking_requirements": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 20}
+        }
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"status": {"const": "pending_calibration"}}},
+          "then": {
+            "properties": {
+              "calibration_receipt": {"type": "null"},
+              "blocking_requirements": {"minItems": 1}
+            }
+          }
+        },
+        {
+          "if": {"properties": {"status": {"const": "calibrated"}}},
+          "then": {
+            "properties": {
+              "calibration_receipt": {"type": "object"},
+              "blocking_requirements": {"maxItems": 0}
+            }
+          }
+        }
+      ]
+    },
+    "scopeAuthority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "denominator_kind",
+        "candidate_release",
+        "inventory_basis",
+        "task_freezes_this_exact_interface_count",
+        "mathematical_references_candidate_independent",
+        "future_candidate_requires_new_inventory"
+      ],
+      "properties": {
+        "denominator_kind": {"const": "candidate-documented-public-surface"},
+        "candidate_release": {"const": "QuSpin AD 0.1.2"},
+        "inventory_basis": {"type": "string", "minLength": 30},
+        "task_freezes_this_exact_interface_count": {"const": false},
+        "mathematical_references_candidate_independent": {"const": true},
+        "future_candidate_requires_new_inventory": {"const": true}
+      }
+    },
+    "resourcePolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "observation_gap_seconds",
+        "busy_retry_seconds",
+        "maximum_wait_seconds",
+        "unrelated_process_cpu_percent_limit",
+        "unrelated_process_rss_bytes_limit",
+        "load_fraction_limit",
+        "minimum_available_memory_bytes",
+        "expected_peak_memory_bytes"
+      ],
+      "properties": {
+        "observation_gap_seconds": {"type": "number", "minimum": 15},
+        "busy_retry_seconds": {"type": "number", "minimum": 1, "maximum": 60},
+        "maximum_wait_seconds": {"type": "number", "minimum": 60},
+        "unrelated_process_cpu_percent_limit": {"type": "number", "minimum": 90, "maximum": 100},
+        "unrelated_process_rss_bytes_limit": {"const": 4294967296},
+        "load_fraction_limit": {"const": 0.5},
+        "minimum_available_memory_bytes": {"type": "integer", "minimum": 2147483648},
+        "expected_peak_memory_bytes": {"type": "integer", "minimum": 1}
+      }
+    },
+    "gitBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository", "commit", "tree"],
+      "properties": {
+        "repository": {"type": "string", "minLength": 5},
+        "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "tree": {"type": "string", "pattern": "^[0-9a-f]{40}$"}
+      }
+    },
+    "hostBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "version",
+        "repository",
+        "commit",
+        "tree",
+        "live_required_for"
+      ],
+      "properties": {
+        "name": {"const": "QuSpin"},
+        "version": {"const": "1.0.1"},
+        "repository": {"type": "string", "minLength": 5},
+        "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "tree": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "live_required_for": {
+          "type": "array",
+          "contains": {"const": "OperatorFamily.from_quspin"}
+        }
+      }
+    },
+    "tolerance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rtol", "atol"],
+      "properties": {
+        "rtol": {"type": "number", "exclusiveMinimum": 0},
+        "atol": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "activeInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "role", "coordinate_domain", "products"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "role": {"enum": ["active", "fixed_setup", "policy"]},
+        "coordinate_domain": {"type": "string", "minLength": 3},
+        "products": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": ["value", "jvp", "vjp", "gradient", "not_applicable"]
+          }
+        }
+      }
+    },
+    "stratum": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "purpose", "dtype", "shape_or_scale"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$"},
+        "purpose": {"type": "string", "minLength": 8},
+        "dtype": {"type": "string", "minLength": 3},
+        "shape_or_scale": {"type": "string", "minLength": 2}
+      }
+    },
+    "ledgerRow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requirement_id",
+        "requirement_kind",
+        "target",
+        "case_id",
+        "evidence_check_ids"
+      ],
+      "properties": {
+        "requirement_id": {"type": "string", "pattern": "^QAD012-I[0-9]{2}:[A-Za-z0-9._:-]+$"},
+        "requirement_kind": {
+          "enum": [
+            "operation-value",
+            "valid-domain",
+            "error-boundary",
+            "stratum",
+            "active-input-product",
+            "jit-product"
+          ]
+        },
+        "target": {"type": "string", "minLength": 3},
+        "case_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$"},
+        "evidence_check_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "pattern": "^[a-z0-9][A-Za-z0-9._-]*$"}
+        }
+      }
+    },
+    "outcomeDimensionClassification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["policy", "allowed_dimensions", "check_classifications"],
+      "properties": {
+        "policy": {"type": "string", "minLength": 40},
+        "allowed_dimensions": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "uniqueItems": true,
+          "prefixItems": [
+            {"const": "scientific_numerical"},
+            {"const": "public_interface_validation"}
+          ],
+          "items": false
+        },
+        "check_classifications": {
+          "type": "array",
+          "minItems": 779,
+          "maxItems": 779,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/outcomeDimensionClassificationRow"}
+        }
+      }
+    },
+    "outcomeDimensionClassificationRow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["case_id", "check_id", "dimensions"],
+      "properties": {
+        "case_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]*$"
+        },
+        "check_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][A-Za-z0-9._-]*$"
+        },
+        "dimensions": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "enum": ["scientific_numerical", "public_interface_validation"]
+          }
+        }
+      }
+    },
+    "formalResultManifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "denominator_definition",
+        "formal_check_denominator",
+        "ledger_anchor_check_count",
+        "structural_member_check_count",
+        "supplemental_check_count",
+        "structural_expansion_policy",
+        "early_termination_policy",
+        "supplemental_checks"
+      ],
+      "properties": {
+        "denominator_definition": {"type": "string", "minLength": 80},
+        "formal_check_denominator": {"const": 779},
+        "ledger_anchor_check_count": {"const": 335},
+        "structural_member_check_count": {"const": 353},
+        "supplemental_check_count": {"const": 91},
+        "structural_expansion_policy": {"type": "string", "minLength": 80},
+        "early_termination_policy": {"type": "string", "minLength": 80},
+        "supplemental_checks": {
+          "type": "array",
+          "minItems": 91,
+          "maxItems": 91,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/formalSupplementalCheck"}
+        }
+      }
+    },
+    "formalSupplementalCheck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["case_id", "check_id", "kind"],
+      "properties": {
+        "case_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]*$"
+        },
+        "check_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][A-Za-z0-9._-]*$"
+        },
+        "kind": {
+          "enum": [
+            "finite-difference-stability",
+            "reference-call-accounting",
+            "evaluator-case-check",
+            "helper-protocol-member"
+          ]
+        }
+      }
+    },
+    "interface": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "interface_id",
+        "name",
+        "kind",
+        "public_access",
+        "source_evidence",
+        "documented_semantics",
+        "inputs",
+        "outputs",
+        "declared_products",
+        "jit_contract",
+        "valid_domain",
+        "error_boundaries",
+        "case_strata",
+        "independent_references",
+        "execution_ledger",
+        "evaluator_case_ids"
+      ],
+      "properties": {
+        "interface_id": {"type": "string", "pattern": "^QAD012-I[0-9]{2}$"},
+        "name": {"type": "string", "minLength": 1},
+        "kind": {"enum": ["constant", "class", "method", "classmethod", "function"]},
+        "public_access": {"type": "string", "minLength": 5},
+        "source_evidence": {
+          "type": "array",
+          "minItems": 2,
+          "items": {"type": "string", "minLength": 5}
+        },
+        "documented_semantics": {"type": "string", "minLength": 15},
+        "inputs": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/activeInput"}
+        },
+        "outputs": {"type": "string", "minLength": 5},
+        "declared_products": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": ["value", "jvp", "vjp", "gradient", "not_applicable"]
+          }
+        },
+        "jit_contract": {"enum": ["required", "setup_only_not_applicable"]},
+        "valid_domain": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 5}
+        },
+        "error_boundaries": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 5}
+        },
+        "case_strata": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/stratum"}
+        },
+        "independent_references": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 10}
+        },
+        "execution_ledger": {
+          "type": "array",
+          "minItems": 3,
+          "items": {"$ref": "#/$defs/ledgerRow"}
+        },
+        "evaluator_case_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$"}
+        }
+      }
+    }
+  }
+}

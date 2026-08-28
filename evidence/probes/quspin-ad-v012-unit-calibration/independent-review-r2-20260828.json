@@ -1,0 +1,471 @@
+{
+  "candidate_accessed": false,
+  "candidate_call_count": 0,
+  "candidate_import_count": 0,
+  "formal_command": {
+    "arguments": [
+      "--output",
+      "evidence/probes/quspin-ad-v012-unit-calibration/independent-review-r2-20260828.json",
+      "--shared-lock",
+      "codex-quspin-workflows-resource.lock"
+    ],
+    "program": "tools/finalize_quspin_ad_public_unit_calibration_independent_review_20260828.py"
+  },
+  "historical_pre_review_bindings": [
+    {
+      "future_bytes_may_change_after_review": true,
+      "path": "benchmark/quspin-ad-public-surface-v1.json",
+      "role": "pre_review_surface_contract",
+      "sha256": "798b6a2b5fdbfc11e922f9f5a7dac37628c4afcb22e77b157d9f25558a02076f"
+    },
+    {
+      "future_bytes_may_change_after_review": true,
+      "path": "tests/test_quspin_ad_public_unit_calibration.py",
+      "role": "construction_test",
+      "sha256": "aa4b23b533fb180f3e2b851b18080bea5481605d358026a02bda8869376d8594"
+    },
+    {
+      "future_bytes_may_change_after_review": true,
+      "path": "docs/quspin-ad-public-unit-calibration-v1.md",
+      "role": "pre_review_human_specification",
+      "sha256": "c23753bee8f8a6d27f087da25988a1ae953fb9da41ac40e218c8c4c83d7123fc"
+    },
+    {
+      "future_bytes_may_change_after_review": true,
+      "path": "evidence/probes/quspin-ad-v012-unit-calibration/self-check-20260828.json",
+      "role": "construction_self_check",
+      "sha256": "67dd8a9ac3146df0da6e10084cdf7c4d87ac65ce5c64c1c26f2b8874bb749f01"
+    }
+  ],
+  "immutability_policy": {
+    "construction_evidence_modified": false,
+    "overwrite_allowed": false,
+    "write_mode": "exclusive_create"
+  },
+  "immutable_source_bindings": [
+    {
+      "path": "benchmark/quspin-ad-public-unit-calibration-v1.json",
+      "role": "calibration_contract",
+      "sha256": "c7592ec1b34c6672a0ff52fed9538aa39e52a61f5cbba9e40a93471fc0fe630d",
+      "size_bytes": 14294
+    },
+    {
+      "path": "src/ad_shadows_bench/quspin_public_unit_calibration.py",
+      "role": "orchestration_source",
+      "sha256": "b2ef64a9631902867bb57d268e60e35471acfbe4a3d2235bdedacba1440afc39",
+      "size_bytes": 29009
+    },
+    {
+      "path": "src/ad_shadows_bench/quspin_public_unit_calibration_numpy.py",
+      "role": "numpy_scipy_source",
+      "sha256": "5fb9d76ac623faf14734bda0d237c465526c8144dea56a6eab784de2e989d514",
+      "size_bytes": 20578
+    },
+    {
+      "path": "src/ad_shadows_bench/quspin_public_unit_calibration_jax.py",
+      "role": "jax_truth_source",
+      "sha256": "425ba4d4cad068c1c8319d121f2b530e02def52284939f77a0a4e0cfc5f24622",
+      "size_bytes": 10794
+    },
+    {
+      "path": "tools/calibrate_quspin_ad_public_unit_v1.py",
+      "role": "construction_runner",
+      "sha256": "9e56778325832ecc7d9b6dbf7ac6c618685157044d149f6aca545cb7eff7cd9c",
+      "size_bytes": 15972
+    },
+    {
+      "path": "evidence/probes/quspin-ad-v012-unit-calibration/contract-freeze-20260828.json",
+      "role": "contract_freeze_receipt",
+      "sha256": "05ae6d1b274b06d74e36692e6f55ad056ce27c93d4755a2c00da59e1e70cd480",
+      "size_bytes": 930
+    },
+    {
+      "path": "evidence/probes/quspin-ad-v012-unit-calibration/raw-r3-20260828.npz",
+      "role": "formal_raw_archive",
+      "sha256": "f88fc35d306564de946add8f91307727fa294cfd1771a1f469224d0c3ffb97ee",
+      "size_bytes": 1099394
+    },
+    {
+      "path": "evidence/probes/quspin-ad-v012-unit-calibration/calibration-r3-20260828.json",
+      "role": "construction_receipt",
+      "sha256": "898454ef0372dcb76f799d95a15a87d0376bf55b137382d652f1e4f35911d6e5",
+      "size_bytes": 103795
+    },
+    {
+      "path": "evidence/probes/quspin-ad-v012-unit-calibration/execution-failure-20260828.json",
+      "role": "first_engineering_failure_receipt",
+      "sha256": "1286ea1ca1bc67c390c8a6156a5dbff752646db42e4ae71a4fd0bf7f2be89c6b",
+      "size_bytes": 1541
+    },
+    {
+      "path": "evidence/probes/quspin-ad-v012-unit-calibration/execution-failure-r2-20260828.json",
+      "role": "second_engineering_failure_receipt",
+      "sha256": "0e6437a537b544435e2a1b62980805c3355e76f26cb95849f75218a5b990d076",
+      "size_bytes": 1543
+    },
+    {
+      "path": "evidence/probes/quspin-ad-v012-unit-calibration/independent-review-execution-failure-20260828.json",
+      "role": "first_independent_review_execution_failure_receipt",
+      "sha256": "9b75b7cdcbd7d82a2cfea3f6390b7e4a8cb9102950f4ea994c602e50cf7f601b",
+      "size_bytes": 1903
+    },
+    {
+      "path": "tools/finalize_quspin_ad_public_unit_calibration_independent_review_20260828.py",
+      "role": "independent_review_finalizer",
+      "sha256": "1794e7df9ceb05664937b0a189008e667cf8d5ac512a2b1acd0d1a2bed8b0a43",
+      "size_bytes": 69280
+    },
+    {
+      "path": "tests/test_quspin_ad_public_unit_calibration_independent_review.py",
+      "role": "independent_review_lightweight_test",
+      "sha256": "0e82a1fdcc086408ac8e299479845aad9df00046e0391e41f7ba183fe46413ae",
+      "size_bytes": 12086
+    }
+  ],
+  "resource_window": {
+    "all_final_observations_clear": true,
+    "lock_acquired_at_utc": "2026-08-27T19:04:36.605637Z",
+    "observations": [
+      {
+        "available_memory_bytes": 6982213632,
+        "busy_processes": [],
+        "clear": true,
+        "load_average_1m": 0.85595703125,
+        "logical_cpu_count": 8,
+        "minimum_required_available_memory_bytes": 3221225472,
+        "observed_at_monotonic_seconds": 12984.687969718,
+        "observed_at_utc": "2026-08-27T19:04:36.611875Z"
+      },
+      {
+        "available_memory_bytes": 6979436544,
+        "busy_processes": [],
+        "clear": true,
+        "load_average_1m": 0.66552734375,
+        "logical_cpu_count": 8,
+        "minimum_required_available_memory_bytes": 3221225472,
+        "observed_at_monotonic_seconds": 12999.701300163,
+        "observed_at_utc": "2026-08-27T19:04:51.625198Z"
+      }
+    ],
+    "queue_started_at_utc": "2026-08-27T19:04:36.604103Z",
+    "review_elapsed_seconds": 0.951711534999049,
+    "review_finished_at_monotonic_seconds": 13000.65302129,
+    "review_finished_at_utc": "2026-08-27T19:04:52.576922Z",
+    "review_started_at_monotonic_seconds": 12999.701309755,
+    "review_started_at_utc": "2026-08-27T19:04:51.625220Z",
+    "shared_lock_basename": "codex-quspin-workflows-resource.lock"
+  },
+  "review_decision_payload": {
+    "approved_scope": "Candidate-independent numerical calibration for the frozen 18-case QuSpin public-unit evaluator; approval does not evaluate any Candidate",
+    "authority_audit": {
+      "construction_bound_surface_sha256": "584276d5c3d553ce571380c3f48ba42e90f5468664a15c6010595390b156c8e4",
+      "construction_environment": {
+        "jax_enable_x64": true,
+        "jax_version": "0.6.2",
+        "jaxlib_version": "0.6.2",
+        "numpy_version": "2.2.6",
+        "platform_machine": "x86_64",
+        "python_implementation": "CPython",
+        "python_version": "3.12.8",
+        "scipy_version": "1.15.3",
+        "thread_variables": {
+          "BLIS_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "construction_resource_interval_ordered": true,
+      "contract_frozen_before_all_numeric_attempts": true,
+      "immutable_binding_count": 11,
+      "pre_review_surface_sha256": "798b6a2b5fdbfc11e922f9f5a7dac37628c4afcb22e77b157d9f25558a02076f",
+      "pre_review_surface_status": "pending_calibration"
+    },
+    "candidate_accessed": false,
+    "candidate_call_count": 0,
+    "candidate_import_count": 0,
+    "conclusion": {
+      "common_acceptable_index_interval_half_open": [
+        3,
+        23
+      ],
+      "derivative_atol": 1.9243885397090028e-12,
+      "derivative_rtol": 4.8462084297165735e-05,
+      "ordinary_value_atol": 1.2e-13,
+      "ordinary_value_rtol": 1.253839962943809e-13,
+      "selected_step_indices": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "selected_steps_descending": [
+        0.01,
+        0.005623413251903491,
+        0.0031622776601683794,
+        0.0017782794100389228,
+        0.001
+      ]
+    },
+    "decision": "PASS",
+    "engineering_failure_history": {
+      "all_classified_as_evaluator_engineering_errors": true,
+      "all_marked_nonformal": true,
+      "candidate_call_count": 0,
+      "engineering_failure_record_count": 2,
+      "included_in_numeric_selection_or_tolerance_population": false
+    },
+    "exact_authority": {
+      "calibration_contract": "c7592ec1b34c6672a0ff52fed9538aa39e52a61f5cbba9e40a93471fc0fe630d",
+      "construction_bound_surface_contract": "584276d5c3d553ce571380c3f48ba42e90f5468664a15c6010595390b156c8e4",
+      "construction_receipt": "898454ef0372dcb76f799d95a15a87d0376bf55b137382d652f1e4f35911d6e5",
+      "construction_runner": "9e56778325832ecc7d9b6dbf7ac6c618685157044d149f6aca545cb7eff7cd9c",
+      "contract_freeze_receipt": "05ae6d1b274b06d74e36692e6f55ad056ce27c93d4755a2c00da59e1e70cd480",
+      "current_pre_review_surface_contract": "798b6a2b5fdbfc11e922f9f5a7dac37628c4afcb22e77b157d9f25558a02076f",
+      "first_engineering_failure_receipt": "1286ea1ca1bc67c390c8a6156a5dbff752646db42e4ae71a4fd0bf7f2be89c6b",
+      "first_independent_review_execution_failure_receipt": "9b75b7cdcbd7d82a2cfea3f6390b7e4a8cb9102950f4ea994c602e50cf7f601b",
+      "formal_raw_archive": "f88fc35d306564de946add8f91307727fa294cfd1771a1f469224d0c3ffb97ee",
+      "jax_truth_source": "425ba4d4cad068c1c8319d121f2b530e02def52284939f77a0a4e0cfc5f24622",
+      "numpy_scipy_source": "5fb9d76ac623faf14734bda0d237c465526c8144dea56a6eab784de2e989d514",
+      "orchestration_source": "b2ef64a9631902867bb57d268e60e35471acfbe4a3d2235bdedacba1440afc39",
+      "second_engineering_failure_receipt": "0e6437a537b544435e2a1b62980805c3355e76f26cb95849f75218a5b990d076"
+    },
+    "fault_injection_results": [
+      {
+        "blocked": true,
+        "fault": "remove_one_of_326_arrays",
+        "reason": "formal archive does not contain exactly 326 arrays"
+      },
+      {
+        "blocked": true,
+        "fault": "remove_one_active_real_coordinate",
+        "reason": "case_00__x0 identity differs from receipt"
+      },
+      {
+        "blocked": true,
+        "fault": "make_every_previously_acceptable_step_nonfinite",
+        "reason": "no contiguous common acceptable interval contains five scan steps"
+      },
+      {
+        "blocked": true,
+        "fault": "replace_mechanical_five_step_window_after_execution",
+        "reason": "mechanical step selection differs"
+      },
+      {
+        "blocked": true,
+        "fault": "mark_one_candidate_call",
+        "reason": "construction accessed Candidate"
+      },
+      {
+        "blocked": true,
+        "fault": "add_candidate_import_to_jax_truth_source",
+        "reason": "JAX source imports changed or crossed the reference boundary"
+      },
+      {
+        "blocked": true,
+        "fault": "promote_engineering_failure_archive_into_formal_evidence",
+        "reason": "failure record 0 entered formal evidence"
+      }
+    ],
+    "independent_review_execution_failure_history": {
+      "candidate_call_count": 0,
+      "failed_output_created": false,
+      "failure_class": "independent_reviewer_engineering_error",
+      "failure_record_count": 1,
+      "included_in_final_decision": false,
+      "repair_scope": "future-output path rendering only"
+    },
+    "mechanical_numeric_recomputation": {
+      "active_real_input_coordinate_count": 182,
+      "all_array_identities_match_receipt": true,
+      "all_raw_arrays_finite_float64_c_contiguous": true,
+      "case_count_recomputed": 18,
+      "common_acceptable_index_interval_half_open": [
+        3,
+        23
+      ],
+      "coordinate_jacobian_scalar_comparison_count_over_scan": 49395,
+      "derivative_tolerance": {
+        "atol": 1.9243885397090028e-12,
+        "population_coordinate_count": 8250,
+        "rtol": 4.8462084297165735e-05,
+        "safety_factor": 16.0,
+        "small_truth_threshold": 1e-06,
+        "worst_large_truth_relative_error": 3.0288802685728585e-06,
+        "worst_small_truth_absolute_error": 1.2027428373181267e-13
+      },
+      "formal_array_count_reloaded": 326,
+      "maximum_jvp_vs_jacobian_product_absolute_difference": 2.220446049250313e-16,
+      "maximum_ordinary_value_scaled_error": 2.0816681711143906e-11,
+      "maximum_vjp_vs_cotangent_jacobian_absolute_difference": 2.220446049250313e-16,
+      "minimax_step_index": 6,
+      "mixed_jvp_scalar_comparison_count_over_scan": 4921,
+      "ordinary_value_tolerance": {
+        "atol": 1.2e-13,
+        "population_coordinate_count": 133,
+        "rtol": 1.253839962943809e-13,
+        "safety_factor": 16.0,
+        "small_truth_threshold": 1e-08,
+        "worst_large_truth_relative_error": 7.836499768398807e-15,
+        "worst_small_truth_absolute_error": 2.0816681711721685e-17
+      },
+      "real_output_coordinate_count": 133,
+      "selected_derivative_tolerance_population_count": 8250,
+      "selected_step_indices": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "selected_steps_descending": [
+        0.01,
+        0.005623413251903491,
+        0.0031622776601683794,
+        0.0017782794100389228,
+        0.001
+      ],
+      "step_scan_count": 37,
+      "vjp_scalar_comparison_count_over_scan": 6734
+    },
+    "nonclaims": [
+      "No Candidate repository, source, wheel, source archive, module, result, derivative, or timing was read or executed by this review.",
+      "This review does not establish Candidate correctness, integral-workflow correctness, acceleration, scaling, or newly tractable capability.",
+      "The two earlier engineering failures are historical nonformal records and do not contribute arrays, steps, errors, or tolerances to this decision.",
+      "The first independent-review execution failed while rendering its future output path; it produced no formal receipt and contributes no result to this decision.",
+      "Construction and review durations are not performance measurements."
+    ],
+    "numpy_scipy_source_replay": {
+      "candidate_module_count_after": 0,
+      "candidate_module_count_before": 0,
+      "cross_version_replay_acceptance_ceiling": 5e-12,
+      "maximum_finite_difference_jacobian_absolute_difference": 0.0,
+      "maximum_finite_difference_mixed_jvp_absolute_difference": 0.0,
+      "maximum_ordinary_value_absolute_difference": 0.0,
+      "ordered_case_count_replayed": 18,
+      "scan_step_count_replayed": 37,
+      "source_function_evaluation_count": 29618
+    },
+    "reference_path_audit": {
+      "candidate_or_external_access_route_detected": false,
+      "case_equations_manually_reviewed_over_exact_source_hashes": [
+        "matrix.affine",
+        "matvec.vector",
+        "matvec.real-vector",
+        "matvec.columns-derivative",
+        "eigensystem.gauge-invariant",
+        "expectation.pure",
+        "expectation.density",
+        "variance.normalized-pure",
+        "variance.unit-trace-density",
+        "variance.raw-complex-operator",
+        "fidelity.complex",
+        "reduced-density.nonuniform",
+        "entropy.full-rank",
+        "thermal.complex-hermitian",
+        "thermal.general-complex-operator",
+        "evolve.unsorted-signed",
+        "piecewise.noncommuting",
+        "lindblad.driven-damping"
+      ],
+      "cross_import_detected": false,
+      "jax_imports": [
+        "__future__",
+        "jax.numpy",
+        "jax.scipy.linalg",
+        "math",
+        "typing"
+      ],
+      "numpy_scipy_imports": [
+        "__future__",
+        "dataclasses",
+        "math",
+        "numpy",
+        "scipy.linalg",
+        "typing"
+      ],
+      "ordered_case_registries_match": true
+    },
+    "remaining_boundary": "The main public-interface contract remains pending_calibration in the reviewed pre-update bytes. A separate post-review change may bind this receipt and set calibrated status.",
+    "review_date": "2026-08-28",
+    "reviewer_role": "independent_non_author_review_agent",
+    "schema_version": "quspin-ad-public-unit-calibration-independent-decision-v1",
+    "surface_contract_migration_audit": {
+      "added_bindings": [
+        {
+          "evidence_check_id": "family.immutable",
+          "requirement_id": "QAD012-I02:value"
+        },
+        {
+          "evidence_check_id": "family.zero-parameter-dtype",
+          "requirement_id": "QAD012-I02:stratum:complex-zero-term"
+        },
+        {
+          "evidence_check_id": "from-quspin.live-output-dtype",
+          "requirement_id": "QAD012-I05:stratum:live-quspin"
+        },
+        {
+          "evidence_check_id": "from-quspin.mapping-output-dtype",
+          "requirement_id": "QAD012-I05:stratum:scipy-mapping"
+        },
+        {
+          "evidence_check_id": "evolve.shape-dtype",
+          "requirement_id": "QAD012-I13:stratum:complex-unsorted"
+        },
+        {
+          "evidence_check_id": "piecewise.inverse-zero-empty-output-dtype",
+          "requirement_id": "QAD012-I14:stratum:inverse-zero-empty"
+        },
+        {
+          "evidence_check_id": "lindblad.trajectory-shape-dtype",
+          "requirement_id": "QAD012-I15:stratum:driven-amplitude-damping"
+        },
+        {
+          "evidence_check_id": "lindblad.invalid-domain-output-dtype",
+          "requirement_id": "QAD012-I15:stratum:invalid-physical-domain"
+        }
+      ],
+      "added_evidence_binding_count": 8,
+      "calibration_applicability": "The eight additions only bind already implemented immutability or output-dtype checks. They do not change the frozen 18 mathematical cases, 182 active real coordinates, references, directions, scan, selection rule, or tolerances.",
+      "changed_json_field_count": 9,
+      "construction_bound_surface_sha256": "584276d5c3d553ce571380c3f48ba42e90f5468664a15c6010595390b156c8e4",
+      "current_pre_review_surface_sha256": "798b6a2b5fdbfc11e922f9f5a7dac37628c4afcb22e77b157d9f25558a02076f",
+      "execution_requirement_count_before_and_after": 186,
+      "net_new_unique_evidence_check_count": 6,
+      "operation_count_before_and_after": 15,
+      "reverse_reconstruction_exact_sha256_match": true,
+      "semantic_projection_equal": true,
+      "unchanged_semantic_projection_includes": [
+        "15-operation order",
+        "186 requirement ids, kinds, targets, and case ids",
+        "all interface inputs and active-input products",
+        "all case strata and evaluator case ids",
+        "the complete numerical policy",
+        "pending-calibration and zero-Candidate-access state"
+      ],
+      "unique_required_evidence_check_count_after": 337,
+      "unique_required_evidence_check_count_before": 331
+    }
+  },
+  "review_decision_payload_sha256": "10d4161e7d4898c1164c403500681382145bbdf3615d0835625a93680623c3c5",
+  "review_environment": {
+    "jax_imported": false,
+    "numpy_version": "2.3.3",
+    "platform_machine": "x86_64",
+    "python_implementation": "CPython",
+    "python_version": "3.12.3",
+    "scipy_version": "1.16.2",
+    "thread_variables": {
+      "BLIS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    }
+  },
+  "schema_version": "quspin-ad-public-unit-calibration-independent-review-v1"
+}

@@ -1,0 +1,187 @@
+{
+  "schema_version": "quspin-ad-unit-evaluator-repair-independent-review-v1",
+  "review_id": "QUSPIN-AD-V012-UNIT-EVALUATOR-REPAIR-IR-BLOCKED-20260828",
+  "created_at_utc": "2026-08-27T19:14:12Z",
+  "review_scope": "Independent static and simulated review of whether the eight defects in the historical QuSpin AD 0.1.2 unit-evaluator review are closed; numerical calibration approval and Candidate evaluation are outside scope.",
+  "candidate_accessed": false,
+  "candidate_repository_accessed": false,
+  "candidate_artifact_accessed": false,
+  "candidate_imported": false,
+  "candidate_executed": false,
+  "candidate_scientific_outcome": "not_run",
+  "numerical_calibration_approved_by_this_review": false,
+  "review_decision_payload": {
+    "decision": "BLOCKED",
+    "approved_scope": "No release approval; six historical evaluator defects are mechanically closed in the reviewed files.",
+    "blocked_scope": "Formal Candidate execution remains forbidden because the evaluator cannot validate the actual independent calibration-review structure and the engineering-review authority is looked up at the wrong Git commit.",
+    "historical_findings": {
+      "IR-01": {
+        "decision": "PASS",
+        "finding": "Structural protocol member identifiers, expected and observed counts, actual member presence, member uniqueness, member outcomes, and summary outcome are recomputed by the neutral aggregator.",
+        "negative_controls": "Empty member list, wrong expected count, wrong observed count, missing member, and failed member with a forged passing summary are all rejected."
+      },
+      "IR-02": {
+        "decision": "PASS",
+        "finding": "Active-coordinate blocks are recomputed as an ordered, positive, integer, gap-free half-open partition whose final stop equals the declared active real-coordinate count.",
+        "negative_controls": "Wrong names, wrong order, nonzero start, gap, overlap, zero width, wrong total, and Boolean coordinate bounds are all rejected."
+      },
+      "IR-03": {
+        "decision": "PASS",
+        "finding": "The immutability challenge is applied to native_pytree, and the versioned adapter's family_pytree method returns family.native, the public Candidate OperatorFamily object. The family.immutable check is bound to the OperatorFamily operation-value ledger row."
+      },
+      "IR-04": {
+        "decision": "PASS",
+        "finding": "All seven missing numerical-stratum dtype identifiers are implemented as predicates over actual output dtype and are bound into their exact stratum rows.",
+        "negative_controls": "Faulting each of the seven dtype checks independently makes exactly its mapped public operation fail aggregation."
+      },
+      "IR-05": {
+        "decision": "PASS",
+        "finding": "Both the JSON Schema and neutral contract validator require blocking_requirements to be empty when readiness.status is calibrated."
+      },
+      "IR-06": {
+        "decision": "BLOCKED",
+        "finding": "Calibration and independent-review bytes are opened and rehashed before adapter-module import, but the verifier accepts an unrelated independent-review schema and cannot consume the actual formal r2 independent-review record.",
+        "formal_evidence": {
+          "calibration_receipt_path": "evidence/probes/quspin-ad-v012-unit-calibration/calibration-r3-20260828.json",
+          "calibration_receipt_sha256": "898454ef0372dcb76f799d95a15a87d0376bf55b137382d652f1e4f35911d6e5",
+          "independent_review_path": "evidence/probes/quspin-ad-v012-unit-calibration/independent-review-r2-20260828.json",
+          "independent_review_sha256": "85d7aeb3bd72cfe788116dee2e8898ad401b1bc364e9a650499a3bfd068cda87"
+        },
+        "observed_defect": "The verifier reads only top-level decision/review_decision and reviewed_calibration_receipt/calibration_receipt. The formal record instead places the decision at review_decision_payload.decision and the exact construction receipt at review_decision_payload.exact_authority.construction_receipt, with an exact role=construction_receipt immutable_source_bindings row and review_decision_payload_sha256.",
+        "required_repair": [
+          "Require the exact formal independent-review schema_version.",
+          "Recompute canonical review_decision_payload_sha256 and require equality.",
+          "Require review_decision_payload.decision=PASS and zero Candidate access/calls/imports.",
+          "Require review_decision_payload.exact_authority.construction_receipt to equal the calibration receipt SHA-256.",
+          "Require exactly one immutable_source_bindings row with role=construction_receipt whose path, SHA-256, and size match the bound calibration receipt bytes.",
+          "Return the mechanically verified fields in the evaluator receipt and preserve verification before adapter import."
+        ]
+      },
+      "IR-07": {
+        "decision": "PASS",
+        "finding": "The formal receipt contains evaluation_started_at_utc and evaluation_completed_at_utc, and the assignments strictly enclose run_candidate_evaluation inside the acquired resource window."
+      },
+      "IR-08": {
+        "decision": "PASS",
+        "finding": "Recursive public-receipt hygiene rejects private_token, access_token, refresh_token, client_secret, Authorization Bearer, password, URL user information, mixed case, query strings, and nested occurrences."
+      }
+    },
+    "additional_blocking_finding": {
+      "finding_id": "IR-ENG-AUTHORITY-01",
+      "classification": "evaluation_provenance_gate_defect",
+      "decision": "BLOCKED",
+      "observed": "ENGINEERING_REVIEW_CONTRACT binds only the Candidate source commit/tree and review path. The verifier reads reviewed_source_commit:review_path. The review path is not in source commit 5d7639572ce5bc3a4265fd2d59bac9b1123a2881; it belongs to independent review commit 4f6ab9f7cc94d51184292c070723f2b98d59c68f with tree 2608cf95f73df6ae4918e75a3074fd3ff9d25dc7.",
+      "impact": "The formal evaluator will stop before Candidate import even when the correct source and independent engineering-review authorities are supplied.",
+      "required_repair": [
+        "Keep reviewed Candidate source commit/tree distinct from independent review commit/tree.",
+        "Bind review commit, review tree, review path, review Git blob, review SHA-256, and byte size in the adapter contract.",
+        "Read review_commit:review_path, verify the review commit/tree/blob and raw byte digest, and record them in the receipt.",
+        "Mechanically verify that the review body binds Candidate source commit 5d7639572ce5bc3a4265fd2d59bac9b1123a2881 and source tree 477dbb06645b935512e2c4b74bf94fe4a409bb27.",
+        "Do not substitute the independent review commit for the Candidate source identity."
+      ]
+    },
+    "test_summary": {
+      "reviewed_test_file": {
+        "passed": 25,
+        "failed": 0,
+        "exit_status": 0
+      },
+      "independent_negative_controls_before_record_binding": {
+        "passed": 23,
+        "failed": 4,
+        "deselected": 1,
+        "exit_status": 1,
+        "expected_failure_meaning": "The four failures reproduce two unresolved provenance-gate defect classes: formal calibration-review structure/schema validation and separate engineering-review Git authority."
+      }
+    },
+    "required_next_action": "Repair only the two blocked provenance gates, then trigger a new independent review and append a new record; do not modify this historical BLOCKED record.",
+    "candidate_evaluation_allowed": false,
+    "numerical_calibration_approval_granted": false,
+    "nonclaims": [
+      "No Candidate repository, source, wheel, source archive, module, result, derivative, or timing was read or executed.",
+      "This review does not approve the numerical calibration even though it reads its Candidate-independent receipts to test evaluator compatibility.",
+      "This review does not establish Candidate correctness, integral workflow correctness, acceleration, scaling, or newly tractable capability.",
+      "The 25 passing reviewed tests do not override the four independent negative-control failures."
+    ]
+  },
+  "review_decision_payload_sha256": "2e54347fda601aea92ecc13cdc951bbc9ba1a35317fa1c83ba0600652e0dde40",
+  "source_bindings": [
+    {
+      "path": "benchmark/quspin-ad-public-surface-v1.json",
+      "role": "public_surface_contract_under_review",
+      "sha256": "798b6a2b5fdbfc11e922f9f5a7dac37628c4afcb22e77b157d9f25558a02076f",
+      "size_bytes": 95192
+    },
+    {
+      "path": "benchmark/quspin-ad-public-surface-v1.schema.json",
+      "role": "public_surface_schema_under_review",
+      "sha256": "f8964bd1242641a30b65424720d4168e988f890e4b4ea0e319fe9239a9a66363",
+      "size_bytes": 13202
+    },
+    {
+      "path": "adapters/quspin_public_unit.py",
+      "role": "neutral_aggregation_core_under_review",
+      "sha256": "ddd62794168ade8ac3ef3f864b310f79c391a21070149ae4bbd0146dc3bfa9bd",
+      "size_bytes": 30034
+    },
+    {
+      "path": "adapters/candidates/quspin_ad_v012.py",
+      "role": "benchmark_owned_versioned_public_adapter_under_review",
+      "sha256": "fbbfac4511dba6c89bd7e513f822d709ba96ee97bf2052932750fda4bc8f037c",
+      "size_bytes": 14151
+    },
+    {
+      "path": "tools/check_quspin_ad_v012_unit.py",
+      "role": "formal_unit_evaluator_under_review",
+      "sha256": "d15e6b008dfdf2f53e6ba898d7426fd395d8e2d67cbd35b61140a0174a9ae13f",
+      "size_bytes": 164905
+    },
+    {
+      "path": "tests/test_quspin_ad_public_unit_evaluator.py",
+      "role": "reviewed_evaluator_test",
+      "sha256": "4a6d572b4c3db11eaec55f32e68d76c06fe376457c443a98d0a41c5adb6e82ca",
+      "size_bytes": 41424
+    },
+    {
+      "path": "docs/quspin-ad-v012-unit-evaluation.md",
+      "role": "human_evaluator_specification_under_review",
+      "sha256": "c419a0ca7acad6ac328eb08d2c76f6beb786d1b159b8c16a98c5705551fec0a5",
+      "size_bytes": 16490
+    },
+    {
+      "path": "tests/test_quspin_ad_public_unit_evaluator_fix_independent_review.py",
+      "role": "independent_negative_controls_and_append_only_binding_test",
+      "sha256": "e594cffaa2f0e899523eec5f6971d4ef738ea55bea9f42d61545660f14771d8d",
+      "size_bytes": 29818
+    },
+    {
+      "path": "evidence/probes/quspin-ad-v012-unit-evaluator-independent-review-20260828.json",
+      "role": "historical_eight_finding_BLOCKED_review",
+      "sha256": "c92e20fa61bb0503e5f2796a26d2f5ccec6caf484d094f3dfa7d07a1d94100d8",
+      "size_bytes": 9086
+    },
+    {
+      "path": "evidence/probes/quspin-ad-v012-unit-calibration/calibration-r3-20260828.json",
+      "role": "formal_candidate_independent_calibration_receipt_used_for_compatibility_test_only",
+      "sha256": "898454ef0372dcb76f799d95a15a87d0376bf55b137382d652f1e4f35911d6e5",
+      "size_bytes": 103795
+    },
+    {
+      "path": "evidence/probes/quspin-ad-v012-unit-calibration/independent-review-r2-20260828.json",
+      "role": "formal_candidate_independent_calibration_review_used_for_compatibility_test_only",
+      "sha256": "85d7aeb3bd72cfe788116dee2e8898ad401b1bc364e9a650499a3bfd068cda87",
+      "size_bytes": 19351
+    }
+  ],
+  "resource_observations": {
+    "observation_count": 2,
+    "interval_seconds": 16,
+    "one_minute_load_average_first": 0.06689453125,
+    "one_minute_load_average_second": 0.046875,
+    "available_memory_gib_first": 6.516,
+    "available_memory_gib_second": 6.518,
+    "shared_lock_basename": "codex-quspin-workflows-resource.lock",
+    "six_numerical_thread_limits_equal_one": true,
+    "candidate_process_executed": false
+  }
+}

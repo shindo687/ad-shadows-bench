@@ -1,0 +1,143 @@
+{
+  "schema_version": "quspin-ad-public-unit-integration-v1",
+  "manifest_id": "QUSPIN-AD-PUBLIC-UNIT-INTEGRATION-V1",
+  "purpose": "Bind the minimal QuSpin AD 0.1.2 public-unit evaluator and calibration mechanics copied into this integration branch.",
+  "integration_status": "mechanics_blob_binding_only",
+  "base": {
+    "repository": "https://git.gewu-lab.ai/matrixlab/sci-ad-shadows/ad-shadows-bench.git",
+    "commit": "fe3808fbd71123ac7360066f7ca571fb6382ba92",
+    "tree": "3d4c67dfc7428535d915a72cc7bdbf15ef74eb19"
+  },
+  "source": {
+    "branch": "contrib/quspin/workflow-benchmark-20260826",
+    "commit": "3cd9d204ab25a4d951f7ede4fa2de213c1d3c9ff",
+    "tree": "6f7a7fb77dbdb95a46199f870ab896b54e98d331",
+    "selection_rule": "Only the exact current source blobs listed in allowlist are copied; source history is not merged, rebased, or cherry-picked."
+  },
+  "allowlist": [
+    {
+      "path": "adapters/candidates/quspin_ad_v012.py",
+      "mode": "100644",
+      "git_blob_oid": "c7a0fff5531f1151efa446949ef6955338b14c4f",
+      "sha256": "7b7a175bfe4133ecdc8a8b24a7f6b3049cfc37085c5361601d1abfccafb719a6"
+    },
+    {
+      "path": "adapters/quspin_public_unit.py",
+      "mode": "100644",
+      "git_blob_oid": "c4b17f6648c850279ae0857fe8511ed3b2093d69",
+      "sha256": "9a17d41a1833f44e953aa5e851cd9826856c471f256d0d4c9932aa230226f4e7"
+    },
+    {
+      "path": "benchmark/quspin-ad-public-surface-v1.json",
+      "mode": "100644",
+      "git_blob_oid": "8f48b1e4366530cf53c0c93b94912d462a53530f",
+      "sha256": "3c29bcbc29e562621ca2156c2bf4a107a865ff1b372dd93db71cc54a700a5609"
+    },
+    {
+      "path": "benchmark/quspin-ad-public-surface-v1.schema.json",
+      "mode": "100644",
+      "git_blob_oid": "9b7ff1270a969d9bc25c7ccab30ff48affb8d122",
+      "sha256": "643640b37c9d2b0a20562e2b48bba0fe36b8ac49fbd9f15fb6dbb94098486b61"
+    },
+    {
+      "path": "benchmark/quspin-ad-public-unit-calibration-v1.json",
+      "mode": "100644",
+      "git_blob_oid": "d8797487edbdeba33d313aaaa2b3828ec8cd3742",
+      "sha256": "c7592ec1b34c6672a0ff52fed9538aa39e52a61f5cbba9e40a93471fc0fe630d"
+    },
+    {
+      "path": "evidence/probes/quspin-ad-v012-unit-calibration/calibration-r3-20260828.json",
+      "mode": "100644",
+      "git_blob_oid": "a322cbe254fdc11d2eb1830502cfbc196aa4b781",
+      "sha256": "898454ef0372dcb76f799d95a15a87d0376bf55b137382d652f1e4f35911d6e5"
+    },
+    {
+      "path": "evidence/probes/quspin-ad-v012-unit-calibration/independent-review-r2-20260828.json",
+      "mode": "100644",
+      "git_blob_oid": "a4b96f585af05be5654fd9f2ed6028067f220620",
+      "sha256": "85d7aeb3bd72cfe788116dee2e8898ad401b1bc364e9a650499a3bfd068cda87"
+    },
+    {
+      "path": "evidence/probes/quspin-ad-v012-unit-evaluator-independent-review-20260828.json",
+      "mode": "100644",
+      "git_blob_oid": "ac122c9bf6a97086d8eadf9c238b125ee45b7e0f",
+      "sha256": "c92e20fa61bb0503e5f2796a26d2f5ccec6caf484d094f3dfa7d07a1d94100d8"
+    },
+    {
+      "path": "evidence/probes/quspin-ad-v012-unit-evaluator-repair-independent-review-blocked-20260828.json",
+      "mode": "100644",
+      "git_blob_oid": "de1ae63fa88b9d19130cae17d8d8446335a58a18",
+      "sha256": "5cf5815059b286b6d8ebed119273b24f67a3b5f1617dab928812c12ce896e46a"
+    },
+    {
+      "path": "tests/test_quspin_ad_public_unit_evaluator.py",
+      "mode": "100644",
+      "git_blob_oid": "56b848acbfed9ae933fe2f676d72ed0bace6cbc7",
+      "sha256": "d55bfc09e937616c4e6e85faf0b047706bafd4fc7eb407e7a52ff356c512483a"
+    },
+    {
+      "path": "tests/test_quspin_ad_public_unit_evaluator_fix_independent_review.py",
+      "mode": "100644",
+      "git_blob_oid": "9f963a3b9c3dba2bac1032eeae0daece34bebb2d",
+      "sha256": "7541687f97c66c7652564d67d6a54b1f7b94d416371ab05356207c639c971cfb"
+    },
+    {
+      "path": "tests/test_quspin_ad_public_unit_json_roundtrip_partition_repair.py",
+      "mode": "100644",
+      "git_blob_oid": "adfbba6dda04cd68a551570c4d529990046e1ad8",
+      "sha256": "cf8869d5cfbaea62df27678a3b3d484dd8bb6baa2b0806d96e7ebc3f8010d3a9"
+    },
+    {
+      "path": "tests/test_quspin_ad_v012_unit_evaluator_result_classification_repair.py",
+      "mode": "100644",
+      "git_blob_oid": "02ce6fe6bca8994b95902426bb88afcd690c39a9",
+      "sha256": "5bb4978943a64b1ebf9226fee2d4e88d5dd3966059f3b49adfd35e24db272cfb"
+    },
+    {
+      "path": "tests/test_quspin_ad_v012_unit_formal_manifest_repair.py",
+      "mode": "100644",
+      "git_blob_oid": "e6f520189404405f74f293c0abdecd4229ffa3be",
+      "sha256": "cb4880ee9a1432e7c64952a5b463d00cbbc8aff0c260b314d44aad21025b92ee"
+    },
+    {
+      "path": "tools/check_quspin_ad_v012_unit.py",
+      "mode": "100644",
+      "git_blob_oid": "45206d9cf511ff1e07dd158a299fc6a8ee88c06a",
+      "sha256": "8397cd08197c4917143ea1354e3b396bd441b7ec50b7015a48c5f67f68383fbf"
+    }
+  ],
+  "mechanics_gate": {
+    "expected_test_count": 104,
+    "test_paths": [
+      "tests/test_quspin_ad_v012_unit_formal_manifest_repair.py",
+      "tests/test_quspin_ad_v012_unit_evaluator_result_classification_repair.py",
+      "tests/test_quspin_ad_public_unit_evaluator.py",
+      "tests/test_quspin_ad_public_unit_evaluator_fix_independent_review.py",
+      "tests/test_quspin_ad_public_unit_json_roundtrip_partition_repair.py"
+    ]
+  },
+  "excluded": {
+    "hardcoded_historical_commit_review_tests": [
+      "tests/test_quspin_ad_public_unit_evaluator_repair_pass_review.py",
+      "tests/test_quspin_ad_v012_unit_evaluation_independent_review.py"
+    ],
+    "categories": [
+      "formal Candidate 15/15 result receipts",
+      "ADBC-QUSPIN-04",
+      "ADBC-QUSPIN-07",
+      "ADBC-QUSPIN-18",
+      "ADBC-QUSPIN-20",
+      "README and handoff files",
+      "benchmark/problems_extra.json",
+      "documentation and other workflow or performance pools"
+    ]
+  },
+  "nonclaims": {
+    "fresh_independent_review": false,
+    "acceptance": false,
+    "candidate_fifteen_of_fifteen": false,
+    "workflow_or_performance_result": false,
+    "calibration_rerun_status": "not_run_frozen_environment_not_provisioned",
+    "calibration_note": "This integration binds the frozen calibration contract and review receipts byte-for-byte. The frozen calibration runtime and raw-array artifact are not part of this minimal integration allowlist, so no fresh numerical calibration reproduction is claimed."
+  }
+}

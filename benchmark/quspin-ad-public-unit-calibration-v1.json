@@ -1,0 +1,347 @@
+{
+  "schema_version": "quspin-ad-public-unit-calibration-v1",
+  "contract_id": "QUSPIN-AD-PUBLIC-UNIT-CALIBRATION-V1",
+  "definition_status": "frozen_before_numeric_execution",
+  "candidate_accessed": false,
+  "purpose": "Calibrate Candidate-independent ordinary-value and derivative references for the 18 mathematical examples in the QuSpin public-unit evaluator before any Candidate evaluation.",
+  "surface_contract_binding": {
+    "path": "benchmark/quspin-ad-public-surface-v1.json",
+    "sha256": "584276d5c3d553ce571380c3f48ba42e90f5468664a15c6010595390b156c8e4",
+    "required_precalibration_status": "pending_calibration"
+  },
+  "reference_source_bindings": {
+    "orchestration_and_selection": {
+      "path": "src/ad_shadows_bench/quspin_public_unit_calibration.py",
+      "sha256": "b2ef64a9631902867bb57d268e60e35471acfbe4a3d2235bdedacba1440afc39"
+    },
+    "numpy_scipy_finite_difference_path": {
+      "path": "src/ad_shadows_bench/quspin_public_unit_calibration_numpy.py",
+      "sha256": "5fb9d76ac623faf14734bda0d237c465526c8144dea56a6eab784de2e989d514"
+    },
+    "jax_mathematical_truth_path": {
+      "path": "src/ad_shadows_bench/quspin_public_unit_calibration_jax.py",
+      "sha256": "425ba4d4cad068c1c8319d121f2b530e02def52284939f77a0a4e0cfc5f24622"
+    }
+  },
+  "reference_path_separation": {
+    "finite_difference_path": "numpy-scipy-only",
+    "derivative_truth_path": "jax-mathematics-only",
+    "shared_function_self_comparison": false,
+    "allowed_shared_authority": [
+      "ordered case identifiers",
+      "frozen active real inputs",
+      "coordinate packing",
+      "fixed mixed direction and output cotangent rules",
+      "mathematical equations"
+    ],
+    "forbidden_inputs": [
+      "Candidate source",
+      "Candidate artifact contents",
+      "Candidate output",
+      "Candidate derivative",
+      "Candidate timing"
+    ]
+  },
+  "cases": [
+    {
+      "case_id": "matrix.affine",
+      "active_real_coordinate_count": 3,
+      "real_output_coordinate_count": 18,
+      "active_coordinate_blocks": [
+        {"name": "coefficients", "start": 0, "stop": 3}
+      ],
+      "smooth_domain": "finite real coefficients in an affine Hermitian family"
+    },
+    {
+      "case_id": "matvec.vector",
+      "active_real_coordinate_count": 8,
+      "real_output_coordinate_count": 6,
+      "active_coordinate_blocks": [
+        {"name": "coefficients", "start": 0, "stop": 2},
+        {"name": "state", "start": 2, "stop": 8}
+      ],
+      "smooth_domain": "finite complex vector and real coefficients"
+    },
+    {
+      "case_id": "matvec.real-vector",
+      "active_real_coordinate_count": 5,
+      "real_output_coordinate_count": 6,
+      "active_coordinate_blocks": [
+        {"name": "coefficients", "start": 0, "stop": 2},
+        {"name": "state", "start": 2, "stop": 5}
+      ],
+      "smooth_domain": "finite real vector and real coefficients"
+    },
+    {
+      "case_id": "matvec.columns-derivative",
+      "active_real_coordinate_count": 14,
+      "real_output_coordinate_count": 12,
+      "active_coordinate_blocks": [
+        {"name": "coefficients", "start": 0, "stop": 2},
+        {"name": "state", "start": 2, "stop": 14}
+      ],
+      "smooth_domain": "finite complex state columns and real coefficients"
+    },
+    {
+      "case_id": "eigensystem.gauge-invariant",
+      "active_real_coordinate_count": 9,
+      "real_output_coordinate_count": 9,
+      "active_coordinate_blocks": [
+        {"name": "matrix", "start": 0, "stop": 9}
+      ],
+      "smooth_domain": "three distinct Hermitian eigenvalues; projector observables remove vector gauge"
+    },
+    {
+      "case_id": "expectation.pure",
+      "active_real_coordinate_count": 12,
+      "real_output_coordinate_count": 2,
+      "active_coordinate_blocks": [
+        {"name": "state_or_density", "start": 0, "stop": 4},
+        {"name": "operator", "start": 4, "stop": 12}
+      ],
+      "smooth_domain": "finite complex vector and operator"
+    },
+    {
+      "case_id": "expectation.density",
+      "active_real_coordinate_count": 16,
+      "real_output_coordinate_count": 2,
+      "active_coordinate_blocks": [
+        {"name": "state_or_density", "start": 0, "stop": 8},
+        {"name": "operator", "start": 8, "stop": 16}
+      ],
+      "smooth_domain": "finite complex density-shaped array and operator"
+    },
+    {
+      "case_id": "variance.normalized-pure",
+      "active_real_coordinate_count": 8,
+      "real_output_coordinate_count": 2,
+      "active_coordinate_blocks": [
+        {"name": "state_or_density", "start": 0, "stop": 4},
+        {"name": "operator", "start": 4, "stop": 8}
+      ],
+      "smooth_domain": "nonzero normalized state and Hermitian operator"
+    },
+    {
+      "case_id": "variance.unit-trace-density",
+      "active_real_coordinate_count": 7,
+      "real_output_coordinate_count": 2,
+      "active_coordinate_blocks": [
+        {"name": "state_or_density", "start": 0, "stop": 3},
+        {"name": "operator", "start": 3, "stop": 7}
+      ],
+      "smooth_domain": "strictly positive unit-trace density and Hermitian operator"
+    },
+    {
+      "case_id": "variance.raw-complex-operator",
+      "active_real_coordinate_count": 12,
+      "real_output_coordinate_count": 2,
+      "active_coordinate_blocks": [
+        {"name": "state_or_density", "start": 0, "stop": 4},
+        {"name": "operator", "start": 4, "stop": 12}
+      ],
+      "smooth_domain": "nonzero normalized state and general finite complex operator"
+    },
+    {
+      "case_id": "fidelity.complex",
+      "active_real_coordinate_count": 12,
+      "real_output_coordinate_count": 1,
+      "active_coordinate_blocks": [
+        {"name": "state", "start": 0, "stop": 6},
+        {"name": "target", "start": 6, "stop": 12}
+      ],
+      "smooth_domain": "two nonzero, nonorthogonal complex states"
+    },
+    {
+      "case_id": "reduced-density.nonuniform",
+      "active_real_coordinate_count": 12,
+      "real_output_coordinate_count": 18,
+      "active_coordinate_blocks": [
+        {"name": "state", "start": 0, "stop": 12}
+      ],
+      "smooth_domain": "nonzero six-amplitude state with nonuniform subsystem dimensions"
+    },
+    {
+      "case_id": "entropy.full-rank",
+      "active_real_coordinate_count": 8,
+      "real_output_coordinate_count": 1,
+      "active_coordinate_blocks": [
+        {"name": "state", "start": 0, "stop": 8}
+      ],
+      "smooth_domain": "full-rank reduced state separated from the fixed 1e-8 truncation boundary"
+    },
+    {
+      "case_id": "thermal.complex-hermitian",
+      "active_real_coordinate_count": 9,
+      "real_output_coordinate_count": 2,
+      "active_coordinate_blocks": [
+        {"name": "matrix", "start": 0, "stop": 4},
+        {"name": "operator", "start": 4, "stop": 8},
+        {"name": "beta", "start": 8, "stop": 9}
+      ],
+      "smooth_domain": "finite two-level Hermitian matrix, Hermitian observable, finite beta"
+    },
+    {
+      "case_id": "thermal.general-complex-operator",
+      "active_real_coordinate_count": 13,
+      "real_output_coordinate_count": 2,
+      "active_coordinate_blocks": [
+        {"name": "matrix", "start": 0, "stop": 4},
+        {"name": "operator", "start": 4, "stop": 12},
+        {"name": "beta", "start": 12, "stop": 13}
+      ],
+      "smooth_domain": "finite two-level Hermitian matrix, general complex observable, finite beta"
+    },
+    {
+      "case_id": "evolve.unsorted-signed",
+      "active_real_coordinate_count": 11,
+      "real_output_coordinate_count": 12,
+      "active_coordinate_blocks": [
+        {"name": "matrix", "start": 0, "stop": 4},
+        {"name": "state", "start": 4, "stop": 8},
+        {"name": "times", "start": 8, "stop": 11}
+      ],
+      "smooth_domain": "finite Hermitian matrix, finite complex state, distinct signed times"
+    },
+    {
+      "case_id": "piecewise.noncommuting",
+      "active_real_coordinate_count": 10,
+      "real_output_coordinate_count": 12,
+      "active_coordinate_blocks": [
+        {"name": "controls", "start": 0, "stop": 4},
+        {"name": "state", "start": 4, "stop": 8},
+        {"name": "durations", "start": 8, "stop": 10}
+      ],
+      "smooth_domain": "two noncommuting finite segments with positive durations"
+    },
+    {
+      "case_id": "lindblad.driven-damping",
+      "active_real_coordinate_count": 13,
+      "real_output_coordinate_count": 24,
+      "active_coordinate_blocks": [
+        {"name": "controls", "start": 0, "stop": 2},
+        {"name": "density_matrix", "start": 2, "stop": 10},
+        {"name": "durations", "start": 10, "stop": 12},
+        {"name": "rates", "start": 12, "stop": 13}
+      ],
+      "smooth_domain": "positive durations and rate, finite driven density trajectory"
+    }
+  ],
+  "total_active_real_coordinate_count": 182,
+  "step_scan": {
+    "formula": "five-point-centered",
+    "steps_descending": [
+      0.1,
+      0.05623413251903491,
+      0.03162277660168379,
+      0.01778279410038923,
+      0.01,
+      0.005623413251903491,
+      0.0031622776601683794,
+      0.0017782794100389228,
+      0.001,
+      0.0005623413251903491,
+      0.0004,
+      0.00031622776601683794,
+      0.0002,
+      0.00017782794100389227,
+      0.0001,
+      0.00005623413251903491,
+      0.00005,
+      0.000031622776601683795,
+      0.000025,
+      0.00001778279410038923,
+      0.00001,
+      0.000005623413251903491,
+      0.000003162277660168379,
+      0.0000017782794100389229,
+      0.000001,
+      0.000000562341325190349,
+      0.0000003162277660168379,
+      0.00000017782794100389227,
+      0.0000001,
+      0.000000056234132519034905,
+      0.00000003162277660168379,
+      0.000000017782794100389228,
+      0.00000001,
+      0.000000005623413251903491,
+      0.0000000031622776601683795,
+      0.0000000017782794100389228,
+      0.000000001
+    ],
+    "previous_evaluator_steps": [0.0004, 0.0002, 0.0001, 0.00005, 0.000025],
+    "coverage_statement": "The frozen scan extends by more than two orders of magnitude above and four orders of magnitude below the previous evaluator range and includes every previous step."
+  },
+  "direction_rules": {
+    "mixed_input_direction": "For real coordinate k in dimension d, use ((-1)^k)*(k+1), then normalize by the Euclidean norm.",
+    "output_cotangent": "For real output coordinate k, use ((k mod 3)-1)+0.25*(k+1), replace an all-zero vector by e0, then normalize by the Euclidean norm.",
+    "coordinate_requirement": "Evaluate every active real coordinate at every scan step.",
+    "vjp_requirement": "Apply the frozen output cotangent to every finite-difference Jacobian and compare all resulting input coordinates at every scan step."
+  },
+  "selection_rule": {
+    "scaled_error_definition": "absolute_error/(scaled_error_floor+absolute_truth)",
+    "scaled_error_floor": 0.000001,
+    "common_quality_ceiling": 0.00005,
+    "acceptable_modalities": [
+      "all_coordinate_jacobian",
+      "fixed_mixed_direction_jvp",
+      "fixed_cotangent_vjp"
+    ],
+    "step_acceptance": "A step is acceptable only if every raw error is finite and the maximum scaled error across all 18 cases, every active real coordinate, every real output coordinate, the fixed mixed direction, and the fixed VJP cotangent is no greater than the common quality ceiling.",
+    "interval_rule": "longest-contiguous-acceptable-run",
+    "interval_tie_break": "smallest within-run maximum global error, then lowest scan index",
+    "required_selected_step_count": 5,
+    "window_rule": "five-consecutive-centered-on-minimax-step-with-lower-index-tie-break",
+    "failure_policy": "blocked-with-complete-reasons"
+  },
+  "value_reference_quality_ceiling": 0.00002,
+  "truth_internal_consistency_ceiling": 0.000000000005,
+  "tolerance_derivation": {
+    "value": {
+      "rule": "split-absolute-relative-worst-error-with-floors",
+      "small_truth_threshold": 0.00000001,
+      "safety_factor": 16.0,
+      "minimum_atol": 0.00000000000012,
+      "minimum_rtol": 0.00000000000012
+    },
+    "derivative": {
+      "rule": "split-absolute-relative-worst-error-with-floors",
+      "small_truth_threshold": 0.000001,
+      "safety_factor": 16.0,
+      "minimum_atol": 0.00000000000012,
+      "minimum_rtol": 0.00000000000012
+    },
+    "population_rule": "Value tolerance uses every real output coordinate from all 18 independent ordinary-value comparisons. Derivative tolerance uses every selected-step error from every Jacobian coordinate, mixed JVP coordinate, and VJP coordinate in all 18 cases.",
+    "candidate_observation_allowed": false
+  },
+  "thread_variables": {
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "BLIS_NUM_THREADS": "1"
+  },
+  "shared_lock_basename": "codex-quspin-workflows-resource.lock",
+  "resource_policy": {
+    "observation_gap_seconds": 15,
+    "busy_retry_seconds": 30,
+    "maximum_wait_seconds": 600,
+    "unrelated_process_cpu_percent_limit": 95,
+    "unrelated_process_rss_bytes_limit": 4294967296,
+    "load_fraction_limit": 0.5,
+    "minimum_available_memory_bytes": 2147483648,
+    "expected_peak_memory_bytes": 2147483648
+  },
+  "evidence_policy": {
+    "raw_arrays": "NPZ with no object dtype; every key records dtype, shape, C-contiguous status, and C-order byte SHA-256 in the JSON receipt.",
+    "selection_failure": "Keep raw arrays that completed and record every failed case, exception type, reason, nonfinite step, and missing common interval in the JSON receipt.",
+    "public_hygiene": "Repository-relative paths only; no local username, absolute path, credential, Candidate content, or Candidate result.",
+    "release_gate": "Independent review must reload every NPZ array, recompute selection and tolerances from raw arrays, verify both reference implementations, and approve before the public surface contract can become calibrated."
+  },
+  "nonclaims": [
+    "This frozen definition is not evidence that the calibration passed.",
+    "A construction receipt is review-pending and does not by itself authorize editing the public surface contract.",
+    "No Candidate correctness, workflow correctness, capability, performance, or scaling claim follows from this calibration.",
+    "Construction-machine duration and memory are not official performance measurements."
+  ]
+}
