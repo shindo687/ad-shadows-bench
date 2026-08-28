@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
+from copy import deepcopy
 import hashlib
 import json
 from pathlib import Path, PurePosixPath
 import subprocess
 from typing import Any
+
+import pytest
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -37,16 +40,20 @@ def _manifest() -> dict[str, Any]:
     )
 
 
-def _git(*args: str, binary: bool = False) -> bytes | str:
+def _git(
+    *args: str, root: Path = ROOT, binary: bool = False
+) -> bytes | str:
     return subprocess.check_output(
-        ["git", *args], cwd=ROOT, text=not binary
+        ["git", *args], cwd=root, text=not binary
     )
 
 
-def _source_bytes(commit: str, relative: str) -> bytes:
+def _source_bytes(
+    commit: str, relative: str, *, root: Path = ROOT
+) -> bytes:
     token = PurePosixPath(relative)
     assert not token.is_absolute() and ".." not in token.parts
-    return _git("show", f"{commit}:{relative}", binary=True)
+    return _git("show", f"{commit}:{relative}", root=root, binary=True)
 
 
 def _identity(data: bytes) -> dict[str, Any]:
@@ -58,6 +65,71 @@ def _identity(data: bytes) -> dict[str, Any]:
         ).hexdigest(),
         "size_bytes": len(data),
     }
+
+
+def _expected_integration_paths(manifest: dict[str, Any]) -> set[str]:
+    expected = {item["path"] for item in manifest["source_files"]}
+    expected.update(manifest["integration_files"])
+    return expected
+
+
+def _assert_current_source_blobs(
+    manifest: dict[str, Any], *, root: Path = ROOT
+) -> None:
+    source_commit = manifest["source"]["commit"]
+    for binding in manifest["source_files"]:
+        relative = binding["path"]
+        source = _source_bytes(source_commit, relative, root=root)
+        target = root / relative
+        assert target.is_file() and not target.is_symlink()
+        assert _identity(source) == {
+            key: binding[key]
+            for key in ("sha256", "git_blob", "size_bytes")
+        }
+        assert target.read_bytes() == source
+
+
+def _assert_historical_target_integration(
+    manifest: dict[str, Any], *, root: Path = ROOT
+) -> set[str]:
+    base = manifest["target_base"]
+    historical = manifest["historical_target_integration"]
+    reviewed_source = historical["reviewed_source_commit"]
+    merge_commit = historical["merge_commit"]
+
+    assert _git(
+        "rev-parse", f"{base['commit']}^{{tree}}", root=root
+    ).strip() == base["tree"]
+    assert _git(
+        "rev-parse", f"{reviewed_source}^{{tree}}", root=root
+    ).strip() == historical["reviewed_source_tree"]
+    assert _git(
+        "rev-parse", f"{merge_commit}^{{tree}}", root=root
+    ).strip() == historical["merge_tree"]
+    assert historical["reviewed_source_tree"] == historical["merge_tree"]
+
+    ancestry = _git(
+        "rev-list", "--parents", "-n", "1", merge_commit, root=root
+    ).split()
+    assert ancestry == [merge_commit, *historical["merge_parents"]]
+    assert historical["merge_parents"] == [
+        base["commit"],
+        reviewed_source,
+    ]
+
+    observed = set(
+        _git(
+            "diff-tree",
+            "--no-commit-id",
+            "--name-only",
+            "-r",
+            base["commit"],
+            reviewed_source,
+            root=root,
+        ).splitlines()
+    )
+    assert observed == _expected_integration_paths(manifest)
+    return observed
 
 
 def test_manifest_freezes_exact_base_source_scope_and_nonclaims() -> None:
@@ -75,6 +147,20 @@ def test_manifest_freezes_exact_base_source_scope_and_nonclaims() -> None:
         "commit": "3cd9d204ab25a4d951f7ede4fa2de213c1d3c9ff",
         "tree": "6f7a7fb77dbdb95a46199f870ab896b54e98d331",
         "authority_rule": "current blobs at the exact source commit only",
+    }
+    assert manifest["historical_target_integration"] == {
+        "reviewed_source_commit": (
+            "dfa3c57e8c4d7bce02101b719b58e055df07fe8c"
+        ),
+        "reviewed_source_tree": (
+            "4910ad03e71e0594890c9d0ee64c03bf1df4a07f"
+        ),
+        "merge_commit": "246594e6fa9b31f1cba5048468d1a2d7f4c4b9ec",
+        "merge_parents": [
+            "cf681ed6d475362047438fb917071faf5d2031ef",
+            "dfa3c57e8c4d7bce02101b719b58e055df07fe8c",
+        ],
+        "merge_tree": "4910ad03e71e0594890c9d0ee64c03bf1df4a07f",
     }
     assert manifest["scope"] == {
         "allowlist_count": 39,
@@ -107,19 +193,10 @@ def test_manifest_freezes_exact_base_source_scope_and_nonclaims() -> None:
 
 def test_every_allowlisted_file_is_the_exact_current_source_blob() -> None:
     manifest = _manifest()
-    source_commit = manifest["source"]["commit"]
     bindings = manifest["source_files"]
     paths = [item["path"] for item in bindings]
     assert len(paths) == len(set(paths)) == 39
-    for binding in bindings:
-        relative = binding["path"]
-        source = _source_bytes(source_commit, relative)
-        target = ROOT / relative
-        assert target.is_file() and not target.is_symlink()
-        assert _identity(source) == {
-            key: binding[key] for key in ("sha256", "git_blob", "size_bytes")
-        }
-        assert target.read_bytes() == source
+    _assert_current_source_blobs(manifest)
 
 
 def test_zero_content_sanitization_preserves_frozen_eof_identities() -> None:
@@ -200,19 +277,8 @@ def test_zero_content_sanitization_preserves_frozen_eof_identities() -> None:
 
 def test_target_delta_is_exactly_the_allowlist_plus_neutral_gate() -> None:
     manifest = _manifest()
-    base = manifest["target_base"]["commit"]
-    committed = set(_git("diff", "--name-only", base, "HEAD").splitlines())
-    staged = set(
-        _git("diff", "--cached", "--name-only", base).splitlines()
-    )
-    untracked = set(
-        _git("ls-files", "--others", "--exclude-standard").splitlines()
-    )
-    observed = committed | staged | untracked
-    expected = {item["path"] for item in manifest["source_files"]}
-    expected.update({MANIFEST_RELATIVE, TEST_RELATIVE})
     assert manifest["integration_files"] == [MANIFEST_RELATIVE, TEST_RELATIVE]
-    assert observed == expected
+    observed = _assert_historical_target_integration(manifest)
     base_owned = set(manifest["diff_review"]["base_owned_excluded_paths"])
     assert len(base_owned) == 34
     assert observed.isdisjoint(base_owned)
@@ -245,3 +311,134 @@ def test_candidate_other_problem_and_performance_surfaces_are_absent() -> None:
         "performance measurements and performance conclusions",
         "all other QuSpin workflow-pool material",
     ]
+
+
+def _commit(root: Path, message: str) -> str:
+    subprocess.check_call(["git", "add", "-A"], cwd=root)
+    subprocess.check_call(
+        ["git", "commit", "-q", "-m", message], cwd=root
+    )
+    return _git("rev-parse", "HEAD", root=root).strip()
+
+
+@pytest.fixture
+def historical_integration_repo(tmp_path: Path) -> tuple[Path, dict[str, Any]]:
+    root = tmp_path / "repo"
+    root.mkdir()
+    subprocess.check_call(["git", "init", "-q"], cwd=root)
+    subprocess.check_call(
+        ["git", "config", "user.name", "Q18 regression"], cwd=root
+    )
+    subprocess.check_call(
+        ["git", "config", "user.email", "q18@example.invalid"], cwd=root
+    )
+
+    (root / "base.txt").write_text("base\n", encoding="utf-8")
+    base_commit = _commit(root, "base")
+    base_tree = _git(
+        "rev-parse", f"{base_commit}^{{tree}}", root=root
+    ).strip()
+
+    source_path = "q18/reference.json"
+    manifest_path = "evidence/q18/manifest.json"
+    gate_path = "tests/test_q18_gate.py"
+    for relative, content in (
+        (source_path, b'{"reference": 18}\n'),
+        (manifest_path, b'{"scope": "q18"}\n'),
+        (gate_path, b"def test_q18(): pass\n"),
+    ):
+        target = root / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(content)
+    reviewed_source = _commit(root, "reviewed Q18 source")
+    reviewed_tree = _git(
+        "rev-parse", f"{reviewed_source}^{{tree}}", root=root
+    ).strip()
+    merge_commit = _git(
+        "commit-tree",
+        reviewed_tree,
+        "-p",
+        base_commit,
+        "-p",
+        reviewed_source,
+        root=root,
+    ).strip()
+    subprocess.check_call(
+        ["git", "checkout", "-q", "-B", "master", merge_commit], cwd=root
+    )
+
+    later_path = root / "benchmark" / "brian2.json"
+    later_path.parent.mkdir(parents=True)
+    later_path.write_text('{"later": true}\n', encoding="utf-8")
+    later_commit = _commit(root, "unrelated later contribution")
+    later_tree = _git(
+        "rev-parse", f"{later_commit}^{{tree}}", root=root
+    ).strip()
+    wrong_merge = _git(
+        "commit-tree",
+        later_tree,
+        "-p",
+        base_commit,
+        "-p",
+        later_commit,
+        root=root,
+    ).strip()
+
+    source_bytes = (root / source_path).read_bytes()
+    manifest = {
+        "target_base": {"commit": base_commit, "tree": base_tree},
+        "source": {"commit": reviewed_source},
+        "historical_target_integration": {
+            "reviewed_source_commit": reviewed_source,
+            "reviewed_source_tree": reviewed_tree,
+            "merge_commit": merge_commit,
+            "merge_parents": [base_commit, reviewed_source],
+            "merge_tree": reviewed_tree,
+        },
+        "source_files": [
+            {"path": source_path, **_identity(source_bytes)}
+        ],
+        "integration_files": [manifest_path, gate_path],
+        "regression": {
+            "later_commit": later_commit,
+            "later_tree": later_tree,
+            "wrong_merge": wrong_merge,
+        },
+    }
+    return root, manifest
+
+
+def test_historical_gate_allows_unrelated_later_contribution(
+    historical_integration_repo: tuple[Path, dict[str, Any]],
+) -> None:
+    root, manifest = historical_integration_repo
+    assert (root / "benchmark/brian2.json").is_file()
+    _assert_historical_target_integration(manifest, root=root)
+    _assert_current_source_blobs(manifest, root=root)
+
+
+def test_historical_gate_rejects_tampered_q18_blob(
+    historical_integration_repo: tuple[Path, dict[str, Any]],
+) -> None:
+    root, manifest = historical_integration_repo
+    (root / manifest["source_files"][0]["path"]).write_text(
+        "tampered\n", encoding="utf-8"
+    )
+    with pytest.raises(AssertionError):
+        _assert_current_source_blobs(manifest, root=root)
+
+
+def test_historical_gate_rejects_wrong_historical_delta(
+    historical_integration_repo: tuple[Path, dict[str, Any]],
+) -> None:
+    root, manifest = historical_integration_repo
+    wrong = deepcopy(manifest)
+    regression = wrong["regression"]
+    historical = wrong["historical_target_integration"]
+    historical["reviewed_source_commit"] = regression["later_commit"]
+    historical["reviewed_source_tree"] = regression["later_tree"]
+    historical["merge_commit"] = regression["wrong_merge"]
+    historical["merge_parents"][1] = regression["later_commit"]
+    historical["merge_tree"] = regression["later_tree"]
+    with pytest.raises(AssertionError):
+        _assert_historical_target_integration(wrong, root=root)
