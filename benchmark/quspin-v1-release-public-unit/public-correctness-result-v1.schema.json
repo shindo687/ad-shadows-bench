@@ -1,0 +1,196 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:matrixlab:ad-shadows:quspin-v1-release-public-correctness-result-v1",
+  "title": "Aggregate QuSpin v1 exact-artifact public correctness result",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "result_state",
+    "authorization_binding",
+    "observation_binding",
+    "candidate_binding",
+    "case_results",
+    "coverage",
+    "accounting",
+    "calibration_controls",
+    "timing_records",
+    "nonclaims"
+  ],
+  "properties": {
+    "schema_version": {"const": "quspin-v1-release-public-correctness-result-v1"},
+    "result_state": {
+      "enum": [
+        "public_correctness_incomplete",
+        "public_correctness_fail",
+        "public_correctness_pass"
+      ]
+    },
+    "authorization_binding": {
+      "type": "object",
+      "required": ["contract_path", "contract_sha256", "review_verdict"],
+      "properties": {
+        "contract_path": {"const": "benchmark/quspin-v1-release-public-unit/post-stage-a-execution-contract-v1.json"},
+        "contract_sha256": {"$ref": "#/$defs/sha256"},
+        "review_verdict": {"const": "ACCEPT"}
+      },
+      "additionalProperties": false
+    },
+    "observation_binding": {
+      "type": "object",
+      "required": ["schema_version", "sha256", "execution_sequence"],
+      "properties": {
+        "schema_version": {"const": "quspin-v1-release-candidate-observation-v2"},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "execution_sequence": {"const": 1}
+      },
+      "additionalProperties": false
+    },
+    "candidate_binding": {
+      "type": "object",
+      "required": ["repository", "commit", "tree", "wheel_sha256"],
+      "properties": {
+        "repository": {"const": "https://git.gewu-lab.ai/matrixlab/sci-ad-shadows/quspin-ad-package-v1.git"},
+        "commit": {"const": "cca965beeb2c8a3d34f6a8ef89cee767070c585f"},
+        "tree": {"const": "91ffd96cd636832f0aa8744924a0b1fa9e88ed5d"},
+        "wheel_sha256": {"const": "41d30363883792d912eef6fe6cfd30d3734ee690cc400c75d65443d990d192af"}
+      },
+      "additionalProperties": false
+    },
+    "case_results": {
+      "type": "array",
+      "minItems": 20,
+      "maxItems": 20,
+      "items": {"$ref": "#/$defs/case_result"}
+    },
+    "coverage": {"$ref": "#/$defs/coverage"},
+    "accounting": {"$ref": "#/$defs/accounting"},
+    "calibration_controls": {
+      "type": "object",
+      "required": [
+        "control_count",
+        "role",
+        "candidate_case_count",
+        "included_in_candidate_call_accounting",
+        "included_in_result_state"
+      ],
+      "properties": {
+        "control_count": {"const": 7},
+        "role": {"const": "candidate_independent_stage_a_calibration_only"},
+        "candidate_case_count": {"const": 0},
+        "included_in_candidate_call_accounting": {"const": false},
+        "included_in_result_state": {"const": false}
+      },
+      "additionalProperties": false
+    },
+    "timing_records": {"type": "array", "maxItems": 0},
+    "nonclaims": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "check_result": {
+      "type": "object",
+      "required": ["check_id", "status"],
+      "properties": {
+        "check_id": {"type": "string", "minLength": 1},
+        "status": {"enum": ["pass", "fail", "not_evaluated"]},
+        "detail": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "case_result": {
+      "type": "object",
+      "required": [
+        "case_id",
+        "case_kind",
+        "support_family",
+        "coverage_state",
+        "observation_state",
+        "check_results",
+        "case_verdict"
+      ],
+      "properties": {
+        "case_id": {"type": "string", "minLength": 1},
+        "case_kind": {"enum": ["surface", "science", "error"]},
+        "support_family": {"type": "string", "minLength": 1},
+        "coverage_state": {"enum": ["checked", "uncovered"]},
+        "observation_state": {"enum": ["observed", "returned", "raised", "not_observed"]},
+        "check_results": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/check_result"}
+        },
+        "case_verdict": {"enum": ["pass", "fail", "not_evaluated"]}
+      },
+      "additionalProperties": false
+    },
+    "coverage": {
+      "type": "object",
+      "required": [
+        "expected_case_count",
+        "observed_case_count",
+        "checked_case_count",
+        "surface_case_count",
+        "science_case_count",
+        "error_case_count",
+        "expected_public_item_count",
+        "checked_public_item_count",
+        "missing_case_ids",
+        "unknown_case_ids",
+        "duplicate_case_ids",
+        "uncovered_entries",
+        "case_order_matches",
+        "complete"
+      ],
+      "properties": {
+        "expected_case_count": {"const": 20},
+        "observed_case_count": {"type": "integer", "minimum": 0, "maximum": 20},
+        "checked_case_count": {"type": "integer", "minimum": 0, "maximum": 20},
+        "surface_case_count": {"type": "integer", "minimum": 0, "maximum": 2},
+        "science_case_count": {"type": "integer", "minimum": 0, "maximum": 12},
+        "error_case_count": {"type": "integer", "minimum": 0, "maximum": 6},
+        "expected_public_item_count": {"const": 25},
+        "checked_public_item_count": {"type": "integer", "minimum": 0, "maximum": 25},
+        "missing_case_ids": {"$ref": "#/$defs/unique_strings"},
+        "unknown_case_ids": {"$ref": "#/$defs/unique_strings"},
+        "duplicate_case_ids": {"$ref": "#/$defs/unique_strings"},
+        "uncovered_entries": {"$ref": "#/$defs/unique_strings"},
+        "case_order_matches": {"type": "boolean"},
+        "complete": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
+    "accounting": {
+      "type": "object",
+      "required": [
+        "execution_sequence",
+        "case_observation_count",
+        "unique_case_count",
+        "total_invocations",
+        "retained_call_count",
+        "assigned_call_count",
+        "call_accounting_valid"
+      ],
+      "properties": {
+        "execution_sequence": {"const": 1},
+        "case_observation_count": {"type": "integer", "minimum": 0},
+        "unique_case_count": {"type": "integer", "minimum": 0},
+        "total_invocations": {"type": "integer", "minimum": 0},
+        "retained_call_count": {"type": "integer", "minimum": 0},
+        "assigned_call_count": {"type": "integer", "minimum": 0},
+        "call_accounting_valid": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
+    "unique_strings": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    }
+  }
+}

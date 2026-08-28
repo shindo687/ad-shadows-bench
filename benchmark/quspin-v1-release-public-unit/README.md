@@ -24,3 +24,40 @@ Stage A publishes:
 change is a Candidate result, a Public Benchmark verdict, an Examiner result,
 or registration evidence.  A fresh Candidate-unseen source review is required
 before any exact-wheel execution route may be authorized.
+
+## Post-Stage-A successor
+
+The additive
+`post-stage-a-execution-contract-v1.json` authorizes exactly one complete,
+untimed 20-case raw observation only after a fresh Candidate-unseen review
+accepts the exact successor commit and that commit is the DSW3 benchmark
+checkout.  The historical Stage A `execution_authorized: false` fields remain
+correct for the Stage A assets themselves; they are not rewritten into a run
+receipt.
+
+The successor adds:
+
+- `candidate-observation-v2.schema.json` for the exact authorized artifact and
+  one ordered raw observation ledger;
+- `public-correctness-result-v1.schema.json` for the aggregate 20-case result;
+- `tools/check_quspin_v1_public_correctness_contract.py` for exact identity,
+  order, coverage, call-accounting, check-accounting and verdict-state
+  validation; and
+- `POST_STAGE_A_EXECUTION_DISPATCH.md` as the public-only DSW3 dispatch packet.
+
+The 20 Candidate cases remain exactly `2 surface + 12 science + 6 error`.
+The seven Stage A mutation controls are Candidate-independent calibration-only
+controls: they are not rerun with the Candidate and do not enter the case
+denominator, Candidate call accounting, or correctness verdict.
+
+Candidate-unseen contract validation is safe in an author/reviewer checkout:
+
+```bash
+python3 tools/check_quspin_v1_public_correctness_contract.py
+```
+
+After the review/checkout gate and the one authorized run, the same checker is
+invoked first with `--observation`, then with both `--observation` and
+`--result`.  It validates aggregation mechanics; the independent public
+evaluator remains responsible for the scientific check statuses recorded in
+the result.  Q07 and Q18 are not executable from this packet.
