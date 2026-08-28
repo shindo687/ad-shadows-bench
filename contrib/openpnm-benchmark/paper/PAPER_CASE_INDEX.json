@@ -1,0 +1,37 @@
+{
+  "schema_version": "openpnm-paper-source-index-v1",
+  "generated_date": "2026-08-27",
+  "software": "OpenPNM",
+  "pinned_original_version_in_existing_campaign": "3.6.4",
+  "complete_case_count": 0,
+  "cases": [
+    {
+      "case_id": "paper-812541461558984708-rfb-electrode-fitting",
+      "paper_id": "812541461558984708",
+      "doi": "10.1149/1945-7111/ac5e46",
+      "evidence_class": "public_project_reproduction",
+      "status": "source_acquired",
+      "complete_case": false,
+      "ad_scope": "continuous hydraulic, mass-transfer, conductivity and polarization fitting"
+    },
+    {
+      "case_id": "paper-990795347192184834-ga-electrode-design",
+      "paper_id": "990795347192184834",
+      "doi": "10.1039/D3DD00247K",
+      "evidence_class": "strict_paper_reproduction",
+      "status": "source_acquired",
+      "complete_case": false,
+      "ad_scope": "fixed-topology pore-diameter design to pumping/electrical objectives"
+    },
+    {
+      "case_id": "doi-10.1039-d5dd00455a-differentiable-network-inversion",
+      "paper_id": null,
+      "doi": "10.1039/D5DD00455A",
+      "source_evidence_class": "strict_paper",
+      "planned_replay_evidence_class": "paper_seeded_derived_case",
+      "status": "source_acquired",
+      "complete_case": false,
+      "ad_scope": "pore diameters and throat aspect ratio to MIP and permeability targets, with OpenPNM as validation oracle"
+    }
+  ]
+}

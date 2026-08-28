@@ -1,0 +1,161 @@
+{
+  "schema_version": "quspin-v1-post-stage-a-execution-contract-v2",
+  "contract_state": "authorized_after_fresh_candidate_unseen_review_accept",
+  "execution_authorized": true,
+  "authorization_scope": "exactly_one_complete_20_case_raw_observation_run_without_timing",
+  "supersedes": {
+    "contract_path": "benchmark/quspin-v1-release-public-unit/post-stage-a-execution-contract-v1.json",
+    "reason": "v1_public_root_embedded_a_mutable_benchmark_commit_prefix",
+    "execution_from_superseded_contract_allowed": false
+  },
+  "authorities": {
+    "benchmark_base": {
+      "repository": "https://git.gewu-lab.ai/matrixlab/sci-ad-shadows/ad-shadows-bench.git",
+      "commit": "d861d9993a07aac4ca6714c3b5d3ee3e7066f53c",
+      "tree": "2574cd3a7fe73e2f0ac5f42a55709a30fd1b230e"
+    },
+    "problem": {
+      "repository": "https://git.gewu-lab.ai/matrixlab/sci-ad-shadows/quspin-ad-problem-v1.git",
+      "commit": "7e6401a954adaaf760b21d38c23478d8af20d0a0",
+      "tree": "1f4efe4e83715dc627e0ee2542ac583de79d7e2c"
+    },
+    "candidate_artifact": {
+      "repository_metadata_only": "https://git.gewu-lab.ai/matrixlab/sci-ad-shadows/quspin-ad-package-v1.git",
+      "commit": "cca965beeb2c8a3d34f6a8ef89cee767070c585f",
+      "tree": "91ffd96cd636832f0aa8744924a0b1fa9e88ed5d",
+      "filename": "quspin_ad-0.1.0-py3-none-any.whl",
+      "package_version": "0.1.0",
+      "sha256": "41d30363883792d912eef6fe6cfd30d3734ee690cc400c75d65443d990d192af",
+      "pipeline": 1043,
+      "job": 1436
+    },
+    "host": {
+      "name": "QuSpin",
+      "version": "1.0.1",
+      "commit": "f0a5bf4adeb84a12855760059ee20078d2aa0d63",
+      "tree": "ff0516a4ef8a97222c470569bc83a80d9a8f3cfb"
+    }
+  },
+  "review_gate": {
+    "required_review_role": "fresh_candidate_unseen_source_reviewer",
+    "required_verdict": "ACCEPT",
+    "effective_condition": "the reviewed successor commit is the exact benchmark checkout used for execution",
+    "candidate_source_access": false,
+    "candidate_artifact_access": false,
+    "candidate_execution": false,
+    "author_self_review_satisfies_gate": false
+  },
+  "dsw3_execution_layout": {
+    "host": "DSW3",
+    "root_identity": {
+      "scheme": "stable_contract_version",
+      "contract_version": "v2",
+      "independent_of_benchmark_commit": true
+    },
+    "root": "/mnt/data/pchou3/ADCT_public/quspin-v1-unit-cca965be-contract-v2",
+    "subdirectories": {
+      "problem": "/mnt/data/pchou3/ADCT_public/quspin-v1-unit-cca965be-contract-v2/problem",
+      "bench": "/mnt/data/pchou3/ADCT_public/quspin-v1-unit-cca965be-contract-v2/bench",
+      "artifact": "/mnt/data/pchou3/ADCT_public/quspin-v1-unit-cca965be-contract-v2/artifact",
+      "site_packages": "/mnt/data/pchou3/ADCT_public/quspin-v1-unit-cca965be-contract-v2/site-packages",
+      "output": "/mnt/data/pchou3/ADCT_public/quspin-v1-unit-cca965be-contract-v2/output",
+      "receipts": "/mnt/data/pchou3/ADCT_public/quspin-v1-unit-cca965be-contract-v2/receipts"
+    },
+    "allowed_search_roots": [
+      "/mnt/data/pchou3/ADCT_public/quspin-v1-unit-cca965be-contract-v2/problem",
+      "/mnt/data/pchou3/ADCT_public/quspin-v1-unit-cca965be-contract-v2/bench",
+      "/mnt/data/pchou3/ADCT_public/quspin-v1-unit-cca965be-contract-v2/artifact",
+      "/mnt/data/pchou3/ADCT_public/quspin-v1-unit-cca965be-contract-v2/site-packages",
+      "/mnt/data/pchou3/ADCT_public/quspin-v1-unit-cca965be-contract-v2/output",
+      "/mnt/data/pchou3/ADCT_public/quspin-v1-unit-cca965be-contract-v2/receipts"
+    ],
+    "artifact_path": "/mnt/data/pchou3/ADCT_public/quspin-v1-unit-cca965be-contract-v2/artifact/quspin_ad-0.1.0-py3-none-any.whl",
+    "skill_path": "/mnt/data/pchou3/ADCT_public/quspin-v1-unit-cca965be-contract-v2/bench/skills/adct-public-benchmark/SKILL.md",
+    "skill_repository_path": "skills/adct-public-benchmark/SKILL.md"
+  },
+  "run_contract": {
+    "raw_observation_schema": "benchmark/quspin-v1-release-public-unit/candidate-observation-v2.schema.json",
+    "aggregate_result_schema": "benchmark/quspin-v1-release-public-unit/public-correctness-result-v1.schema.json",
+    "aggregate_checker": "tools/check_quspin_v1_public_correctness_contract.py",
+    "case_bundle": "benchmark/quspin-v1-release-public-unit/case-bundle-v1.json",
+    "surface_contract": "benchmark/quspin-v1-release-public-unit/public-surface-v1.json",
+    "case_count": 20,
+    "case_partition": {"surface": 2, "science": 12, "error": 6},
+    "case_order": [
+      "surface-exact-exports",
+      "surface-version",
+      "bridge-components-strict-subset",
+      "assemble-linear-combination",
+      "coherent-state-formula",
+      "spectral-eigensystem-isolated",
+      "ed-pure-and-mixed-propagation",
+      "piecewise-unitary-floquet-order",
+      "observable-identities",
+      "bipartite-bell-reduction-entropy",
+      "diagonal-ensemble-two-level",
+      "lindblad-amplitude-damping",
+      "rk4-gpe-fixed-grid",
+      "jax-transform-quadratic",
+      "bridge-reject-missing-name",
+      "assemble-reject-shape-mismatch",
+      "coherent-reject-zero-cutoff",
+      "spectral-gap-reject-degenerate",
+      "lindblad-reject-count-mismatch",
+      "rk4-reject-short-grid"
+    ],
+    "allowed_run_count": 1,
+    "timing_allowed": false,
+    "retry_allowed": false,
+    "partial_result_allowed": false,
+    "raw_surface_mismatch_is_transport_valid": true,
+    "raw_science_raise_is_transport_valid": true,
+    "raw_mixed_call_outcomes_are_transport_valid": true,
+    "raw_error_return_is_transport_valid": true,
+    "expected_semantics_classified_in": "aggregate_public_case_evaluation",
+    "exact_host_bound_in": ["raw_authorization", "raw_installation"],
+    "q07_allowed": false,
+    "q18_allowed": false
+  },
+  "calibration_controls": {
+    "control_count": 7,
+    "role": "candidate_independent_stage_a_calibration_only",
+    "candidate_case_count": 0,
+    "included_in_20_case_order": false,
+    "included_in_candidate_call_accounting": false,
+    "included_in_public_correctness_verdict": false,
+    "rerun_during_candidate_execution": false
+  },
+  "public_custody_separation": {
+    "execution_domain": "public_only",
+    "custody_material_access": false,
+    "custody_receipt_access": false,
+    "candidate_repository_clone_or_source_access": false,
+    "forbidden_search_scopes": [
+      "/",
+      "/home",
+      "/tmp",
+      "undeclared /mnt/data paths",
+      "other worktrees",
+      "custody roots"
+    ],
+    "missing_declared_input_action": "fail_closed_without_searching_elsewhere",
+    "private_examiner_pass_supplies_public_inputs": false,
+    "private_examiner_pass_authorizes_public_execution": false
+  },
+  "verdict_sequence": [
+    "raw_observation_only",
+    "public_correctness_incomplete",
+    "public_correctness_fail",
+    "public_correctness_pass"
+  ],
+  "downstream_gates": {
+    "q07": "separate authorization only after complete public_correctness_pass",
+    "q18": "separate release-interface-mapping owner decision; excluded from this packet"
+  },
+  "nonclaims": [
+    "This contract does not itself record a Candidate run or Candidate result.",
+    "The stable public root is versioned by this contract and is not derived from a repository commit.",
+    "The seven Stage A controls calibrate Candidate-independent mechanics only and are not Candidate cases.",
+    "No timing, utility, Q07, Q18, Examiner, registration, merge, or release verdict is authorized or produced here."
+  ]
+}

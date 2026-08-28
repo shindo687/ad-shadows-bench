@@ -29,7 +29,7 @@
       "type": "object",
       "required": ["contract_path", "contract_sha256", "review_verdict"],
       "properties": {
-        "contract_path": {"const": "benchmark/quspin-v1-release-public-unit/post-stage-a-execution-contract-v1.json"},
+        "contract_path": {"const": "benchmark/quspin-v1-release-public-unit/post-stage-a-execution-contract-v2.json"},
         "contract_sha256": {"$ref": "#/$defs/sha256"},
         "review_verdict": {"const": "ACCEPT"}
       },

@@ -23,7 +23,7 @@ from jsonschema import Draft202012Validator
 
 ROOT = Path(__file__).resolve().parents[1]
 BUNDLE = ROOT / "benchmark" / "quspin-v1-release-public-unit"
-CONTRACT_PATH = BUNDLE / "post-stage-a-execution-contract-v1.json"
+CONTRACT_PATH = BUNDLE / "post-stage-a-execution-contract-v2.json"
 CASE_BUNDLE_PATH = BUNDLE / "case-bundle-v1.json"
 SURFACE_PATH = BUNDLE / "public-surface-v1.json"
 CALIBRATION_PATH = BUNDLE / "calibration-v1.json"
@@ -33,8 +33,8 @@ RESULT_SCHEMA_PATH = BUNDLE / "public-correctness-result-v1.schema.json"
 BENCH_REPOSITORY = (
     "https://git.gewu-lab.ai/matrixlab/sci-ad-shadows/ad-shadows-bench.git"
 )
-BENCH_BASE_COMMIT = "246594e6fa9b31f1cba5048468d1a2d7f4c4b9ec"
-BENCH_BASE_TREE = "4910ad03e71e0594890c9d0ee64c03bf1df4a07f"
+BENCH_BASE_COMMIT = "d861d9993a07aac4ca6714c3b5d3ee3e7066f53c"
+BENCH_BASE_TREE = "2574cd3a7fe73e2f0ac5f42a55709a30fd1b230e"
 PROBLEM_REPOSITORY = (
     "https://git.gewu-lab.ai/matrixlab/sci-ad-shadows/quspin-ad-problem-v1.git"
 )
@@ -57,7 +57,7 @@ EXPECTED_VERSION_OBSERVATION = {
     "json_type": "string",
     "value": "0.1.0",
 }
-EXECUTION_ROOT = "/mnt/data/pchou3/ADCT_public/quspin-v1-unit-cca965be-246594e6"
+EXECUTION_ROOT = "/mnt/data/pchou3/ADCT_public/quspin-v1-unit-cca965be-contract-v2"
 CONTROL_IDS = (
     "missing-public-export",
     "unexpected-public-export",
@@ -126,7 +126,7 @@ def _assert_equal(observed: Any, expected: Any, label: str) -> None:
 def validate_execution_contract(contract: dict[str, Any]) -> None:
     _assert_equal(
         contract["schema_version"],
-        "quspin-v1-post-stage-a-execution-contract-v1",
+        "quspin-v1-post-stage-a-execution-contract-v2",
         "execution-contract schema_version",
     )
     _assert_equal(
@@ -135,6 +135,16 @@ def validate_execution_contract(contract: dict[str, Any]) -> None:
         "execution-contract state",
     )
     _assert_equal(contract["execution_authorized"], True, "execution authorization")
+    _assert_equal(
+        contract["supersedes"],
+        {
+            "contract_path": "benchmark/quspin-v1-release-public-unit/"
+            "post-stage-a-execution-contract-v1.json",
+            "reason": "v1_public_root_embedded_a_mutable_benchmark_commit_prefix",
+            "execution_from_superseded_contract_allowed": False,
+        },
+        "v1 supersession boundary",
+    )
 
     authorities = contract["authorities"]
     _assert_equal(
@@ -174,6 +184,15 @@ def validate_execution_contract(contract: dict[str, Any]) -> None:
 
     layout = contract["dsw3_execution_layout"]
     _assert_equal(layout["host"], "DSW3", "execution host")
+    _assert_equal(
+        layout["root_identity"],
+        {
+            "scheme": "stable_contract_version",
+            "contract_version": "v2",
+            "independent_of_benchmark_commit": True,
+        },
+        "stable root identity policy",
+    )
     _assert_equal(layout["root"], EXECUTION_ROOT, "execution root")
     subdirectories = {
         "problem": f"{EXECUTION_ROOT}/problem",

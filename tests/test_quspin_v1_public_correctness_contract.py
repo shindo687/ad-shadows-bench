@@ -76,7 +76,7 @@ def _synthetic_observation(check):
         "execution_state": "post_stage_a_exact_artifact_authorized",
         "execution_sequence": 1,
         "authorization_binding": {
-            "contract_path": "benchmark/quspin-v1-release-public-unit/post-stage-a-execution-contract-v1.json",
+            "contract_path": "benchmark/quspin-v1-release-public-unit/post-stage-a-execution-contract-v2.json",
             "contract_sha256": check.sha256_file(check.CONTRACT_PATH),
             "review_verdict": "ACCEPT",
             "benchmark": {
@@ -167,7 +167,7 @@ def _synthetic_result(check, observation):
         "schema_version": "quspin-v1-release-public-correctness-result-v1",
         "result_state": "public_correctness_pass",
         "authorization_binding": {
-            "contract_path": "benchmark/quspin-v1-release-public-unit/post-stage-a-execution-contract-v1.json",
+            "contract_path": "benchmark/quspin-v1-release-public-unit/post-stage-a-execution-contract-v2.json",
             "contract_sha256": check.sha256_file(check.CONTRACT_PATH),
             "review_verdict": "ACCEPT",
         },
@@ -260,6 +260,7 @@ def test_candidate_unseen_execution_contract_is_complete_and_candidate_free():
         "incoherent-status",
         "wrong-wheel-binding",
         "wrong-contract-binding",
+        "wrong-execution-root",
         "wrong-host-binding",
         "missing-check",
         "wrong-result-state",
@@ -349,6 +350,39 @@ def test_raw_contract_rejects_invalid_transport_status_and_identity_mutations():
     with pytest.raises(AssertionError):
         check.validate_raw_observation(
             wrong_installed_host, verify_benchmark_checkout=False
+        )
+
+
+def test_stable_root_survives_later_benchmark_commits_but_identity_drift_fails():
+    check = _load_checker()
+    later_commit = _synthetic_observation(check)
+    later_commit["authorization_binding"]["benchmark"].update(
+        {"commit": "a" * 40, "tree": "b" * 40}
+    )
+    check.validate_raw_observation(
+        later_commit, verify_benchmark_checkout=False
+    )
+    assert later_commit["authorization_binding"]["execution_root"] == (
+        "/mnt/data/pchou3/ADCT_public/quspin-v1-unit-cca965be-contract-v2"
+    )
+    assert check.BENCH_BASE_COMMIT[:8] not in check.EXECUTION_ROOT
+    assert "a" * 8 not in check.EXECUTION_ROOT
+
+    wrong_root = copy.deepcopy(later_commit)
+    wrong_root["authorization_binding"]["execution_root"] = (
+        "/mnt/data/pchou3/ADCT_public/quspin-v1-unit-cca965be-d861d999"
+    )
+    with pytest.raises(AssertionError):
+        check.validate_raw_observation(wrong_root, verify_benchmark_checkout=False)
+
+    wrong_contract_path = copy.deepcopy(later_commit)
+    wrong_contract_path["authorization_binding"]["contract_path"] = (
+        "benchmark/quspin-v1-release-public-unit/"
+        "post-stage-a-execution-contract-v1.json"
+    )
+    with pytest.raises(AssertionError):
+        check.validate_raw_observation(
+            wrong_contract_path, verify_benchmark_checkout=False
         )
 
 
