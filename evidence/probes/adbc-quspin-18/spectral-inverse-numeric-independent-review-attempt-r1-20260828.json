@@ -1,0 +1,422 @@
+{
+  "schema": "adbc-quspin-18-spectral-inverse-numeric-independent-review-attempt-v1",
+  "problem_id": "ADBC-QUSPIN-18",
+  "workflow_id": "QUSPIN-WF-15-SPECTRAL-INVERSE",
+  "record_kind": "failed_independent_numeric_review_attempt",
+  "recorded_at_utc": "2026-08-28T03:37:58Z",
+  "review_target": {
+    "worktree": "/mnt/d/codex-scratch/quspin-goal/q18-numeric-review-18555a3",
+    "commit": "18555a3d63c5acc5233f4528277cd14f5a21445f",
+    "tree": "3f9edb342fc5fb7108381ae9d86cd53a733947d8",
+    "worktree_clean_before_review": true,
+    "worktree_clean_after_computation_before_this_append_only_record": true,
+    "source_specification_commit": "c6628bcbcb519ac15269e33ee115e0c355adf483",
+    "source_specification_tree": "e2dd8b7c9c40a06d3240a94ec593d80ab791c9d3",
+    "source_specification_commit_and_tree_verified_present": true
+  },
+  "review_independence": {
+    "reviewer_participated_in_scientific_implementation": false,
+    "reviewer_prior_scope": "JSON serialization boundary review only",
+    "candidate_accessed": false,
+    "candidate_call_count": 0,
+    "candidate_observations_used": false,
+    "main_worktree_accessed": false,
+    "reviewed_worktree_modified_before_verdict": false,
+    "scientific_reference_core_imported_by_independent_recomputation": false,
+    "QuSpin_imported_by_independent_recomputation": false
+  },
+  "scope": {
+    "registered_execution": "L4_P3",
+    "site_count": 4,
+    "local_spin": "7/2",
+    "hilbert_dimension": 4096,
+    "correctness_only": true,
+    "performance_timing_performed": false,
+    "formal_performance_measurement_count": 0,
+    "formal_scaling_registration_count": 0,
+    "performance_release_ready": false,
+    "excluded_scales_not_run": [
+      "L2_P3",
+      "L4_P6",
+      "L4_P12",
+      "L6_P3"
+    ]
+  },
+  "environment": {
+    "operating_system": "Linux 6.6.87.2-microsoft-standard-WSL2 x86_64",
+    "python": "3.12.3",
+    "numpy": "2.3.3",
+    "scipy": "1.16.2",
+    "pytest": "8.4.2",
+    "thread_environment": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "BLIS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "shared_lock": "/tmp/codex-quspin-workflows-resource.lock",
+    "resource_protocol": "Two observations at least 15 seconds apart preceded each scientific launch; scientific commands ran while holding the shared lock.",
+    "timings_recorded_as_scientific_evidence": false
+  },
+  "identity_checks": {
+    "all_listed_sha256_values_matched": true,
+    "files": {
+      "benchmark/adbc-quspin-18-spectral-inverse-v1.json": {
+        "sha256": "7412163af092c5d3258181d4a98e9ea99aece257ccf9cbc6facdb9430eafe3b8"
+      },
+      "benchmark/adbc-quspin-18-spectral-inverse-v1.schema.json": {
+        "sha256": "80dc45e2199ad71334c254c26f4ad9494bab36ae9c50c699098cdb622ea8ecda"
+      },
+      "docs/problems/adbc-quspin-18.md": {
+        "sha256": "b6a3e659b9cdcbbc7a327b45be9a108a83ecb6c5eaa54b6a8a1936ffb4c04613"
+      },
+      "evidence/inputs/adbc-quspin-18-spectral-inverse-v1/target-manifest.json": {
+        "sha256": "1b82ae03e73d803b1fb4e8510753c3d7a4290a61c4001af97f8b10bc37a2dd6d"
+      },
+      "evidence/probes/adbc-quspin-18-spectral-inverse-v1/artifacts/l4-p3-numeric-reference.npz": {
+        "sha256": "ebfd21519c6e187d60b9cd44e3c9a6e7ca06208beff2846c42a695b239b38e58",
+        "size_bytes": 64027725,
+        "array_count": 115
+      },
+      "evidence/probes/adbc-quspin-18-spectral-inverse-v1/finite-difference-calibration.json": {
+        "sha256": "cfa67a830ad2be24f48bdbf17b77bf51ec2ce8e9a2537a3c091cfb67f9fa986d"
+      },
+      "evidence/probes/adbc-quspin-18-spectral-inverse-v1/host-independent-crosscheck.json": {
+        "sha256": "cf35b16cdc7376b5ed44620a32498fe6bbf5156e00e5d8f6728bb0f225450861"
+      },
+      "evidence/probes/adbc-quspin-18-spectral-inverse-v1/negative-mutations.json": {
+        "sha256": "4f7d4491175dc1bbfc4c0ea29fa72c5c3e1793243f9348f8f677c450d8866b99"
+      },
+      "evidence/probes/adbc-quspin-18-spectral-inverse-v1/numeric-reference-summary.json": {
+        "sha256": "39da9e0af42052dddfbf9ea57d8ed3cf0456cd1dd8e96060675bbaeaac7371bf"
+      },
+      "evidence/probes/adbc-quspin-18-spectral-inverse-v1/parameter-domain-audit.json": {
+        "sha256": "55c40a783bbecca94ea8383969fa5053e3360f803d5b6e91e30afb05f8117701"
+      },
+      "evidence/probes/adbc-quspin-18-spectral-inverse-v1/resource-observations.json": {
+        "sha256": "fad5ee027ab3aeac83a68b06d73b101bf13309f0daa55a34388e6931ee19ceb7"
+      },
+      "evidence/probes/quspin-performance-v1/q18-spectral-inverse-spec-5109c00-independent-review-20260828.json": {
+        "sha256": "c89d6f10ce04c7173cc3afdd46b90fca91f5ed9741a043e2a30563c48c43e89c"
+      },
+      "src/ad_shadows_bench/quspin_q18_spectral_inverse_reference.py": {
+        "sha256": "2be38c6c60073e57f92948d17194951ce44e01f53203f94c4a1e0b85b4e97feb"
+      },
+      "tools/build_adbc_quspin_18_spectral_inverse_reference.py": {
+        "sha256": "ed4fd7cb5bd5a2e311bf9e6d968e9a7d0f5a869885ae1a1009ed61ca1b3b524c"
+      },
+      "tools/check_adbc_quspin_18_spectral_inverse_reference.py": {
+        "sha256": "4b68fa53f0412a72efbcc598b71efdcd27ddee807ec1054e0416dd18ac2cdb6b"
+      },
+      "tests/test_adbc_quspin_18_spectral_inverse_numeric_reference.py": {
+        "sha256": "5150699599b9579dbd8e3da4e03ac5f7b002bf45784050545217ea0bb94552ba"
+      },
+      "tests/test_adbc_quspin_18_spectral_inverse_spec.py": {
+        "sha256": "6561275cef527fcb4c01064c4a98f990304b5212e54f988350833ee733662333"
+      }
+    },
+    "host_authority": {
+      "name": "QuSpin",
+      "version": "1.0.1",
+      "source_commit": "f0a5bf4adeb84a12855760059ee20078d2aa0d63",
+      "source_tree": "ff0516a4ef8a97222c470569bc83a80d9a8f3cfb"
+    }
+  },
+  "executions": {
+    "common_prefix": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 BLIS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 flock /tmp/codex-quspin-workflows-resource.lock",
+    "formal_numeric_reference_tests": {
+      "command": "PYTHONPATH=.:src python -m pytest -q -p no:cacheprovider tests/test_adbc_quspin_18_spectral_inverse_numeric_reference.py",
+      "passed": 24,
+      "failed": 0
+    },
+    "formal_specification_tests": {
+      "command": "PYTHONPATH=.:src python -m pytest -q -p no:cacheprovider tests/test_adbc_quspin_18_spectral_inverse_spec.py",
+      "passed": 27,
+      "failed": 0
+    },
+    "formal_checker": {
+      "command": "PYTHONPATH=.:src python tools/check_adbc_quspin_18_spectral_inverse_reference.py --observed evidence/probes/adbc-quspin-18-spectral-inverse-v1/artifacts/l4-p3-numeric-reference.npz",
+      "exit_code": 0,
+      "passed": true,
+      "internal_science_check_count": 12,
+      "array_comparison_count": 115
+    },
+    "independent_recomputation": {
+      "command": "python /home/inraumzeitsein/q18_independent_numeric_review.py /mnt/d/codex-scratch/quspin-goal/q18-numeric-review-18555a3",
+      "temporary_program_sha256": "43f85cf48f6ba390af7a7bfdf1e6bd39c657aab0c934b5009046ecf5eaa5f886",
+      "exit_code": 0,
+      "passed": true
+    },
+    "fault_injection_primary": {
+      "command": "python /home/inraumzeitsein/q18_fault_injection_temp.py /mnt/d/codex-scratch/quspin-goal/q18-numeric-review-18555a3 /mnt/d/codex-scratch/quspin-goal/q18-independent-numeric.sDGg6K",
+      "temporary_program_sha256": "c75e202985c4fce8b2873b332f4abe012b3fffc8660ad448eb47230c91079bae",
+      "expected_nonzero_exit_due_to_escaped_attacks": true
+    },
+    "fault_injection_followup": {
+      "command": "python /home/inraumzeitsein/q18_fault_followup_temp.py /mnt/d/codex-scratch/quspin-goal/q18-numeric-review-18555a3 /mnt/d/codex-scratch/quspin-goal/q18-independent-numeric.sDGg6K",
+      "temporary_program_sha256": "5ce2798e8d2417bf2209c180df8fb3f3d7e9ff77edb6bdf72f5870d1d7b9473a",
+      "exit_code": 0,
+      "passed": true
+    },
+    "finite_difference_window_audit": {
+      "command": "python /home/inraumzeitsein/q18_window_audit_temp.py /mnt/d/codex-scratch/quspin-goal/q18-numeric-review-18555a3",
+      "temporary_program_sha256": "0ccac182bc67a12a044c5b93a24e687045a1c2be23e8975f67813beee6204da1",
+      "exit_code": 0,
+      "passed": true
+    }
+  },
+  "independent_scientific_recomputation": {
+    "method": "Direct NumPy and SciPy construction from the spin-7/2 algebra, explicit tensor-product operators, independently enumerated total-Sz sectors, direct Hermitian diagonalization, independent spin-inversion cluster registration, direct spectral weights, fixed-grid Gaussian profiles, and five-point finite differences.",
+    "prohibited_dependencies_not_used": [
+      "src/ad_shadows_bench/quspin_q18_spectral_inverse_reference.py",
+      "tools/build_adbc_quspin_18_spectral_inverse_reference.py",
+      "tools/check_adbc_quspin_18_spectral_inverse_reference.py",
+      "QuSpin",
+      "Candidate"
+    ],
+    "fully_independently_recomputed": [
+      "Hamiltonian blocks and total-Sz sector basis enumeration",
+      "all 29 total-Sz block spectra",
+      "spin-inversion cluster registration and multiplicities",
+      "full and registered-low raising spectral weights",
+      "four complete fixed-grid broadened profiles",
+      "ground-state and registered-low cluster projectors",
+      "three coordinate and one mixed five-point directional derivatives",
+      "objective-feature Jacobian numerical rank",
+      "non-target initial-point scalar objective and its four directional derivatives"
+    ],
+    "read_from_frozen_archive_only_as_claims_under_test": [
+      "claimed analytic derivatives and Jacobians",
+      "claimed target arrays and projector arrays",
+      "claimed finite-difference calibration arrays and comparison windows",
+      "claimed summary, manifest, and source bindings"
+    ],
+    "counts": {
+      "total_sz_blocks": 29,
+      "full_hilbert_states": 4096,
+      "spin_inversion_clusters": 2220,
+      "registered_low_clusters": 18,
+      "registered_low_cluster_multiplicity_sum": 33,
+      "complete_observable_count": 33142,
+      "objective_feature_count": 22109,
+      "packed_projector_derivative_value_count_per_direction": 764592,
+      "affine_block_operator_hashes_compared": 45,
+      "directional_derivatives_checked": 4,
+      "complete_broadened_profiles_checked": 4
+    },
+    "discrete_results": {
+      "full_hilbert_state_count_matched": true,
+      "spin_inversion_cluster_count_matched": true,
+      "sector_dimensions_matched": true,
+      "cluster_absolute_total_sz_labels_matched": true,
+      "cluster_sector_ranks_matched": true,
+      "cluster_multiplicities_matched": true,
+      "affine_block_operator_hash_mismatch_count": 0,
+      "all_required_target_branches_registered": true
+    },
+    "numeric_results": {
+      "spin_inversion_spectrum_maximum_absolute_error_meV": 1.509903313490213e-14,
+      "ground_energy_maximum_absolute_error_meV": 0.0,
+      "all_excitation_energies_maximum_absolute_error_meV": 0.0,
+      "all_raising_weights_maximum_absolute_error": 1.3642420526593924e-12,
+      "four_profiles_maximum_absolute_error": 1.3642420526593924e-12,
+      "raised_state_norms_maximum_absolute_error": 0.0,
+      "registered_trace_invariants_maximum_absolute_error": 0.0,
+      "target_objective_features_maximum_absolute_error": 8.326672684688674e-17,
+      "ground_projector_maximum_absolute_error": 0.0,
+      "registered_low_projectors_maximum_absolute_error": 0.0,
+      "independent_full_weight_sum_rule_residual": 5.4569682106375694e-12,
+      "frozen_archive_full_weight_sum_rule_residual": 1.0913936421275139e-11,
+      "registered_low_plus_complement_weight_residual": 0.0,
+      "minimum_complement_weight_was_greater_than": 0.737,
+      "approximate_ground_projector_invariant_maximum_residual": 5.43e-16,
+      "degenerate_cluster_rotation_invariant_projector_difference": 1.3877787807814457e-17,
+      "approximate_objective_feature_directional_relative_l2_errors": [
+        4.3447e-10,
+        4.6183e-10,
+        6.6507e-10,
+        3.3404e-10
+      ],
+      "approximate_worst_profile_directional_derivative_discrepancy": 7.09e-06,
+      "approximate_profile_directional_window": 0.0002268,
+      "worst_projector_directional_derivative_discrepancy": 2.7487169170555686e-13,
+      "projector_directional_window": 8.79589413457782e-12,
+      "objective_feature_jacobian_singular_values": [
+        0.06419289724600623,
+        0.015641319013158385,
+        0.00040182582456324887
+      ],
+      "approximate_objective_feature_jacobian_rank_threshold": 3.151e-13,
+      "objective_feature_jacobian_rank": 3,
+      "non_target_initial_objective": 7.467387887787238e-05,
+      "approximate_non_target_objective_directional_gradient_maximum_error": 1.919e-13,
+      "non_target_objective_directional_gradient_window": 6.139906291724451e-12
+    },
+    "all_four_directional_derivatives_inside_recorded_windows": true,
+    "local_identifiability_rank_passed": true,
+    "scientific_numeric_verdict": "PASS"
+  },
+  "finite_difference_window_source_audit": {
+    "selected_step_indices_match_recorded_selection_rule": true,
+    "raw_family_maximum_error_recomputation_difference": 0.0,
+    "raw_family_relative_l2_recomputation_difference": 0.0,
+    "directional_window_recomputation_difference": 0.0,
+    "jacobian_window_recomputation_difference": 0.0,
+    "receipt_directional_windows_match": true,
+    "receipt_jacobian_windows_match": true,
+    "summary_jacobian_windows_match": true,
+    "objective_feature_jacobian_window_recomputed": 2.7262092583413278e-06,
+    "objective_feature_jacobian_window_recorded": 2.7262092583413278e-06,
+    "projector_directional_window_recomputed": 8.79589413457782e-12,
+    "projector_directional_window_recorded": 8.79589413457782e-12,
+    "projector_jacobian_window_recomputed": 4.558622468224527e-08,
+    "projector_jacobian_window_recorded": 4.558622468224527e-08,
+    "non_target_objective_window_recomputed": 6.139906291724451e-12,
+    "non_target_objective_window_recorded": 6.139906291724451e-12,
+    "all_scan_arrays_finite": true,
+    "observed_values_were_not_copied_into_expected_windows_in_the_frozen_files": true,
+    "window_source_verdict": "PASS"
+  },
+  "fault_injection": {
+    "baseline_checker_passed": true,
+    "effective_attack_count": 15,
+    "rejected_attack_count": 11,
+    "escaped_attack_count": 4,
+    "all_rejections_were_machine_readable_strict_JSON": true,
+    "rejected_attacks": [
+      {
+        "id": "missing_actual_spin_inversion_partner",
+        "mutation": "Reduced a true multiplicity-two cluster and its total-Sz label count from two to one.",
+        "checker_exit_code": 2,
+        "checker_passed": false
+      },
+      {
+        "id": "basis_dependent_column_replaces_degenerate_cluster_weight",
+        "mutation": "Replaced an invariant multiplicity-two cluster weight with one half of that aggregate, representing an erroneous basis-column-dependent result.",
+        "checker_exit_code": 2,
+        "checker_passed": false
+      },
+      {
+        "id": "wrong_energy_unit_meV_to_microeV_factor",
+        "mutation": "Multiplied all excitation energies by 1000.",
+        "checker_exit_code": 2,
+        "checker_passed": false
+      },
+      {
+        "id": "wrong_unit_area_Gaussian_broadening",
+        "mutation": "Converted the registered unit-peak Gaussian profiles to unit-area normalization.",
+        "checker_exit_code": 2,
+        "checker_passed": false
+      },
+      {
+        "id": "projector_derivative_omitted",
+        "mutation": "Set the ground and registered-low projector derivative arrays to zero.",
+        "checker_exit_code": 2,
+        "checker_passed": false
+      },
+      {
+        "id": "parameter_order_J1_J2_swapped",
+        "mutation": "Swapped the first two parameter names and every registered gradient axis.",
+        "checker_exit_code": 2,
+        "checker_passed": false
+      },
+      {
+        "id": "parameter_gradient_shape_two_instead_of_three",
+        "mutation": "Truncated a three-parameter gradient to length two.",
+        "checker_exit_code": 2,
+        "checker_passed": false
+      },
+      {
+        "id": "NaN_profile_sample",
+        "mutation": "Inserted NaN into a broadened profile.",
+        "checker_exit_code": 2,
+        "checker_passed": false
+      },
+      {
+        "id": "positive_infinity_weight",
+        "mutation": "Inserted positive infinity into a raising-weight array.",
+        "checker_exit_code": 2,
+        "checker_passed": false
+      },
+      {
+        "id": "negative_infinity_profile",
+        "mutation": "Inserted negative infinity into a broadened profile.",
+        "checker_exit_code": 2,
+        "checker_passed": false
+      },
+      {
+        "id": "required_array_omitted",
+        "mutation": "Removed the broadened-profile-gradient array from the NPZ archive.",
+        "checker_exit_code": 2,
+        "checker_passed": false
+      }
+    ],
+    "degenerate_cluster_rotation_check": {
+      "operation": "Applied an independent within-cluster orthogonal rotation to a multiplicity-two subspace and compared the subspace projector.",
+      "projector_maximum_absolute_difference": 1.3877787807814457e-17,
+      "interpretation": "The registered projector is invariant, as required. The separate erroneous one-column substitution was rejected."
+    },
+    "escaped_attacks": [
+      {
+        "id": "summary_archive_digest_mismatch",
+        "mutation": "Changed only summary.bindings.archive.sha256 to 64 zero characters.",
+        "checker_exit_code": 0,
+        "checker_passed": true,
+        "defect": "The checker does not enforce the summary-to-archive digest binding."
+      },
+      {
+        "id": "manifest_candidate_boundary_tamper",
+        "mutation": "Changed candidate_accessed to true and candidate_access_count to one in the supplied manifest.",
+        "checker_exit_code": 0,
+        "checker_passed": true,
+        "defect": "The checker accepts a manifest whose Candidate-independence boundary no longer matches the frozen benchmark contract."
+      },
+      {
+        "id": "reference_rebound_to_observed_modified_archive",
+        "mutation": "Added 0.5 meV to domain_audit_ground_gaps_meV[0] and supplied that modified NPZ as both observed and reference.",
+        "checker_exit_code": 0,
+        "checker_passed": true,
+        "defect": "The checker accepts an untrusted observed archive as the reference authority and does not enforce the frozen reference digest."
+      },
+      {
+        "id": "summary_window_inflated_for_modified_archive",
+        "mutation": "Added 0.5 meV to domain_audit_ground_gaps_meV[0] and changed the supplied summary comparison window for that array from zero to one.",
+        "checker_exit_code": 0,
+        "checker_passed": true,
+        "defect": "The checker trusts a caller-supplied comparison window without an immutable summary identity check or independent recalibration check."
+      }
+    ],
+    "excluded_ineffective_pretrial": {
+      "id": "missing_full_space_state_initial_setup",
+      "reason_not_counted": "The selected last cluster already had multiplicity one, so assigning one made no change. The attack was discarded and replaced by missing_actual_spin_inversion_partner."
+    },
+    "fault_injection_verdict": "FAIL"
+  },
+  "verdict": {
+    "overall": "FAIL",
+    "scientific_numeric_content": "PASS",
+    "formal_checker_identity_and_trust_boundary": "FAIL",
+    "candidate_verdict": "NOT_EVALUATED",
+    "performance_verdict": "NOT_EVALUATED",
+    "release_status": "BLOCKED_PENDING_CHECKER_REPAIR_AND_FRESH_INDEPENDENT_REVIEW",
+    "reason": "The frozen Q18 scientific arrays agree with an independent reconstruction, but the formal checker accepts four effective mutations that break reference, summary, manifest, or tolerance identity. Passing the current checker therefore does not yet prove that an observed archive was compared against the frozen benchmark authority under the frozen Candidate-independent contract."
+  },
+  "repair_requirements": [
+    "Establish an evaluator-controlled root of trust for the exact specification, manifest, summary, calibration receipt, and frozen NPZ SHA256 values; reject every supplied file whose digest is not the pinned digest.",
+    "Validate every cross-file binding, including summary.bindings.archive.sha256, before numerical comparison.",
+    "Reject a supplied reference archive that is not the exact frozen reference authority; do not allow an observed archive to redefine its own expected values.",
+    "Reject a manifest whose Candidate-access fields, registered scale, source identity, or performance boundary differ from the frozen contract.",
+    "Derive comparison windows from the pinned calibration evidence or enforce the exact pinned summary and calibration identities; never accept a caller-modified window as authority.",
+    "Add automated negative tests for all four escaped attacks and require machine-readable failure with exit code two.",
+    "After repair, freeze a new exact commit and tree and repeat the independent numeric review without reusing a PASS assertion from this failed attempt."
+  ],
+  "nonclaims": [
+    "This record does not evaluate any Candidate implementation.",
+    "This record does not report acceleration, scaling, memory, or any other performance result.",
+    "This record does not authorize publication or release of a performance claim.",
+    "This record does not change expected values, numerical windows, frozen archives, benchmark specifications, or scientific implementation code.",
+    "This record is an append-only failed review attempt, not a PASS receipt."
+  ]
+}

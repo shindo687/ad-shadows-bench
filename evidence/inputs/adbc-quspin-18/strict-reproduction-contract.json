@@ -1,0 +1,138 @@
+{
+  "schema": "adbc-quspin-18-strict-reproduction-contract-v2",
+  "problem_id": "ADBC-QUSPIN-18",
+  "workflow_id": "QUSPIN-WF-15",
+  "authority": {
+    "host_name": "QuSpin",
+    "host_version": "1.0.1",
+    "host_commit": "f0a5bf4adeb84a12855760059ee20078d2aa0d63",
+    "host_tree": "ff0516a4ef8a97222c470569bc83a80d9a8f3cfb",
+    "paper_arxiv": "2212.08772v2",
+    "paper_doi": "10.1103/PhysRevB.108.085407"
+  },
+  "candidate_accessed": false,
+  "frozen_domain": {
+    "site_count": 4,
+    "local_spin_twice": 7,
+    "local_dimension": 8,
+    "hilbert_dimension": 4096,
+    "boundary": "open",
+    "J1_meV": -0.101,
+    "J2_meV": 0.021,
+    "A_meV": 0.05,
+    "spectroscopy_site_zero_based": 0,
+    "successive_raising_orders": [1, 2, 3, 4],
+    "profile_energy_over_abs_J1": {
+      "minimum": 0.0,
+      "maximum": 5.5,
+      "point_count": 5501
+    },
+    "profile_gaussian_fwhm_over_abs_J1": 0.02
+  },
+  "required_arrays": {
+    "model_parameters_meV": {"dtype": "float64", "shape": [2, 3]},
+    "basis_digits": {"dtype": "int8", "shape": [4096, 4]},
+    "basis_total_sz_twice": {"dtype": "int16", "shape": [4096]},
+    "hamiltonian_values": {"dtype": "float64", "shape": [2, 4096, 4096]},
+    "nearest_only_isotropic_energies_meV": {"dtype": "float64", "shape": [4096]},
+    "physical_energies_meV": {"dtype": "float64", "shape": [4096]},
+    "physical_excitation_energies_meV": {"dtype": "float64", "shape": [4096]},
+    "resolved_total_sz": {"dtype": "float64", "shape": [4096]},
+    "resolved_total_sz_variance": {"dtype": "float64", "shape": [4096]},
+    "raising_orders": {"dtype": "int64", "shape": [4]},
+    "site_raising_spectral_weights": {"dtype": "float64", "shape": [4, 4096]},
+    "raised_state_norms": {"dtype": "float64", "shape": [4]},
+    "profile_energy_over_abs_J1": {"dtype": "float64", "shape": [5501]},
+    "site_raising_broadened_profiles": {"dtype": "float64", "shape": [4, 5501]}
+  },
+  "model_parameter_columns": ["J1_meV", "J2_meV", "A_meV"],
+  "model_parameter_rows": ["nearest_neighbor_isotropic", "physical_zero_field"],
+  "canonical_product_basis": {
+    "local_digit_to_spin_projection": "m = 7/2 - digit for digit 0 through 7",
+    "row_order": "lexicographic digits for sites 0,1,2,3, with site 3 changing fastest",
+    "host_requirement": "the unrestricted spin_basis_1d row order must equal this product order"
+  },
+  "complete_hamiltonian_storage": {
+    "model_axis_order": ["nearest_neighbor_isotropic", "physical_zero_field"],
+    "matrix_order": "dense row-major canonical product basis",
+    "matrix_count": 2,
+    "scalar_element_count": 33554432,
+    "comparison": "every scalar element"
+  },
+  "spectrum_and_degeneracy": {
+    "energy_cluster_resolution_formula": "256 * hilbert_dimension * float64 epsilon * max(1, maximum absolute energy)",
+    "host_physical_solver": "full-space QuSpin eigh",
+    "independent_solver": "all exact total-Sz blocks of the independent Kronecker matrix; sorted union must contain 4096 eigenvalues",
+    "within_cluster_order": "ascending total Sz after diagonalizing total Sz in the energy eigenspace",
+    "residual_degeneracy_weight_rule": "for equal-energy states with equal resolved total Sz, divide the complete subspace projector weight equally among their repeated energy entries",
+    "energy_representation": "replace numerically degenerate energies by their cluster mean before storing the canonical physical array"
+  },
+  "paper_figure_3_consumer": {
+    "stored_profiles": "four unnormalized Gaussian-broadened spectral-weight profiles for raising orders 1,2,3,4",
+    "combined_profile_formula": "sum over raising order n of site_raising_broadened_profiles[n] divided by raised_state_norms[n]",
+    "peak_selection": "local maxima of the combined profile with combined intensity greater than 0.02",
+    "comparison": "positions of all 11 selected peaks against the frozen paper raster coordinates"
+  },
+  "comparison_classes": {
+    "exact": [
+      "model_parameters_meV",
+      "basis_digits",
+      "basis_total_sz_twice",
+      "raising_orders",
+      "profile_energy_over_abs_J1"
+    ],
+    "calibrated_float": [
+      "hamiltonian_values",
+      "nearest_only_isotropic_energies_meV",
+      "physical_energies_meV",
+      "physical_excitation_energies_meV",
+      "resolved_total_sz",
+      "resolved_total_sz_variance",
+      "site_raising_spectral_weights",
+      "raised_state_norms",
+      "site_raising_broadened_profiles"
+    ]
+  },
+  "calibration": {
+    "host_new_process_runs": 2,
+    "independent_new_process_runs": 2,
+    "window_formula": "max(32 * maximum Candidate-independent host/reference or within-method discrepancy, 256 * float64 epsilon)",
+    "quality_limit_formula": "sqrt(float64 epsilon) * max(1, maximum absolute finite value across the four outputs) for each calibrated array",
+    "safety_factor": 32.0,
+    "float64_epsilon_floor_multiplier": 256.0,
+    "formal_candidate_scoring_window": false,
+    "independent_review_required_before_release": true
+  },
+  "paper_checks": {
+    "nearest_only_isotropic_ground_spin": 14,
+    "nearest_only_isotropic_ground_degeneracy": 29,
+    "physical_ground_total_sz": 0,
+    "first_four_excited_clusters_absolute_total_sz": [[1, 1], [2, 2], [3, 3], [4, 4]],
+    "figure_2_first_50_digitized": true,
+    "figure_3_successive_raise_combined_prominent_peaks_digitized": true,
+    "spectral_weight_completeness": true
+  },
+  "negative_mutations": [
+    {
+      "array": "hamiltonian_values",
+      "operation": "add ten times the largest frozen calibrated window to one nonzero off-diagonal physical-Hamiltonian entry"
+    },
+    {
+      "array": "site_raising_spectral_weights",
+      "operation": "move one percent of a nonzero first-raise spectral weight to an energy entry outside its resolved total-Sz sector"
+    }
+  ],
+  "resource_contract": {
+    "thread_count": 1,
+    "memory_limit_gib": 3,
+    "lock_path": "/tmp/codex-quspin-workflows-resource.lock",
+    "new_process_repetitions": 2,
+    "construction_timings_are_performance_results": false
+  },
+  "nonclaims": [
+    "No Candidate correctness or performance result is part of this contract.",
+    "Digitized paper points have raster uncertainty and are not author-supplied numeric arrays.",
+    "The VASP, finite-field, and Dzyaloshinskii-Moriya stages are excluded.",
+    "Independent-person review remains required before workflow_release_ready can become true."
+  ]
+}

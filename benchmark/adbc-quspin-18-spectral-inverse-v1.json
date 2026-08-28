@@ -1,0 +1,539 @@
+{
+  "schema_version": "adbc-quspin-18-spectral-inverse-spec-v1",
+  "problem_id": "ADBC-QUSPIN-18",
+  "workflow_id": "QUSPIN-WF-15",
+  "capability_extension_id": "QUSPIN-WF-15-SPECTRAL-INVERSE-V1",
+  "source_workflow_status": "candidate_independent_reproduction_passed_review_passed",
+  "capability_extension_workflow_status": "workflow_lead",
+  "source_status_inheritance_forbidden": true,
+  "definition_status": "candidate_independent_construction_spec_only",
+  "performance_release_ready": false,
+  "representative_high_value_performance_application_established": false,
+  "companion_classification": {
+    "classification": "helpful",
+    "scope": "pre_release_candidate_pool_classification_only",
+    "formal_release_decision_made": false,
+    "source_classification_inherited": false,
+    "counterfactual_reason": "The inverse problem is solvable without an automatic-differentiation companion by exact total-Sz blocks and invariant eigensubspace perturbation. A companion is useful only if it passes the same complete scientific outputs and later demonstrates an advantage over that strong method; essential status is not justified by this construction specification."
+  },
+  "branch_distance_from_graded_domain": "pending_until_release_scope_freeze",
+  "governance_review": {
+    "status": "pending_upper_level_contract_review",
+    "ad_bench_charter_available_in_this_workspace": false,
+    "extraction_protocol_available_in_this_workspace": false,
+    "required_before_formal_release": true
+  },
+  "candidate_boundary": {
+    "candidate_accessed": false,
+    "candidate_observations_used": false,
+    "candidate_call_count": 0,
+    "performance_measured": false,
+    "official_performance_trial_count": 0
+  },
+  "independent_failure_review": {
+    "path": "evidence/probes/quspin-performance-v1/q18-spectral-inverse-spec-independent-review-attempt-r1-20260828.json",
+    "sha256": "e0aa041048b53f4c903e9f52c1843ac6061c13a18ad5908ac72f23d2c37e3381",
+    "git_blob": "0026e3f9d1810be354a0edc90f972c1e4b466e22",
+    "decision": "FAIL",
+    "receipt_modified_by_repair": false,
+    "repair_status": "six_scientific_definition_repairs_applied_pending_independent_re_review",
+    "finding_ids": [
+      "Q18-SPEC-R1-FAIL-01",
+      "Q18-SPEC-R1-FAIL-02",
+      "Q18-SPEC-R1-FAIL-03",
+      "Q18-SPEC-R1-FAIL-04",
+      "Q18-SPEC-R1-FAIL-05",
+      "Q18-SPEC-R1-FAIL-06"
+    ]
+  },
+  "host_identity": {
+    "name": "QuSpin",
+    "version": "1.0.1",
+    "repository": "https://github.com/QuSpin/QuSpin.git",
+    "source_commit": "f0a5bf4adeb84a12855760059ee20078d2aa0d63",
+    "source_tree": "ff0516a4ef8a97222c470569bc83a80d9a8f3cfb",
+    "source_tag": "v1.0.1",
+    "license": "BSD-3-Clause",
+    "license_file": "LICENSE.rst",
+    "environment_status": "source_Q18_forward_reproduction_recorded; spectral_inverse_extension_environment_pending_exact_freeze"
+  },
+  "provenance_quartet": {
+    "primary_science": {
+      "paper_id": "867751811367306091",
+      "paper_title": "Spin and electronic excitations in 4f atomic chains on Au(111) substrates",
+      "doi": "10.1103/PhysRevB.108.085407",
+      "arxiv": "2212.08772v2",
+      "arxiv_version_date": "2023-07-19",
+      "source_pdf_sha256": "a2d682114f478dff7422e483b903fcc27a4fe1440ee71bfcf8dd8aa224c0223f",
+      "source_tar_sha256": "5b1627cf2a5f59692ff5d12ad44321618b05bf674a003a8fdd9455706b55fc2a"
+    },
+    "host_software": {
+      "name": "QuSpin",
+      "version": "1.0.1",
+      "source_commit": "f0a5bf4adeb84a12855760059ee20078d2aa0d63",
+      "source_tree": "ff0516a4ef8a97222c470569bc83a80d9a8f3cfb",
+      "source_tag": "v1.0.1",
+      "license": "BSD-3-Clause",
+      "license_file": "LICENSE.rst"
+    },
+    "executable_workflow_artifact": {
+      "source_workflow_spec": {
+        "path": "docs/problems/adbc-quspin-18.md",
+        "sha256": "b6a3e659b9cdcbbc7a327b45be9a108a83ecb6c5eaa54b6a8a1936ffb4c04613",
+        "git_blob": "7aa736c1f2ddb64482dede0edafa0ce9d0399e49"
+      },
+      "source_input": {
+        "path": "evidence/inputs/adbc-quspin-18/input.json",
+        "sha256": "533f43c2d0b5ffee5a1674eac22c503ca0a70917f1379256f1e0fbe300f166bf",
+        "git_blob": "12529233388032089db7f4c31d9f2d5959f0c1da"
+      },
+      "source_reproduction_contract": {
+        "path": "evidence/inputs/adbc-quspin-18/strict-reproduction-contract.json",
+        "sha256": "b898e9869d511832f74740354704590d81c4302d8e598d989769f4627a1a11bd",
+        "git_blob": "c0c5476b53d96b05b724f3f74339a3cc566d8a95"
+      },
+      "source_calibration": {
+        "path": "evidence/probes/adbc-quspin-18/strict-calibration.json",
+        "sha256": "54dc10d96b07b59a339e2ae1ef73b31ec5aad88e3cb5ff43bd1acdc069dd54a1",
+        "git_blob": "0281da9b51b7e904f90defbb6703e5dcdfdc2305"
+      },
+      "source_independent_review": {
+        "path": "evidence/probes/adbc-quspin-18/external-review-20260827.json",
+        "sha256": "8cc36fc7f286896d459876bf50d4c1884929bab606a09e9b1ca2b6f9166a5b0c",
+        "git_blob": "afab404f6d9a375fef1671adfc98c0969d4fae01"
+      },
+      "source_identity_review": {
+        "path": "evidence/probes/adbc-quspin-18/identity-binding-review-20260827.json",
+        "sha256": "70d991535d4ead5773a61e460d8a5df6b407c2d0918faa5387cbf58fdf7d3ecf",
+        "git_blob": "b6247c3e2452fb3cd25070b43473cfabbf4b0399"
+      },
+      "spectral_inverse_extension_execution": {
+        "status": "pending",
+        "exact_commit_and_tree_binding": "pending_after_candidate_independent_numeric_calibration_and_review"
+      }
+    },
+    "discovery_connection": {
+      "wtn_node_id": "node:000251",
+      "wtn_workflow_id": "WF-1208",
+      "wtn_source_revision": "1edd5457286de456533c3c09c9d1c9305c608cc2",
+      "wtn_projection": "b7c84f76fe6030d3d0af83be7d5f90d855f1208b131dbb9af7b600b8aa3038ff",
+      "role": "workflow_discovery_and_paper_identity_only_not_numeric_authority"
+    }
+  },
+  "source_scope": {
+    "supported_by_final_primary_source": [
+      "the open four-site local-spin-7/2 J1-J2 Heisenberg Hamiltonian with single-ion anisotropy",
+      "the final-paper coefficients J1=-0.101 meV, J2=0.021 meV, and A=0.05 meV",
+      "complete QuSpin exact diagonalization of the physical four-site model",
+      "the complete low-energy spectrum and local successive spin-raising spectral consumer",
+      "Gaussian broadening of the paper forward result with fixed source scale abs(J1_star)=0.101 meV, FWHM 0.02 times that scale, and dimensionless coordinate x from 0 to 5.5"
+    ],
+    "not_supported_by_final_primary_source": [
+      "inverse recovery of J1, J2, or A",
+      "synthetic observations or optimization starts",
+      "the P6 and P12 parameter families",
+      "the L2 and L6 system-size proposals",
+      "a performance, scaling, or newly-tractable advantage from automatic differentiation"
+    ],
+    "extension_statement": "Spectral parameter recovery is a Candidate-independent synthetic inverse extension of the reproduced final-paper forward model. It is not a parameter-inversion result reported in the paper and it is not a fit to raw experimental STM data."
+  },
+  "version_isolation": {
+    "numeric_authority": "published_DOI_and_arXiv_2212.08772v2_plus_reproduced_QuSpin_1_0_1",
+    "authoritative_parameters_meV": {
+      "J1": -0.101,
+      "J2": 0.021,
+      "A": 0.05
+    },
+    "wtn_early_arxiv_v1_values_forbidden_for_numeric_use": {
+      "J1_approximately_kelvin": -0.9,
+      "J2_approximately_kelvin": 4.3,
+      "allowed_role": "workflow_discovery_context_only",
+      "may_seed_targets_domains_windows_or_expected_results": false
+    },
+    "mixed_v1_v2_parameter_set_is_valid": false,
+    "schema_must_reject_v1_numeric_substitution": true
+  },
+  "scientific_question": "Can the exchange constants J1 and J2 and single-ion anisotropy A be recovered from a complete registered low-energy excitation spectrum, all cluster-aggregated local successive spin-raising spectral weights, and their fixed-grid Gaussian-broadened spectra while preserving degenerate eigensubspaces rather than differentiating arbitrary eigenvector columns?",
+  "producer_consumer_contract": {
+    "producer": "a Candidate-independent parameterized Hermitian high-spin chain Hamiltonian evaluated with the frozen QuSpin 1.0.1 convention or a mathematically equivalent implementation",
+    "consumer": "a bounded spectral inverse problem that jointly compares complete registered low-energy excitation clusters, cluster-aggregated local site-zero raising weights for orders one through four, and all four fixed-grid broadened spectra, then externally recomputes every reported observable at the recovered parameters",
+    "forward_chain": [
+      "construct_parameterized_Hermitian_spin_Hamiltonian",
+      "partition_by_exact_total_Sz_and_solve_every_registered_block",
+      "form_complete_low_energy_clusters_and_rotation_invariant_projectors",
+      "apply_site_zero_local_S_plus_successively_for_orders_one_through_four",
+      "form_cluster_aggregated_weights_and_complete_fixed_grid_broadened_profiles",
+      "evaluate_joint_synthetic_target_objective_and_gradient",
+      "update_parameters_with_the_same_frozen_optimizer_for_both_methods",
+      "externally_recompute_complete_outputs_at_the_recovered_parameters"
+    ],
+    "scientific_consumer_requires_all_three_observation_families": true,
+    "partial_consumer_is_not_comparable": true,
+    "planned_host_public_operations_not_release_api_requirements": [
+      "spin_basis_1d construction",
+      "Hamiltonian construction",
+      "matrix conversion or action",
+      "Hermitian eigensolution",
+      "local operator action"
+    ]
+  },
+  "system_definition": {
+    "base_hamiltonian_formula": "H=sum_(i=0)^(L-2) J1_i S_i dot S_(i+1) + sum_(i=0)^(L-3) J2_i S_i dot S_(i+2) + sum_(i=0)^(L-1) A_i (S_i^z)^2",
+    "exchange_formula": "S_i dot S_j=S_i^z S_j^z+(S_i^+ S_j^-+S_i^- S_j^+)/2",
+    "P12_L4_extension_formula": "H_P12=sum_((i,j) in NN) [J1xy_ij*(S_i^+ S_j^-+S_i^- S_j^+)/2+J1z_ij*S_i^z*S_j^z] + sum_((i,j) in NNN) [J2xy_ij*(S_i^+ S_j^-+S_i^- S_j^+)/2+J2z_ij*S_i^z*S_j^z] + A_end*((S_0^z)^2+(S_3^z)^2) + A_inner*((S_1^z)^2+(S_2^z)^2)",
+    "local_spin": "7/2",
+    "local_dimension": 8,
+    "boundary": "open",
+    "external_field": 0.0,
+    "total_Sz_conserved": true,
+    "canonical_local_basis": "m=7/2,5/2,...,-7/2",
+    "canonical_global_basis": "left-to-right Kronecker lexicographic order with the last site changing fastest",
+    "paper_site_count": 4,
+    "paper_hilbert_dimension": 4096,
+    "spectroscopy_site_zero_based": 0,
+    "successive_raising_orders": [1, 2, 3, 4],
+    "inverse_spectral_coordinate_contract": {
+      "dimensionless_coordinate": "x",
+      "x_minimum": 0.0,
+      "x_maximum": 5.5,
+      "point_count": 5501,
+      "physical_energy_grid_formula": "omega=x*E_scale_star",
+      "gaussian_fwhm_formula": "FWHM=0.02*E_scale_star",
+      "energy_scale_freeze_rule": "E_scale_star must be frozen in each Candidate-independent target manifest before target generation",
+      "P3_L4_E_scale_star_meV": 0.101,
+      "P3_L4_scale_authority": "E_scale_star=abs(J1_star)=0.101 meV from the final DOI/arXiv-v2 target",
+      "current_optimization_J1_changes_grid_or_fwhm": false,
+      "grid_and_fwhm_derivatives_with_respect_to_current_J1": 0.0
+    }
+  },
+  "valid_domain": {
+    "L4_P3_physical_branch": [
+      "all coefficients are finite real float64 values",
+      "J1 is negative",
+      "J2 is nonnegative",
+      "A is nonnegative",
+      "the zero-field ground eigenspace is the registered isolated nondegenerate total-Sz-zero branch",
+      "every registered low-energy cluster remains separated from its complement by a positive frozen gap"
+    ],
+    "proposed_family_domain_status": "P6, P12, L2, and L6 do not yet have frozen numeric bounds, targets, cluster partitions, positive gaps, or differentiable neighborhoods and are proposed_not_registered_for_execution",
+    "half_integer_zero_field_parity_rule": "for an odd number of spin-7/2 sites every total-Sz value is half-integer, the total-Sz-zero sector is empty, and time-reversal symmetry implies Kramers degeneracy",
+    "odd_site_single_non_degenerate_Sz_zero_ground_claim_allowed": false,
+    "odd_site_counts_forbidden_for_this_single_ground_state_consumer": [3, 5],
+    "discrete_or_nondifferentiable_boundaries": [
+      "ground-state branch change or ground-state degeneracy",
+      "registered cluster merge or split",
+      "change of total-Sz block membership",
+      "change of L, local spin, boundary condition, raising site, or raising order"
+    ],
+    "ordinary_derivative_claim_allowed_on_boundaries": false,
+    "boundary_behavior": "reject the point or report a separately registered directional subspace result; never report an ordinary derivative of an arbitrarily chosen eigenvector"
+  },
+  "parameter_families": {
+    "P3": {
+      "parameter_names": ["J1", "J2", "A"],
+      "definition": "one isotropic nearest-neighbor coefficient, one isotropic next-nearest-neighbor coefficient, and one site-independent anisotropy",
+      "paper_supported": true,
+      "paper_anchor_meV": [-0.101, 0.021, 0.05],
+      "execution_registration": "registered_for_correctness_at_L4_only"
+    },
+    "P6": {
+      "parameter_names": ["J1_01", "J1_12", "J1_23", "J2_02", "J2_13", "A"],
+      "definition": "bond-resolved isotropic exchange on the L4 open chain with one site-independent anisotropy",
+      "paper_supported": false,
+      "P3_embedding": "J1_01=J1_12=J1_23=J1; J2_02=J2_13=J2; A unchanged",
+      "execution_registration": "proposed_not_registered_for_execution",
+      "missing_registration_inputs": ["complete_numeric_target", "cluster_partition", "positive_cluster_gap", "bounded_differentiable_neighborhood"]
+    },
+    "P12": {
+      "parameter_names": ["J1xy_01", "J1xy_12", "J1xy_23", "J1z_01", "J1z_12", "J1z_23", "J2xy_02", "J2xy_13", "J2z_02", "J2z_13", "A_end", "A_inner"],
+      "definition": "bond-resolved axial exchange with transverse coefficient multiplying (S_i^+ S_j^-+S_i^- S_j^+)/2, longitudinal coefficient multiplying S_i^z S_j^z, and inversion-symmetric end/interior anisotropy",
+      "paper_supported": false,
+      "P3_embedding": "all nearest transverse and longitudinal coefficients equal J1; all next-nearest transverse and longitudinal coefficients equal J2; A_end=A_inner=A",
+      "execution_registration": "proposed_not_registered_for_execution",
+      "missing_registration_inputs": ["complete_numeric_target", "cluster_partition", "positive_cluster_gap", "bounded_differentiable_neighborhood"]
+    }
+  },
+  "synthetic_target_contract": {
+    "target_kind": "noiseless_candidate_independent_forward_generated_synthetic_target",
+    "P3_L4_parameter_authority": "final DOI/arXiv v2 coefficients only",
+    "P3_L4_target_parameter_vector_meV": [-0.101, 0.021, 0.05],
+    "observation_families": [
+      "complete multiset of every excitation-energy cluster in the registered low-energy window including multiplicities and total-Sz labels",
+      "all cluster-aggregated projector weights from site-zero successive S-plus orders one through four plus full-space sum-rule receipts",
+      "all four unnormalized Gaussian-broadened profiles on the frozen 5501-point dimensionless-x grid mapped by omega=x*E_scale_star"
+    ],
+    "spectral_scale_contract": {
+      "E_scale_star_frozen_before_target_generation": true,
+      "P3_L4_E_scale_star_meV": 0.101,
+      "physical_energy_grid_formula": "omega=x*E_scale_star for fixed x in [0,5.5]",
+      "gaussian_fwhm_formula": "FWHM=0.02*E_scale_star",
+      "current_J1_may_rescale_grid_or_fwhm_during_optimization": false
+    },
+    "source_forward_arrays_may_be_reused_only_after_inverse_target_manifest_binding": true,
+    "inverse_target_manifest_status": "pending_candidate_independent_numeric_calibration",
+    "P6_target_rule": "proposed_not_registered_for_execution; complete numeric target is NO_MEASURED_BASIS",
+    "P12_target_rule": "proposed_not_registered_for_execution; complete numeric target is NO_MEASURED_BASIS",
+    "L2_target_rule": "proposed_not_registered_for_execution; complete numeric target is NO_MEASURED_BASIS",
+    "L6_target_rule": "proposed_not_registered_for_execution; complete numeric target is NO_MEASURED_BASIS",
+    "experimental_data_claimed": false,
+    "noise_model": "none_at_construction_stage",
+    "paper_reported_inverse_result_claimed": false,
+    "candidate_output_may_define_or_update_target": false
+  },
+  "degenerate_subspace_contract": {
+    "simple_spectrum_assumed": false,
+    "excitation_hamiltonian": "K=H-E_g*I",
+    "value_semantics": "save the complete low-energy excitation-energy multiset of K with multiplicities and total-Sz labels, but group numerically degenerate values into isolated registered clusters",
+    "cluster_projector": "P_c=sum_(a in cluster c) |v_a><v_a|",
+    "cluster_energy_invariants": "for a cluster of multiplicity d_c, use d_c and the excitation-energy power traces Tr(P_c K^r) for r=1,...,d_c with K=H-E_g*I; these determine its excitation-energy multiset without a basis-dependent ordering of vectors inside the cluster",
+    "excitation_hamiltonian_directional_derivative": "D K[Delta theta]=D H[Delta theta]-D E_g[Delta theta]*I",
+    "cluster_trace_directional_derivative": "D Tr(P_c K^r)=Tr(DP_c*K^r)+sum_(q=0)^(r-1) Tr(P_c*K^q*DK*K^(r-1-q)); DK includes -D E_g*I",
+    "ground_energy_derivative_must_be_included": true,
+    "raised_state": "r_n=(S_0^+)^n |g> for n=1,2,3,4, where the registered physical ground state is isolated and nondegenerate",
+    "cluster_weight": "w_(c,n)=<r_n|P_c|r_n>",
+    "broadened_profile": "I_n(x)=<r_n|g_sigma(x*E_scale_star-K)|r_n> with fixed E_scale_star and FWHM=0.02*E_scale_star, evaluated from the complete cluster-aggregated spectral measure rather than selected peaks",
+    "projector_directional_derivative": "D P_c[Delta H]=(1/(2*pi*i)) contour_integral R(z) DeltaH R(z) dz with R(z)=(zI-H)^(-1) and a contour enclosing exactly cluster c",
+    "within_cluster_first_order_splitting": "the unordered eigenvalues of P_c DK P_c with DK=DH-D E_g*I; this is a directional excitation-energy diagnostic and is not represented as an ordinary linear Jacobian of sorted eigenvalues",
+    "ordinary_derivative_outputs": [
+      "directional derivatives or pullbacks of isolated-cluster projectors",
+      "derivatives of cluster trace invariants",
+      "derivatives of all cluster weights",
+      "derivatives of every broadened-profile sample",
+      "complete gradient of the registered scalar inverse objective"
+    ],
+    "ground_state_and_ground_energy_response_included_in_all_dependent_derivatives": true,
+    "ordered_eigenvector_columns_are_scientific_outputs": false,
+    "phase_or_basis_dependent_vector_derivatives_are_accepted": false,
+    "cluster_gap_threshold": "NO_MEASURED_BASIS",
+    "cluster_partition_status": "pending_candidate_independent_numeric_calibration_and_review"
+  },
+  "scientific_outputs": {
+    "correctness_archive_L4_P3": [
+      "parameter_vector_and_parameter_family",
+      "canonical_basis_and_exact_total_Sz_block_partition",
+      "complete_4096_by_4096_Hermitian_Hamiltonian",
+      "all_4096_absolute_eigenvalues_as_non_objective_forward_receipt_and_all_excitation_energies",
+      "complete_registered_low_energy_cluster_table_with_multiplicity_total_Sz_and_excitation_trace_invariants",
+      "all_registered_cluster_projectors_or_an_exact_basis_invariant_projector_receipt",
+      "all_cluster_aggregated_local_raising_weights_for_orders_one_through_four",
+      "all_four_raised_state_norms_and_full_space_weight_sum_rules",
+      "all_four_5501_point_broadened_profiles",
+      "joint_objective_value_and_each_separate_residual_term",
+      "complete_parameter_gradient",
+      "all_coordinate_and_mixed_direction_derivative_comparisons",
+      "eigensolver_residuals_Hermiticity_and_finiteness_receipts"
+    ],
+    "performance_scientific_comparison": [
+      "parameter_vector_and_parameter_family",
+      "complete_registered_low_energy_cluster_table_with_multiplicity_total_Sz_and_excitation_trace_invariants",
+      "all_registered_cluster_weights_for_raising_orders_one_through_four",
+      "all_four_complete_broadened_profiles_on_the_same_grid",
+      "joint_objective_value_and_each_separate_residual_term",
+      "complete_parameter_gradient",
+      "recovered_parameter_vector",
+      "optimizer_termination_receipt",
+      "external_recomputation_of_all_scientific_outputs_at_recovered_parameters"
+    ],
+    "partial_spectrum_peak_list_only_is_complete": false,
+    "objective_or_gradient_only_is_complete": false,
+    "outputs_must_be_identical_between_AD_and_non_AD_methods": true,
+    "legacy_forward_per_eigenstate_weight_artifact": {
+      "existing_artifact_role": "legacy_Q18_paper_forward_reproduction_only",
+      "absolute_eigenvalues_role": "non_objective_forward_receipt_only; inverse energy features use K=H-E_g*I",
+      "authoritative_inverse_scientific_output": false,
+      "per_eigenvector_weight_derivative_allowed": false,
+      "may_be_used_only_to_reaggregate_cluster_weights_after_verifying_the_frozen_cluster_partition": true
+    }
+  },
+  "objective_contract": {
+    "formula": "Phi(theta)=0.5*||W_E^(1/2)(m(theta)-m_star)||_2^2+0.5*||W_w^(1/2)(w(theta)-w_star)||_2^2+0.5*||W_I^(1/2)(I(theta)-I_star)||_2^2",
+    "energy_feature_m": "complete registered cluster multiplicities and rotation-invariant excitation-energy traces Tr(P_c*(H-E_g*I)^r); D E_g is included, with no peak subset and no arbitrary within-cluster vector order",
+    "weight_feature_w": "all cluster-aggregated weights for raising orders one through four, with full-space sum rules retained and no per-eigenvector weight objective",
+    "profile_feature_I": "all samples of all four unnormalized broadened profiles on the fixed dimensionless-x grid mapped by the frozen E_scale_star",
+    "normalization_and_weight_matrices": "NO_MEASURED_BASIS",
+    "regularization": "none_unless_separately_preregistered_before_target_generation",
+    "same_objective_for_AD_and_non_AD_methods": true,
+    "external_recomputation_required": true,
+    "objective_numeric_definition_ready": false
+  },
+  "optimizer_contract": {
+    "algorithm_family": "deterministic_bound_constrained_L_BFGS_B",
+    "same_implementation_and_settings_for_AD_and_non_AD_methods": true,
+    "multistart_required": true,
+    "initial_points": "NO_MEASURED_BASIS",
+    "numeric_parameter_bounds": "NO_MEASURED_BASIS",
+    "gradient_tolerance": "NO_MEASURED_BASIS",
+    "objective_tolerance": "NO_MEASURED_BASIS",
+    "iteration_limit": "NO_MEASURED_BASIS",
+    "success_definition": "all starts and stopping rules must be frozen before Candidate access; recovered outputs must pass external complete-output recomputation, not only the optimizer success flag",
+    "optimizer_numeric_definition_ready": false
+  },
+  "strong_non_ad_baseline": {
+    "name": "exact_total_Sz_block_eigensubspace_perturbation",
+    "method": "construct the identical affine Hamiltonian, solve every required exact total-Sz block, form isolated cluster projectors and invariant excitation spectral measures, and differentiate excitation traces, cluster projectors, cluster-aggregated local raising weights, fixed-grid broadened profiles, and the scalar objective by Hermitian eigensubspace perturbation while including D E_g",
+    "isolated_level_rule": "Hellmann-Feynman for isolated eigenvalues together with the reduced-resolvent eigenvector response needed by weights",
+    "degenerate_cluster_rule": "Kato spectral-projector perturbation or an algebraically equivalent invariant block-eigenpair perturbation; arbitrary eigenvector derivatives are forbidden",
+    "same_forward_model_required": true,
+    "same_total_Sz_blocks_required": true,
+    "same_precision_and_eigensolver_accuracy_required": true,
+    "same_target_objective_optimizer_starts_bounds_and_stopping_required": true,
+    "same_saved_scientific_outputs_required": true,
+    "implementation_status": "candidate_independent_method_defined_implementation_pending",
+    "implementation_status_semantics": "scientific_specification_repair_complete_implementation_stage_not_started",
+    "independent_numeric_implementation_review_status": "pending",
+    "performance_release_allowed_while_implementation_or_review_is_pending": false,
+    "dense_unblocked_diagonalization_is_the_strong_baseline": false
+  },
+  "finite_difference_correctness_check": {
+    "role": "correctness_check_only_not_performance_baseline",
+    "scheme": "centered_all_coordinate_checks_at_the_only_executable_correctness_scale_L4_P3; mixed-direction checks for P6, P12, L2, or L6 are forbidden until each scale is formally registered",
+    "step_ladder": "NO_MEASURED_BASIS",
+    "acceptance_windows": "NO_MEASURED_BASIS",
+    "may_support_acceleration_claim": false,
+    "may_support_newly_tractable_claim_by_failure": false
+  },
+  "execution_registration": {
+    "executable_correctness_scale_count": 1,
+    "executable_correctness_scales": [
+      {
+        "name": "L4_P3",
+        "site_count": 4,
+        "hilbert_space_dimension": 4096,
+        "control_count": 3,
+        "status": "registered_for_correctness_execution",
+        "enabled_for_official_timing": false
+      }
+    ],
+    "proposed_not_registered_for_execution": [
+      {"name": "L4_P6", "site_count": 4, "hilbert_space_dimension": 4096, "control_count": 6, "status": "proposed_not_registered_for_execution", "missing": ["complete_numeric_target", "cluster_partition", "positive_cluster_gap", "bounded_differentiable_neighborhood"], "enabled_for_official_timing": false},
+      {"name": "L4_P12", "site_count": 4, "hilbert_space_dimension": 4096, "control_count": 12, "status": "proposed_not_registered_for_execution", "missing": ["complete_numeric_target", "cluster_partition", "positive_cluster_gap", "bounded_differentiable_neighborhood"], "enabled_for_official_timing": false},
+      {"name": "L2_P3", "site_count": 2, "hilbert_space_dimension": 64, "control_count": 3, "status": "proposed_not_registered_for_execution", "missing": ["complete_numeric_target", "cluster_partition", "positive_cluster_gap", "bounded_differentiable_neighborhood"], "enabled_for_official_timing": false},
+      {"name": "L6_P3", "site_count": 6, "hilbert_space_dimension": 262144, "control_count": 3, "status": "proposed_not_registered_for_execution", "missing": ["complete_numeric_target", "cluster_partition", "positive_cluster_gap", "bounded_differentiable_neighborhood"], "enabled_for_official_timing": false}
+    ],
+    "prohibited_odd_site_scales_for_single_ground_state_consumer": [
+      {"name": "L3_P3", "site_count": 3, "hilbert_space_dimension": 512, "reason": "empty total-Sz-zero sector and Kramers-degenerate zero-field ground subspace"},
+      {"name": "L5_P3", "site_count": 5, "hilbert_space_dimension": 32768, "reason": "empty total-Sz-zero sector and Kramers-degenerate zero-field ground subspace"}
+    ],
+    "executable_performance_scale_count": 0
+  },
+  "scaling_axes": {
+    "registration_status": "not_registered",
+    "registered_axis_count": 0,
+    "registered_scale_count": 0,
+    "parameter_count_proposal": {
+      "comparison_anchor_not_a_scaling_point": "L4_P3",
+      "proposed_points": ["L4_P6", "L4_P12"],
+      "held_fixed_if_later_registered": ["L=4", "spin=7/2", "open_boundary", "same_cluster_aggregated_observation_families", "same_precision", "same_solver_accuracy"]
+    },
+    "even_system_size_proposal": {
+      "comparison_anchor_not_a_scaling_point": "L4_P3",
+      "proposed_points": ["L2_P3", "L6_P3"],
+      "held_fixed_if_later_registered": ["P3_global_J1_J2_A", "spin=7/2", "open_boundary", "same_cluster_aggregated_observation_families", "same_precision", "same_solver_accuracy"]
+    },
+    "formal_scaling_measurement_count": 0
+  },
+  "correctness_gates_before_measurement": [
+    "bind an inverse-target manifest and exact numeric objective without reading any Candidate",
+    "freeze numeric parameter bounds, multistart points, optimizer settings, cluster gaps, solver tolerances, and derivative windows",
+    "pass L4_P3 complete forward values against the already reviewed QuSpin and independent Kronecker evidence",
+    "implement the strong total-Sz block eigensubspace perturbation baseline and obtain independent numeric review of its complete invariant derivatives",
+    "pass projector-invariant degenerate-cluster values and derivatives including D E_g against the implemented strong baseline",
+    "pass all-coordinate centered finite differences at the only executable correctness scale L4_P3",
+    "reject every registered negative mutation with the same evaluator",
+    "obtain independent non-constructor review of the inverse extension",
+    "bind an exact clean Git commit and tree and repeat the structural and numeric qualification from that checkout",
+    "complete upper-level governance review and freeze the release interface mapping"
+  ],
+  "negative_mutations": [
+    {"id": "use_wtn_v1_parameters", "mutation": "replace any final-paper J1 or J2 target coefficient by the WTN early-arXiv-v1 value", "required_rejection": "source_version_gate"},
+    {"id": "mix_v1_v2_parameters", "mutation": "combine one WTN v1 coefficient with final-paper v2 coefficients", "required_rejection": "source_version_gate"},
+    {"id": "simple_spectrum_assumption", "mutation": "differentiate sorted eigenvector columns as though every registered level were simple", "required_rejection": "degenerate_subspace_gate"},
+    {"id": "rotate_degenerate_basis", "mutation": "apply a unitary rotation inside a degenerate cluster and change a reported scientific output or derivative", "required_rejection": "rotation_invariance_gate"},
+    {"id": "drop_low_energy_cluster", "mutation": "omit one cluster or one multiplicity from the registered low-energy window", "required_rejection": "complete_output_gate"},
+    {"id": "drop_raising_order", "mutation": "remove any of the four local successive raising-order weight rows", "required_rejection": "complete_output_gate"},
+    {"id": "alter_broadening", "mutation": "change the Gaussian FWHM, grid endpoints, point count, or normalization in only one method", "required_rejection": "consumer_identity_gate"},
+    {"id": "wrong_Hamiltonian_term", "mutation": "change an exchange sign, bond assignment, anisotropy sign, or spin convention", "required_rejection": "Hamiltonian_identity_gate"},
+    {"id": "finite_difference_as_strong_baseline", "mutation": "replace exact total-Sz block eigensubspace perturbation by coordinate finite differences for performance comparison", "required_rejection": "baseline_strength_gate"},
+    {"id": "enable_uncalibrated_timing", "mutation": "enable timing at any scale before every correctness, numeric calibration, governance, and independent-review gate passes", "required_rejection": "measurement_gate"},
+    {"id": "candidate_defined_target_or_window", "mutation": "set a target, start, bound, tolerance, or acceptance window from a Candidate observation", "required_rejection": "candidate_independence_gate"},
+    {"id": "odd_L_single_Sz_zero_ground", "mutation": "register L3 or L5 with a unique nondegenerate total-Sz-zero ground state at zero field", "required_rejection": "physical_domain_gate"},
+    {"id": "absolute_energy_cluster_trace", "mutation": "replace excitation-energy Tr(P_c K^r) by absolute-energy Tr(P_c H^r)", "required_rejection": "excitation_energy_semantics_gate"},
+    {"id": "omit_ground_energy_derivative", "mutation": "differentiate K=H-E_g*I while omitting -D E_g*I", "required_rejection": "excitation_energy_semantics_gate"},
+    {"id": "current_J1_rescales_spectral_grid", "mutation": "allow the current optimization J1 to change the physical grid or Gaussian FWHM", "required_rejection": "fixed_consumer_coordinate_gate"},
+    {"id": "per_eigenvector_weight_as_inverse_output", "mutation": "treat the legacy 4096-entry per-eigenvector weight rows or their column derivatives as authoritative inverse outputs", "required_rejection": "rotation_invariance_gate"},
+    {"id": "execute_unregistered_proposed_scale", "mutation": "run P6, P12, L2, or L6 before its complete target, cluster partition, positive gap, and differentiable neighborhood are frozen", "required_rejection": "execution_registration_gate"},
+    {"id": "release_with_pending_strong_baseline", "mutation": "set performance_release_ready before the strong baseline implementation and independent numeric review are complete", "required_rejection": "baseline_readiness_gate"}
+  ],
+  "release_capability_requirements": {
+    "candidate_independent": true,
+    "bound_to_current_candidate_version_or_module_layout": false,
+    "required_public_capabilities": [
+      "construct or act with a continuously parameterized finite Hermitian many-body operator and preserve the registered basis convention",
+      "obtain complete registered low-energy eigenspaces in exact symmetry blocks",
+      "represent isolated degenerate clusters by projectors or equivalent rotation-invariant spectral measures",
+      "obtain correct forward- or reverse-mode derivatives with respect to all registered continuous coefficients",
+      "apply fixed local spin operators and differentiate complete cluster weights and broadened spectral profiles",
+      "return the complete scalar objective gradient while exposing enough neutral outputs for external scientific recomputation"
+    ],
+    "not_required": [
+      "a particular package name",
+      "a particular Python module path",
+      "the interface names of any present Candidate",
+      "ordered derivatives of arbitrary vectors inside a degenerate eigenspace"
+    ],
+    "release_interface_mapping_status": "pending"
+  },
+  "claim_registration": {
+    "claims_to_evaluate_after_release": ["acceleration", "scaling", "newly_tractable"],
+    "acceleration_rule": "compare paired complete forward-and-gradient evaluations and the frozen multistart inverse workflow against exact total-Sz block eigensubspace perturbation with identical scientific work",
+    "scaling_rule": "after separate formal registration, evaluate the L4 P3/P6/P12 parameter proposal separately from the even-chain L2/L4/L6 system proposal and never change the scientific output to keep a larger point running",
+    "newly_tractable_rule": "require repeated completion by the AD method while the optimized exact-block perturbation baseline repeatedly exceeds the same preregistered resource budget; failure of dense full-space diagonalization or coordinate finite differences is insufficient",
+    "claims_enabled": false,
+    "formal_performance_measurements_completed": 0,
+    "formal_scaling_registrations_completed": 0
+  },
+  "measurement_contract": {
+    "status": "disabled_until_numeric_calibration_independent_review_governance_and_release_mapping",
+    "warmup_enabled": false,
+    "timing_enabled": false,
+    "scaling_measurement_enabled": false,
+    "new_tractability_measurement_enabled": false,
+    "official_trial_count": 0,
+    "wall_time_budget": "NO_MEASURED_BASIS",
+    "memory_budget": "NO_MEASURED_BASIS",
+    "paired_repeat_count": "NO_MEASURED_BASIS",
+    "thread_environment_and_machine_identity": "NO_MEASURED_BASIS",
+    "construction_machine_observations_are_scores": false
+  },
+  "representative_application_risk": {
+    "status": "scientifically_representative_high_value_candidate_not_yet_a_proven_performance_application",
+    "scientific_value": "The forward model connects first-principles exchange parameters, exact high-spin spectra, and local STM-like excitation weights in a published surface-magnetism workflow.",
+    "performance_value_hypothesis": "A joint many-parameter inverse over complete spectral consumers may benefit from reusable automatic derivatives, but this remains unmeasured against the specialized exact-block perturbation method.",
+    "principal_risks": [
+      "exact total-Sz block perturbation may already be competitive at L4",
+      "L6 local-spin-7/2 eigenspaces may be limited by eigensolution cost common to both methods",
+      "degenerate-subspace support may not be available in a future release scope",
+      "P6 and P12 identifiability has not been calibrated"
+    ]
+  },
+  "current_blockers": [
+    "inverse-specific synthetic target manifest is not frozen",
+    "objective normalizations, cluster gaps, parameter bounds, starts, optimizer tolerances, solver tolerances, and derivative windows have NO_MEASURED_BASIS",
+    "P6, P12, L2, and L6 remain proposed_not_registered_for_execution because their complete targets, cluster partitions, positive gaps, and differentiable neighborhoods have not been calibrated",
+    "the exact total-Sz block eigensubspace perturbation baseline has not been implemented for this extension",
+    "the repaired inverse extension has not yet received a passing independent non-constructor re-review",
+    "upper-level governance review and release-interface mapping are pending",
+    "no official performance measurement has been made"
+  ],
+  "nonclaims": [
+    "This specification does not read, run, grade, or describe any automatic-differentiation Candidate.",
+    "The reproduced Q18 forward workflow does not make this inverse extension validated or release-ready.",
+    "The paper did not report recovery of J1, J2, or A from the synthetic objective defined here.",
+    "The synthetic target is not raw STM experimental data and does not include a calibrated instrument-response or noise model.",
+    "WTN early-arXiv-v1 parameter values are not numeric evidence for this specification.",
+    "P6, P12, L2, and L6 are Candidate-independent proposals not registered for execution and are not results of the final paper.",
+    "No acceleration, favorable scaling, stability improvement, or newly tractable capability has been demonstrated.",
+    "Construction-machine time or memory observations, if any exist elsewhere, are not formal performance results.",
+    "This construction specification is not yet a representative high-value performance application claim."
+  ]
+}

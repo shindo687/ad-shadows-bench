@@ -1,0 +1,145 @@
+{
+  "schema_version": "adbc-quspin-18-spectral-inverse-scale-feasibility-maintenance-v2",
+  "recorded_at_utc": "2026-08-28T06:31:45Z",
+  "problem_id": "ADBC-QUSPIN-18",
+  "workflow_id": "QUSPIN-WF-15",
+  "maintenance_kind": "append_only_test_and_evidence_binding_repair_after_independent_fail",
+  "status": "repair_implemented_pending_independent_review",
+  "immutable_predecessors": {
+    "initial_review": {
+      "path": "evidence/probes/adbc-quspin-18/spectral-inverse-scale-feasibility-review-20260828.json",
+      "sha256": "9c48e0030fdbea3239cb2fa2d5c0b96978c42457ad9331903ba9712726704e34",
+      "git_blob": "c6727b4a7d85b80257c43edc742db41edd33a823",
+      "size_bytes": 8503
+    },
+    "independent_fail_review": {
+      "path": "evidence/probes/adbc-quspin-18/spectral-inverse-scale-feasibility-independent-review-failed-20260828.json",
+      "sha256": "bfafe1ffa6a12083aa55fe22e61db760c403693b330aacc634581320ad6c0fbb",
+      "git_blob": "8702b1c0400e900f7baa445e08fc663a44988f3b",
+      "size_bytes": 14587,
+      "decision": "FAIL"
+    },
+    "initial_test_source": {
+      "path": "tests/test_adbc_quspin_18_scale_feasibility_review.py",
+      "sha256": "4c8962c7090ad50aa607d026f740da5bbdceb5e43f8e2a164df1eda75a17705d",
+      "git_blob": "bbe9bed3b38c5053e39571b46f893e3c24f16aac",
+      "size_bytes": 5638
+    }
+  },
+  "scale_plan_binding": {
+    "path": "docs/performance/quspin/adbc-quspin-18-scale-plan-v2.md",
+    "sha256": "f6679d56137aeaca8bb45092314baf983ee29b09935f83883b5b643faba06307",
+    "git_blob": "9201e0ae71aaa04e2a0825010f3131c53a308c2e",
+    "size_bytes": 3995
+  },
+  "source_bindings": [
+    {
+      "role": "historical_construction_spec",
+      "path": "docs/performance/quspin/adbc-quspin-18-spectral-inverse-v1.md",
+      "sha256": "b5c5d209e99ba7d844657cc2f93b58ef927db14cd44c6c6a6fcd183f47b47de3",
+      "git_blob": "8b8bd43332fdf4e92fa88f05a89a9f5f2ed2b1e3",
+      "size_bytes": 20501
+    },
+    {
+      "role": "machine_construction_spec",
+      "path": "benchmark/adbc-quspin-18-spectral-inverse-v1.json",
+      "sha256": "7412163af092c5d3258181d4a98e9ea99aece257ccf9cbc6facdb9430eafe3b8",
+      "git_blob": "cf9515267fcc7126d06549925b141a5a5bf11470",
+      "size_bytes": 37998
+    },
+    {
+      "role": "reviewed_L4_P3_numeric_summary",
+      "path": "evidence/probes/adbc-quspin-18-spectral-inverse-v1/numeric-reference-summary.json",
+      "sha256": "362ab921e871c2e434e43e9d5655312e209f3a88e8d0dc00cb34b41080e40164",
+      "git_blob": "43a6609e961ab4ea19900b717177cc6cbc4c39d1",
+      "size_bytes": 32038
+    },
+    {
+      "role": "reviewed_L4_P3_numeric_archive",
+      "path": "evidence/probes/adbc-quspin-18-spectral-inverse-v1/artifacts/l4-p3-numeric-reference.npz",
+      "sha256": "40b4efe2a9d97bf735220dcad588c8ea34419c217914aca039ecb4dc93f78eed",
+      "git_blob": "7116cdd4a49b6bf652d674ba0dec99e96f81ea6a",
+      "size_bytes": 64027723
+    },
+    {
+      "role": "numeric_authority_independent_review",
+      "path": "evidence/probes/adbc-quspin-18/spectral-inverse-trust-independent-review-r3-pass-20260828.json",
+      "sha256": "783535bdd1744620dff40cb6b5948591ee63b1f898633bc9920e47fb97ab2807",
+      "git_blob": "b3dbb08d60996f38c111c59b67ac0e30e6f19b07",
+      "size_bytes": 8659
+    },
+    {
+      "role": "candidate_independent_reference_implementation",
+      "path": "src/ad_shadows_bench/quspin_q18_spectral_inverse_reference.py",
+      "sha256": "2be38c6c60073e57f92948d17194951ce44e01f53203f94c4a1e0b85b4e97feb",
+      "git_blob": "fdc5b11b2f31b0d58a0a398017cf409135a93a11",
+      "size_bytes": 42144
+    },
+    {
+      "role": "candidate_independent_reference_builder",
+      "path": "tools/build_adbc_quspin_18_spectral_inverse_reference.py",
+      "sha256": "53220383a669ceb532abe56ed4a9f5546d4c2627429406da8e0eb8a39a0eb481",
+      "git_blob": "e4184113ee396751face60069e4a12afa51172b3",
+      "size_bytes": 64760
+    }
+  ],
+  "frozen_scientific_expectations": {
+    "L2_P3_defect": {
+      "classification": "scientific_scale_definition_error",
+      "reason": "An open two-site chain has no next-nearest-neighbour bond, so the J2 operator is identically zero and a fixed P3 observable Jacobian has rank at most two.",
+      "allowed_role": "small implementation check only after reducing the parameter family to P2=(J1,A)",
+      "allowed_as_fixed_P3_scaling_point": false,
+      "historical_frozen_spec_rewritten": false,
+      "repair_rule": "Future scale registration must exclude L2/P3 and preserve this finding as an append-only correction."
+    },
+    "P12_parameter_inventory_source": "benchmark/adbc-quspin-18-spectral-inverse-v1.json#parameter_families/P12",
+    "P12_execution_status": "proposed_not_registered_for_execution",
+    "P6_execution_status": "proposed_not_registered_for_execution",
+    "L6_execution_status": "proposed_not_registered_for_execution",
+    "official_performance_trial_count": 0,
+    "performance_claims_authorized": false
+  },
+  "regression_requirements": {
+    "test_source": {
+      "path": "tests/test_adbc_quspin_18_scale_feasibility_maintenance_v2.py",
+      "sha256": "3e634cddb6ee75ac8224c4085d5f198674e7b9690d517e20c3acae256ff91862",
+      "git_blob": "e28cc9046ba3beef658676817c35458651361648",
+      "size_bytes": 22873
+    },
+    "previously_escaped_attack_count": 14,
+    "previously_escaped_attack_ids": [
+      "S2",
+      "S3",
+      "S4",
+      "N1",
+      "L2C",
+      "P12B",
+      "P12C",
+      "P6A",
+      "L6A",
+      "C3",
+      "H1",
+      "H2",
+      "H3",
+      "H4"
+    ],
+    "independent_re_review_required": true,
+    "independent_re_review_decision": "pending"
+  },
+  "action_counts": {
+    "candidate_repository_read_count": 0,
+    "candidate_artifact_read_count": 0,
+    "candidate_import_count": 0,
+    "candidate_call_count": 0,
+    "scientific_solver_run_count": 0,
+    "performance_timing_count": 0,
+    "official_performance_trial_count": 0
+  },
+  "nonclaims": [
+    "This maintenance record does not replace or erase the independent FAIL record.",
+    "The repair has not passed a fresh independent review.",
+    "No P6, P12, L2, L6 or performance execution is registered or authorized.",
+    "No Candidate was read, imported, called, evaluated or timed by this maintenance step.",
+    "No acceleration, scaling or newly tractable capability is established."
+  ]
+}

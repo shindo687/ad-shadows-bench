@@ -1,0 +1,58 @@
+{
+  "schema": "adbc-quspin-18-spectral-inverse-resource-observations-v1",
+  "problem_id": "ADBC-QUSPIN-18",
+  "workflow_id": "QUSPIN-WF-15-SPECTRAL-INVERSE",
+  "purpose": "candidate-independent correctness-reference generation only",
+  "observations": [
+    {
+      "timestamp": "2026-08-28T11:05:25+08:00",
+      "load_average_1m_5m_15m": [0.19, 0.33, 0.50],
+      "memory_available_MiB": 4740,
+      "swap_used_MiB": 350,
+      "task_related_python_process_count": 0,
+      "unrelated_system_python_processes": [
+        {
+          "pid": 260,
+          "command": "/usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal"
+        }
+      ],
+      "shared_resource_lock_available": true
+    },
+    {
+      "timestamp": "2026-08-28T11:05:53+08:00",
+      "load_average_1m_5m_15m": [0.12, 0.31, 0.49],
+      "memory_available_MiB": 4757,
+      "swap_used_MiB": 350,
+      "task_related_python_process_count": 0,
+      "unrelated_system_python_processes": [
+        {
+          "pid": 260,
+          "command": "/usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal"
+        }
+      ],
+      "shared_resource_lock_available": true
+    }
+  ],
+  "minimum_observation_separation_seconds": 15,
+  "observed_separation_seconds": 28,
+  "execution": {
+    "shared_resource_lock": "/tmp/codex-quspin-workflows-resource.lock",
+    "single_instance": true,
+    "thread_environment": {
+      "BLIS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "command": "python tools/build_adbc_quspin_18_spectral_inverse_reference.py",
+    "exit_code": 0,
+    "process_identifier_recorded": false,
+    "elapsed_time_recorded": false
+  },
+  "candidate_accessed": false,
+  "candidate_call_count": 0,
+  "performance_timing_performed": false,
+  "formal_performance_measurement_count": 0
+}

@@ -1,0 +1,357 @@
+{
+  "schema_version": "adbc-quspin-18-cleanroom-integration-v1",
+  "recorded_date": "2026-08-28",
+  "problem_id": "ADBC-QUSPIN-18",
+  "workflow_id": "QUSPIN-WF-15",
+  "target_base": {
+    "branch": "master",
+    "commit": "cf681ed6d475362047438fb917071faf5d2031ef",
+    "tree": "088494de496ec3cbd2b55eb75d28635c3c1066db"
+  },
+  "source": {
+    "branch": "contrib/quspin/workflow-benchmark-20260826",
+    "commit": "3cd9d204ab25a4d951f7ede4fa2de213c1d3c9ff",
+    "tree": "6f7a7fb77dbdb95a46199f870ab896b54e98d331",
+    "authority_rule": "current blobs at the exact source commit only"
+  },
+  "scope": {
+    "allowlist_count": 39,
+    "authority": "candidate-independent Q18 reviewed specification, L4/P3 numerical reference, and closed scale-feasibility status",
+    "registered_execution_scale": "L4_P3",
+    "other_scales": "not registered and not run"
+  },
+  "source_files": [
+    {
+      "path": "benchmark/adbc-quspin-18-spectral-inverse-authority-v1.json",
+      "git_blob": "1471c50efe8ebc799101972031c548c7f227f775",
+      "sha256": "b79554b6dbfc8e5a83369f8cb961f021a01f29f81a2f1616b5cb2f755ef4fe6f",
+      "size_bytes": 3250
+    },
+    {
+      "path": "benchmark/adbc-quspin-18-spectral-inverse-v1.json",
+      "git_blob": "cf9515267fcc7126d06549925b141a5a5bf11470",
+      "sha256": "7412163af092c5d3258181d4a98e9ea99aece257ccf9cbc6facdb9430eafe3b8",
+      "size_bytes": 37998
+    },
+    {
+      "path": "benchmark/adbc-quspin-18-spectral-inverse-v1.schema.json",
+      "git_blob": "4959926b987429f8031755201a03cf999c3b3dd6",
+      "sha256": "80dc45e2199ad71334c254c26f4ad9494bab36ae9c50c699098cdb622ea8ecda",
+      "size_bytes": 48045
+    },
+    {
+      "path": "docs/performance/quspin/adbc-quspin-18-scale-plan-v2.md",
+      "git_blob": "9201e0ae71aaa04e2a0825010f3131c53a308c2e",
+      "sha256": "f6679d56137aeaca8bb45092314baf983ee29b09935f83883b5b643faba06307",
+      "size_bytes": 3995
+    },
+    {
+      "path": "docs/performance/quspin/adbc-quspin-18-spectral-inverse-v1.md",
+      "git_blob": "8b8bd43332fdf4e92fa88f05a89a9f5f2ed2b1e3",
+      "sha256": "b5c5d209e99ba7d844657cc2f93b58ef927db14cd44c6c6a6fcd183f47b47de3",
+      "size_bytes": 20501
+    },
+    {
+      "path": "docs/problems/adbc-quspin-18.md",
+      "git_blob": "7aa736c1f2ddb64482dede0edafa0ce9d0399e49",
+      "sha256": "b6a3e659b9cdcbbc7a327b45be9a108a83ecb6c5eaa54b6a8a1936ffb4c04613",
+      "size_bytes": 11056
+    },
+    {
+      "path": "evidence/inputs/adbc-quspin-18-spectral-inverse-v1/target-manifest.json",
+      "git_blob": "24329702c21e753ebb47d10364ec4b4715b92962",
+      "sha256": "1b82ae03e73d803b1fb4e8510753c3d7a4290a61c4001af97f8b10bc37a2dd6d",
+      "size_bytes": 7791
+    },
+    {
+      "path": "evidence/inputs/adbc-quspin-18/input.json",
+      "git_blob": "12529233388032089db7f4c31d9f2d5959f0c1da",
+      "sha256": "533f43c2d0b5ffee5a1674eac22c503ca0a70917f1379256f1e0fbe300f166bf",
+      "size_bytes": 4894
+    },
+    {
+      "path": "evidence/inputs/adbc-quspin-18/strict-reproduction-contract.json",
+      "git_blob": "c0c5476b53d96b05b724f3f74339a3cc566d8a95",
+      "sha256": "b898e9869d511832f74740354704590d81c4302d8e598d989769f4627a1a11bd",
+      "size_bytes": 6402
+    },
+    {
+      "path": "evidence/probes/adbc-quspin-18-spectral-inverse-v1/artifacts/l4-p3-numeric-reference.npz",
+      "git_blob": "7116cdd4a49b6bf652d674ba0dec99e96f81ea6a",
+      "sha256": "40b4efe2a9d97bf735220dcad588c8ea34419c217914aca039ecb4dc93f78eed",
+      "size_bytes": 64027723
+    },
+    {
+      "path": "evidence/probes/adbc-quspin-18-spectral-inverse-v1/finite-difference-calibration.json",
+      "git_blob": "3182943b0b88c8e6e4893a1b3720226ff678daf5",
+      "sha256": "cfa67a830ad2be24f48bdbf17b77bf51ec2ce8e9a2537a3c091cfb67f9fa986d",
+      "size_bytes": 2566
+    },
+    {
+      "path": "evidence/probes/adbc-quspin-18-spectral-inverse-v1/host-independent-crosscheck.json",
+      "git_blob": "5255da90d1b700cbc47f349843f6b0ed50525665",
+      "sha256": "cf35b16cdc7376b5ed44620a32498fe6bbf5156e00e5d8f6728bb0f225450861",
+      "size_bytes": 2084
+    },
+    {
+      "path": "evidence/probes/adbc-quspin-18-spectral-inverse-v1/negative-mutations.json",
+      "git_blob": "8aae0fd453bcaf48c1790dd1a93b4c10f7d8b91f",
+      "sha256": "9355131a2e84ab296afc540ff7dd2fd0cbb0112aa46494f1f4a64f4ee77e8776",
+      "size_bytes": 1736
+    },
+    {
+      "path": "evidence/probes/adbc-quspin-18-spectral-inverse-v1/numeric-reference-summary.json",
+      "git_blob": "43a6609e961ab4ea19900b717177cc6cbc4c39d1",
+      "sha256": "362ab921e871c2e434e43e9d5655312e209f3a88e8d0dc00cb34b41080e40164",
+      "size_bytes": 32038
+    },
+    {
+      "path": "evidence/probes/adbc-quspin-18-spectral-inverse-v1/parameter-domain-audit.json",
+      "git_blob": "98f0376a155fd6419492340a4232d7032efd1393",
+      "sha256": "55c40a783bbecca94ea8383969fa5053e3360f803d5b6e91e30afb05f8117701",
+      "size_bytes": 594
+    },
+    {
+      "path": "evidence/probes/adbc-quspin-18-spectral-inverse-v1/resource-observations.json",
+      "git_blob": "5706bf25efab61dfad42523aa6e4233e5733026b",
+      "sha256": "fad5ee027ab3aeac83a68b06d73b101bf13309f0daa55a34388e6931ee19ceb7",
+      "size_bytes": 1986
+    },
+    {
+      "path": "evidence/probes/adbc-quspin-18/external-review-20260827.json",
+      "git_blob": "afab404f6d9a375fef1671adfc98c0969d4fae01",
+      "sha256": "8cc36fc7f286896d459876bf50d4c1884929bab606a09e9b1ca2b6f9166a5b0c",
+      "size_bytes": 47819
+    },
+    {
+      "path": "evidence/probes/adbc-quspin-18/identity-binding-review-20260827.json",
+      "git_blob": "b6247c3e2452fb3cd25070b43473cfabbf4b0399",
+      "sha256": "70d991535d4ead5773a61e460d8a5df6b407c2d0918faa5387cbf58fdf7d3ecf",
+      "size_bytes": 12229
+    },
+    {
+      "path": "evidence/probes/adbc-quspin-18/spectral-inverse-numeric-independent-review-attempt-r1-20260828.json",
+      "git_blob": "88c998f01a63b986da6f332000d5deedbecce7e3",
+      "sha256": "8338bde895cc919fbb21661c79082290a63518d9e12b295a4c35212fe812770e",
+      "size_bytes": 21629
+    },
+    {
+      "path": "evidence/probes/adbc-quspin-18/spectral-inverse-scale-feasibility-independent-review-failed-20260828.json",
+      "git_blob": "8702b1c0400e900f7baa445e08fc663a44988f3b",
+      "sha256": "bfafe1ffa6a12083aa55fe22e61db760c403693b330aacc634581320ad6c0fbb",
+      "size_bytes": 14587
+    },
+    {
+      "path": "evidence/probes/adbc-quspin-18/spectral-inverse-scale-feasibility-maintenance-v2-20260828.json",
+      "git_blob": "8b343bfda2e23953b08d69a94e64c6b7a8711b07",
+      "sha256": "c620e36fe362de3de30d2ff93c9d0fe5ffad6b4559dca397b922cb51abbc24f5",
+      "size_bytes": 6320
+    },
+    {
+      "path": "evidence/probes/adbc-quspin-18/spectral-inverse-scale-feasibility-maintenance-v2-independent-review-failed-20260828.json",
+      "git_blob": "8782dcb5da31e163d444ba2b399744c717c835f2",
+      "sha256": "77f777aaf51a2c6182a3a35d72e8a3e01d2d43a8a421137de408fd5188d6f36c",
+      "size_bytes": 12632
+    },
+    {
+      "path": "evidence/probes/adbc-quspin-18/spectral-inverse-scale-feasibility-maintenance-v3-20260828.json",
+      "git_blob": "9dceb5697ff6285ae253d9b56c26a015b8459d0b",
+      "sha256": "ab7abcf3f0a7d36b531e207595307345a4c3b766ecf9871ed627d42266014ffa",
+      "size_bytes": 5452
+    },
+    {
+      "path": "evidence/probes/adbc-quspin-18/spectral-inverse-scale-feasibility-maintenance-v3-independent-review-pass-20260828.json",
+      "git_blob": "9aff691f85f6268c06e7d69edf03f6984081e4c3",
+      "sha256": "a77bdb0830b612c30b1344bfb661e9723451a33bb5ef893178cae3461b6772a1",
+      "size_bytes": 7863
+    },
+    {
+      "path": "evidence/probes/adbc-quspin-18/spectral-inverse-scale-feasibility-review-20260828.json",
+      "git_blob": "c6727b4a7d85b80257c43edc742db41edd33a823",
+      "sha256": "9c48e0030fdbea3239cb2fa2d5c0b96978c42457ad9331903ba9712726704e34",
+      "size_bytes": 8503
+    },
+    {
+      "path": "evidence/probes/adbc-quspin-18/spectral-inverse-trust-independent-review-attempt-r2-20260828.json",
+      "git_blob": "c4230601a1ed041d700b142e57a5f5d9678a8641",
+      "sha256": "11e43816d96460071b482cc2b4420476da138ab19bac2ffc7ea2a729faf10575",
+      "size_bytes": 7832
+    },
+    {
+      "path": "evidence/probes/adbc-quspin-18/spectral-inverse-trust-independent-review-r3-pass-20260828.json",
+      "git_blob": "b3dbb08d60996f38c111c59b67ac0e30e6f19b07",
+      "sha256": "783535bdd1744620dff40cb6b5948591ee63b1f898633bc9920e47fb97ab2807",
+      "size_bytes": 8659
+    },
+    {
+      "path": "evidence/probes/adbc-quspin-18/strict-calibration.json",
+      "git_blob": "0281da9b51b7e904f90defbb6703e5dcdfdc2305",
+      "sha256": "54dc10d96b07b59a339e2ae1ef73b31ec5aad88e3cb5ff43bd1acdc069dd54a1",
+      "size_bytes": 22750
+    },
+    {
+      "path": "evidence/probes/quspin-performance-v1/q18-spectral-inverse-spec-5109c00-independent-review-20260828.json",
+      "git_blob": "273f69f3df37e8fdd9f41f6e10423d43c366dc16",
+      "sha256": "c89d6f10ce04c7173cc3afdd46b90fca91f5ed9741a043e2a30563c48c43e89c",
+      "size_bytes": 5549
+    },
+    {
+      "path": "evidence/probes/quspin-performance-v1/q18-spectral-inverse-spec-independent-review-attempt-r1-20260828.json",
+      "git_blob": "0026e3f9d1810be354a0edc90f972c1e4b466e22",
+      "sha256": "e0aa041048b53f4c903e9f52c1843ac6061c13a18ad5908ac72f23d2c37e3381",
+      "size_bytes": 7488
+    },
+    {
+      "path": "src/ad_shadows_bench/quspin_q18_spectral_inverse_reference.py",
+      "git_blob": "fdc5b11b2f31b0d58a0a398017cf409135a93a11",
+      "sha256": "2be38c6c60073e57f92948d17194951ce44e01f53203f94c4a1e0b85b4e97feb",
+      "size_bytes": 42144
+    },
+    {
+      "path": "tests/test_adbc_quspin_18_scale_feasibility_maintenance_v2.py",
+      "git_blob": "e28cc9046ba3beef658676817c35458651361648",
+      "sha256": "3e634cddb6ee75ac8224c4085d5f198674e7b9690d517e20c3acae256ff91862",
+      "size_bytes": 22873
+    },
+    {
+      "path": "tests/test_adbc_quspin_18_scale_feasibility_maintenance_v3.py",
+      "git_blob": "573cd9442b2630b1c528d69d022391b5fa9ca5bb",
+      "sha256": "0ce586b27a34b1c9619130e25ac25e91d9cbd3bacb09147b95b0c5784fef91fd",
+      "size_bytes": 13086
+    },
+    {
+      "path": "tests/test_adbc_quspin_18_scale_feasibility_review.py",
+      "git_blob": "bbe9bed3b38c5053e39571b46f893e3c24f16aac",
+      "sha256": "4c8962c7090ad50aa607d026f740da5bbdceb5e43f8e2a164df1eda75a17705d",
+      "size_bytes": 5638
+    },
+    {
+      "path": "tests/test_adbc_quspin_18_spectral_inverse_numeric_reference.py",
+      "git_blob": "676479ddc90167d6778915f3f1d32ea730390cc0",
+      "sha256": "c5b72210d0f9d696388c9dc71c6f3072ba165f7f717e82445795fc65800fd786",
+      "size_bytes": 60998
+    },
+    {
+      "path": "tests/test_adbc_quspin_18_spectral_inverse_spec.py",
+      "git_blob": "75f19f7f723703aee9db5771f9780e3acca6d571",
+      "sha256": "6561275cef527fcb4c01064c4a98f990304b5212e54f988350833ee733662333",
+      "size_bytes": 37996
+    },
+    {
+      "path": "tools/build_adbc_quspin_18_spectral_inverse_reference.py",
+      "git_blob": "e4184113ee396751face60069e4a12afa51172b3",
+      "sha256": "53220383a669ceb532abe56ed4a9f5546d4c2627429406da8e0eb8a39a0eb481",
+      "size_bytes": 64760
+    },
+    {
+      "path": "tools/check_adbc_quspin_18_spectral_inverse_reference.py",
+      "git_blob": "eddb947d156501326b813b38ceac18522689388c",
+      "sha256": "1238c0465da2ebae634ad40bdf4bab689f5e47add171d3f42db4652270bee94a",
+      "size_bytes": 72564
+    },
+    {
+      "path": "tools/run_adbc_quspin_18_spectral_inverse_check.py",
+      "git_blob": "44346448a8a8802a227572ce3e4e863094d03951",
+      "sha256": "cf7abe4aab71618e73995e49860024d7c3a4186c46c9dcf857122c14bde6b844",
+      "size_bytes": 21621
+    }
+  ],
+  "integration_files": [
+    "evidence/probes/adbc-quspin-18/cleanroom-integration-manifest-20260828.json",
+    "tests/test_adbc_quspin_18_cleanroom_integration.py"
+  ],
+  "sanitization": {
+    "content_sanitization_count": 0,
+    "source_blobs_preserved_byte_exact": true,
+    "retained_terminal_eof_blank_lines": [
+      "docs/performance/quspin/adbc-quspin-18-scale-plan-v2.md",
+      "tests/test_adbc_quspin_18_scale_feasibility_maintenance_v3.py",
+      "tests/test_adbc_quspin_18_scale_feasibility_review.py"
+    ],
+    "retention_reason": "the bytes are frozen by append-only review identities and the focused staged diff check passes without rewriting them",
+    "historical_review_records_rewritten": false,
+    "scientific_values_changed": false
+  },
+  "diff_review": {
+    "focused_staged_diff_check": "PASS",
+    "focused_check_command": "git -c core.whitespace=-blank-at-eof diff --cached --check",
+    "base_owned_excluded_paths": [
+      "adapters/quspin_q07_spatial_workflow.py",
+      "benchmark/adbc-quspin-07-spatial-candidate-correctness-v1.json",
+      "benchmark/adbc-quspin-07-spatial-candidate-correctness-v1.schema.json",
+      "benchmark/adbc-quspin-07-spatial-candidate-result-v1.schema.json",
+      "benchmark/adbc-quspin-07-spatial-v1.json",
+      "benchmark/quspin-q07-reference-evaluator-integration-v1.json",
+      "docs/performance/quspin/adbc-quspin-07-spatial-v1.md",
+      "evidence/inputs/adbc-quspin-07/input.json",
+      "evidence/probes/adbc-quspin-07/artifacts/independent-reference-outputs.npz",
+      "evidence/probes/adbc-quspin-07/external-review-20260827.json",
+      "evidence/probes/adbc-quspin-07/spatial-formal-20260828.json",
+      "evidence/probes/adbc-quspin-07/spatial-independent-review-20260828.json",
+      "src/ad_shadows_bench/quspin_performance_q07_spatial.py",
+      "src/ad_shadows_bench/quspin_workflow_07_independent.py",
+      "tests/test_adbc_quspin_07_spatial_independent_review.py",
+      "tests/test_quspin_performance_q07_spatial.py",
+      "tests/test_quspin_q07_reference_evaluator_integration.py",
+      "tests/test_quspin_q07_spatial_candidate_runner.py",
+      "tests/test_quspin_q07_spatial_workflow.py",
+      "tools/check_quspin_performance_q07_spatial.py",
+      "tools/check_quspin_q07_spatial_candidate_correctness.py",
+      "adapters/quspin_v1_release_public_unit.py",
+      "benchmark/quspin-v1-release-public-unit/README.md",
+      "benchmark/quspin-v1-release-public-unit/STAGE_A_STATUS.md",
+      "benchmark/quspin-v1-release-public-unit/calibration-v1.json",
+      "benchmark/quspin-v1-release-public-unit/calibration-v1.schema.json",
+      "benchmark/quspin-v1-release-public-unit/candidate-observation-v1.schema.json",
+      "benchmark/quspin-v1-release-public-unit/case-bundle-v1.json",
+      "benchmark/quspin-v1-release-public-unit/case-bundle-v1.schema.json",
+      "benchmark/quspin-v1-release-public-unit/public-surface-v1.json",
+      "benchmark/quspin-v1-release-public-unit/public-surface-v1.schema.json",
+      "src/ad_shadows_bench/quspin_v1_release_reference.py",
+      "tests/test_quspin_v1_release_stage_a.py",
+      "tools/check_quspin_v1_release_stage_a.py"
+    ],
+    "default_blank_at_eof_diagnostics": [
+      "docs/performance/quspin/adbc-quspin-18-scale-plan-v2.md:60",
+      "tests/test_adbc_quspin_18_scale_feasibility_maintenance_v3.py:355",
+      "tests/test_adbc_quspin_18_scale_feasibility_review.py:160"
+    ],
+    "exception_scope": "only the three byte-exact frozen blank-at-eof identities",
+    "whole_source_branch_diff_warning_role": "out_of_scope_observation_not_a_focused_MR_blocker",
+    "source_branch_test_pass_is_integration_acceptance": false
+  },
+  "excluded": [
+    "README.md",
+    "HANDOFF_QUSPIN_WORKFLOW_POOL.md",
+    "benchmark/problems_extra.json",
+    "Q04",
+    "Q07",
+    "Q20",
+    "Candidate adapters and Candidate results",
+    "performance measurements and performance conclusions",
+    "all other QuSpin workflow-pool material"
+  ],
+  "action_counts": {
+    "candidate_repository_read_count": 0,
+    "candidate_artifact_read_count": 0,
+    "candidate_import_count": 0,
+    "candidate_call_count": 0,
+    "performance_timing_count": 0,
+    "official_performance_trial_count": 0
+  },
+  "claim_status": {
+    "L4_P3_candidate_independent_reference": "available_with_source_review_history",
+    "candidate_correctness": "not_run",
+    "acceleration": "not_established",
+    "parameter_scaling": "not_established",
+    "system_size_scaling": "not_established",
+    "newly_tractable_capability": "not_established"
+  },
+  "nonclaims": [
+    "This integration is not a Candidate correctness result or Candidate acceptance.",
+    "This integration does not register or execute L4/P6, L4/P12, L2/P3, L6/P3, or any other scale.",
+    "This integration performs no timing and establishes no acceleration, scaling, or newly tractable capability.",
+    "Source-branch test success is not integration acceptance; the target-tree gates must pass independently.",
+    "Historical FAIL and PASS review records retain their source identities and meanings."
+  ]
+}

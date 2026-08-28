@@ -1,0 +1,199 @@
+{
+  "schema": "adbc-quspin-18-spectral-inverse-trust-independent-review-v1",
+  "problem_id": "ADBC-QUSPIN-18",
+  "workflow_id": "QUSPIN-WF-15-SPECTRAL-INVERSE",
+  "record_kind": "append_only_passed_independent_review",
+  "review_round": "R3",
+  "recorded_at_utc": "2026-08-28T05:09:20Z",
+  "append_only": true,
+  "review_target": {
+    "base_commit": "5003e1e8efdc6c430a4a7719eb6c6a47add00887",
+    "base_tree": "2759023f9a3f089737885139f33e9afeb6cc7f61",
+    "state": "uncommitted_completed_trust_repair",
+    "planned_changed_file_count": 9,
+    "candidate_accessed": false,
+    "candidate_access_count": 0,
+    "candidate_import_count": 0,
+    "candidate_call_count": 0,
+    "registered_scientific_construction_count": 0,
+    "scientific_reference_build_count": 0,
+    "formal_performance_measurement_count": 0,
+    "formal_scaling_registration_count": 0
+  },
+  "reviewed_file_identities": {
+    "authorization": {
+      "path": "benchmark/adbc-quspin-18-spectral-inverse-authority-v1.json",
+      "sha256": "b79554b6dbfc8e5a83369f8cb961f021a01f29f81a2f1616b5cb2f755ef4fe6f"
+    },
+    "failed_review_attempt_r2": {
+      "path": "evidence/probes/adbc-quspin-18/spectral-inverse-trust-independent-review-attempt-r2-20260828.json",
+      "sha256": "11e43816d96460071b482cc2b4420476da138ab19bac2ffc7ea2a729faf10575"
+    },
+    "formal_caller": {
+      "path": "tools/run_adbc_quspin_18_spectral_inverse_check.py",
+      "sha256": "cf7abe4aab71618e73995e49860024d7c3a4186c46c9dcf857122c14bde6b844"
+    },
+    "checker": {
+      "path": "tools/check_adbc_quspin_18_spectral_inverse_reference.py",
+      "sha256": "1238c0465da2ebae634ad40bdf4bab689f5e47add171d3f42db4652270bee94a"
+    },
+    "builder": {
+      "path": "tools/build_adbc_quspin_18_spectral_inverse_reference.py",
+      "sha256": "53220383a669ceb532abe56ed4a9f5546d4c2627429406da8e0eb8a39a0eb481"
+    },
+    "directed_tests": {
+      "path": "tests/test_adbc_quspin_18_spectral_inverse_numeric_reference.py",
+      "sha256": "c5b72210d0f9d696388c9dc71c6f3072ba165f7f717e82445795fc65800fd786"
+    },
+    "numeric_reference_summary": {
+      "path": "evidence/probes/adbc-quspin-18-spectral-inverse-v1/numeric-reference-summary.json",
+      "sha256": "362ab921e871c2e434e43e9d5655312e209f3a88e8d0dc00cb34b41080e40164"
+    },
+    "negative_mutations": {
+      "path": "evidence/probes/adbc-quspin-18-spectral-inverse-v1/negative-mutations.json",
+      "sha256": "9355131a2e84ab296afc540ff7dd2fd0cbb0112aa46494f1f4a64f4ee77e8776"
+    },
+    "numeric_reference": {
+      "path": "evidence/probes/adbc-quspin-18-spectral-inverse-v1/artifacts/l4-p3-numeric-reference.npz",
+      "sha256": "40b4efe2a9d97bf735220dcad588c8ea34419c217914aca039ecb4dc93f78eed"
+    }
+  },
+  "authority_and_caller_review": {
+    "authorization_path": "benchmark/adbc-quspin-18-spectral-inverse-authority-v1.json",
+    "authorization_sha256": "b79554b6dbfc8e5a83369f8cb961f021a01f29f81a2f1616b5cb2f755ef4fe6f",
+    "authorization_sha256_fixed_in_caller_source": true,
+    "authorization_path_override_allowed": false,
+    "authorization_digest_and_parse_use_same_verified_byte_snapshot": true,
+    "expected_hashes_read_only_from_verified_authorization_snapshot": true,
+    "expected_hashes_derived_from_files_under_check": false,
+    "checker_executes_from_verified_byte_snapshot": true,
+    "reference_module_executes_from_verified_byte_snapshot": true,
+    "builder_executed_by_formal_caller": false,
+    "authority_digest_binding_cycle_found": false,
+    "symbolic_links_rejected": true,
+    "non_regular_files_rejected": true,
+    "open_file_identity_stability_checked": true,
+    "path_rebinding_after_snapshot_changes_executed_bytes": false,
+    "concurrent_replacement_accepted": false,
+    "authority_binding_count": 5,
+    "execution_source_binding_count": 3,
+    "all_bound_digests_match_reviewed_bytes": true
+  },
+  "scientific_identity_migration_review": {
+    "base_reference": {
+      "sha256": "ebfd21519c6e187d60b9cd44e3c9a6e7ca06208beff2846c42a695b239b38e58",
+      "size_bytes": 64027725,
+      "array_count": 115
+    },
+    "current_reference": {
+      "path": "evidence/probes/adbc-quspin-18-spectral-inverse-v1/artifacts/l4-p3-numeric-reference.npz",
+      "sha256": "40b4efe2a9d97bf735220dcad588c8ea34419c217914aca039ecb4dc93f78eed",
+      "size_bytes": 64027723,
+      "array_count": 115
+    },
+    "ordered_array_names_unchanged": true,
+    "only_changed_array": "checker_sha256",
+    "changed_array_count": 1,
+    "unchanged_array_count": 114,
+    "unchanged_array_dtypes_equal": true,
+    "unchanged_array_shapes_equal": true,
+    "unchanged_array_c_order_bytes_equal": true,
+    "unchanged_zip_npy_member_bytes_equal": true,
+    "non_checker_array_inventory_sha256": "bae446db85dc07258598f9feb38344331525c262c41238940ef93e3e4efeb07c",
+    "comparison_windows_changed": false,
+    "scientific_expected_values_changed": false,
+    "scientific_target_changed": false,
+    "migration_chain": [
+      "ebfd21519c6e187d60b9cd44e3c9a6e7ca06208beff2846c42a695b239b38e58",
+      "65d15b6201432bd281843bfe99392ad599bf2287a8fcc370df28159c00786373",
+      "40b4efe2a9d97bf735220dcad588c8ea34419c217914aca039ecb4dc93f78eed"
+    ],
+    "deterministic_identity_only_migration_replay_matches_current_bytes": true,
+    "verdict": "PASS"
+  },
+  "fault_injection": {
+    "effective_attack_count": 81,
+    "rejected_attack_count": 81,
+    "escaped_attack_count": 0,
+    "all_effective_attacks_isolated": true,
+    "ineffective_pretrial_count_excluded": 4,
+    "replacement_effective_attack_count_included": 4,
+    "covered_categories": [
+      "R1_four_historical_acceptances",
+      "R2_five_historical_acceptances",
+      "JSON_boolean_integer_type_confusion",
+      "NPZ_identity_dtype_shape_and_value",
+      "external_byte_identical_reference_copy",
+      "authorization_contract_replacement",
+      "formal_caller_digest",
+      "five_authority_digests",
+      "coordinated_cross_file_forgery",
+      "symbolic_link_FIFO_and_non_regular_files",
+      "path_rebinding_and_concurrent_replacement",
+      "observed_scientific_arrays_and_windows",
+      "Candidate_and_performance_boundaries"
+    ],
+    "verdict": "PASS"
+  },
+  "test_results": {
+    "directed_test_count": 83,
+    "directed_test_passed": 83,
+    "directed_test_failed": 0,
+    "test_files": [
+      "tests/test_adbc_quspin_18_spectral_inverse_spec.py",
+      "tests/test_adbc_quspin_18_spectral_inverse_numeric_reference.py"
+    ],
+    "thread_environment": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "BLIS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "shared_resource_lock_used": true,
+    "formal_frozen_reference_self_check": {
+      "passed": true,
+      "verified_cross_file_binding_count": 7,
+      "reference_identity_field_count": 10,
+      "internal_science_check_count": 13,
+      "array_comparison_count": 115,
+      "candidate_accessed": false,
+      "candidate_call_count": 0,
+      "formal_performance_measurement_count": 0,
+      "external_result_comparison": false,
+      "release_review_eligible": false,
+      "self_check_not_a_release_review": true
+    }
+  },
+  "static_validation": {
+    "strict_JSON_unique_keys": true,
+    "strict_JSON_nonfinite_values_rejected": true,
+    "python_AST_parse_file_count": 4,
+    "python_AST_parse_passed": 4,
+    "git_diff_check_passed": true,
+    "reviewed_file_sha256_rechecked_after_review": true,
+    "reviewed_file_bytes_changed_by_reviewer": false,
+    "unexpected_worktree_path_count_before_this_append_only_record": 0,
+    "stored_local_absolute_path_count": 0,
+    "stored_temporary_path_count": 0,
+    "stored_credential_count": 0
+  },
+  "verdict": {
+    "overall": "PASS",
+    "scientific_expected_values_and_windows": "PASS_UNCHANGED",
+    "authority_and_identity_enforcement": "PASS",
+    "candidate": "NOT_ACCESSED",
+    "scientific_reference_build": "NOT_RUN",
+    "performance": "NOT_RUN",
+    "release_status": "TRUST_REPAIR_INDEPENDENT_REVIEW_PASSED",
+    "frozen_reference_self_check_is_release_review": false
+  },
+  "nonclaims": [
+    "This independent trust-repair review does not evaluate a Candidate.",
+    "This independent trust-repair review does not run the registered scientific construction or build a scientific reference.",
+    "This independent trust-repair review does not contain a performance or scaling measurement.",
+    "A passing frozen-reference self-check is not a release review and does not substitute for one.",
+    "This review does not change the scientific target, expected values, comparison windows, or performance claims."
+  ]
+}

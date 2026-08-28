@@ -1,0 +1,50 @@
+{
+  "candidate_accessed": false,
+  "formal_performance_measurement_count": 0,
+  "frozen_limits": {
+    "cluster_excitation": 2.8421709430404007e-13,
+    "cluster_weight": 4.482217264012434e-09,
+    "ground_energy": 2.8421709430404007e-13,
+    "profile": 8.300412446260452e-08,
+    "raised_norm": 8.149072527885437e-10,
+    "x_grid": 0.0
+  },
+  "independent_kronecker_executed_by_this_step": false,
+  "methods": {
+    "independent_kronecker_archive": {
+      "cluster_count": 2220,
+      "maximum_abs_differences": {
+        "broadened_profiles": 2.177102942368947e-09,
+        "cluster_aggregated_raising_weights": 4.001776687800884e-11,
+        "cluster_excitation_energies_meV": 5.329070518200751e-15,
+        "dimensionless_x_grid": 0.0,
+        "ground_energy_meV": 4.440892098500626e-16,
+        "raised_state_norms": 1.5643308870494366e-10
+      },
+      "path": "evidence/probes/adbc-quspin-18/artifacts/independent-reference-outputs.npz",
+      "sha256": "1b50008be16218926a76714c832ce066f31385eb34084ad8bf3bbe47a9ffc8cd"
+    },
+    "quspin_host_archive": {
+      "cluster_count": 2220,
+      "maximum_abs_differences": {
+        "broadened_profiles": 3.4692675399128348e-09,
+        "cluster_aggregated_raising_weights": 1.5914025652818964e-10,
+        "cluster_excitation_energies_meV": 1.0658141036401503e-14,
+        "dimensionless_x_grid": 0.0,
+        "ground_energy_meV": 1.7763568394002505e-15,
+        "raised_state_norms": 1.3096723705530167e-10
+      },
+      "path": "evidence/probes/adbc-quspin-18/artifacts/host-science-outputs.npz",
+      "sha256": "a2c953525592e6783d7d5aa04b0827e3f1749fb3a015fa866bf3336b79de38a9"
+    }
+  },
+  "passed": true,
+  "problem_id": "ADBC-QUSPIN-18",
+  "quspin_executed_by_this_step": false,
+  "reuse_role": "read and aggregate already frozen strict forward arrays",
+  "schema": "adbc-quspin-18-spectral-inverse-forward-crosscheck-v1",
+  "target_manifest": {
+    "path": "evidence/inputs/adbc-quspin-18-spectral-inverse-v1/target-manifest.json",
+    "sha256": "1b82ae03e73d803b1fb4e8510753c3d7a4290a61c4001af97f8b10bc37a2dd6d"
+  }
+}

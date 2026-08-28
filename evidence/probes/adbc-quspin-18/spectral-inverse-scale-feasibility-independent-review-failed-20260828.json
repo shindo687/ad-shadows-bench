@@ -1,0 +1,320 @@
+{
+  "schema_version": "adbc-quspin-18-spectral-inverse-scale-feasibility-independent-review-v1",
+  "recorded_at_utc": "2026-08-28T06:19:34Z",
+  "problem_id": "ADBC-QUSPIN-18",
+  "workflow_id": "QUSPIN-WF-15",
+  "review_kind": "independent_read_only_scale_feasibility_source_and_test_review",
+  "reviewed_base": {
+    "commit": "9f42cdab00dcf809be6780833947c9c3871efd8b",
+    "tree": "219b751c241f96af4bbcaa0a22473dadfc845fef"
+  },
+  "decision": "FAIL",
+  "failure_classification": "benchmark_evidence_binding_and_test_completeness_defect",
+  "reviewed_files": [
+    {
+      "path": "docs/performance/quspin/adbc-quspin-18-scale-plan-v2.md",
+      "sha256": "f6679d56137aeaca8bb45092314baf983ee29b09935f83883b5b643faba06307",
+      "git_blob": "9201e0ae71aaa04e2a0825010f3131c53a308c2e",
+      "size_bytes": 3995
+    },
+    {
+      "path": "evidence/probes/adbc-quspin-18/spectral-inverse-scale-feasibility-review-20260828.json",
+      "sha256": "9c48e0030fdbea3239cb2fa2d5c0b96978c42457ad9331903ba9712726704e34",
+      "git_blob": "c6727b4a7d85b80257c43edc742db41edd33a823",
+      "size_bytes": 8503
+    },
+    {
+      "path": "tests/test_adbc_quspin_18_scale_feasibility_review.py",
+      "sha256": "4c8962c7090ad50aa607d026f740da5bbdceb5e43f8e2a164df1eda75a17705d",
+      "git_blob": "bbe9bed3b38c5053e39571b46f893e3c24f16aac",
+      "size_bytes": 5638
+    }
+  ],
+  "source_binding_recomputation": [
+    {
+      "role": "historical_construction_spec",
+      "path": "docs/performance/quspin/adbc-quspin-18-spectral-inverse-v1.md",
+      "sha256": "b5c5d209e99ba7d844657cc2f93b58ef927db14cd44c6c6a6fcd183f47b47de3",
+      "git_blob": "8b8bd43332fdf4e92fa88f05a89a9f5f2ed2b1e3",
+      "size_bytes": 20501,
+      "matches_review_record": true
+    },
+    {
+      "role": "machine_construction_spec",
+      "path": "benchmark/adbc-quspin-18-spectral-inverse-v1.json",
+      "sha256": "7412163af092c5d3258181d4a98e9ea99aece257ccf9cbc6facdb9430eafe3b8",
+      "git_blob": "cf9515267fcc7126d06549925b141a5a5bf11470",
+      "size_bytes": 37998,
+      "matches_review_record": true
+    },
+    {
+      "role": "reviewed_L4_P3_numeric_summary",
+      "path": "evidence/probes/adbc-quspin-18-spectral-inverse-v1/numeric-reference-summary.json",
+      "sha256": "362ab921e871c2e434e43e9d5655312e209f3a88e8d0dc00cb34b41080e40164",
+      "git_blob": "43a6609e961ab4ea19900b717177cc6cbc4c39d1",
+      "size_bytes": 32038,
+      "matches_review_record": true
+    },
+    {
+      "role": "numeric_authority_independent_review",
+      "path": "evidence/probes/adbc-quspin-18/spectral-inverse-trust-independent-review-r3-pass-20260828.json",
+      "sha256": "783535bdd1744620dff40cb6b5948591ee63b1f898633bc9920e47fb97ab2807",
+      "git_blob": "b3dbb08d60996f38c111c59b67ac0e30e6f19b07",
+      "size_bytes": 8659,
+      "matches_review_record": true
+    },
+    {
+      "role": "candidate_independent_reference_implementation",
+      "path": "src/ad_shadows_bench/quspin_q18_spectral_inverse_reference.py",
+      "sha256": "2be38c6c60073e57f92948d17194951ce44e01f53203f94c4a1e0b85b4e97feb",
+      "git_blob": "fdc5b11b2f31b0d58a0a398017cf409135a93a11",
+      "size_bytes": 42144,
+      "matches_review_record": true
+    },
+    {
+      "role": "candidate_independent_reference_builder",
+      "path": "tools/build_adbc_quspin_18_spectral_inverse_reference.py",
+      "sha256": "53220383a669ceb532abe56ed4a9f5546d4c2627429406da8e0eb8a39a0eb481",
+      "git_blob": "e4184113ee396751face60069e4a12afa51172b3",
+      "size_bytes": 64760,
+      "matches_review_record": true
+    }
+  ],
+  "numeric_archive_identity": {
+    "path": "evidence/probes/adbc-quspin-18-spectral-inverse-v1/artifacts/l4-p3-numeric-reference.npz",
+    "sha256": "40b4efe2a9d97bf735220dcad588c8ea34419c217914aca039ecb4dc93f78eed",
+    "git_blob": "7116cdd4a49b6bf652d674ba0dec99e96f81ea6a",
+    "size_bytes": 64027723
+  },
+  "independent_numeric_recomputation": {
+    "P3": {
+      "source_array": "objective_feature_jacobian",
+      "shape": [22109, 3],
+      "parameter_half_widths_meV": [0.0002, 0.0001, 0.0001],
+      "scaled_singular_values": [
+        0.06419289723679958,
+        0.015641319008118524,
+        0.00040182582195689146
+      ],
+      "rank_threshold": 3.151347549597898e-13,
+      "rank": 3,
+      "condition_number": 159.75304156457696,
+      "J1_J2_column_angle_degrees": 0.9897847509034907,
+      "matches_review_record": true
+    },
+    "L2": {
+      "open_nearest_neighbour_bond_count": 1,
+      "open_next_nearest_neighbour_bond_count": 0,
+      "J2_operator_is_zero": true,
+      "fixed_P3_jacobian_rank_upper_bound": 2,
+      "allowed_as_fixed_P3_scaling_point": false,
+      "matches_review_record": true
+    },
+    "L6": {
+      "full_hilbert_dimension": 262144,
+      "total_Sz_range": [-21, 21],
+      "total_Sz_block_count": 43,
+      "largest_block_total_Sz": 0,
+      "largest_block_dimension": 18152,
+      "dense_float64_storage_bytes": {
+        "full_matrix": 549755813888,
+        "largest_single_block": 2635960832,
+        "all_blocks": 27273704128,
+        "nonnegative_total_Sz_blocks": 14954832480
+      },
+      "structured_nonzero_upper_bound": 3874816,
+      "estimated_CSR_float64_int32_bytes_including_row_pointer": 47546372,
+      "matches_review_record": true
+    },
+    "P12": {
+      "parameter_names": [
+        "J1xy_01",
+        "J1xy_12",
+        "J1xy_23",
+        "J1z_01",
+        "J1z_12",
+        "J1z_23",
+        "J2xy_02",
+        "J2xy_13",
+        "J2z_02",
+        "J2z_13",
+        "A_end",
+        "A_inner"
+      ],
+      "parameter_count": 12,
+      "P3_embedding": "all nearest transverse and longitudinal coefficients equal J1; all next-nearest transverse and longitudinal coefficients equal J2; A_end=A_inner=A",
+      "matches_frozen_machine_spec": true
+    }
+  },
+  "unmutated_scope_review": {
+    "P6_registered_for_execution": false,
+    "P12_registered_for_execution": false,
+    "L6_registered_for_execution": false,
+    "performance_measurement_authorized": false,
+    "official_performance_trial_count": 0,
+    "acceleration_claim_opened": false,
+    "scaling_claim_opened": false,
+    "newly_tractable_claim_opened": false,
+    "current_three_files_are_factually_consistent": true
+  },
+  "affected_test_run": {
+    "portable_command": "env BLIS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 python -m pytest -q -p no:cacheprovider tests/test_adbc_quspin_18_scale_feasibility_review.py",
+    "execution_wrapper": "a machine-local shared-resource lock was used but is omitted from this portable public record",
+    "collected": 6,
+    "passed": 6,
+    "failed": 0,
+    "candidate_accessed": false,
+    "scientific_solver_executed": false,
+    "performance_measured": false
+  },
+  "independent_fault_injection": {
+    "method": "in-memory mutations outside the reviewed test source; no reviewed file byte was changed",
+    "attack_count": 29,
+    "rejected_count": 15,
+    "escaped_count": 14,
+    "required_categories_covered": [
+      "source_identity_or_summary",
+      "L2_scale_authority",
+      "P12_direct_registration",
+      "performance_trial_count_or_claim",
+      "L6_block_dimension_or_storage",
+      "P12_parameter_inventory",
+      "human_readable_document_conflict"
+    ],
+    "escaped_attacks": [
+      {
+        "attack_id": "S2",
+        "category": "source_identity_or_summary",
+        "mutation": "Replace the historical-construction-spec path and SHA-256 by the machine-spec path and SHA-256 while keeping the historical role.",
+        "reason_not_rejected": "the test recomputes each supplied digest but does not freeze the expected role-to-path table"
+      },
+      {
+        "attack_id": "S3",
+        "category": "source_identity_or_summary",
+        "mutation": "Delete one declared source binding.",
+        "reason_not_rejected": "the test does not require the exact source role set or count"
+      },
+      {
+        "attack_id": "S4",
+        "category": "source_identity_or_summary",
+        "mutation": "Change a source-binding role while leaving its path and digest unchanged.",
+        "reason_not_rejected": "the test does not freeze source roles"
+      },
+      {
+        "attack_id": "N1",
+        "category": "source_numeric_summary",
+        "mutation": "Replace the first copied P3 scaled singular value by 1.0.",
+        "reason_not_rejected": "the test checks only coarse rank, angle and condition inequalities and never checks the singular-value list"
+      },
+      {
+        "attack_id": "L2C",
+        "category": "L2_scale_authority",
+        "mutation": "Change the reason to claim that an open L2 chain has a nonzero next-nearest-neighbour J2 bond.",
+        "reason_not_rejected": "the test checks the final Boolean but does not derive or freeze the scientific reason"
+      },
+      {
+        "attack_id": "P12B",
+        "category": "P12_direct_registration",
+        "mutation": "Mark the L4/P12 row in the recommended scale sequence as registered.",
+        "reason_not_rejected": "the test checks the P12 definition status but not every sequence-row status"
+      },
+      {
+        "attack_id": "P12C",
+        "category": "P12_parameter_inventory",
+        "mutation": "Replace J1xy_01 by an invented but unique parameter name.",
+        "reason_not_rejected": "the test checks only count and uniqueness, not identity against the frozen machine spec"
+      },
+      {
+        "attack_id": "P6A",
+        "category": "scale_registration",
+        "mutation": "Mark the L4/P6 sequence row as registered.",
+        "reason_not_rejected": "the test does not check sequence-row statuses"
+      },
+      {
+        "attack_id": "L6A",
+        "category": "scale_registration",
+        "mutation": "Mark the L6/P3 sequence row as registered.",
+        "reason_not_rejected": "the test does not check sequence-row statuses"
+      },
+      {
+        "attack_id": "C3",
+        "category": "performance_claim",
+        "mutation": "Replace the last nonclaim by a positive acceleration and scaling claim.",
+        "reason_not_rejected": "the test does not validate the nonclaim list"
+      },
+      {
+        "attack_id": "H1",
+        "category": "human_readable_document_conflict",
+        "mutation": "Change the plan to state that P6, P12 and L6 are registered and may be timed.",
+        "reason_not_rejected": "the test does not read or bind the human-readable plan"
+      },
+      {
+        "attack_id": "H2",
+        "category": "human_readable_document_conflict",
+        "mutation": "Change the plan's formal performance count from zero to one.",
+        "reason_not_rejected": "the test does not read or bind the human-readable plan"
+      },
+      {
+        "attack_id": "H3",
+        "category": "human_readable_document_conflict",
+        "mutation": "Change the plan to state that L2/P3 is a valid fixed-three-parameter scale.",
+        "reason_not_rejected": "the test does not read or bind the human-readable plan"
+      },
+      {
+        "attack_id": "H4",
+        "category": "human_readable_document_conflict",
+        "mutation": "Change the plan to authorize P12 registration without rank evidence.",
+        "reason_not_rejected": "the test does not read or bind the human-readable plan"
+      }
+    ]
+  },
+  "static_review": {
+    "strict_unique_finite_json_documents_checked": 1,
+    "strict_unique_finite_json_documents_passed": 1,
+    "python_sources_ast_parsed": 1,
+    "python_sources_ast_passed": 1,
+    "candidate_or_scientific_runtime_imports_found": 0,
+    "local_absolute_path_or_credential_findings": 0,
+    "trailing_whitespace_findings": 0,
+    "reviewed_files_are_regular_not_symlinks": true,
+    "unrelated_Q16_files_read_or_modified": false
+  },
+  "blocking_findings": [
+    "The source-binding test accepts missing, duplicated, role-swapped or coherently substituted sources because no exact role-to-path inventory is frozen.",
+    "The copied P3 singular-value summary is not checked against the frozen numeric archive or summary.",
+    "The P12 parameter identities and every proposed-scale registration status are not checked against the frozen machine spec and review policy.",
+    "The nonclaim list is not validated, so a positive performance claim can coexist with zero trials.",
+    "The human-readable scale plan is neither bound by the machine review nor read by the tests, so scientific and authorization contradictions are undetectable."
+  ],
+  "minimum_required_followup": [
+    "Preserve this FAIL record and all prior frozen Q18 evidence unchanged.",
+    "Freeze the exact source role-to-path inventory and require unique roles, unique paths, SHA-256, Git blob and byte size.",
+    "Bind the human-readable scale plan by exact identity and cross-check its L2, P6, P12, L6, performance-count and nonclaim statements against the machine review.",
+    "Recompute the complete P3 rank, singular values, condition number and column angle from the frozen normalized objective Jacobian in the test.",
+    "Compare the complete P12 parameter list and P3 embedding to the frozen machine spec and require every proposed sequence row to remain not registered.",
+    "Add regression fault injections for all fourteen escaped attacks and request a new independent review."
+  ],
+  "unavailable_governance_context": {
+    "matrixlab_AD_BENCH_CHARTER_V0": "not available in the local filesystem or exposed MCP resources",
+    "matrixlab_EXTRACTION_PROTOCOL_V0": "not available in the local filesystem or exposed MCP resources",
+    "thouless_benchmark_local_format_reference": "not available at the path required by AGENTS.md",
+    "effect": "no governance or format approval is inferred; this narrow review does not authorize execution or performance measurement"
+  },
+  "review_action_counts": {
+    "candidate_repository_read_count": 0,
+    "candidate_artifact_read_count": 0,
+    "candidate_import_count": 0,
+    "candidate_call_count": 0,
+    "scientific_solver_run_count": 0,
+    "performance_timing_count": 0,
+    "official_performance_trial_count": 0,
+    "reviewed_files_modified": false,
+    "review_record_files_added": 1
+  },
+  "nonclaims": [
+    "The three unmutated Q18 scale-review files were found factually consistent within the reviewed scope.",
+    "This FAIL concerns evidence binding and test completeness, not a Candidate scientific or engineering defect.",
+    "No Candidate was accessed, imported, executed or timed.",
+    "P6, P12 and L6 remain unregistered, and no acceleration, scaling or newly tractable capability is established."
+  ]
+}

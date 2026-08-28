@@ -1,0 +1,827 @@
+{
+  "all_checks_passed": true,
+  "calibrated_float_comparisons": {
+    "hamiltonian_values": {
+      "calibrated_atol": 5.684341886080802e-14,
+      "host_new_process_max_abs_difference": 0.0,
+      "host_reference_pair_max_abs_differences": [
+        1.1102230246251565e-16,
+        1.1102230246251565e-16,
+        1.1102230246251565e-16,
+        1.1102230246251565e-16
+      ],
+      "independent_new_process_max_abs_difference": 0.0,
+      "maximum_candidate_independent_difference": 1.1102230246251565e-16,
+      "numerical_quality_limit": 9.948387742042541e-08,
+      "passed": true
+    },
+    "nearest_only_isotropic_energies_meV": {
+      "calibrated_atol": 2.3305801732931286e-12,
+      "host_new_process_max_abs_difference": 0.0,
+      "host_reference_pair_max_abs_differences": [
+        7.283063041541027e-14,
+        7.283063041541027e-14,
+        7.283063041541027e-14,
+        7.283063041541027e-14
+      ],
+      "independent_new_process_max_abs_difference": 0.0,
+      "maximum_candidate_independent_difference": 7.283063041541027e-14,
+      "numerical_quality_limit": 6.373237575584522e-08,
+      "passed": true
+    },
+    "physical_energies_meV": {
+      "calibrated_atol": 2.8421709430404007e-13,
+      "host_new_process_max_abs_difference": 0.0,
+      "host_reference_pair_max_abs_differences": [
+        8.881784197001252e-15,
+        8.881784197001252e-15,
+        8.881784197001252e-15,
+        8.881784197001252e-15
+      ],
+      "independent_new_process_max_abs_difference": 0.0,
+      "maximum_candidate_independent_difference": 8.881784197001252e-15,
+      "numerical_quality_limit": 1.0307582362053034e-07,
+      "passed": true
+    },
+    "physical_excitation_energies_meV": {
+      "calibrated_atol": 2.8421709430404007e-13,
+      "host_new_process_max_abs_difference": 0.0,
+      "host_reference_pair_max_abs_differences": [
+        8.881784197001252e-15,
+        8.881784197001252e-15,
+        8.881784197001252e-15,
+        8.881784197001252e-15
+      ],
+      "independent_new_process_max_abs_difference": 0.0,
+      "maximum_candidate_independent_difference": 8.881784197001252e-15,
+      "numerical_quality_limit": 1.4741251592480673e-07,
+      "passed": true
+    },
+    "raised_state_norms": {
+      "calibrated_atol": 8.149072527885437e-10,
+      "host_new_process_max_abs_difference": 0.0,
+      "host_reference_pair_max_abs_differences": [
+        2.546585164964199e-11,
+        2.546585164964199e-11,
+        2.546585164964199e-11,
+        2.546585164964199e-11
+      ],
+      "independent_new_process_max_abs_difference": 0.0,
+      "maximum_candidate_independent_difference": 2.546585164964199e-11,
+      "numerical_quality_limit": 0.00019327695777860733,
+      "passed": true
+    },
+    "resolved_total_sz": {
+      "calibrated_atol": 5.684341886080802e-14,
+      "host_new_process_max_abs_difference": 0.0,
+      "host_reference_pair_max_abs_differences": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "independent_new_process_max_abs_difference": 0.0,
+      "maximum_candidate_independent_difference": 0.0,
+      "numerical_quality_limit": 2.086162567138672e-07,
+      "passed": true
+    },
+    "resolved_total_sz_variance": {
+      "calibrated_atol": 1.632179191801697e-08,
+      "host_new_process_max_abs_difference": 0.0,
+      "host_reference_pair_max_abs_differences": [
+        5.100559974380303e-10,
+        5.100559974380303e-10,
+        5.100559974380303e-10,
+        5.100559974380303e-10
+      ],
+      "independent_new_process_max_abs_difference": 0.0,
+      "maximum_candidate_independent_difference": 5.100559974380303e-10,
+      "numerical_quality_limit": 1.4901161193847656e-08,
+      "passed": true
+    },
+    "site_raising_broadened_profiles": {
+      "calibrated_atol": 8.300412446260452e-08,
+      "host_new_process_max_abs_difference": 0.0,
+      "host_reference_pair_max_abs_differences": [
+        2.5938788894563913e-09,
+        2.5938788894563913e-09,
+        2.5938788894563913e-09,
+        2.5938788894563913e-09
+      ],
+      "independent_new_process_max_abs_difference": 0.0,
+      "maximum_candidate_independent_difference": 2.5938788894563913e-09,
+      "numerical_quality_limit": 4.058876997029785e-05,
+      "passed": true
+    },
+    "site_raising_spectral_weights": {
+      "calibrated_atol": 4.482217264012434e-09,
+      "host_new_process_max_abs_difference": 0.0,
+      "host_reference_pair_max_abs_differences": [
+        1.4006928950038855e-10,
+        1.4006928950038855e-10,
+        1.4006928950038855e-10,
+        1.4006928950038855e-10
+      ],
+      "independent_new_process_max_abs_difference": 0.0,
+      "maximum_candidate_independent_difference": 1.4006928950038855e-10,
+      "numerical_quality_limit": 4.061186958357719e-05,
+      "passed": true
+    }
+  },
+  "candidate_accessed": false,
+  "candidate_observations_used": false,
+  "construction_outputs": {
+    "host_1": {
+      "filename": "host-1.npz",
+      "sha256": "a2c953525592e6783d7d5aa04b0827e3f1749fb3a015fa866bf3336b79de38a9"
+    },
+    "host_2": {
+      "filename": "host-2.npz",
+      "sha256": "a2c953525592e6783d7d5aa04b0827e3f1749fb3a015fa866bf3336b79de38a9"
+    },
+    "independent_1": {
+      "filename": "independent-1.npz",
+      "sha256": "1b50008be16218926a76714c832ce066f31385eb34084ad8bf3bbe47a9ffc8cd"
+    },
+    "independent_2": {
+      "filename": "independent-2.npz",
+      "sha256": "1b50008be16218926a76714c832ce066f31385eb34084ad8bf3bbe47a9ffc8cd"
+    }
+  },
+  "contract": {
+    "path": "evidence/inputs/adbc-quspin-18/strict-reproduction-contract.json",
+    "sha256": "b898e9869d511832f74740354704590d81c4302d8e598d989769f4627a1a11bd"
+  },
+  "definition_checks": {
+    "host_1": {
+      "both_complete_spectra_are_sorted": {
+        "passed": true
+      },
+      "canonical_basis_digits": {
+        "passed": true
+      },
+      "canonical_basis_total_sz": {
+        "passed": true
+      },
+      "complete_matrices_are_real_symmetric": {
+        "maximum_asymmetry": 0.0,
+        "passed": true
+      },
+      "complete_matrices_conserve_total_sz": {
+        "maximum_forbidden_matrix_element": 0.0,
+        "passed": true
+      },
+      "model_parameters": {
+        "passed": true
+      },
+      "physical_excitation_energy_identity": {
+        "maximum_abs_residual": 0.0,
+        "passed": true
+      },
+      "profile_grid": {
+        "passed": true
+      }
+    },
+    "host_2": {
+      "both_complete_spectra_are_sorted": {
+        "passed": true
+      },
+      "canonical_basis_digits": {
+        "passed": true
+      },
+      "canonical_basis_total_sz": {
+        "passed": true
+      },
+      "complete_matrices_are_real_symmetric": {
+        "maximum_asymmetry": 0.0,
+        "passed": true
+      },
+      "complete_matrices_conserve_total_sz": {
+        "maximum_forbidden_matrix_element": 0.0,
+        "passed": true
+      },
+      "model_parameters": {
+        "passed": true
+      },
+      "physical_excitation_energy_identity": {
+        "maximum_abs_residual": 0.0,
+        "passed": true
+      },
+      "profile_grid": {
+        "passed": true
+      }
+    },
+    "independent_1": {
+      "both_complete_spectra_are_sorted": {
+        "passed": true
+      },
+      "canonical_basis_digits": {
+        "passed": true
+      },
+      "canonical_basis_total_sz": {
+        "passed": true
+      },
+      "complete_matrices_are_real_symmetric": {
+        "maximum_asymmetry": 0.0,
+        "passed": true
+      },
+      "complete_matrices_conserve_total_sz": {
+        "maximum_forbidden_matrix_element": 0.0,
+        "passed": true
+      },
+      "model_parameters": {
+        "passed": true
+      },
+      "physical_excitation_energy_identity": {
+        "maximum_abs_residual": 0.0,
+        "passed": true
+      },
+      "profile_grid": {
+        "passed": true
+      }
+    },
+    "independent_2": {
+      "both_complete_spectra_are_sorted": {
+        "passed": true
+      },
+      "canonical_basis_digits": {
+        "passed": true
+      },
+      "canonical_basis_total_sz": {
+        "passed": true
+      },
+      "complete_matrices_are_real_symmetric": {
+        "maximum_asymmetry": 0.0,
+        "passed": true
+      },
+      "complete_matrices_conserve_total_sz": {
+        "maximum_forbidden_matrix_element": 0.0,
+        "passed": true
+      },
+      "model_parameters": {
+        "passed": true
+      },
+      "physical_excitation_energy_identity": {
+        "maximum_abs_residual": 0.0,
+        "passed": true
+      },
+      "profile_grid": {
+        "passed": true
+      }
+    }
+  },
+  "definition_status": "candidate_independent_calibration_passed_review_pending",
+  "exact_comparisons": {
+    "basis_digits": {
+      "pair_equal": {
+        "host_1_vs_independent_1": true,
+        "host_1_vs_independent_2": true,
+        "host_2_vs_independent_1": true,
+        "host_2_vs_independent_2": true,
+        "host_new_processes": true,
+        "independent_new_processes": true
+      },
+      "passed": true
+    },
+    "basis_total_sz_twice": {
+      "pair_equal": {
+        "host_1_vs_independent_1": true,
+        "host_1_vs_independent_2": true,
+        "host_2_vs_independent_1": true,
+        "host_2_vs_independent_2": true,
+        "host_new_processes": true,
+        "independent_new_processes": true
+      },
+      "passed": true
+    },
+    "model_parameters_meV": {
+      "pair_equal": {
+        "host_1_vs_independent_1": true,
+        "host_1_vs_independent_2": true,
+        "host_2_vs_independent_1": true,
+        "host_2_vs_independent_2": true,
+        "host_new_processes": true,
+        "independent_new_processes": true
+      },
+      "passed": true
+    },
+    "profile_energy_over_abs_J1": {
+      "pair_equal": {
+        "host_1_vs_independent_1": true,
+        "host_1_vs_independent_2": true,
+        "host_2_vs_independent_1": true,
+        "host_2_vs_independent_2": true,
+        "host_new_processes": true,
+        "independent_new_processes": true
+      },
+      "passed": true
+    },
+    "raising_orders": {
+      "pair_equal": {
+        "host_1_vs_independent_1": true,
+        "host_1_vs_independent_2": true,
+        "host_2_vs_independent_1": true,
+        "host_2_vs_independent_2": true,
+        "host_new_processes": true,
+        "independent_new_processes": true
+      },
+      "passed": true
+    }
+  },
+  "nonclaims": [
+    "Calibrated windows are not formal Candidate-scoring windows.",
+    "Construction timings are not performance results.",
+    "A separate person must review the complete arrays, source identity, and calibration before release readiness."
+  ],
+  "paper_checks": {
+    "host_1": {
+      "broadened_profiles_equal_the_frozen_consumer_formula": {
+        "maximum_allowed": 1.5483386982077733e-10,
+        "observed_max_abs_residual": 0.0,
+        "passed": true
+      },
+      "first_four_excited_clusters_are_total_sz_doublets": {
+        "expected": [
+          [
+            -1,
+            1
+          ],
+          [
+            -2,
+            2
+          ],
+          [
+            -3,
+            3
+          ],
+          [
+            -4,
+            4
+          ]
+        ],
+        "observed": [
+          [
+            -1,
+            1
+          ],
+          [
+            -2,
+            2
+          ],
+          [
+            -3,
+            3
+          ],
+          [
+            -4,
+            4
+          ]
+        ],
+        "passed": true
+      },
+      "nearest_only_isotropic_ground_degeneracy_is_29": {
+        "expected": 29,
+        "observed": 29,
+        "passed": true
+      },
+      "nearest_only_isotropic_ground_energy_identity": {
+        "absolute_difference": 3.68594044175552e-14,
+        "expected": -3.7117500000000008,
+        "maximum_allowed": 9.958183711850816e-10,
+        "observed": -3.7117500000000376,
+        "passed": true
+      },
+      "paper_figure_2_first_50_energies": {
+        "maximum_allowed": 0.03,
+        "observed_max_abs_difference_over_abs_J1": 0.015821736499415096,
+        "passed": true
+      },
+      "paper_figure_3_successive_raise_combined_peak_positions": {
+        "expected": [
+          0.114814815,
+          0.459259259,
+          1.025925926,
+          1.822222222,
+          1.948148148,
+          2.281481481,
+          2.82962963,
+          3.596296296,
+          4.185185185,
+          4.7,
+          5.422222222
+        ],
+        "maximum_allowed": 0.025,
+        "observed": [
+          0.114,
+          0.457,
+          1.028,
+          1.826,
+          1.955,
+          2.2840000000000003,
+          2.832,
+          3.599,
+          4.186,
+          4.707,
+          5.434
+        ],
+        "observed_max_abs_difference_over_abs_J1": 0.011777777999999905,
+        "passed": true
+      },
+      "physical_ground_is_unique_and_total_sz_zero": {
+        "ground_cluster_size": 1,
+        "observed_total_sz": 0.0,
+        "passed": true
+      },
+      "resolved_total_sz_variance_is_numerically_small": {
+        "maximum_allowed": 1.4901161193847656e-08,
+        "observed_max_abs": 5.100559974380303e-10,
+        "passed": true
+      },
+      "spectral_weight_is_complete": {
+        "maximum_allowed": 3.0199524652907395e-06,
+        "observed_max_abs_residual": 2.7284841053187847e-11,
+        "passed": true
+      },
+      "successive_raising_stays_in_required_total_sz_sector": {
+        "leakage_fractions": [
+          1.9478237821836372e-28,
+          4.322959864147818e-27,
+          1.035748960578601e-25,
+          1.712229680061323e-26
+        ],
+        "maximum_allowed": 3.0199524652907395e-06,
+        "passed": true
+      }
+    },
+    "host_2": {
+      "broadened_profiles_equal_the_frozen_consumer_formula": {
+        "maximum_allowed": 1.5483386982077733e-10,
+        "observed_max_abs_residual": 0.0,
+        "passed": true
+      },
+      "first_four_excited_clusters_are_total_sz_doublets": {
+        "expected": [
+          [
+            -1,
+            1
+          ],
+          [
+            -2,
+            2
+          ],
+          [
+            -3,
+            3
+          ],
+          [
+            -4,
+            4
+          ]
+        ],
+        "observed": [
+          [
+            -1,
+            1
+          ],
+          [
+            -2,
+            2
+          ],
+          [
+            -3,
+            3
+          ],
+          [
+            -4,
+            4
+          ]
+        ],
+        "passed": true
+      },
+      "nearest_only_isotropic_ground_degeneracy_is_29": {
+        "expected": 29,
+        "observed": 29,
+        "passed": true
+      },
+      "nearest_only_isotropic_ground_energy_identity": {
+        "absolute_difference": 3.68594044175552e-14,
+        "expected": -3.7117500000000008,
+        "maximum_allowed": 9.958183711850816e-10,
+        "observed": -3.7117500000000376,
+        "passed": true
+      },
+      "paper_figure_2_first_50_energies": {
+        "maximum_allowed": 0.03,
+        "observed_max_abs_difference_over_abs_J1": 0.015821736499415096,
+        "passed": true
+      },
+      "paper_figure_3_successive_raise_combined_peak_positions": {
+        "expected": [
+          0.114814815,
+          0.459259259,
+          1.025925926,
+          1.822222222,
+          1.948148148,
+          2.281481481,
+          2.82962963,
+          3.596296296,
+          4.185185185,
+          4.7,
+          5.422222222
+        ],
+        "maximum_allowed": 0.025,
+        "observed": [
+          0.114,
+          0.457,
+          1.028,
+          1.826,
+          1.955,
+          2.2840000000000003,
+          2.832,
+          3.599,
+          4.186,
+          4.707,
+          5.434
+        ],
+        "observed_max_abs_difference_over_abs_J1": 0.011777777999999905,
+        "passed": true
+      },
+      "physical_ground_is_unique_and_total_sz_zero": {
+        "ground_cluster_size": 1,
+        "observed_total_sz": 0.0,
+        "passed": true
+      },
+      "resolved_total_sz_variance_is_numerically_small": {
+        "maximum_allowed": 1.4901161193847656e-08,
+        "observed_max_abs": 5.100559974380303e-10,
+        "passed": true
+      },
+      "spectral_weight_is_complete": {
+        "maximum_allowed": 3.0199524652907395e-06,
+        "observed_max_abs_residual": 2.7284841053187847e-11,
+        "passed": true
+      },
+      "successive_raising_stays_in_required_total_sz_sector": {
+        "leakage_fractions": [
+          1.9478237821836372e-28,
+          4.322959864147818e-27,
+          1.035748960578601e-25,
+          1.712229680061323e-26
+        ],
+        "maximum_allowed": 3.0199524652907395e-06,
+        "passed": true
+      }
+    },
+    "independent_1": {
+      "broadened_profiles_equal_the_frozen_consumer_formula": {
+        "maximum_allowed": 1.5483386982076893e-10,
+        "observed_max_abs_residual": 0.0,
+        "passed": true
+      },
+      "first_four_excited_clusters_are_total_sz_doublets": {
+        "expected": [
+          [
+            -1,
+            1
+          ],
+          [
+            -2,
+            2
+          ],
+          [
+            -3,
+            3
+          ],
+          [
+            -4,
+            4
+          ]
+        ],
+        "observed": [
+          [
+            -1,
+            1
+          ],
+          [
+            -2,
+            2
+          ],
+          [
+            -3,
+            3
+          ],
+          [
+            -4,
+            4
+          ]
+        ],
+        "passed": true
+      },
+      "nearest_only_isotropic_ground_degeneracy_is_29": {
+        "expected": 29,
+        "observed": 29,
+        "passed": true
+      },
+      "nearest_only_isotropic_ground_energy_identity": {
+        "absolute_difference": 1.4654943925052066e-14,
+        "expected": -3.7117500000000008,
+        "maximum_allowed": 9.95818371185076e-10,
+        "observed": -3.7117500000000154,
+        "passed": true
+      },
+      "paper_figure_2_first_50_energies": {
+        "maximum_allowed": 0.03,
+        "observed_max_abs_difference_over_abs_J1": 0.015821736499401773,
+        "passed": true
+      },
+      "paper_figure_3_successive_raise_combined_peak_positions": {
+        "expected": [
+          0.114814815,
+          0.459259259,
+          1.025925926,
+          1.822222222,
+          1.948148148,
+          2.281481481,
+          2.82962963,
+          3.596296296,
+          4.185185185,
+          4.7,
+          5.422222222
+        ],
+        "maximum_allowed": 0.025,
+        "observed": [
+          0.114,
+          0.457,
+          1.028,
+          1.826,
+          1.955,
+          2.2840000000000003,
+          2.832,
+          3.599,
+          4.186,
+          4.707,
+          5.434
+        ],
+        "observed_max_abs_difference_over_abs_J1": 0.011777777999999905,
+        "passed": true
+      },
+      "physical_ground_is_unique_and_total_sz_zero": {
+        "ground_cluster_size": 1,
+        "observed_total_sz": 0.0,
+        "passed": true
+      },
+      "resolved_total_sz_variance_is_numerically_small": {
+        "maximum_allowed": 1.4901161193847656e-08,
+        "observed_max_abs": 0.0,
+        "passed": true
+      },
+      "spectral_weight_is_complete": {
+        "maximum_allowed": 3.0199524652907336e-06,
+        "observed_max_abs_residual": 1.4551915228366852e-11,
+        "passed": true
+      },
+      "successive_raising_stays_in_required_total_sz_sector": {
+        "leakage_fractions": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maximum_allowed": 3.0199524652907336e-06,
+        "passed": true
+      }
+    },
+    "independent_2": {
+      "broadened_profiles_equal_the_frozen_consumer_formula": {
+        "maximum_allowed": 1.5483386982076893e-10,
+        "observed_max_abs_residual": 0.0,
+        "passed": true
+      },
+      "first_four_excited_clusters_are_total_sz_doublets": {
+        "expected": [
+          [
+            -1,
+            1
+          ],
+          [
+            -2,
+            2
+          ],
+          [
+            -3,
+            3
+          ],
+          [
+            -4,
+            4
+          ]
+        ],
+        "observed": [
+          [
+            -1,
+            1
+          ],
+          [
+            -2,
+            2
+          ],
+          [
+            -3,
+            3
+          ],
+          [
+            -4,
+            4
+          ]
+        ],
+        "passed": true
+      },
+      "nearest_only_isotropic_ground_degeneracy_is_29": {
+        "expected": 29,
+        "observed": 29,
+        "passed": true
+      },
+      "nearest_only_isotropic_ground_energy_identity": {
+        "absolute_difference": 1.4654943925052066e-14,
+        "expected": -3.7117500000000008,
+        "maximum_allowed": 9.95818371185076e-10,
+        "observed": -3.7117500000000154,
+        "passed": true
+      },
+      "paper_figure_2_first_50_energies": {
+        "maximum_allowed": 0.03,
+        "observed_max_abs_difference_over_abs_J1": 0.015821736499401773,
+        "passed": true
+      },
+      "paper_figure_3_successive_raise_combined_peak_positions": {
+        "expected": [
+          0.114814815,
+          0.459259259,
+          1.025925926,
+          1.822222222,
+          1.948148148,
+          2.281481481,
+          2.82962963,
+          3.596296296,
+          4.185185185,
+          4.7,
+          5.422222222
+        ],
+        "maximum_allowed": 0.025,
+        "observed": [
+          0.114,
+          0.457,
+          1.028,
+          1.826,
+          1.955,
+          2.2840000000000003,
+          2.832,
+          3.599,
+          4.186,
+          4.707,
+          5.434
+        ],
+        "observed_max_abs_difference_over_abs_J1": 0.011777777999999905,
+        "passed": true
+      },
+      "physical_ground_is_unique_and_total_sz_zero": {
+        "ground_cluster_size": 1,
+        "observed_total_sz": 0.0,
+        "passed": true
+      },
+      "resolved_total_sz_variance_is_numerically_small": {
+        "maximum_allowed": 1.4901161193847656e-08,
+        "observed_max_abs": 0.0,
+        "passed": true
+      },
+      "spectral_weight_is_complete": {
+        "maximum_allowed": 3.0199524652907336e-06,
+        "observed_max_abs_residual": 1.4551915228366852e-11,
+        "passed": true
+      },
+      "successive_raising_stays_in_required_total_sz_sector": {
+        "leakage_fractions": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maximum_allowed": 3.0199524652907336e-06,
+        "passed": true
+      }
+    }
+  },
+  "paper_figure_reference": {
+    "path": "evidence/inputs/adbc-quspin-18/paper-figure-reference.json",
+    "sha256": "4f827622a15a270e69e42e8c489a1af188e5ff64f60677738d6acea50d2b6ad6"
+  },
+  "problem_id": "ADBC-QUSPIN-18",
+  "readiness": {
+    "host_correctness_reference_ready": true,
+    "independent_review_pending": true,
+    "workflow_evaluator_ready": true,
+    "workflow_release_ready": false
+  },
+  "schema": "adbc-quspin-18-strict-calibration-v2",
+  "workflow_id": "QUSPIN-WF-15"
+}

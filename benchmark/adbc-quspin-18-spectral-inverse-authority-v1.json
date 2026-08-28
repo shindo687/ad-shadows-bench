@@ -1,0 +1,76 @@
+{
+  "authorization_id": "ADBC-QUSPIN-18-SPECTRAL-INVERSE-AUTHORITY-V1",
+  "authorities": {
+    "finite_difference_calibration": {
+      "path": "evidence/probes/adbc-quspin-18-spectral-inverse-v1/finite-difference-calibration.json",
+      "sha256": "cfa67a830ad2be24f48bdbf17b77bf51ec2ce8e9a2537a3c091cfb67f9fa986d"
+    },
+    "manifest": {
+      "path": "evidence/inputs/adbc-quspin-18-spectral-inverse-v1/target-manifest.json",
+      "sha256": "1b82ae03e73d803b1fb4e8510753c3d7a4290a61c4001af97f8b10bc37a2dd6d"
+    },
+    "reference": {
+      "path": "evidence/probes/adbc-quspin-18-spectral-inverse-v1/artifacts/l4-p3-numeric-reference.npz",
+      "sha256": "40b4efe2a9d97bf735220dcad588c8ea34419c217914aca039ecb4dc93f78eed"
+    },
+    "specification": {
+      "path": "benchmark/adbc-quspin-18-spectral-inverse-v1.json",
+      "sha256": "7412163af092c5d3258181d4a98e9ea99aece257ccf9cbc6facdb9430eafe3b8"
+    },
+    "summary": {
+      "path": "evidence/probes/adbc-quspin-18-spectral-inverse-v1/numeric-reference-summary.json",
+      "sha256": "362ab921e871c2e434e43e9d5655312e209f3a88e8d0dc00cb34b41080e40164"
+    }
+  },
+  "boundary": {
+    "candidate_accessed": false,
+    "candidate_call_count": 0,
+    "formal_performance_measurement_count": 0,
+    "formal_scaling_registration_count": 0,
+    "registered_execution_scale": "L4_P3"
+  },
+  "caller_contract": {
+    "authorization_path_override_allowed": false,
+    "authorization_sha256_is_fixed_in_caller_source": true,
+    "checker_and_reference_module_execute_from_verified_byte_snapshots": true,
+    "expected_authority_sha256_values_are_read_only_from_this_record": true,
+    "expected_authority_sha256_values_are_not_derived_from_target_files": true,
+    "same_open_bytes_used_for_authorization_sha256_and_parse": true
+  },
+  "evaluation_modes": {
+    "external-observed-result": {
+      "byte_identical_frozen_reference_copy_forbidden": true,
+      "release_review_eligible": false
+    },
+    "frozen-reference-self-check": {
+      "exact_nonrelease_acknowledgement_required": true,
+      "release_review_eligible": false,
+      "self_check_cannot_substitute_for_independent_release_review": true
+    }
+  },
+  "execution_bindings": {
+    "builder": {
+      "executed_by_caller": false,
+      "path": "tools/build_adbc_quspin_18_spectral_inverse_reference.py",
+      "sha256": "53220383a669ceb532abe56ed4a9f5546d4c2627429406da8e0eb8a39a0eb481"
+    },
+    "checker": {
+      "executed_by_caller": true,
+      "path": "tools/check_adbc_quspin_18_spectral_inverse_reference.py",
+      "sha256": "1238c0465da2ebae634ad40bdf4bab689f5e47add171d3f42db4652270bee94a"
+    },
+    "reference_module": {
+      "executed_by_caller": true,
+      "path": "src/ad_shadows_bench/quspin_q18_spectral_inverse_reference.py",
+      "sha256": "2be38c6c60073e57f92948d17194951ce44e01f53203f94c4a1e0b85b4e97feb"
+    }
+  },
+  "non_claims": [
+    "This authorization does not contain a Candidate result.",
+    "This authorization does not register a performance measurement.",
+    "A frozen-reference self-check is not an independent release review."
+  ],
+  "problem_id": "ADBC-QUSPIN-18",
+  "schema": "adbc-quspin-18-spectral-inverse-authority-authorization-v1",
+  "workflow_id": "QUSPIN-WF-15-SPECTRAL-INVERSE"
+}

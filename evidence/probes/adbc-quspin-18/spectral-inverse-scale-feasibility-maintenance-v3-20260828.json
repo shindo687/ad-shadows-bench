@@ -1,0 +1,121 @@
+{
+  "schema_version": "adbc-quspin-18-spectral-inverse-scale-feasibility-maintenance-v3",
+  "recorded_at_utc": "2026-08-28T06:46:06Z",
+  "problem_id": "ADBC-QUSPIN-18",
+  "workflow_id": "QUSPIN-WF-15",
+  "maintenance_kind": "append_only_exact_identity_and_closed_status_successor",
+  "validation_state": "repair_implemented_pending_independent_review",
+  "base_benchmark_identity": {
+    "commit": "9f42cdab00dcf809be6780833947c9c3871efd8b",
+    "tree": "219b751c241f96af4bbcaa0a22473dadfc845fef"
+  },
+  "append_only_chain": {
+    "predecessor": {
+      "path": "evidence/probes/adbc-quspin-18/spectral-inverse-scale-feasibility-maintenance-v2-20260828.json",
+      "sha256": "c620e36fe362de3de30d2ff93c9d0fe5ffad6b4559dca397b922cb51abbc24f5",
+      "git_blob": "8b343bfda2e23953b08d69a94e64c6b7a8711b07",
+      "size_bytes": 6320
+    },
+    "predecessor_independent_review": {
+      "path": "evidence/probes/adbc-quspin-18/spectral-inverse-scale-feasibility-maintenance-v2-independent-review-failed-20260828.json",
+      "sha256": "77f777aaf51a2c6182a3a35d72e8a3e01d2d43a8a421137de408fd5188d6f36c",
+      "git_blob": "8782dcb5da31e163d444ba2b399744c717c835f2",
+      "size_bytes": 12632,
+      "decision": "FAIL"
+    },
+    "predecessor_authority": "rejected_validation_predecessor",
+    "historical_records_rewritten": false,
+    "resolution_order": [
+      "evidence/probes/adbc-quspin-18/spectral-inverse-scale-feasibility-maintenance-v2-20260828.json",
+      "evidence/probes/adbc-quspin-18/spectral-inverse-scale-feasibility-maintenance-v3-20260828.json"
+    ],
+    "current_authority": {
+      "path": "evidence/probes/adbc-quspin-18/spectral-inverse-scale-feasibility-maintenance-v3-20260828.json",
+      "scope": "Q18_scale_feasibility_status_only",
+      "independent_review": "pending"
+    }
+  },
+  "immutable_file_bindings": {
+    "scale_review": {
+      "path": "evidence/probes/adbc-quspin-18/spectral-inverse-scale-feasibility-review-20260828.json",
+      "sha256": "9c48e0030fdbea3239cb2fa2d5c0b96978c42457ad9331903ba9712726704e34",
+      "git_blob": "c6727b4a7d85b80257c43edc742db41edd33a823",
+      "size_bytes": 8503
+    },
+    "scale_plan": {
+      "path": "docs/performance/quspin/adbc-quspin-18-scale-plan-v2.md",
+      "sha256": "f6679d56137aeaca8bb45092314baf983ee29b09935f83883b5b643faba06307",
+      "git_blob": "9201e0ae71aaa04e2a0825010f3131c53a308c2e",
+      "size_bytes": 3995
+    },
+    "initial_test": {
+      "path": "tests/test_adbc_quspin_18_scale_feasibility_review.py",
+      "sha256": "4c8962c7090ad50aa607d026f740da5bbdceb5e43f8e2a164df1eda75a17705d",
+      "git_blob": "bbe9bed3b38c5053e39571b46f893e3c24f16aac",
+      "size_bytes": 5638
+    },
+    "initial_fail_review": {
+      "path": "evidence/probes/adbc-quspin-18/spectral-inverse-scale-feasibility-independent-review-failed-20260828.json",
+      "sha256": "bfafe1ffa6a12083aa55fe22e61db760c403693b330aacc634581320ad6c0fbb",
+      "git_blob": "8702b1c0400e900f7baa445e08fc663a44988f3b",
+      "size_bytes": 14587
+    },
+    "v2_maintenance": {
+      "path": "evidence/probes/adbc-quspin-18/spectral-inverse-scale-feasibility-maintenance-v2-20260828.json",
+      "sha256": "c620e36fe362de3de30d2ff93c9d0fe5ffad6b4559dca397b922cb51abbc24f5",
+      "git_blob": "8b343bfda2e23953b08d69a94e64c6b7a8711b07",
+      "size_bytes": 6320
+    },
+    "v2_test": {
+      "path": "tests/test_adbc_quspin_18_scale_feasibility_maintenance_v2.py",
+      "sha256": "3e634cddb6ee75ac8224c4085d5f198674e7b9690d517e20c3acae256ff91862",
+      "git_blob": "e28cc9046ba3beef658676817c35458651361648",
+      "size_bytes": 22873
+    },
+    "v2_fail_review": {
+      "path": "evidence/probes/adbc-quspin-18/spectral-inverse-scale-feasibility-maintenance-v2-independent-review-failed-20260828.json",
+      "sha256": "77f777aaf51a2c6182a3a35d72e8a3e01d2d43a8a421137de408fd5188d6f36c",
+      "git_blob": "8782dcb5da31e163d444ba2b399744c717c835f2",
+      "size_bytes": 12632
+    }
+  },
+  "validation_contract": {
+    "all_immutable_inputs_exactly_bound": true,
+    "v2_top_level_identity_fields_closed": true,
+    "plan_binding_closed": true,
+    "test_source_binding_closed": true,
+    "L6_algorithm_class_exact": true,
+    "required_regression_attack_ids": [
+      "BIND-PLAN",
+      "BIND-TEST",
+      "L6-ALGORITHM",
+      "SCHEMA",
+      "PROBLEM",
+      "WORKFLOW",
+      "KIND",
+      "TIMESTAMP"
+    ],
+    "regression_test_binding": {
+      "path": "tests/test_adbc_quspin_18_scale_feasibility_maintenance_v3.py",
+      "sha256": "0ce586b27a34b1c9619130e25ac25e91d9cbd3bacb09147b95b0c5784fef91fd",
+      "git_blob": "573cd9442b2630b1c528d69d022391b5fa9ca5bb",
+      "size_bytes": 13086
+    }
+  },
+  "action_counts": {
+    "candidate_repository_read_count": 0,
+    "candidate_artifact_read_count": 0,
+    "candidate_import_count": 0,
+    "candidate_call_count": 0,
+    "scientific_solver_run_count": 0,
+    "performance_timing_count": 0,
+    "official_performance_trial_count": 0
+  },
+  "nonclaims": [
+    "The first review, both maintenance attempts and both independent FAIL reviews remain immutable history.",
+    "This v3 repair has not passed a fresh independent review.",
+    "Only L4/P3 correctness has a reviewed numeric reference; P6, P12 and L6 remain unregistered and not run.",
+    "No Candidate was read, imported, called, evaluated or timed by this maintenance step.",
+    "No acceleration, scaling or newly tractable capability is established or authorized."
+  ]
+}

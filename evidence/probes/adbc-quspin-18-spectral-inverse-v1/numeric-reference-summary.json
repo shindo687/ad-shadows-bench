@@ -1,0 +1,1190 @@
+{
+  "array_inventory": {
+    "all_cluster_abs_total_sz": {
+      "dtype": "int16",
+      "shape": [
+        2220
+      ]
+    },
+    "all_cluster_excitation_energies_meV": {
+      "dtype": "float64",
+      "shape": [
+        2220
+      ]
+    },
+    "all_cluster_excitation_energy_gradients": {
+      "dtype": "float64",
+      "shape": [
+        3,
+        2220
+      ]
+    },
+    "all_cluster_external_gap_meV": {
+      "dtype": "float64",
+      "shape": [
+        2220
+      ]
+    },
+    "all_cluster_multiplicity": {
+      "dtype": "int8",
+      "shape": [
+        2220
+      ]
+    },
+    "all_cluster_raising_weight_gradients": {
+      "dtype": "float64",
+      "shape": [
+        3,
+        4,
+        2220
+      ]
+    },
+    "all_cluster_raising_weights": {
+      "dtype": "float64",
+      "shape": [
+        4,
+        2220
+      ]
+    },
+    "all_cluster_sector_rank": {
+      "dtype": "int32",
+      "shape": [
+        2220
+      ]
+    },
+    "all_cluster_total_sz_label_count": {
+      "dtype": "int8",
+      "shape": [
+        2220
+      ]
+    },
+    "all_cluster_total_sz_labels": {
+      "dtype": "int16",
+      "shape": [
+        2220,
+        2
+      ]
+    },
+    "broadened_profile_gradients": {
+      "dtype": "float64",
+      "shape": [
+        3,
+        4,
+        5501
+      ]
+    },
+    "broadened_profiles": {
+      "dtype": "float64",
+      "shape": [
+        4,
+        5501
+      ]
+    },
+    "candidate_accessed": {
+      "dtype": "bool",
+      "shape": []
+    },
+    "candidate_call_count": {
+      "dtype": "int32",
+      "shape": []
+    },
+    "checker_sha256": {
+      "dtype": "<U64",
+      "shape": []
+    },
+    "cluster_tolerance_meV": {
+      "dtype": "float64",
+      "shape": []
+    },
+    "complement_cluster_weight_sum_gradients": {
+      "dtype": "float64",
+      "shape": [
+        3,
+        4
+      ]
+    },
+    "complement_cluster_weight_sums": {
+      "dtype": "float64",
+      "shape": [
+        4
+      ]
+    },
+    "complete_observable_family_names": {
+      "dtype": "<U31",
+      "shape": [
+        6
+      ]
+    },
+    "complete_observable_jacobian": {
+      "dtype": "float64",
+      "shape": [
+        33142,
+        3
+      ]
+    },
+    "complete_observable_offsets": {
+      "dtype": "int32",
+      "shape": [
+        7
+      ]
+    },
+    "complete_observable_values": {
+      "dtype": "float64",
+      "shape": [
+        33142
+      ]
+    },
+    "domain_audit_ground_gaps_meV": {
+      "dtype": "float64",
+      "shape": [
+        125
+      ]
+    },
+    "domain_audit_parameter_points_meV": {
+      "dtype": "float64",
+      "shape": [
+        125,
+        3
+      ]
+    },
+    "domain_audit_passed": {
+      "dtype": "bool",
+      "shape": [
+        125
+      ]
+    },
+    "domain_audit_registered_external_gaps_meV": {
+      "dtype": "float64",
+      "shape": [
+        125
+      ]
+    },
+    "domain_audit_registered_maximum_excitation_meV": {
+      "dtype": "float64",
+      "shape": [
+        125
+      ]
+    },
+    "domain_audit_same_sector_minimum_gaps_meV": {
+      "dtype": "float64",
+      "shape": [
+        125
+      ]
+    },
+    "domain_audit_scaled_coordinates": {
+      "dtype": "float64",
+      "shape": [
+        125,
+        3
+      ]
+    },
+    "energy_feature_cluster_index": {
+      "dtype": "int16",
+      "shape": [
+        33
+      ]
+    },
+    "energy_feature_multiplier": {
+      "dtype": "float64",
+      "shape": [
+        33
+      ]
+    },
+    "energy_feature_trace_order": {
+      "dtype": "int8",
+      "shape": [
+        33
+      ]
+    },
+    "family_weights": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ]
+    },
+    "fd_complete_observable_analytic_directional": {
+      "dtype": "float64",
+      "shape": [
+        4,
+        33142
+      ]
+    },
+    "fd_complete_observable_five_point_directional": {
+      "dtype": "float64",
+      "shape": [
+        4,
+        8,
+        33142
+      ]
+    },
+    "fd_complete_relative_l2_errors": {
+      "dtype": "float64",
+      "shape": [
+        4,
+        8
+      ]
+    },
+    "fd_dimensionless_step_ladder": {
+      "dtype": "float64",
+      "shape": [
+        8
+      ]
+    },
+    "fd_directions_meV": {
+      "dtype": "float64",
+      "shape": [
+        4,
+        3
+      ]
+    },
+    "fd_directions_scaled": {
+      "dtype": "float64",
+      "shape": [
+        4,
+        3
+      ]
+    },
+    "fd_objective_feature_analytic_directional": {
+      "dtype": "float64",
+      "shape": [
+        4,
+        22109
+      ]
+    },
+    "fd_objective_feature_five_point_directional": {
+      "dtype": "float64",
+      "shape": [
+        4,
+        8,
+        22109
+      ]
+    },
+    "fd_objective_feature_max_abs_errors": {
+      "dtype": "float64",
+      "shape": [
+        4,
+        8
+      ]
+    },
+    "fd_objective_feature_relative_l2_errors": {
+      "dtype": "float64",
+      "shape": [
+        4,
+        8
+      ]
+    },
+    "fd_observable_family_directional_windows": {
+      "dtype": "float64",
+      "shape": [
+        6
+      ]
+    },
+    "fd_observable_family_jacobian_windows": {
+      "dtype": "float64",
+      "shape": [
+        6
+      ]
+    },
+    "fd_observable_family_max_abs_errors": {
+      "dtype": "float64",
+      "shape": [
+        4,
+        8,
+        6
+      ]
+    },
+    "fd_observable_family_relative_l2_errors": {
+      "dtype": "float64",
+      "shape": [
+        4,
+        8,
+        6
+      ]
+    },
+    "fd_registered_low_projector_analytic_directional": {
+      "dtype": "float64",
+      "shape": [
+        4,
+        764592
+      ]
+    },
+    "fd_registered_low_projector_five_point_sha256": {
+      "dtype": "<U64",
+      "shape": [
+        4,
+        8
+      ]
+    },
+    "fd_registered_low_projector_max_abs_errors": {
+      "dtype": "float64",
+      "shape": [
+        4,
+        8
+      ]
+    },
+    "fd_registered_low_projector_relative_l2_errors": {
+      "dtype": "float64",
+      "shape": [
+        4,
+        8
+      ]
+    },
+    "fd_registered_low_projector_selected_five_point_directional": {
+      "dtype": "float64",
+      "shape": [
+        4,
+        764592
+      ]
+    },
+    "fd_selected_step_indices": {
+      "dtype": "int16",
+      "shape": [
+        4
+      ]
+    },
+    "formal_performance_measurement_count": {
+      "dtype": "int32",
+      "shape": []
+    },
+    "formal_scaling_registration_count": {
+      "dtype": "int32",
+      "shape": []
+    },
+    "full_29_sector_matrix_scalar_count": {
+      "dtype": "int64",
+      "shape": []
+    },
+    "gaussian_fwhm_meV": {
+      "dtype": "float64",
+      "shape": []
+    },
+    "ground_energy_gradient": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ]
+    },
+    "ground_energy_meV": {
+      "dtype": "float64",
+      "shape": []
+    },
+    "ground_external_gap_meV": {
+      "dtype": "float64",
+      "shape": []
+    },
+    "ground_projector_Sz0": {
+      "dtype": "float64",
+      "shape": [
+        344,
+        344
+      ]
+    },
+    "ground_projector_gradient_Sz0": {
+      "dtype": "float64",
+      "shape": [
+        3,
+        344,
+        344
+      ]
+    },
+    "identifiability_family_singular_values": {
+      "dtype": "float64",
+      "shape": [
+        3,
+        3
+      ]
+    },
+    "identifiability_leave_one_out_singular_values": {
+      "dtype": "float64",
+      "shape": [
+        3,
+        3
+      ]
+    },
+    "identifiability_rank_threshold": {
+      "dtype": "float64",
+      "shape": []
+    },
+    "identifiability_scaled_column_angles_degrees": {
+      "dtype": "float64",
+      "shape": [
+        3,
+        3
+      ]
+    },
+    "identifiability_scaled_column_correlation": {
+      "dtype": "float64",
+      "shape": [
+        3,
+        3
+      ]
+    },
+    "identifiability_scaled_singular_values": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ]
+    },
+    "initial_objective_family_contributions": {
+      "dtype": "float64",
+      "shape": [
+        4,
+        3
+      ]
+    },
+    "initial_objective_gradients": {
+      "dtype": "float64",
+      "shape": [
+        4,
+        3
+      ]
+    },
+    "initial_objective_values": {
+      "dtype": "float64",
+      "shape": [
+        4
+      ]
+    },
+    "initial_points_meV": {
+      "dtype": "float64",
+      "shape": [
+        4,
+        3
+      ]
+    },
+    "low_cluster_indices": {
+      "dtype": "int32",
+      "shape": [
+        18
+      ]
+    },
+    "low_cluster_trace_invariant_gradients": {
+      "dtype": "float64",
+      "shape": [
+        3,
+        18,
+        2
+      ]
+    },
+    "low_cluster_trace_invariants": {
+      "dtype": "float64",
+      "shape": [
+        18,
+        2
+      ]
+    },
+    "low_cluster_trace_order_count": {
+      "dtype": "int8",
+      "shape": [
+        18
+      ]
+    },
+    "low_cluster_weight_multiplier": {
+      "dtype": "float64",
+      "shape": [
+        4,
+        18
+      ]
+    },
+    "manifest_sha256": {
+      "dtype": "<U64",
+      "shape": []
+    },
+    "non_target_gradient_verification_start_meV": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ]
+    },
+    "non_target_objective_analytic_scaled_directional": {
+      "dtype": "float64",
+      "shape": [
+        4
+      ]
+    },
+    "non_target_objective_five_point_scaled_directional": {
+      "dtype": "float64",
+      "shape": [
+        4
+      ]
+    },
+    "non_target_objective_gradient_window": {
+      "dtype": "float64",
+      "shape": []
+    },
+    "nonnegative_sector_matrix_scalar_count": {
+      "dtype": "int64",
+      "shape": []
+    },
+    "objective_feature_jacobian": {
+      "dtype": "float64",
+      "shape": [
+        22109,
+        3
+      ]
+    },
+    "objective_feature_offsets": {
+      "dtype": "int32",
+      "shape": [
+        4
+      ]
+    },
+    "objective_target_features": {
+      "dtype": "float64",
+      "shape": [
+        22109
+      ]
+    },
+    "omega_grid_meV": {
+      "dtype": "float64",
+      "shape": [
+        5501
+      ]
+    },
+    "parameter_bounds_meV": {
+      "dtype": "float64",
+      "shape": [
+        3,
+        2
+      ]
+    },
+    "parameter_half_widths_meV": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ]
+    },
+    "parameter_names": {
+      "dtype": "<U6",
+      "shape": [
+        3
+      ]
+    },
+    "problem_id": {
+      "dtype": "<U14",
+      "shape": []
+    },
+    "profile_multiplier": {
+      "dtype": "float64",
+      "shape": [
+        4,
+        5501
+      ]
+    },
+    "profile_source_cluster_count": {
+      "dtype": "int32",
+      "shape": []
+    },
+    "profile_uses_complement_weights": {
+      "dtype": "bool",
+      "shape": []
+    },
+    "raised_state_norm_gradients": {
+      "dtype": "float64",
+      "shape": [
+        3,
+        4
+      ]
+    },
+    "raised_state_norms": {
+      "dtype": "float64",
+      "shape": [
+        4
+      ]
+    },
+    "reference_module_sha256": {
+      "dtype": "<U64",
+      "shape": []
+    },
+    "registered_low_cluster_weight_sum_gradients": {
+      "dtype": "float64",
+      "shape": [
+        3,
+        4
+      ]
+    },
+    "registered_low_cluster_weight_sums": {
+      "dtype": "float64",
+      "shape": [
+        4
+      ]
+    },
+    "registered_low_projector_cluster_indices": {
+      "dtype": "int32",
+      "shape": [
+        18
+      ]
+    },
+    "registered_low_projector_packed_gradients": {
+      "dtype": "float64",
+      "shape": [
+        3,
+        764592
+      ]
+    },
+    "registered_low_projector_packed_offsets": {
+      "dtype": "int64",
+      "shape": [
+        19
+      ]
+    },
+    "registered_low_projector_packed_values": {
+      "dtype": "float64",
+      "shape": [
+        764592
+      ]
+    },
+    "registered_low_projector_representation": {
+      "dtype": "<U109",
+      "shape": []
+    },
+    "registered_low_projector_sector_dimensions": {
+      "dtype": "int32",
+      "shape": [
+        18
+      ]
+    },
+    "sector_dimensions": {
+      "dtype": "int32",
+      "shape": [
+        15
+      ]
+    },
+    "sector_parameter_matrix_sha256": {
+      "dtype": "<U64",
+      "shape": [
+        15,
+        3
+      ]
+    },
+    "sector_total_Sz": {
+      "dtype": "int16",
+      "shape": [
+        15
+      ]
+    },
+    "specification_sha256": {
+      "dtype": "<U64",
+      "shape": []
+    },
+    "theta_meV": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ]
+    },
+    "theta_star_meV": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ]
+    },
+    "weight_sum_rule_gradient_residuals": {
+      "dtype": "float64",
+      "shape": [
+        3,
+        4
+      ]
+    },
+    "weight_sum_rule_residuals": {
+      "dtype": "float64",
+      "shape": [
+        4
+      ]
+    },
+    "workflow_id": {
+      "dtype": "<U29",
+      "shape": []
+    },
+    "x_grid": {
+      "dtype": "float64",
+      "shape": [
+        5501
+      ]
+    }
+  },
+  "bindings": {
+    "archive": {
+      "path": "evidence/probes/adbc-quspin-18-spectral-inverse-v1/artifacts/l4-p3-numeric-reference.npz",
+      "sha256": "40b4efe2a9d97bf735220dcad588c8ea34419c217914aca039ecb4dc93f78eed"
+    },
+    "builder": {
+      "path": "tools/build_adbc_quspin_18_spectral_inverse_reference.py",
+      "sha256": "53220383a669ceb532abe56ed4a9f5546d4c2627429406da8e0eb8a39a0eb481"
+    },
+    "checker": {
+      "path": "tools/check_adbc_quspin_18_spectral_inverse_reference.py",
+      "sha256": "1238c0465da2ebae634ad40bdf4bab689f5e47add171d3f42db4652270bee94a"
+    },
+    "finite_difference_calibration": {
+      "path": "evidence/probes/adbc-quspin-18-spectral-inverse-v1/finite-difference-calibration.json",
+      "sha256": "cfa67a830ad2be24f48bdbf17b77bf51ec2ce8e9a2537a3c091cfb67f9fa986d"
+    },
+    "manifest": {
+      "path": "evidence/inputs/adbc-quspin-18-spectral-inverse-v1/target-manifest.json",
+      "sha256": "1b82ae03e73d803b1fb4e8510753c3d7a4290a61c4001af97f8b10bc37a2dd6d"
+    },
+    "reference_module": {
+      "path": "src/ad_shadows_bench/quspin_q18_spectral_inverse_reference.py",
+      "sha256": "2be38c6c60073e57f92948d17194951ce44e01f53203f94c4a1e0b85b4e97feb"
+    },
+    "specification": {
+      "path": "benchmark/adbc-quspin-18-spectral-inverse-v1.json",
+      "sha256": "7412163af092c5d3258181d4a98e9ea99aece257ccf9cbc6facdb9430eafe3b8"
+    }
+  },
+  "checker_identity_metadata_migration": {
+    "candidate_accessed": false,
+    "comparison_windows_changed": false,
+    "formal_performance_measurement_count": 0,
+    "migration_kind": "checker_identity_metadata_only",
+    "new_archive_sha256": "65d15b6201432bd281843bfe99392ad599bf2287a8fcc370df28159c00786373",
+    "new_checker_sha256": "49213b2255dc9df44df214ade81ee3299a96c79283dc2944aa51730dda406b41",
+    "non_checker_array_count": 114,
+    "non_checker_array_inventory_sha256": "bae446db85dc07258598f9feb38344331525c262c41238940ef93e3e4efeb07c",
+    "non_checker_arrays_unchanged": true,
+    "old_archive_sha256": "ebfd21519c6e187d60b9cd44e3c9a6e7ca06208beff2846c42a695b239b38e58",
+    "old_checker_sha256": "4b68fa53f0412a72efbcc598b71efdcd27ddee807ec1054e0416dd18ac2cdb6b",
+    "scientific_expected_values_changed": false
+  },
+  "checker_identity_metadata_migration_r3": {
+    "candidate_accessed": false,
+    "checker_dtype_unchanged": true,
+    "checker_shape_unchanged": true,
+    "comparison_windows_changed": false,
+    "formal_performance_measurement_count": 0,
+    "migration_kind": "checker_identity_metadata_only",
+    "new_archive_sha256": "40b4efe2a9d97bf735220dcad588c8ea34419c217914aca039ecb4dc93f78eed",
+    "new_checker_sha256": "1238c0465da2ebae634ad40bdf4bab689f5e47add171d3f42db4652270bee94a",
+    "non_checker_array_count": 114,
+    "non_checker_array_inventory_sha256": "bae446db85dc07258598f9feb38344331525c262c41238940ef93e3e4efeb07c",
+    "non_checker_array_member_bytes_unchanged": true,
+    "non_checker_array_raw_bytes_unchanged": true,
+    "non_checker_array_shapes_unchanged": true,
+    "non_checker_array_dtypes_unchanged": true,
+    "non_checker_arrays_unchanged": true,
+    "old_archive_sha256": "65d15b6201432bd281843bfe99392ad599bf2287a8fcc370df28159c00786373",
+    "old_checker_sha256": "49213b2255dc9df44df214ade81ee3299a96c79283dc2944aa51730dda406b41",
+    "scientific_expected_values_changed": false
+  },
+  "candidate_accessed": false,
+  "candidate_call_count": 0,
+  "candidate_independent_comparison_windows": {
+    "all_cluster_abs_total_sz": 0.0,
+    "all_cluster_excitation_energies_meV": 5.623341214172619e-13,
+    "all_cluster_excitation_energy_gradients": 0.0003231751299903607,
+    "all_cluster_external_gap_meV": 5.623341214172619e-13,
+    "all_cluster_multiplicity": 0.0,
+    "all_cluster_raising_weight_gradients": 0.0051997541916648515,
+    "all_cluster_raising_weights": 5.0924882089020684e-09,
+    "all_cluster_sector_rank": 0.0,
+    "all_cluster_total_sz_label_count": 0.0,
+    "all_cluster_total_sz_labels": 0.0,
+    "broadened_profile_gradients": 2.2682051348965615,
+    "broadened_profiles": 1.1101656127721071e-07,
+    "candidate_accessed": 0.0,
+    "candidate_call_count": 0.0,
+    "checker_sha256": 0.0,
+    "cluster_tolerance_meV": 0.0,
+    "complement_cluster_weight_sum_gradients": 0.006602435789204719,
+    "complement_cluster_weight_sums": 5.0924882089020684e-09,
+    "complete_observable_family_names": 0.0,
+    "complete_observable_jacobian": 2.2682051348965615,
+    "complete_observable_offsets": 0.0,
+    "complete_observable_values": 1.1101656127721071e-07,
+    "domain_audit_ground_gaps_meV": 0.0,
+    "domain_audit_parameter_points_meV": 0.0,
+    "domain_audit_passed": 0.0,
+    "domain_audit_registered_external_gaps_meV": 0.0,
+    "domain_audit_registered_maximum_excitation_meV": 0.0,
+    "domain_audit_same_sector_minimum_gaps_meV": 0.0,
+    "domain_audit_scaled_coordinates": 0.0,
+    "energy_feature_cluster_index": 0.0,
+    "energy_feature_multiplier": 0.0,
+    "energy_feature_trace_order": 0.0,
+    "family_weights": 0.0,
+    "fd_complete_observable_analytic_directional": 0.0,
+    "fd_complete_observable_five_point_directional": 0.0,
+    "fd_complete_relative_l2_errors": 0.0,
+    "fd_dimensionless_step_ladder": 0.0,
+    "fd_directions_meV": 0.0,
+    "fd_directions_scaled": 0.0,
+    "fd_objective_feature_analytic_directional": 0.0,
+    "fd_objective_feature_five_point_directional": 0.0,
+    "fd_objective_feature_max_abs_errors": 0.0,
+    "fd_objective_feature_relative_l2_errors": 0.0,
+    "fd_observable_family_directional_windows": 0.0,
+    "fd_observable_family_jacobian_windows": 0.0,
+    "fd_observable_family_max_abs_errors": 0.0,
+    "fd_observable_family_relative_l2_errors": 0.0,
+    "fd_registered_low_projector_analytic_directional": 0.0,
+    "fd_registered_low_projector_five_point_sha256": 0.0,
+    "fd_registered_low_projector_max_abs_errors": 0.0,
+    "fd_registered_low_projector_relative_l2_errors": 0.0,
+    "fd_registered_low_projector_selected_five_point_directional": 0.0,
+    "fd_selected_step_indices": 0.0,
+    "formal_performance_measurement_count": 0.0,
+    "formal_scaling_registration_count": 0.0,
+    "full_29_sector_matrix_scalar_count": 0.0,
+    "gaussian_fwhm_meV": 0.0,
+    "ground_energy_gradient": 7.723885767085825e-08,
+    "ground_energy_meV": 1.6913105889998014e-13,
+    "ground_external_gap_meV": 0.0,
+    "ground_projector_Sz0": 8.933132011890166e-14,
+    "ground_projector_gradient_Sz0": 4.558622468224527e-08,
+    "identifiability_family_singular_values": 0.0,
+    "identifiability_leave_one_out_singular_values": 0.0,
+    "identifiability_rank_threshold": 0.0,
+    "identifiability_scaled_column_angles_degrees": 0.0,
+    "identifiability_scaled_column_correlation": 0.0,
+    "identifiability_scaled_singular_values": 0.0,
+    "initial_objective_family_contributions": 0.0,
+    "initial_objective_gradients": 6.139906291724451e-08,
+    "initial_objective_values": 0.0,
+    "initial_points_meV": 0.0,
+    "low_cluster_indices": 0.0,
+    "low_cluster_trace_invariant_gradients": 4.947010596306756e-07,
+    "low_cluster_trace_invariants": 5.623341214172619e-13,
+    "low_cluster_trace_order_count": 0.0,
+    "low_cluster_weight_multiplier": 0.0,
+    "manifest_sha256": 0.0,
+    "non_target_gradient_verification_start_meV": 0.0,
+    "non_target_objective_analytic_scaled_directional": 0.0,
+    "non_target_objective_five_point_scaled_directional": 0.0,
+    "non_target_objective_gradient_window": 0.0,
+    "nonnegative_sector_matrix_scalar_count": 0.0,
+    "objective_feature_jacobian": 2.7262092583413278e-06,
+    "objective_feature_offsets": 0.0,
+    "objective_target_features": 1.1101656127721071e-07,
+    "omega_grid_meV": 0.0,
+    "parameter_bounds_meV": 0.0,
+    "parameter_half_widths_meV": 0.0,
+    "parameter_names": 0.0,
+    "problem_id": 0.0,
+    "profile_multiplier": 0.0,
+    "profile_source_cluster_count": 0.0,
+    "profile_uses_complement_weights": 0.0,
+    "raised_state_norm_gradients": 0.006602435789204719,
+    "raised_state_norms": 5.005858838558197e-09,
+    "reference_module_sha256": 0.0,
+    "registered_low_cluster_weight_sum_gradients": 0.0051997541916648515,
+    "registered_low_cluster_weight_sums": 5.0924882089020684e-09,
+    "registered_low_projector_cluster_indices": 0.0,
+    "registered_low_projector_packed_gradients": 4.558622468224527e-08,
+    "registered_low_projector_packed_offsets": 0.0,
+    "registered_low_projector_packed_values": 8.933132011890166e-14,
+    "registered_low_projector_representation": 0.0,
+    "registered_low_projector_sector_dimensions": 0.0,
+    "sector_dimensions": 0.0,
+    "sector_parameter_matrix_sha256": 0.0,
+    "sector_total_Sz": 0.0,
+    "specification_sha256": 0.0,
+    "theta_meV": 0.0,
+    "theta_star_meV": 0.0,
+    "weight_sum_rule_gradient_residuals": 0.006602435789204719,
+    "weight_sum_rule_residuals": 5.0924882089020684e-09,
+    "workflow_id": 0.0,
+    "x_grid": 0.0
+  },
+  "environment": {
+    "numpy": "2.3.3",
+    "python": "3.12.3",
+    "thread_environment_observed": {
+      "BLIS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    }
+  },
+  "excluded_execution": [
+    "L2_P3",
+    "L4_P6",
+    "L4_P12",
+    "L6_P3"
+  ],
+  "finite_difference": {
+    "candidate_accessed": false,
+    "coordinate_direction_count": 3,
+    "direction_count": 4,
+    "finite_difference_role": "correctness_only_not_performance_baseline",
+    "formal_performance_measurement_count": 0,
+    "mixed_direction_count": 1,
+    "non_target_initial_point_index": 0,
+    "non_target_objective_gradient_max_abs_error_in_scaled_directions": 1.9187207161638908e-13,
+    "non_target_objective_gradient_window": 6.139906291724451e-12,
+    "observable_family_directional_windows": {
+      "all_cluster_raising_weights": 5.199754191664852e-07,
+      "all_excitation_energies": 3.231751299903607e-08,
+      "complete_fixed_grid_profiles": 0.00022682051348965615,
+      "ground_energy": 7.723885767085825e-12,
+      "low_excitation_trace_invariants": 4.9470105963067557e-11,
+      "raised_state_norms": 8.926687193877569e-07
+    },
+    "observable_family_names": [
+      "ground_energy",
+      "all_excitation_energies",
+      "low_excitation_trace_invariants",
+      "all_cluster_raising_weights",
+      "raised_state_norms",
+      "complete_fixed_grid_profiles"
+    ],
+    "observable_family_windows": {
+      "all_cluster_raising_weights": 0.0051997541916648515,
+      "all_excitation_energies": 0.0003231751299903607,
+      "complete_fixed_grid_profiles": 2.2682051348965615,
+      "ground_energy": 7.723885767085825e-08,
+      "low_excitation_trace_invariants": 4.947010596306756e-07,
+      "raised_state_norms": 0.006602435789204719
+    },
+    "problem_id": "ADBC-QUSPIN-18",
+    "projector_receipt_family": {
+      "all_step_raw_values_recorded_as_sha256": true,
+      "directional_window": 8.79589413457782e-12,
+      "jacobian_window": 4.558622468224527e-08,
+      "packed_scalar_count": 764592,
+      "representation": "packed upper-triangle projectors in exact total-Sz blocks",
+      "selected_directional_max_abs_discrepancy": 2.7487169170555686e-13,
+      "selected_step_raw_values_saved": true,
+      "target_jacobian_shape": [
+        764592,
+        3
+      ]
+    },
+    "schema": "adbc-quspin-18-spectral-inverse-finite-difference-v1",
+    "scheme": "five_point_centered",
+    "selected_complete_relative_l2_errors": [
+      6.611467801315044e-10,
+      2.1755165015366762e-09,
+      3.831893578533003e-10,
+      5.817351527159424e-10
+    ],
+    "selected_dimensionless_steps": [
+      0.00625,
+      0.00625,
+      0.00625,
+      0.00625
+    ],
+    "selected_objective_feature_relative_l2_errors": [
+      4.3446738992956253e-10,
+      4.618304572798782e-10,
+      6.650691033873141e-10,
+      3.340506588570543e-10
+    ],
+    "selected_step_indices": [
+      5,
+      5,
+      5,
+      5
+    ],
+    "step_count": 8,
+    "target_zero_objective_gradient_used_as_evidence": false
+  },
+  "formal_performance_measurement_count": 0,
+  "formal_scaling_registration_count": 0,
+  "forward_crosscheck_passed": true,
+  "host_or_QuSpin_executed_by_this_step": false,
+  "identifiability": {
+    "column_angles_degrees": [
+      [
+        0.0,
+        0.9897847509034907,
+        140.95961075959863
+      ],
+      [
+        0.9897847509034907,
+        0.0,
+        141.5365460607739
+      ],
+      [
+        140.95961075959863,
+        141.5365460607739,
+        0.0
+      ]
+    ],
+    "complete_rank": 3,
+    "complete_singular_values": [
+      0.06419289723679958,
+      0.015641319008118524,
+      0.00040182582195689146
+    ],
+    "condition_number": 159.75304156457696,
+    "global_identifiability_claimed": false,
+    "individual_family_ranks": [
+      3,
+      2,
+      3
+    ],
+    "leave_one_family_out_ranks": [
+      3,
+      3,
+      3
+    ],
+    "locally_identifiable": true,
+    "rank_threshold": 3.151347549597898e-13,
+    "scaled_parameter_half_widths_meV": [
+      0.0002,
+      0.0001,
+      0.0001
+    ]
+  },
+  "internal_science_checks": {
+    "candidate_accessed": false,
+    "checks": {
+      "K_excitation_trace_invariants": {
+        "gradient_max_abs_error": 0.0,
+        "ground_energy_derivative_required": true,
+        "passed": true,
+        "value_max_abs_error": 0.0
+      },
+      "all_numeric_arrays_finite": {
+        "nonfinite_arrays": [],
+        "numeric_status": "finite",
+        "passed": true
+      },
+      "cluster_multiplicity_and_total_Sz": {
+        "cluster_count": 2220,
+        "passed": true,
+        "state_count_with_multiplicity": 4096
+      },
+      "complete_observable_recomputation": {
+        "jacobian_max_abs_error": 0.0,
+        "metadata_passed": true,
+        "observable_count": 33142,
+        "passed": true,
+        "value_max_abs_error": 0.0
+      },
+      "complete_unit_peak_height_Gaussian_profiles": {
+        "gradient_max_abs_error": 0.0,
+        "maximum_omitted_tail_contribution_if_low_only": 0.0,
+        "passed": true,
+        "unit_peak_height": true,
+        "uses_all_2220_clusters": true,
+        "value_max_abs_error": 0.0
+      },
+      "fixed_grid_and_fwhm": {
+        "current_J1_used_for_scale": false,
+        "maximum_abs_error": 0.0,
+        "passed": true
+      },
+      "forbidden_column_outputs_absent": {
+        "forbidden": [],
+        "passed": true
+      },
+      "full_spectrum_weight_sum_rules": {
+        "gradient_max_abs_error": 5.709352990379557e-10,
+        "low_energy_sum_is_full_norm": false,
+        "minimum_complement_weight": 0.7370707053456158,
+        "passed": true,
+        "value_max_abs_error": 1.0913936421275139e-11
+      },
+      "ground_projector_and_response": {
+        "arbitrary_ground_state_sign_is_an_output": false,
+        "ground_energy_gradient_max_abs_error": 2.842170943040401e-14,
+        "passed": true,
+        "projector_gradient_max_abs_error": 1.0247011572595e-14,
+        "projector_value_max_abs_error": 5.434021288497348e-16
+      },
+      "objective_feature_recomputation": {
+        "jacobian_max_abs_error": 0.0,
+        "passed": true,
+        "target_scalar_gradient_is_sufficient_evidence": false,
+        "value_max_abs_error": 0.0
+      },
+      "registered_low_cluster_identity": {
+        "cluster_count": 18,
+        "passed": true,
+        "state_count_with_multiplicity": 33
+      },
+      "registered_low_projector_receipt_and_response": {
+        "arbitrary_within_cluster_columns_saved": false,
+        "excitation_gradient_max_abs_error": 2.842170943040401e-14,
+        "full_space_partner_rule": "spin inversion plus registered multiplicity",
+        "gradient_max_abs_error": 2.5757174171303632e-14,
+        "ground_projector_receipt_max_abs_error": 0.0,
+        "ground_projector_receipt_status": "finite",
+        "metadata_passed": true,
+        "packed_scalar_count": 764592,
+        "passed": true,
+        "registered_projector_count": 18,
+        "value_max_abs_error": 2.791603753715677e-15,
+        "value_status": "finite"
+      },
+      "required_arrays_present": {
+        "missing": [],
+        "passed": true
+      }
+    },
+    "passed": true
+  },
+  "negative_mutation_count": 7,
+  "negative_mutations_passed": true,
+  "nonclaims": [
+    "This construction did not read or run any Candidate.",
+    "This construction did not perform a formal performance measurement.",
+    "The 125-point parameter-box audit is numerical evidence, not a continuous-box proof.",
+    "L2/P3, L4/P6, L4/P12, and L6/P3 were not executed or registered.",
+    "The construction-derived comparison windows require independent numeric review before release.",
+    "Local rank three does not prove global uniqueness of the inverse solution."
+  ],
+  "parameter_domain_audit": {
+    "all_points_passed": true,
+    "candidate_accessed": false,
+    "continuous_box_proof_claimed": false,
+    "independent_numeric_review_required": true,
+    "maximum_registered_excitation_meV": 0.5518755894545975,
+    "minimum_ground_gap_meV": 0.011512753710517742,
+    "minimum_registered_external_gap_meV": 0.0003071625723949367,
+    "minimum_same_sector_gap_meV": 9.556695190759967e-08,
+    "point_count": 125,
+    "problem_id": "ADBC-QUSPIN-18",
+    "registered_order_changed_point_count": 0,
+    "registered_outside_fixed_grid_point_count": 0,
+    "schema": "adbc-quspin-18-spectral-inverse-domain-audit-v1"
+  },
+  "performance_timing_performed": false,
+  "problem_id": "ADBC-QUSPIN-18",
+  "readiness": {
+    "independent_numeric_review": "pending",
+    "numeric_reference_constructed": true,
+    "performance_release_ready": false
+  },
+  "registered_execution_scale": "L4_P3",
+  "schema": "adbc-quspin-18-spectral-inverse-numeric-reference-v1",
+  "scientific_counts": {
+    "Hilbert_dimension": 4096,
+    "all_cluster_count": 2220,
+    "analytic_parameter_derivative_count": 3,
+    "complete_observable_count": 33142,
+    "complete_scientific_value_count_including_projectors": 797734,
+    "maximum_sector_dimension": 344,
+    "objective_feature_count": 22109,
+    "profile_point_count_per_curve": 5501,
+    "raising_order_count": 4,
+    "registered_low_cluster_count": 18,
+    "registered_low_projector_packed_scalar_count": 764592,
+    "registered_low_state_count_with_multiplicity": 33,
+    "total_Sz_sector_count": 29
+  },
+  "target_science": {
+    "E_scale_star_meV": 0.101,
+    "complete_Hamiltonian_and_4096_absolute_eigenvalue_receipts": "content-bound existing QuSpin 1.0.1 and independent Kronecker archives",
+    "full_spectrum_weight_sum_rule_gradient_max_abs_residual": 5.709352990379557e-10,
+    "full_spectrum_weight_sum_rule_max_abs_residual": 1.0913936421275139e-11,
+    "gaussian_convention": "unit_peak_height_exp_minus_half_delta_over_sigma_squared",
+    "gaussian_fwhm_meV": 0.00202,
+    "low_energy_weight_sum_is_full_norm": false,
+    "profile_source_cluster_count": 2220,
+    "registered_low_projector_receipt_representation": "upper_triangle_of_nonnegative_total_Sz_representative;spin_inversion_partner_included_by_cluster_multiplicity",
+    "target_ground_energy_meV": -2.975385054057531,
+    "target_ground_gap_meV": 0.011537539809370667,
+    "target_registered_minimum_external_gap_meV": 0.001845388488606936,
+    "theta_star_meV": [
+      -0.101,
+      0.021,
+      0.05
+    ]
+  },
+  "workflow_id": "QUSPIN-WF-15-SPECTRAL-INVERSE"
+}

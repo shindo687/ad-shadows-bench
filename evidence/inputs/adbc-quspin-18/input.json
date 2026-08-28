@@ -1,0 +1,109 @@
+{
+  "schema": "adbc-quspin-paper-workflow-input-v1",
+  "problem_id": "ADBC-QUSPIN-18",
+  "workflow_id": "QUSPIN-WF-15",
+  "paper": {
+    "paper_id": "867751811367306091",
+    "title": "Spin and electronic excitations in 4f atomic chains on Au(111) substrates",
+    "doi": "10.1103/PhysRevB.108.085407",
+    "arxiv": "2212.08772v2",
+    "primary_source_url": "https://arxiv.org/abs/2212.08772",
+    "license": "CC BY 4.0 for arXiv v2",
+    "source_version_date": "2023-07-19",
+    "source_pdf_sha256": "a2d682114f478dff7422e483b903fcc27a4fe1440ee71bfcf8dd8aa224c0223f",
+    "source_tar_sha256": "5b1627cf2a5f59692ff5d12ad44321618b05bf674a003a8fdd9455706b55fc2a"
+  },
+  "host": {
+    "name": "QuSpin",
+    "version": "1.0.1",
+    "repository": "https://github.com/QuSpin/QuSpin",
+    "source_tag": "v1.0.1",
+    "source_commit": "f0a5bf4adeb84a12855760059ee20078d2aa0d63",
+    "source_tree": "ff0516a4ef8a97222c470569bc83a80d9a8f3cfb",
+    "license": "BSD-3-Clause"
+  },
+  "discovery": {
+    "wtn_workflow_id": "WF-1208",
+    "wtn_record_id": "wtn-workflow:workflow-paper:paper:sha256:c9e8ea141d1d2993688e5b4aa63f1eccb72e3aad5f21917431b3e66d5c204d29",
+    "wtn_source_revision": "1edd5457286de456533c3c09c9d1c9305c608cc2",
+    "wtn_projection": "b7c84f76fe6030d3d0af83be7d5f90d855f1208b131dbb9af7b600b8aa3038ff",
+    "lcm_lkm_role": "discovery and paper-identity cross-check only"
+  },
+  "parameters": {
+    "model": "open four-site spin-7/2 J1-J2 Heisenberg chain with easy-plane single-ion anisotropy",
+    "site_count": 4,
+    "spin": "7/2",
+    "boundary": "open",
+    "J1_meV": -0.101,
+    "J2_meV": 0.021,
+    "A_meV": 0.05,
+    "spectroscopy_site_zero_based": 0,
+    "successive_raising_orders": [1, 2, 3, 4],
+    "profile_energy_over_abs_J1": {
+      "minimum": 0.0,
+      "maximum": 5.5,
+      "point_count": 5501
+    },
+    "profile_gaussian_fwhm_over_abs_J1": 0.02
+  },
+  "scope": {
+    "producer": "full-space QuSpin exact diagonalization",
+    "consumer": "energy-level, total-Sz, and local spin-raising spectral-weight analysis",
+    "complete_scientific_output": "the complete two 4096 by 4096 Hamiltonians in a canonical product basis; all 4096 nearest-neighbor-isotropic and physical eigenvalues; excitation energies; resolved total-Sz values and variances; all four spectral-weight rows; and all four Gaussian-broadened profiles",
+    "excluded": [
+      "upstream VASP parameter generation",
+      "field scans not needed for the bounded zero-field subflow"
+    ]
+  },
+  "strict_reproduction": {
+    "definition_version": "adbc-quspin-18-strict-reproduction-v2",
+    "definition_status": "candidate-independent_paper_consumer_rule_refrozen_before_final_qualifying_execution",
+    "canonical_product_basis": {
+      "local_states": "m=S,S-1,...,-S",
+      "global_order": "lexicographic site order, equivalent to the row order of a left-to-right Kronecker product",
+      "dimension": 4096
+    },
+    "models": [
+      {
+        "name": "nearest_neighbor_isotropic",
+        "J1_meV": -0.101,
+        "J2_meV": 0.0,
+        "A_meV": 0.0
+      },
+      {
+        "name": "physical_zero_field",
+        "J1_meV": -0.101,
+        "J2_meV": 0.021,
+        "A_meV": 0.05
+      }
+    ],
+    "complete_matrix_comparison": {
+      "matrix_count": 2,
+      "dimension": 4096,
+      "element_count": 33554432,
+      "storage": "dense row-major float64 arrays compressed only for transport"
+    },
+    "spectrum_method": {
+      "host": "QuSpin full-space eigvalsh/eigh",
+      "independent": "NumPy Kronecker Hamiltonian followed by mathematically exact total-Sz block diagonalization whose blocks cover all 4096 product states",
+      "physical_degeneracy_rule": "within each numerically resolved energy cluster, diagonalize total Sz, sort by total Sz, and divide any remaining equal-energy/equal-Sz projector weight uniformly across that unresolved subspace"
+    },
+    "paper_consumers": {
+      "raising_orders": [1, 2, 3, 4],
+      "site_zero_based": 0,
+      "spectral_weights": "squared overlaps of successive local S-plus states with the complete physical eigensystem, made invariant under unresolved degeneracy by the projector rule",
+      "broadened_profiles": "four sums of unit-height Gaussians weighted by the unnormalized spectral weights, FWHM 0.02 times abs(J1), on the frozen 0 to 5.5 abs(J1) grid",
+      "paper_figure_3_combination": "divide each of the four broadened profiles by its corresponding raised-state norm and sum the four normalized profiles"
+    },
+    "comparison_contract": {
+      "host_process_count": 2,
+      "independent_process_count": 2,
+      "complete_matrix_element_comparison": true,
+      "complete_spectrum_comparison": true,
+      "complete_consumer_array_comparison": true,
+      "candidate_observations_may_change_definition_or_windows": false,
+      "independent_person_review_required": true
+    }
+  },
+  "candidate_accessed": false
+}

@@ -1,0 +1,169 @@
+{
+  "schema": "adbc-quspin-18-spectral-inverse-trust-independent-review-attempt-v1",
+  "problem_id": "ADBC-QUSPIN-18",
+  "workflow_id": "QUSPIN-WF-15-SPECTRAL-INVERSE",
+  "record_kind": "append_only_failed_independent_review_attempt",
+  "recorded_at_utc": "2026-08-28T04:27:36Z",
+  "append_only": true,
+  "review_target": {
+    "base_commit": "5003e1e8efdc6c430a4a7719eb6c6a47add00887",
+    "base_tree": "2759023f9a3f089737885139f33e9afeb6cc7f61",
+    "state": "uncommitted_first_trust_repair",
+    "candidate_accessed": false,
+    "candidate_call_count": 0,
+    "registered_scientific_construction_count": 0,
+    "formal_performance_measurement_count": 0,
+    "formal_scaling_registration_count": 0
+  },
+  "reviewed_file_identities": {
+    "specification": {
+      "path": "benchmark/adbc-quspin-18-spectral-inverse-v1.json",
+      "sha256": "7412163af092c5d3258181d4a98e9ea99aece257ccf9cbc6facdb9430eafe3b8"
+    },
+    "manifest": {
+      "path": "evidence/inputs/adbc-quspin-18-spectral-inverse-v1/target-manifest.json",
+      "sha256": "1b82ae03e73d803b1fb4e8510753c3d7a4290a61c4001af97f8b10bc37a2dd6d"
+    },
+    "summary": {
+      "path": "evidence/probes/adbc-quspin-18-spectral-inverse-v1/numeric-reference-summary.json",
+      "sha256": "35e52ae5ec772f7050f993bfb127bcb5d351c161565462a34cf77c94e50cb5db"
+    },
+    "finite_difference_calibration": {
+      "path": "evidence/probes/adbc-quspin-18-spectral-inverse-v1/finite-difference-calibration.json",
+      "sha256": "cfa67a830ad2be24f48bdbf17b77bf51ec2ce8e9a2537a3c091cfb67f9fa986d"
+    },
+    "reference": {
+      "path": "evidence/probes/adbc-quspin-18-spectral-inverse-v1/artifacts/l4-p3-numeric-reference.npz",
+      "sha256": "65d15b6201432bd281843bfe99392ad599bf2287a8fcc370df28159c00786373",
+      "size_bytes": 64027721,
+      "array_count": 115
+    },
+    "negative_mutations": {
+      "path": "evidence/probes/adbc-quspin-18-spectral-inverse-v1/negative-mutations.json",
+      "sha256": "851840ae22f744a7e2c5e3f0ca582a15a88fe8d63333fbbc15689d6e10a17eac"
+    },
+    "reference_module": {
+      "path": "src/ad_shadows_bench/quspin_q18_spectral_inverse_reference.py",
+      "sha256": "2be38c6c60073e57f92948d17194951ce44e01f53203f94c4a1e0b85b4e97feb"
+    },
+    "builder": {
+      "path": "tools/build_adbc_quspin_18_spectral_inverse_reference.py",
+      "sha256": "53220383a669ceb532abe56ed4a9f5546d4c2627429406da8e0eb8a39a0eb481"
+    },
+    "checker": {
+      "path": "tools/check_adbc_quspin_18_spectral_inverse_reference.py",
+      "sha256": "49213b2255dc9df44df214ade81ee3299a96c79283dc2944aa51730dda406b41"
+    },
+    "numeric_tests": {
+      "path": "tests/test_adbc_quspin_18_spectral_inverse_numeric_reference.py",
+      "sha256": "bd1d3c6ba51c72c8831a1e01978d8083f854fe4b4127f62670161920f5d3e26a"
+    },
+    "specification_tests": {
+      "path": "tests/test_adbc_quspin_18_spectral_inverse_spec.py",
+      "sha256": "6561275cef527fcb4c01064c4a98f990304b5212e54f988350833ee733662333"
+    }
+  },
+  "scientific_identity_migration_review": {
+    "old_reference_sha256": "ebfd21519c6e187d60b9cd44e3c9a6e7ca06208beff2846c42a695b239b38e58",
+    "new_reference_sha256": "65d15b6201432bd281843bfe99392ad599bf2287a8fcc370df28159c00786373",
+    "array_count": 115,
+    "only_changed_array": "checker_sha256",
+    "unchanged_array_count": 114,
+    "all_other_array_dtypes_shapes_and_bytes_equal": true,
+    "non_checker_array_inventory_sha256": "bae446db85dc07258598f9feb38344331525c262c41238940ef93e3e4efeb07c",
+    "comparison_windows_changed": false,
+    "scientific_expected_values_changed": false,
+    "verdict": "PASS"
+  },
+  "test_results": {
+    "directed_test_count": 68,
+    "directed_test_passed": 68,
+    "directed_test_failed": 0,
+    "formal_self_check": {
+      "passed": true,
+      "verified_cross_file_binding_count": 7,
+      "reference_identity_field_count": 10,
+      "internal_science_check_count": 13,
+      "array_comparison_count": 115,
+      "release_review_eligible": false,
+      "self_check_not_a_release_review": true
+    },
+    "strict_terminal_JSON": true,
+    "terminal_output_published_process_local_absolute_path": false
+  },
+  "fault_injection": {
+    "previously_accepted_attack_count": 4,
+    "previously_accepted_attacks_now_rejected": 4,
+    "new_attack_count": 31,
+    "new_attack_rejected_count": 26,
+    "new_attack_accepted_count": 5,
+    "temporary_attack_program_sha256": "c0193531daa11074c6de3c7013d0069b2e8de339fb583ccd05a6f18ad4b98094",
+    "accepted_invalid_inputs": [
+      {
+        "id": "external_mode_byte_identical_reference_copy",
+        "condition": "The observed file had different path and file identity but exactly the frozen reference SHA256.",
+        "exit_code": 0,
+        "checker_passed": true,
+        "reason": "External mode compared file identity only and did not reject equality of complete file bytes."
+      },
+      {
+        "id": "coordinated_summary_integer_zero_for_false",
+        "condition": "summary candidate_accessed used JSON integer zero instead of JSON false.",
+        "exit_code": 0,
+        "checker_passed": true,
+        "reason": "Python value equality treated integer zero as equal to false."
+      },
+      {
+        "id": "coordinated_summary_boolean_false_for_zero_count",
+        "condition": "summary candidate_call_count used JSON false instead of JSON integer zero.",
+        "exit_code": 0,
+        "checker_passed": true,
+        "reason": "Python value equality treated false as equal to integer zero."
+      },
+      {
+        "id": "coordinated_calibration_integer_zero_for_false",
+        "condition": "finite-difference calibration candidate_accessed used JSON integer zero instead of JSON false.",
+        "exit_code": 0,
+        "checker_passed": true,
+        "reason": "The calibration boundary did not require an exact JSON type."
+      },
+      {
+        "id": "coordinated_reference_integer_zero_for_false",
+        "condition": "reference candidate_accessed used an int8 scalar zero instead of a Boolean scalar false.",
+        "exit_code": 0,
+        "checker_passed": true,
+        "reason": "Reference identity validation checked shape and value but not the exact dtype."
+      }
+    ]
+  },
+  "additional_findings": {
+    "caller_pinned_authority_record_present": false,
+    "stable_same_open_file_snapshot_used_for_digest_and_parse": false,
+    "symbolic_link_rejected_before_read": false,
+    "stored_Q18_JSON_absolute_system_path_count": 3,
+    "summary_self_binding_cycle_found": false,
+    "observed_values_rewritten_as_expected_found": false
+  },
+  "verdict": {
+    "overall": "FAIL",
+    "scientific_expected_values_and_windows": "PASS",
+    "authority_and_identity_enforcement": "FAIL",
+    "candidate": "NOT_ACCESSED",
+    "performance": "NOT_RUN",
+    "release_status": "BLOCKED_PENDING_REPAIR_AND_FRESH_INDEPENDENT_REVIEW"
+  },
+  "required_repairs": [
+    "Reject an external observed file whose complete SHA256 equals the frozen reference SHA256, even when its path and file identity differ.",
+    "Require both exact type and exact value for every JSON boundary field.",
+    "Require exact scalar shape, dtype, and value for every reference NPZ identity field.",
+    "Hash and parse each authority and result from one stable opened byte snapshot; reject symbolic links and non-regular files.",
+    "Add a fixed authorization record and a formal caller that does not derive expected hashes from files being checked.",
+    "Add regression tests for all five accepted invalid inputs and concurrent path replacement."
+  ],
+  "nonclaims": [
+    "This failed review does not evaluate a Candidate.",
+    "This failed review does not run the registered scientific construction.",
+    "This failed review does not contain a performance or scaling measurement.",
+    "A passing frozen-reference self-check is not a release review."
+  ]
+}
