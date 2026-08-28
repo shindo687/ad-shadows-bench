@@ -14,6 +14,16 @@
     "tree": "6f7a7fb77dbdb95a46199f870ab896b54e98d331",
     "authority_rule": "current blobs at the exact source commit only"
   },
+  "historical_target_integration": {
+    "reviewed_source_commit": "dfa3c57e8c4d7bce02101b719b58e055df07fe8c",
+    "reviewed_source_tree": "4910ad03e71e0594890c9d0ee64c03bf1df4a07f",
+    "merge_commit": "246594e6fa9b31f1cba5048468d1a2d7f4c4b9ec",
+    "merge_parents": [
+      "cf681ed6d475362047438fb917071faf5d2031ef",
+      "dfa3c57e8c4d7bce02101b719b58e055df07fe8c"
+    ],
+    "merge_tree": "4910ad03e71e0594890c9d0ee64c03bf1df4a07f"
+  },
   "scope": {
     "allowlist_count": 39,
     "authority": "candidate-independent Q18 reviewed specification, L4/P3 numerical reference, and closed scale-feasibility status",
