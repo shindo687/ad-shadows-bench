@@ -4,8 +4,20 @@
 from __future__ import annotations
 
 import argparse
-import json
 from pathlib import Path
+import sys
+
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+sys.path.insert(0, str(ROOT))
+
+from replay_support import (  # noqa: E402
+    compare_reviewed_json,
+    dumps_strict,
+    load_json_strict,
+    verify_replay_environment,
+)
 
 import numpy as np
 import pandas as pd
@@ -13,19 +25,30 @@ import pvlib
 from pvlib import irradiance, location, pvsystem
 
 
-HERE = Path(__file__).resolve().parent
-EXPECTED_COMMIT = "8cc4e838298734b46067e40f00bc24ddb653e5ec"
-EXPECTED_TREE = "ae48415f1b371e61eb7c5b48e4aea611a9899b2b"
+FLOAT_ULP_BUDGETS = {
+    ("cases", "irradiance_transposition", "summer_ghi_sum"): 2,
+    ("cases", "irradiance_transposition", "summer_poa_sum"): 2,
+    ("cases", "irradiance_transposition", "summer_poa_to_ghi_ratio"): 2,
+    ("cases", "irradiance_transposition", "winter_ghi_sum"): 2,
+    ("cases", "irradiance_transposition", "winter_poa_sum"): 2,
+    ("cases", "irradiance_transposition", "winter_poa_to_ghi_ratio"): 2,
+    ("cases", "modelchain_temperature_variants", "faiman_ac_energy_wh"): 2,
+    ("cases", "modelchain_temperature_variants", "maximum_ac_difference_w"): 2,
+    (
+        "cases",
+        "modelchain_temperature_variants",
+        "maximum_cell_temperature_difference_c",
+    ): 2,
+    ("cases", "modelchain_temperature_variants", "sapm_ac_energy_wh"): 2,
+    ("cases", "singlediode_iv_curves", "i_sc", "*"): 2,
+    ("cases", "singlediode_iv_curves", "maximum_pmp_identity_error_w"): 2,
+    ("cases", "singlediode_iv_curves", "p_mp", "*"): 2,
+    ("cases", "singlediode_iv_curves", "v_oc", "*"): 2,
+}
 
 
-def check_identity() -> dict[str, str]:
-    if pvlib.__version__ != "0.15.2":
-        raise AssertionError("pinned original identity mismatch")
-    return {
-        "version": pvlib.__version__,
-        "source_commit_pin": EXPECTED_COMMIT,
-        "source_tree_pin": EXPECTED_TREE,
-    }
+def check_identity() -> dict[str, object]:
+    return verify_replay_environment(pvlib)
 
 
 def modelchain_temperature_variants() -> dict[str, float | int]:
@@ -159,25 +182,27 @@ def irradiance_transposition() -> dict[str, float | int]:
 
 
 def compare_expected(fresh: dict[str, object], expected_path: Path) -> None:
-    if not expected_path.exists():
-        return
-    expected = json.loads(expected_path.read_text())
-    for case_id in ("modelchain_temperature_variants", "singlediode_iv_curves", "irradiance_transposition"):
-        left = json.dumps(fresh["cases"][case_id], sort_keys=True)
-        right = json.dumps(expected["cases"][case_id], sort_keys=True)
-        if left != right:
-            raise AssertionError(f"fresh original output differs from frozen expected: {case_id}")
+    if not expected_path.is_file():
+        raise FileNotFoundError(f"frozen expected artifact is missing: {expected_path}")
+    expected = load_json_strict(expected_path)
+    compare_reviewed_json(fresh, expected, FLOAT_ULP_BUDGETS)
 
 
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--expected", type=Path, default=HERE / "expected.json")
-    parser.add_argument("--output", type=Path, default=HERE / "fresh-output.json")
+    parser.add_argument("--output", type=Path)
     args = parser.parse_args()
+    identity = check_identity()
     result = {
-        "schema_version": "pvlib-official-workflow-replay-v1",
+        "schema_version": "pvlib-official-workflow-replay-v2",
         "status": "PASS",
-        "source": check_identity(),
+        "source": identity["source"],
+        "comparison_policy": {
+            "floats": "only the reviewed case fields; finite binary64 values; maximum 2 ULP",
+            "integers_strings_booleans_and_structure": "exact",
+            "scope": "pinned original replay only; never a derivative or Candidate tolerance",
+        },
         "ground_truth_policy": "pinned original pvlib only; Candidate imports/calls are zero",
         "cases": {
             "modelchain_temperature_variants": modelchain_temperature_variants(),
@@ -187,8 +212,14 @@ def main() -> int:
         "candidate": {"imports": 0, "calls": 0},
     }
     compare_expected(result, args.expected)
-    args.output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
-    print(json.dumps({"status": "PASS", "case_ids": list(result["cases"]), "output": str(args.output)}, indent=2))
+    if args.output is not None:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(dumps_strict(result, indent=2, sort_keys=True) + "\n")
+    print(dumps_strict({
+        "status": "PASS",
+        "case_ids": list(result["cases"]),
+        "output": str(args.output) if args.output is not None else None,
+    }, indent=2, sort_keys=True))
     return 0
 
 

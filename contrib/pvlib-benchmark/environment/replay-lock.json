@@ -1,0 +1,78 @@
+{
+  "dependencies": {
+    "certifi": {
+      "artifact_sha256": "62f22742b58a1a33014a2b6b706588a8d7e2a88ae7bd1a6ebe8c992928483775",
+      "version": "2026.7.22"
+    },
+    "charset-normalizer": {
+      "artifact_sha256": "b9af956078716df40d985fb0dfeb2c2120c5ca92ba4ff4b388acfd01cdc14d08",
+      "version": "3.5.1"
+    },
+    "h5py": {
+      "artifact_sha256": "dfc21898ff025f1e8e67e194965a95a8d4754f452f83454538f98f8a3fcb207e",
+      "version": "3.16.0"
+    },
+    "idna": {
+      "artifact_sha256": "815e7be7a7806d54abb586dc943addc79e8b2ee16915059658cbeff4b1b43bf4",
+      "version": "3.19"
+    },
+    "numpy": {
+      "artifact_sha256": "3cdec01fa790a186d430433fdd4d4ffb70eed6f0eeb4bf05c8dbe2dce0a9bcb8",
+      "version": "2.5.2"
+    },
+    "pandas": {
+      "artifact_sha256": "d373ce03ffd84010ed9839fa73672a9c8256990532e158440c0085db7d914b34",
+      "version": "3.0.5"
+    },
+    "python-dateutil": {
+      "artifact_sha256": "a8b2bc7bffae282281c8140a97d3aa9c14da0b136dfe83f850eea9a5f7470427",
+      "version": "2.9.0.post0"
+    },
+    "pytz": {
+      "artifact_sha256": "dd95840dd199baea12d9cc096a1d452caa6596a1c1e4b5f3dbd1541855d5e815",
+      "version": "2026.3.post1"
+    },
+    "requests": {
+      "artifact_sha256": "2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0",
+      "version": "2.34.2"
+    },
+    "scipy": {
+      "artifact_sha256": "f55fa87b6c612ecd6b058f167c53231b1d14e412efe361d3d6e38b3631c73218",
+      "version": "1.18.1"
+    },
+    "six": {
+      "artifact_sha256": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274",
+      "version": "1.17.0"
+    },
+    "tzdata": {
+      "artifact_sha256": "dc096730c87af6cab1b171c9d532be840741ff5d459015e7f6947bd7d7e54931",
+      "version": "2026.3"
+    },
+    "urllib3": {
+      "artifact_sha256": "9fb4c81ebbb1ce9531cce37674bbc6f1360472bc18ca9a553ede278ef7276897",
+      "version": "2.7.0"
+    }
+  },
+  "platform": {
+    "implementation": "CPython",
+    "machine": "x86_64",
+    "python_major_minor": "3.12",
+    "system": "Linux"
+  },
+  "pvlib_source": {
+    "archive_sha256": "35609298c94f01e7bd0863ac72c9bd83d1e86cd56f73d005c8bca0cc6016e110",
+    "archive_url": "https://github.com/pvlib/pvlib-python/archive/8cc4e838298734b46067e40f00bc24ddb653e5ec.tar.gz",
+    "distribution_artifact_sha256": "42035b063cc692bc3ece9480246297ccf211c835f1151faa752acac9584f6bb5",
+    "module_sha256": {
+      "inverter.py": "78b25bc11905ffae65876da2dee455db5cdef4527860c139c8bf47a831cc2dd0",
+      "pvsystem.py": "668afd274e69dd4741854f643640fc5d9052b86feba1b94da7ecebbaccfef8f3",
+      "singlediode.py": "6b234389db9478a3170db48c141d226e70d1a87682ff0682a5e8bc6f64435d67"
+    },
+    "repo_url": "https://github.com/pvlib/pvlib-python.git",
+    "source_commit_pin": "8cc4e838298734b46067e40f00bc24ddb653e5ec",
+    "source_tree_pin": "ae48415f1b371e61eb7c5b48e4aea611a9899b2b",
+    "version": "0.15.2"
+  },
+  "requirements_sha256": "e3ffa5b3bfc5f3cc76e250bfdb4af001232deb4e227a4365e26f66d43a80bf69",
+  "schema_version": "pvlib-public-replay-lock-v1"
+}

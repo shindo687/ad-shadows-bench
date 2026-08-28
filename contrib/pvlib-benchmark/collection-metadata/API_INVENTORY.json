@@ -2915,10 +2915,10 @@
       "runtime_kind": "function"
     }
   ],
-  "schema_version": "pvlib-documented-api-inventory-v1",
+  "schema_version": "pvlib-documented-api-inventory-v2",
   "upstream": {
-    "commit": "8cc4e838298734b46067e40f00bc24ddb653e5ec",
-    "tree": "ae48415f1b371e61eb7c5b48e4aea611a9899b2b",
+    "source_commit_pin": "8cc4e838298734b46067e40f00bc24ddb653e5ec",
+    "source_tree_pin": "ae48415f1b371e61eb7c5b48e4aea611a9899b2b",
     "version": "0.15.2"
   }
 }

@@ -4,56 +4,49 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
-import json
 from pathlib import Path
 import statistics
+import sys
 import time
+
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+sys.path.insert(0, str(ROOT))
+
+from replay_support import (  # noqa: E402
+    dumps_strict,
+    load_json_strict,
+    sha256,
+    verify_replay_environment,
+)
 
 import numpy as np
 import pvlib
 from pvlib import pvsystem
 from pvlib.inverter import pvwatts as inverter_pvwatts
 from pvlib.singlediode import bishop88, estimate_voc
-import scipy
 
 
-HERE = Path(__file__).resolve().parent
 TASK_ROOT = HERE / "fixtures"
-EXPECTED_COMMIT = "8cc4e838298734b46067e40f00bc24ddb653e5ec"
-EXPECTED_TREE = "ae48415f1b371e61eb7c5b48e4aea611a9899b2b"
-EXPECTED_VERSION = "0.15.2"
 PARAMETER_ORDER = ["alpha_sc", "a_ref", "I_L_ref", "I_o_ref", "R_sh_ref", "R_s"]
 SCALES = np.asarray([2.0e-4, 2.0e-2, 1.0e-1, 1.0e-11, 5.0, 1.0e-2])
 FD_STEPS = (1.0e-2, 3.0e-3, 1.0e-3, 3.0e-4, 1.0e-4)
 
 
-def sha256(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as handle:
-        for block in iter(lambda: handle.read(1024 * 1024), b""):
-            digest.update(block)
-    return digest.hexdigest()
-
-
 def identity() -> dict[str, object]:
-    if pvlib.__version__ != EXPECTED_VERSION:
-        raise AssertionError("imported pvlib version mismatch")
-    package_root = Path(pvlib.__file__).resolve().parent
-    return {
-        "version": pvlib.__version__,
-        "source_commit_pin": EXPECTED_COMMIT,
-        "source_tree_pin": EXPECTED_TREE,
-        "package_root": str(package_root),
-        "module_sha256": {
-            name: sha256(package_root / name)
-            for name in ("pvsystem.py", "singlediode.py", "inverter.py")
-        },
-    }
+    return verify_replay_environment(pvlib)
 
 
 def fixture_inputs() -> tuple[np.ndarray, dict[str, object], dict[str, object]]:
-    fixture = json.loads((TASK_ROOT / "smoke_fixture.json").read_text())
+    provenance = load_json_strict(TASK_ROOT / "TASK_SEED_PROVENANCE.json")
+    if provenance["authority_status"] != "collection_local_public_seed_not_exact_task_source_mirror":
+        raise AssertionError("unexpected Task-seed authority status")
+    for record in provenance["collection_files"].values():
+        path = ROOT / record["path"]
+        if sha256(path) != record["sha256"]:
+            raise AssertionError(f"Task-seed collection hash mismatch: {path}")
+    fixture = load_json_strict(TASK_ROOT / "smoke_fixture.json")
     entry = fixture["entries"]["desoto_mpp_pvwatts_ac_energy"]
     constants = fixture["constants"]
     x = np.asarray(entry["diff_var"]["value"], dtype=np.float64)
@@ -188,14 +181,14 @@ def median_seconds(function, samples: int = 5) -> dict[str, float]:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--output", type=Path, default=HERE / "fresh-output.json")
+    parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    source = identity()
+    replay_identity = identity()
     x, family, constants = fixture_inputs()
     scalar = lambda parameters: host_value(parameters, family, constants)[0]
     value, invariants = host_value(x, family, constants)
-    published = json.loads(
-        (TASK_ROOT / "results/PUBLIC_SMOKE_HOST_RECEIPT.json").read_text()
+    published = load_json_strict(
+        TASK_ROOT / "results/PUBLIC_SMOKE_HOST_RECEIPT.json"
     )["value_wh"]
     if abs(value - published) > 5.0e-8:
         raise AssertionError(
@@ -229,20 +222,17 @@ def main() -> int:
     )
 
     result = {
-        "schema_version": "pvlib-original-task-entry-evidence-v1",
+        "schema_version": "pvlib-original-task-seed-evidence-v2",
         "status": "PASS",
         "ground_truth_policy": "pinned original pvlib only; Candidate imports and calls are zero",
-        "source": source,
-        "environment": {
-            "python": __import__("sys").version,
-            "numpy": np.__version__,
-            "scipy": scipy.__version__,
-        },
+        "source": replay_identity["source"],
+        "environment": replay_identity["environment"],
         "task": {
-            "task_commit": "75dc7765599b6e5083c465aa47044626dc5bbb4b",
+            "authority_status": "collection_local_public_seed_not_exact_task_source_mirror",
+            "claimed_task_source_commit_pin": "75dc7765599b6e5083c465aa47044626dc5bbb4b",
             "entry_id": "desoto_mpp_pvwatts_ac_energy",
-            "products_covered": ["value", "gradient", "jvp"],
-            "workflows_covered": [
+            "products_exercised_on_local_seed": ["value", "gradient", "jvp"],
+            "workflows_exercised_on_local_seed": [
                 "energy-yield-local-sensitivity",
                 "directional-parameter-sensitivity",
                 "degradation-state-energy-impact",
@@ -254,6 +244,10 @@ def main() -> int:
             "task_public_value_wh": published,
             "value_abs_error": abs(value - published),
             "value_tolerance_wh": 5.0e-8,
+            "value_tolerance_scope": (
+                "collection-local cross-stack host-receipt compatibility only; "
+                "not a derivative or Candidate tolerance"
+            ),
             "invariants": invariants,
             "sensitivity": sensitivity,
         },
@@ -278,15 +272,17 @@ def main() -> int:
             "jvp_calls": 0,
         },
     }
-    args.output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
-    print(json.dumps({
+    if args.output is not None:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(dumps_strict(result, indent=2, sort_keys=True) + "\n")
+    print(dumps_strict({
         "status": result["status"],
         "value_wh": value,
         "jvp": sensitivity["jvp"],
         "jvp_linearity_abs_error": sensitivity["jvp_linearity_abs_error"],
         "degraded_value_wh": degraded_value,
         "fd_workload_ratio": result["no_ad_baseline"]["fd_workload_ratio"],
-        "output": str(args.output),
+        "output": str(args.output) if args.output is not None else None,
     }, indent=2, sort_keys=True))
     return 0
 

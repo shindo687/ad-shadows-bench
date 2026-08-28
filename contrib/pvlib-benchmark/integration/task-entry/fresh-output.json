@@ -236,6 +236,7 @@
     },
     "task_public_value_wh": 6982.866892163303,
     "value_abs_error": 1.9963408703915775e-08,
+    "value_tolerance_scope": "collection-local cross-stack host-receipt compatibility only; not a derivative or Candidate tolerance",
     "value_tolerance_wh": 5e-08,
     "value_wh": 6982.866892183267
   },
@@ -504,28 +505,29 @@
     },
     "parameter_count": 6
   },
-  "schema_version": "pvlib-original-task-entry-evidence-v1",
+  "schema_version": "pvlib-original-task-seed-evidence-v2",
   "source": {
-    "commit": "8cc4e838298734b46067e40f00bc24ddb653e5ec",
     "module_sha256": {
       "inverter.py": "78b25bc11905ffae65876da2dee455db5cdef4527860c139c8bf47a831cc2dd0",
       "pvsystem.py": "668afd274e69dd4741854f643640fc5d9052b86feba1b94da7ecebbaccfef8f3",
       "singlediode.py": "6b234389db9478a3170db48c141d226e70d1a87682ff0682a5e8bc6f64435d67"
     },
     "package_root": "/home/hsh/code/ML/Matrix-lab/lcm-benchmark/software-tests/pvlib/upstream/pvlib",
-    "tree": "ae48415f1b371e61eb7c5b48e4aea611a9899b2b",
+    "source_commit_pin": "8cc4e838298734b46067e40f00bc24ddb653e5ec",
+    "source_tree_pin": "ae48415f1b371e61eb7c5b48e4aea611a9899b2b",
     "version": "0.15.2"
   },
   "status": "PASS",
   "task": {
+    "authority_status": "collection_local_public_seed_not_exact_task_source_mirror",
+    "claimed_task_source_commit_pin": "75dc7765599b6e5083c465aa47044626dc5bbb4b",
     "entry_id": "desoto_mpp_pvwatts_ac_energy",
-    "products_covered": [
+    "products_exercised_on_local_seed": [
       "value",
       "gradient",
       "jvp"
     ],
-    "task_commit": "75dc7765599b6e5083c465aa47044626dc5bbb4b",
-    "workflows_covered": [
+    "workflows_exercised_on_local_seed": [
       "energy-yield-local-sensitivity",
       "directional-parameter-sensitivity",
       "degradation-state-energy-impact"

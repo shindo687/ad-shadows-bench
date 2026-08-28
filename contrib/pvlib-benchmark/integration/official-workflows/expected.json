@@ -3,6 +3,11 @@
     "calls": 0,
     "imports": 0
   },
+  "comparison_policy": {
+    "floats": "only the reviewed case fields; finite binary64 values; maximum 2 ULP",
+    "integers_strings_booleans_and_structure": "exact",
+    "scope": "pinned original replay only; never a derivative or Candidate tolerance"
+  },
   "cases": {
     "irradiance_transposition": {
       "samples_per_day": 144,
@@ -50,10 +55,18 @@
     }
   },
   "ground_truth_policy": "pinned original pvlib only; Candidate imports/calls are zero",
-  "schema_version": "pvlib-official-workflow-replay-v1",
+  "schema_version": "pvlib-official-workflow-replay-v2",
   "source": {
-    "commit": "8cc4e838298734b46067e40f00bc24ddb653e5ec",
-    "tree": "ae48415f1b371e61eb7c5b48e4aea611a9899b2b",
+    "distribution_artifact_sha256": "42035b063cc692bc3ece9480246297ccf211c835f1151faa752acac9584f6bb5",
+    "module_sha256": {
+      "inverter.py": "78b25bc11905ffae65876da2dee455db5cdef4527860c139c8bf47a831cc2dd0",
+      "pvsystem.py": "668afd274e69dd4741854f643640fc5d9052b86feba1b94da7ecebbaccfef8f3",
+      "singlediode.py": "6b234389db9478a3170db48c141d226e70d1a87682ff0682a5e8bc6f64435d67"
+    },
+    "replay_lock_sha256": "b8b32bff6bb4abdb15064b98c87361e2180c1c8d8ed0964e5a60e6928e69b991",
+    "source_archive_sha256": "35609298c94f01e7bd0863ac72c9bd83d1e86cd56f73d005c8bca0cc6016e110",
+    "source_commit_pin": "8cc4e838298734b46067e40f00bc24ddb653e5ec",
+    "source_tree_pin": "ae48415f1b371e61eb7c5b48e4aea611a9899b2b",
     "version": "0.15.2"
   },
   "status": "PASS"

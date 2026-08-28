@@ -2084,21 +2084,23 @@
       "test_id": "pinned upstream pytest suite"
     }
   ],
-  "schema_version": "pvlib-original-api-coverage-ledger-v1",
+  "schema_version": "pvlib-original-api-coverage-ledger-v2",
   "status": "PASS",
-  "task_required": {
-    "direct_coverage": "1/1",
+  "task_shaped_seed": {
+    "authority_status": "collection_local_public_seed_not_exact_task_source_mirror",
+    "entry_shapes_exercised_on_local_seed": "1/1",
     "entry_ids": [
       "desoto_mpp_pvwatts_ac_energy"
     ],
-    "product_coverage": "3/3",
+    "products_exercised_on_local_seed": "3/3",
+    "nonclaim": "Exact Task source paths and a source-to-copy receipt were unavailable; these counts are not authoritative Task coverage.",
     "required_products": [
       "value",
       "gradient",
       "jvp"
     ],
     "test_id": "integration/task-entry/runtests.py",
-    "workflow_coverage": "3/3",
+    "workflows_exercised_on_local_seed": "3/3",
     "workflow_ids": [
       "energy-yield-local-sensitivity",
       "directional-parameter-sensitivity",
@@ -2107,8 +2109,8 @@
   },
   "uncovered_api_ids": [],
   "upstream": {
-    "commit": "8cc4e838298734b46067e40f00bc24ddb653e5ec",
-    "tree": "ae48415f1b371e61eb7c5b48e4aea611a9899b2b",
+    "source_commit_pin": "8cc4e838298734b46067e40f00bc24ddb653e5ec",
+    "source_tree_pin": "ae48415f1b371e61eb7c5b48e4aea611a9899b2b",
     "version": "0.15.2"
   }
 }

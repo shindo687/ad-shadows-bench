@@ -1,25 +1,45 @@
-# pvlib candidate-independent tests
+# pvlib Candidate-independent public replays
 
-This directory contains the original-software test material collected before
-the AD package interface was chosen.  It was added on branch `Lm` so that the
-new open-design implementation can be checked against research-facing inputs
-and independent reference results.
+This directory contains original-pvlib material collected before an AD package
+interface was selected. Candidate imports and calls are zero.
 
-- `integration/` contains multi-step numerical workflows and assertions.
-- `paper/`, when populated, contains executable paper or public-project cases,
-  their runnable code, required input data, saved original-software results,
-  and case-level scope statements.  Source-only candidates without a runner
-  are not included in this delivery.
-- `environment/` contains dependency manifests only; virtual environments and
-  caches are intentionally excluded.
-- `collection-metadata/` records the original software pin and coverage audit.
+- `integration/official-workflows/` contains three bounded transformations of
+  exact pvlib official examples, with upstream path/blob/URL bindings,
+  transformation notes, and BSD-3-Clause attribution.
+- `integration/task-entry/` contains a Task-shaped collection-local public
+  seed. Exact Task source paths were unavailable in the delivered boundary, so
+  this is explicitly not claimed as an authoritative Task-source mirror or as
+  Task coverage.
+- `environment/` contains a reviewed CPython 3.12/Linux x86_64 replay lock,
+  hash-constrained dependencies, and the pinned pvlib source-archive hash.
+- `collection-metadata/` preserves the earlier collection and coverage audit;
+  those historical records require the larger, undelivered collection
+  workspace and are not advertised as runnable from this directory.
+- `paper/` records paper leads; there is no executable paper replay.
 
-Saved reference values were produced without importing or calling an AD
-candidate.  Do not infer full-paper or publication-scale reproduction from the
-directory name: each case README or source record states exactly what was run,
-what scale was used, and what remains unverified.  A candidate adapter may be
-added later, but it must not rewrite these original reference outputs.
+## Run the delivered public replays
 
-The current pvlib collection has runnable integration workflows, but none of
-its paper leads yet has an executable replay.  Accordingly, this branch does
-not claim a pvlib paper-reproduction test.
+From this directory, run:
+
+```bash
+./run_all.sh
+```
+
+The default bootstrap requires CPython 3.12 on Linux x86_64 and network access
+for hash-verified public artifacts. It creates the ignored
+`environment/.venv/`, verifies every dependency version, the pvlib source
+archive binding, and selected pvlib module hashes, then runs both self-contained
+replays. Fresh output goes to `environment/.venv/results/`; tracked
+`expected.json` and historical `fresh-output.json` files are never overwritten.
+
+To use a pre-provisioned exact environment, set `PYTHON_BIN`; the runners still
+reject wrong platform, dependency versions, pvlib version, module hashes,
+duplicate JSON keys, and non-finite JSON numbers.
+
+The official frozen-output protocol compares JSON structure, strings, integers,
+and booleans exactly. Only explicitly reviewed case float fields receive a
+maximum 2-ULP allowance on the pinned fresh-freeze stack. This is neither a
+derivative tolerance nor a Candidate acceptance tolerance.
+
+These public replays do not establish paper reproduction, AD correctness,
+Candidate performance, package acceptance, or coverage of pvlib as a whole.
