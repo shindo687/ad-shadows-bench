@@ -1,0 +1,188 @@
+{
+  "task_id": "ADCT-PVLIB-RESEARCH-V1",
+  "factory_name": "build_package",
+  "unknown_entry_sentinel": "not_a_pvlib_research_v1_entry",
+  "purpose": "Public legal interface fixture derived from a Tucson clear-sky sunlit window; it is not a grading configuration or derivative reference.",
+  "symbols": {
+    "P": 6,
+    "T": 8
+  },
+  "entries": {
+    "desoto_mpp_pvwatts_ac_energy": {
+      "constant_names": [
+        "effective_irradiance_w_m2",
+        "cell_temperature_c",
+        "step_weights_hours",
+        "module_count",
+        "inverter_pdc0_w",
+        "eg_ref_ev",
+        "degdt_per_k",
+        "irrad_ref_w_m2",
+        "temp_ref_c",
+        "eta_inv_nom",
+        "eta_inv_ref"
+      ],
+      "diff_var": {
+        "value": [
+          0.0045,
+          1.5,
+          9.5,
+          1e-10,
+          400.0,
+          0.35
+        ],
+        "shape": [
+          "P"
+        ],
+        "dtype": "float64",
+        "legality_basis": "Positive crystalline-silicon De Soto reference parameters in the exact frozen order; the public host replay confirms an interior MPP and positive unclipped AC branch for this fixture."
+      },
+      "required_products": [
+        "value",
+        "gradient",
+        "jvp"
+      ],
+      "product_inputs": {
+        "jvp": {
+          "tangent": {
+            "value": [
+              0.0002,
+              0.02,
+              0.1,
+              1e-11,
+              5.0,
+              0.01
+            ],
+            "shape": [
+              "P"
+            ],
+            "dtype": "float64",
+            "legality_basis": "Finite physically scaled packed tangent in the exact [alpha_sc, a_ref, I_L_ref, I_o_ref, R_sh_ref, R_s] order."
+          }
+        }
+      },
+      "expected_products": {
+        "value": {
+          "shape": [],
+          "dtype": "float64"
+        },
+        "gradient": {
+          "shape": [
+            "P"
+          ],
+          "dtype": "float64"
+        },
+        "jvp": {
+          "shape": [],
+          "dtype": "float64"
+        }
+      }
+    }
+  },
+  "constants": {
+    "effective_irradiance_w_m2": {
+      "value": [
+        251.53877618759088,
+        310.3779604784071,
+        369.4285489768757,
+        427.987533183399,
+        485.4771741267309,
+        541.4084564850381,
+        595.358014224081,
+        646.9532626182596
+      ],
+      "shape": [
+        "T"
+      ],
+      "dtype": "float64",
+      "legality_basis": "Pinned pvlib 0.15.2 Tucson Hay-Davies/Faiman preparation for 2025-06-21 07:30 through 09:15 local time; all points exceed the public open-domain irradiance margin."
+    },
+    "cell_temperature_c": {
+      "value": [
+        36.94672855875933,
+        38.86923261571705,
+        40.80409885097657,
+        42.73365510840069,
+        44.642446962932745,
+        46.516280419866966,
+        48.34162994566056,
+        50.10528632605887
+      ],
+      "shape": [
+        "T"
+      ],
+      "dtype": "float64",
+      "legality_basis": "Finite Faiman cell-temperature values with the same observable length as effective irradiance; the public fixture author asserts their positional co-alignment."
+    },
+    "step_weights_hours": {
+      "value": [
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "shape": [
+        "T"
+      ],
+      "dtype": "float64",
+      "legality_basis": "Strictly positive quarter-hour quadrature weights with the same observable length; the public fixture author asserts their positional correspondence."
+    },
+    "module_count": {
+      "value": 32.0,
+      "shape": [],
+      "dtype": "float64",
+      "legality_basis": "Exactly integral positive module count represented at the float64 adapter boundary."
+    },
+    "inverter_pdc0_w": {
+      "value": 15000.0,
+      "shape": [],
+      "dtype": "float64",
+      "legality_basis": "Positive inverter DC input limit; host replay confirms every raw AC point is below the corresponding pac0 ceiling."
+    },
+    "eg_ref_ev": {
+      "value": 1.121,
+      "shape": [],
+      "dtype": "float64",
+      "legality_basis": "Documented pvlib calcparams_desoto crystalline-silicon reference bandgap."
+    },
+    "degdt_per_k": {
+      "value": -0.0002677,
+      "shape": [],
+      "dtype": "float64",
+      "legality_basis": "Documented pvlib calcparams_desoto default temperature dependence for the selected reference-parameter convention."
+    },
+    "irrad_ref_w_m2": {
+      "value": 1000.0,
+      "shape": [],
+      "dtype": "float64",
+      "legality_basis": "Positive documented De Soto reference irradiance."
+    },
+    "temp_ref_c": {
+      "value": 25.0,
+      "shape": [],
+      "dtype": "float64",
+      "legality_basis": "Documented De Soto reference cell temperature."
+    },
+    "eta_inv_nom": {
+      "value": 0.96,
+      "shape": [],
+      "dtype": "float64",
+      "legality_basis": "Documented pvlib inverter.pvwatts nominal-efficiency default."
+    },
+    "eta_inv_ref": {
+      "value": 0.9637,
+      "shape": [],
+      "dtype": "float64",
+      "legality_basis": "Documented pvlib inverter.pvwatts reference-efficiency default."
+    }
+  },
+  "non_claims": [
+    "Smoke dimensions and values are unrelated to private grading configurations.",
+    "The fixture contains no reference gradient, JVP, tolerance, seed, timing target, or acceptance window.",
+    "Passing candidate sanity would establish interface mechanics only, not scientific correctness or package acceptance."
+  ]
+}

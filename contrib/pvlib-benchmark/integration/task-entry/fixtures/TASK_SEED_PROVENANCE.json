@@ -1,0 +1,22 @@
+{
+  "authority_status": "collection_local_public_seed_not_exact_task_source_mirror",
+  "collection_files": {
+    "fixture": {
+      "path": "integration/task-entry/fixtures/smoke_fixture.json",
+      "sha256": "8802a739b97ee31765b6c28d82d75d157c5415123492825b5646aabb82bb495d"
+    },
+    "host_receipt": {
+      "path": "integration/task-entry/fixtures/results/PUBLIC_SMOKE_HOST_RECEIPT.json",
+      "sha256": "c86b65672685105685ae5e7982cfe831d3680525f3153ce42442b71cd19525ab"
+    }
+  },
+  "claimed_task_identity": {
+    "repo": "matrixlab/sci-ad-shadows/adct-pvlib-research-v1",
+    "source_commit_pin": "75dc7765599b6e5083c465aa47044626dc5bbb4b",
+    "source_tree_pin": "65b046590b50ea8cf42c312eced88cb14f9b389c",
+    "task_id": "ADCT-PVLIB-RESEARCH-V1"
+  },
+  "exact_task_source_paths": null,
+  "nonclaim": "The delivered boundary does not contain the exact Task source tree or a receipt that binds these collection files to exact Task paths. The files are therefore a collection-local public seed, not an authoritative Task-source mirror.",
+  "schema_version": "pvlib-task-seed-provenance-v1"
+}

@@ -1,0 +1,2924 @@
+{
+  "classification_counts": {
+    "excluded_io": 53,
+    "excluded_namespace": 2,
+    "included_numerical": 234
+  },
+  "documented_api_total": 289,
+  "records": [
+    {
+      "api_id": "pvlib.albedo.inland_water_dvoracek",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/irradiance/other.rst"
+      ],
+      "resolved_module": "pvlib.albedo",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.atmosphere.alt2pres",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/airmass_atmospheric.rst"
+      ],
+      "resolved_module": "pvlib.atmosphere",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.atmosphere.angstrom_alpha",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/airmass_atmospheric.rst"
+      ],
+      "resolved_module": "pvlib.atmosphere",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.atmosphere.angstrom_aod_at_lambda",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/airmass_atmospheric.rst"
+      ],
+      "resolved_module": "pvlib.atmosphere",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.atmosphere.bird_hulstrom80_aod_bb",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/airmass_atmospheric.rst"
+      ],
+      "resolved_module": "pvlib.atmosphere",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.atmosphere.get_absolute_airmass",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/airmass_atmospheric.rst"
+      ],
+      "resolved_module": "pvlib.atmosphere",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.atmosphere.get_relative_airmass",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/airmass_atmospheric.rst"
+      ],
+      "resolved_module": "pvlib.atmosphere",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.atmosphere.gueymard94_pw",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/airmass_atmospheric.rst"
+      ],
+      "resolved_module": "pvlib.atmosphere",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.atmosphere.kasten96_lt",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/airmass_atmospheric.rst"
+      ],
+      "resolved_module": "pvlib.atmosphere",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.atmosphere.pres2alt",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/airmass_atmospheric.rst"
+      ],
+      "resolved_module": "pvlib.atmosphere",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.atmosphere.rh_from_tdew",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/airmass_atmospheric.rst"
+      ],
+      "resolved_module": "pvlib.atmosphere",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.atmosphere.tdew_from_rh",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/airmass_atmospheric.rst"
+      ],
+      "resolved_module": "pvlib.atmosphere",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.atmosphere.windspeed_powerlaw",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/airmass_atmospheric.rst"
+      ],
+      "resolved_module": "pvlib.atmosphere",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.bifacial.infinite_sheds.get_irradiance",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/bifacial.rst"
+      ],
+      "resolved_module": "pvlib.bifacial.infinite_sheds",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.bifacial.infinite_sheds.get_irradiance_poa",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/bifacial.rst"
+      ],
+      "resolved_module": "pvlib.bifacial.infinite_sheds",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.bifacial.power_mismatch_deline",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/bifacial.rst"
+      ],
+      "resolved_module": "pvlib.bifacial",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.bifacial.pvfactors.pvfactors_timeseries",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/bifacial.rst"
+      ],
+      "resolved_module": "pvlib.bifacial.pvfactors",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.bifacial.utils.vf_ground_sky_2d",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/bifacial.rst"
+      ],
+      "resolved_module": "pvlib.bifacial.utils",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.bifacial.utils.vf_ground_sky_2d_integ",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/bifacial.rst"
+      ],
+      "resolved_module": "pvlib.bifacial.utils",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.bifacial.utils.vf_row_ground_2d",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/bifacial.rst"
+      ],
+      "resolved_module": "pvlib.bifacial.utils",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.bifacial.utils.vf_row_ground_2d_integ",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/bifacial.rst"
+      ],
+      "resolved_module": "pvlib.bifacial.utils",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.bifacial.utils.vf_row_sky_2d",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/bifacial.rst"
+      ],
+      "resolved_module": "pvlib.bifacial.utils",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.bifacial.utils.vf_row_sky_2d_integ",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/bifacial.rst"
+      ],
+      "resolved_module": "pvlib.bifacial.utils",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.clearsky.bird",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/clearsky.rst"
+      ],
+      "resolved_module": "pvlib.clearsky",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.clearsky.detect_clearsky",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/clearsky.rst"
+      ],
+      "resolved_module": "pvlib.clearsky",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.clearsky.haurwitz",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/clearsky.rst"
+      ],
+      "resolved_module": "pvlib.clearsky",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.clearsky.ineichen",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/clearsky.rst"
+      ],
+      "resolved_module": "pvlib.clearsky",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.clearsky.lookup_linke_turbidity",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/clearsky.rst"
+      ],
+      "resolved_module": "pvlib.clearsky",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.clearsky.simplified_solis",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/clearsky.rst"
+      ],
+      "resolved_module": "pvlib.clearsky",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iam.ashrae",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/iam.rst"
+      ],
+      "resolved_module": "pvlib.iam",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iam.convert",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/iam.rst"
+      ],
+      "resolved_module": "pvlib.iam",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iam.fit",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/iam.rst"
+      ],
+      "resolved_module": "pvlib.iam",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iam.interp",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/iam.rst"
+      ],
+      "resolved_module": "pvlib.iam",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iam.marion_diffuse",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/iam.rst"
+      ],
+      "resolved_module": "pvlib.iam",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iam.marion_integrate",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/iam.rst"
+      ],
+      "resolved_module": "pvlib.iam",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iam.martin_ruiz",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/iam.rst"
+      ],
+      "resolved_module": "pvlib.iam",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iam.martin_ruiz_diffuse",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/iam.rst"
+      ],
+      "resolved_module": "pvlib.iam",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iam.physical",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/iam.rst"
+      ],
+      "resolved_module": "pvlib.iam",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iam.sapm",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/iam.rst"
+      ],
+      "resolved_module": "pvlib.iam",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iam.schlick",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/iam.rst"
+      ],
+      "resolved_module": "pvlib.iam",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iam.schlick_diffuse",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/iam.rst"
+      ],
+      "resolved_module": "pvlib.iam",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.inverter.adr",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/inverter.rst"
+      ],
+      "resolved_module": "pvlib.inverter",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.inverter.fit_sandia",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/inverter.rst"
+      ],
+      "resolved_module": "pvlib.inverter",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.inverter.pvwatts",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/inverter.rst",
+        "upstream/docs/sphinx/source/reference/pv_modeling/system_models.rst"
+      ],
+      "resolved_module": "pvlib.inverter",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.inverter.pvwatts_multi",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/inverter.rst"
+      ],
+      "resolved_module": "pvlib.inverter",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.inverter.sandia",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/inverter.rst",
+        "upstream/docs/sphinx/source/reference/pv_modeling/system_models.rst"
+      ],
+      "resolved_module": "pvlib.inverter",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.inverter.sandia_multi",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/inverter.rst"
+      ],
+      "resolved_module": "pvlib.inverter",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iotools.get_acis_available_stations",
+      "classification": "excluded_io",
+      "classification_reason": "network or file I/O surface",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/iotools.rst"
+      ],
+      "resolved_module": "pvlib.iotools",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iotools.get_acis_mpe",
+      "classification": "excluded_io",
+      "classification_reason": "network or file I/O surface",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/iotools.rst"
+      ],
+      "resolved_module": "pvlib.iotools",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iotools.get_acis_nrcc",
+      "classification": "excluded_io",
+      "classification_reason": "network or file I/O surface",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/iotools.rst"
+      ],
+      "resolved_module": "pvlib.iotools",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iotools.get_acis_prism",
+      "classification": "excluded_io",
+      "classification_reason": "network or file I/O surface",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/iotools.rst"
+      ],
+      "resolved_module": "pvlib.iotools",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iotools.get_acis_station_data",
+      "classification": "excluded_io",
+      "classification_reason": "network or file I/O surface",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/iotools.rst"
+      ],
+      "resolved_module": "pvlib.iotools",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iotools.get_bsrn",
+      "classification": "excluded_io",
+      "classification_reason": "network or file I/O surface",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/iotools.rst"
+      ],
+      "resolved_module": "pvlib.iotools",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iotools.get_cams",
+      "classification": "excluded_io",
+      "classification_reason": "network or file I/O surface",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/iotools.rst"
+      ],
+      "resolved_module": "pvlib.iotools",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iotools.get_era5",
+      "classification": "excluded_io",
+      "classification_reason": "network or file I/O surface",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/iotools.rst"
+      ],
+      "resolved_module": "pvlib.iotools",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iotools.get_merra2",
+      "classification": "excluded_io",
+      "classification_reason": "network or file I/O surface",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/iotools.rst"
+      ],
+      "resolved_module": "pvlib.iotools",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iotools.get_meteonorm_forecast_basic",
+      "classification": "excluded_io",
+      "classification_reason": "network or file I/O surface",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/iotools.rst"
+      ],
+      "resolved_module": "pvlib.iotools",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iotools.get_meteonorm_forecast_precision",
+      "classification": "excluded_io",
+      "classification_reason": "network or file I/O surface",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/iotools.rst"
+      ],
+      "resolved_module": "pvlib.iotools",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iotools.get_meteonorm_observation_realtime",
+      "classification": "excluded_io",
+      "classification_reason": "network or file I/O surface",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/iotools.rst"
+      ],
+      "resolved_module": "pvlib.iotools",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iotools.get_meteonorm_observation_training",
+      "classification": "excluded_io",
+      "classification_reason": "network or file I/O surface",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/iotools.rst"
+      ],
+      "resolved_module": "pvlib.iotools",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iotools.get_meteonorm_tmy",
+      "classification": "excluded_io",
+      "classification_reason": "network or file I/O surface",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/iotools.rst"
+      ],
+      "resolved_module": "pvlib.iotools",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iotools.get_nasa_power",
+      "classification": "excluded_io",
+      "classification_reason": "network or file I/O surface",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/iotools.rst"
+      ],
+      "resolved_module": "pvlib.iotools",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iotools.get_nsrdb_psm4_aggregated",
+      "classification": "excluded_io",
+      "classification_reason": "network or file I/O surface",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/iotools.rst"
+      ],
+      "resolved_module": "pvlib.iotools",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iotools.get_nsrdb_psm4_conus",
+      "classification": "excluded_io",
+      "classification_reason": "network or file I/O surface",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/iotools.rst"
+      ],
+      "resolved_module": "pvlib.iotools",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iotools.get_nsrdb_psm4_full_disc",
+      "classification": "excluded_io",
+      "classification_reason": "network or file I/O surface",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/iotools.rst"
+      ],
+      "resolved_module": "pvlib.iotools",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iotools.get_nsrdb_psm4_tmy",
+      "classification": "excluded_io",
+      "classification_reason": "network or file I/O surface",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/iotools.rst"
+      ],
+      "resolved_module": "pvlib.iotools",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iotools.get_pvgis_horizon",
+      "classification": "excluded_io",
+      "classification_reason": "network or file I/O surface",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/iotools.rst"
+      ],
+      "resolved_module": "pvlib.iotools",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iotools.get_pvgis_hourly",
+      "classification": "excluded_io",
+      "classification_reason": "network or file I/O surface",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/iotools.rst"
+      ],
+      "resolved_module": "pvlib.iotools",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iotools.get_pvgis_tmy",
+      "classification": "excluded_io",
+      "classification_reason": "network or file I/O surface",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/iotools.rst"
+      ],
+      "resolved_module": "pvlib.iotools",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iotools.get_solaranywhere",
+      "classification": "excluded_io",
+      "classification_reason": "network or file I/O surface",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/iotools.rst"
+      ],
+      "resolved_module": "pvlib.iotools",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iotools.get_solargis",
+      "classification": "excluded_io",
+      "classification_reason": "network or file I/O surface",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/iotools.rst"
+      ],
+      "resolved_module": "pvlib.iotools",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iotools.get_solcast_forecast",
+      "classification": "excluded_io",
+      "classification_reason": "network or file I/O surface",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/iotools.rst"
+      ],
+      "resolved_module": "pvlib.iotools",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iotools.get_solcast_historic",
+      "classification": "excluded_io",
+      "classification_reason": "network or file I/O surface",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/iotools.rst"
+      ],
+      "resolved_module": "pvlib.iotools",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iotools.get_solcast_live",
+      "classification": "excluded_io",
+      "classification_reason": "network or file I/O surface",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/iotools.rst"
+      ],
+      "resolved_module": "pvlib.iotools",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iotools.get_solcast_tmy",
+      "classification": "excluded_io",
+      "classification_reason": "network or file I/O surface",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/iotools.rst"
+      ],
+      "resolved_module": "pvlib.iotools",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iotools.get_solrad",
+      "classification": "excluded_io",
+      "classification_reason": "network or file I/O surface",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/iotools.rst"
+      ],
+      "resolved_module": "pvlib.iotools",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iotools.get_srml",
+      "classification": "excluded_io",
+      "classification_reason": "network or file I/O surface",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/iotools.rst"
+      ],
+      "resolved_module": "pvlib.iotools",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iotools.parse_bsrn",
+      "classification": "excluded_io",
+      "classification_reason": "network or file I/O surface",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/iotools.rst"
+      ],
+      "resolved_module": "pvlib.iotools",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iotools.parse_cams",
+      "classification": "excluded_io",
+      "classification_reason": "network or file I/O surface",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/iotools.rst"
+      ],
+      "resolved_module": "pvlib.iotools",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iotools.parse_epw",
+      "classification": "excluded_io",
+      "classification_reason": "network or file I/O surface",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/iotools.rst"
+      ],
+      "resolved_module": "pvlib.iotools",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iotools.read_bsrn",
+      "classification": "excluded_io",
+      "classification_reason": "network or file I/O surface",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/iotools.rst"
+      ],
+      "resolved_module": "pvlib.iotools",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iotools.read_cams",
+      "classification": "excluded_io",
+      "classification_reason": "network or file I/O surface",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/iotools.rst"
+      ],
+      "resolved_module": "pvlib.iotools",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iotools.read_crn",
+      "classification": "excluded_io",
+      "classification_reason": "network or file I/O surface",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/iotools.rst"
+      ],
+      "resolved_module": "pvlib.iotools",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iotools.read_epw",
+      "classification": "excluded_io",
+      "classification_reason": "network or file I/O surface",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/iotools.rst"
+      ],
+      "resolved_module": "pvlib.iotools",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iotools.read_midc",
+      "classification": "excluded_io",
+      "classification_reason": "network or file I/O surface",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/iotools.rst"
+      ],
+      "resolved_module": "pvlib.iotools",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iotools.read_midc_raw_data_from_nrel",
+      "classification": "excluded_io",
+      "classification_reason": "network or file I/O surface",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/iotools.rst"
+      ],
+      "resolved_module": "pvlib.iotools",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iotools.read_nsrdb_psm4",
+      "classification": "excluded_io",
+      "classification_reason": "network or file I/O surface",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/iotools.rst"
+      ],
+      "resolved_module": "pvlib.iotools",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iotools.read_panond",
+      "classification": "excluded_io",
+      "classification_reason": "network or file I/O surface",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/iotools.rst"
+      ],
+      "resolved_module": "pvlib.iotools",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iotools.read_pvgis_hourly",
+      "classification": "excluded_io",
+      "classification_reason": "network or file I/O surface",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/iotools.rst"
+      ],
+      "resolved_module": "pvlib.iotools",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iotools.read_pvgis_tmy",
+      "classification": "excluded_io",
+      "classification_reason": "network or file I/O surface",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/iotools.rst"
+      ],
+      "resolved_module": "pvlib.iotools",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iotools.read_solaranywhere",
+      "classification": "excluded_io",
+      "classification_reason": "network or file I/O surface",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/iotools.rst"
+      ],
+      "resolved_module": "pvlib.iotools",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iotools.read_solrad",
+      "classification": "excluded_io",
+      "classification_reason": "network or file I/O surface",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/iotools.rst"
+      ],
+      "resolved_module": "pvlib.iotools",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iotools.read_srml",
+      "classification": "excluded_io",
+      "classification_reason": "network or file I/O surface",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/iotools.rst"
+      ],
+      "resolved_module": "pvlib.iotools",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iotools.read_surfrad",
+      "classification": "excluded_io",
+      "classification_reason": "network or file I/O surface",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/iotools.rst"
+      ],
+      "resolved_module": "pvlib.iotools",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iotools.read_tmy2",
+      "classification": "excluded_io",
+      "classification_reason": "network or file I/O surface",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/iotools.rst"
+      ],
+      "resolved_module": "pvlib.iotools",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.iotools.read_tmy3",
+      "classification": "excluded_io",
+      "classification_reason": "network or file I/O surface",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/iotools.rst"
+      ],
+      "resolved_module": "pvlib.iotools",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.irradiance.aoi",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/irradiance/angle-of-incidence.rst"
+      ],
+      "resolved_module": "pvlib.irradiance",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.irradiance.aoi_projection",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/irradiance/angle-of-incidence.rst"
+      ],
+      "resolved_module": "pvlib.irradiance",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.irradiance.beam_component",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/irradiance/transposition.rst"
+      ],
+      "resolved_module": "pvlib.irradiance",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.irradiance.boland",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/irradiance/decomposition.rst"
+      ],
+      "resolved_module": "pvlib.irradiance",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.irradiance.campbell_norman",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/irradiance/decomposition.rst"
+      ],
+      "resolved_module": "pvlib.irradiance",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.irradiance.clearness_index",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/irradiance/clearness-index.rst"
+      ],
+      "resolved_module": "pvlib.irradiance",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.irradiance.clearness_index_zenith_independent",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/irradiance/clearness-index.rst"
+      ],
+      "resolved_module": "pvlib.irradiance",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.irradiance.clearsky_index",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/irradiance/clearness-index.rst"
+      ],
+      "resolved_module": "pvlib.irradiance",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.irradiance.complete_irradiance",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/irradiance/other.rst"
+      ],
+      "resolved_module": "pvlib.irradiance",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.irradiance.diffuse_par_spitters",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/irradiance/other.rst"
+      ],
+      "resolved_module": "pvlib.irradiance",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.irradiance.dirindex",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/irradiance/decomposition.rst"
+      ],
+      "resolved_module": "pvlib.irradiance",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.irradiance.dirint",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/irradiance/decomposition.rst"
+      ],
+      "resolved_module": "pvlib.irradiance",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.irradiance.disc",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/irradiance/decomposition.rst"
+      ],
+      "resolved_module": "pvlib.irradiance",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.irradiance.dni",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/irradiance/other.rst"
+      ],
+      "resolved_module": "pvlib.irradiance",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.irradiance.erbs",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/irradiance/decomposition.rst"
+      ],
+      "resolved_module": "pvlib.irradiance",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.irradiance.erbs_driesse",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/irradiance/decomposition.rst"
+      ],
+      "resolved_module": "pvlib.irradiance",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.irradiance.get_extra_radiation",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/irradiance/extraterrestrial-radiation.rst"
+      ],
+      "resolved_module": "pvlib.irradiance",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.irradiance.get_ground_diffuse",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/irradiance/transposition.rst"
+      ],
+      "resolved_module": "pvlib.irradiance",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.irradiance.get_sky_diffuse",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/irradiance/transposition.rst"
+      ],
+      "resolved_module": "pvlib.irradiance",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.irradiance.get_total_irradiance",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/irradiance/transposition.rst"
+      ],
+      "resolved_module": "pvlib.irradiance",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.irradiance.ghi_from_poa_driesse_2024",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/irradiance/reverse-transposition.rst"
+      ],
+      "resolved_module": "pvlib.irradiance",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.irradiance.gti_dirint",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/irradiance/reverse-transposition.rst"
+      ],
+      "resolved_module": "pvlib.irradiance",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.irradiance.haydavies",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/irradiance/transposition.rst"
+      ],
+      "resolved_module": "pvlib.irradiance",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.irradiance.isotropic",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/irradiance/transposition.rst"
+      ],
+      "resolved_module": "pvlib.irradiance",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.irradiance.king",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/irradiance/transposition.rst"
+      ],
+      "resolved_module": "pvlib.irradiance",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.irradiance.klucher",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/irradiance/transposition.rst"
+      ],
+      "resolved_module": "pvlib.irradiance",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.irradiance.louche",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/irradiance/decomposition.rst"
+      ],
+      "resolved_module": "pvlib.irradiance",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.irradiance.orgill_hollands",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/irradiance/decomposition.rst"
+      ],
+      "resolved_module": "pvlib.irradiance",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.irradiance.perez",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/irradiance/transposition.rst"
+      ],
+      "resolved_module": "pvlib.irradiance",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.irradiance.perez_driesse",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/irradiance/transposition.rst"
+      ],
+      "resolved_module": "pvlib.irradiance",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.irradiance.poa_components",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/irradiance/transposition.rst"
+      ],
+      "resolved_module": "pvlib.irradiance",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.irradiance.reindl",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/irradiance/transposition.rst"
+      ],
+      "resolved_module": "pvlib.irradiance",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.ivtools.sde.fit_sandia_simple",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/parameters.rst",
+        "upstream/docs/sphinx/source/reference/pv_modeling/sdm.rst"
+      ],
+      "resolved_module": "pvlib.ivtools.sde",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.ivtools.sdm.fit_cec_sam",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/parameters.rst",
+        "upstream/docs/sphinx/source/reference/pv_modeling/sdm.rst"
+      ],
+      "resolved_module": "pvlib.ivtools.sdm",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.ivtools.sdm.fit_desoto",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/parameters.rst",
+        "upstream/docs/sphinx/source/reference/pv_modeling/sdm.rst"
+      ],
+      "resolved_module": "pvlib.ivtools.sdm",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.ivtools.sdm.fit_desoto_batzelis",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/parameters.rst",
+        "upstream/docs/sphinx/source/reference/pv_modeling/sdm.rst"
+      ],
+      "resolved_module": "pvlib.ivtools.sdm",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.ivtools.sdm.fit_desoto_sandia",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/parameters.rst"
+      ],
+      "resolved_module": "pvlib.ivtools.sdm",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.ivtools.sdm.fit_pvsyst_iec61853_sandia_2025",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/parameters.rst"
+      ],
+      "resolved_module": "pvlib.ivtools.sdm",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.ivtools.sdm.fit_pvsyst_sandia",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/parameters.rst"
+      ],
+      "resolved_module": "pvlib.ivtools.sdm",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.ivtools.sdm.pvsyst_temperature_coeff",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/sdm.rst",
+        "upstream/docs/sphinx/source/reference/pv_modeling/system_models.rst"
+      ],
+      "resolved_module": "pvlib.ivtools.sdm",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.ivtools.utils.astm_e1036",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/parameters.rst"
+      ],
+      "resolved_module": "pvlib.ivtools.utils",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.ivtools.utils.rectify_iv_curve",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/parameters.rst"
+      ],
+      "resolved_module": "pvlib.ivtools.utils",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.location.Location",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/classes.rst",
+        "upstream/docs/sphinx/source/reference/location.rst"
+      ],
+      "resolved_module": "pvlib.location",
+      "runtime_kind": "class"
+    },
+    {
+      "api_id": "pvlib.location.Location.from_epw",
+      "classification": "excluded_io",
+      "classification_reason": "file-backed constructor",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/iotools.rst",
+        "upstream/docs/sphinx/source/reference/location.rst"
+      ],
+      "resolved_module": "pvlib.location",
+      "runtime_kind": "method"
+    },
+    {
+      "api_id": "pvlib.location.Location.from_tmy",
+      "classification": "excluded_io",
+      "classification_reason": "file-backed constructor",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/iotools.rst",
+        "upstream/docs/sphinx/source/reference/location.rst"
+      ],
+      "resolved_module": "pvlib.location",
+      "runtime_kind": "method"
+    },
+    {
+      "api_id": "pvlib.location.Location.get_airmass",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/airmass_atmospheric.rst"
+      ],
+      "resolved_module": "pvlib.location",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.location.Location.get_clearsky",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/clearsky.rst"
+      ],
+      "resolved_module": "pvlib.location",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.location.Location.get_solarposition",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/solarposition.rst"
+      ],
+      "resolved_module": "pvlib.location",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.location.Location.get_sun_rise_set_transit",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/solarposition.rst"
+      ],
+      "resolved_module": "pvlib.location",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.location.lookup_altitude",
+      "classification": "excluded_io",
+      "classification_reason": "network/data lookup",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/location.rst"
+      ],
+      "resolved_module": "pvlib.location",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/classes.rst",
+        "upstream/docs/sphinx/source/reference/modelchain.rst"
+      ],
+      "resolved_module": "pvlib.modelchain",
+      "runtime_kind": "class"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.ac_model",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/modelchain.rst"
+      ],
+      "resolved_module": "pvlib.modelchain",
+      "runtime_kind": "property"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.adr_inverter",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/modelchain.rst"
+      ],
+      "resolved_module": "pvlib.modelchain",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.aoi_model",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/modelchain.rst"
+      ],
+      "resolved_module": "pvlib.modelchain",
+      "runtime_kind": "property"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.ashrae_aoi_loss",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/modelchain.rst"
+      ],
+      "resolved_module": "pvlib.modelchain",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.cec",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/modelchain.rst"
+      ],
+      "resolved_module": "pvlib.modelchain",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.complete_irradiance",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/modelchain.rst"
+      ],
+      "resolved_module": "pvlib.modelchain",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.dc_model",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/modelchain.rst"
+      ],
+      "resolved_module": "pvlib.modelchain",
+      "runtime_kind": "property"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.dc_ohmic_model",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/modelchain.rst"
+      ],
+      "resolved_module": "pvlib.modelchain",
+      "runtime_kind": "property"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.desoto",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/modelchain.rst"
+      ],
+      "resolved_module": "pvlib.modelchain",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.effective_irradiance_model",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/modelchain.rst"
+      ],
+      "resolved_module": "pvlib.modelchain",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.faiman_temp",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/modelchain.rst"
+      ],
+      "resolved_module": "pvlib.modelchain",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.first_solar_spectral_loss",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/modelchain.rst"
+      ],
+      "resolved_module": "pvlib.modelchain",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.fuentes_temp",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/modelchain.rst"
+      ],
+      "resolved_module": "pvlib.modelchain",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.infer_ac_model",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/modelchain.rst"
+      ],
+      "resolved_module": "pvlib.modelchain",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.infer_aoi_model",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/modelchain.rst"
+      ],
+      "resolved_module": "pvlib.modelchain",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.infer_dc_model",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/modelchain.rst"
+      ],
+      "resolved_module": "pvlib.modelchain",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.infer_losses_model",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/modelchain.rst"
+      ],
+      "resolved_module": "pvlib.modelchain",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.infer_temperature_model",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/modelchain.rst"
+      ],
+      "resolved_module": "pvlib.modelchain",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.losses_model",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/modelchain.rst"
+      ],
+      "resolved_module": "pvlib.modelchain",
+      "runtime_kind": "property"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.no_aoi_loss",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/modelchain.rst"
+      ],
+      "resolved_module": "pvlib.modelchain",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.no_dc_ohmic_loss",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/modelchain.rst"
+      ],
+      "resolved_module": "pvlib.modelchain",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.no_extra_losses",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/modelchain.rst"
+      ],
+      "resolved_module": "pvlib.modelchain",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.no_spectral_loss",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/modelchain.rst"
+      ],
+      "resolved_module": "pvlib.modelchain",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.physical_aoi_loss",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/modelchain.rst"
+      ],
+      "resolved_module": "pvlib.modelchain",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.prepare_inputs",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/modelchain.rst"
+      ],
+      "resolved_module": "pvlib.modelchain",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.prepare_inputs_from_poa",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/modelchain.rst"
+      ],
+      "resolved_module": "pvlib.modelchain",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.pvsyst",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/modelchain.rst"
+      ],
+      "resolved_module": "pvlib.modelchain",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.pvsyst_temp",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/modelchain.rst"
+      ],
+      "resolved_module": "pvlib.modelchain",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.pvwatts_dc",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/modelchain.rst"
+      ],
+      "resolved_module": "pvlib.modelchain",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.pvwatts_inverter",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/modelchain.rst"
+      ],
+      "resolved_module": "pvlib.modelchain",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.pvwatts_losses",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/modelchain.rst"
+      ],
+      "resolved_module": "pvlib.modelchain",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.run_model",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/modelchain.rst"
+      ],
+      "resolved_module": "pvlib.modelchain",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.run_model_from_effective_irradiance",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/modelchain.rst"
+      ],
+      "resolved_module": "pvlib.modelchain",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.run_model_from_poa",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/modelchain.rst"
+      ],
+      "resolved_module": "pvlib.modelchain",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.sandia_inverter",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/modelchain.rst"
+      ],
+      "resolved_module": "pvlib.modelchain",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.sapm",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/modelchain.rst"
+      ],
+      "resolved_module": "pvlib.modelchain",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.sapm_aoi_loss",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/modelchain.rst"
+      ],
+      "resolved_module": "pvlib.modelchain",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.sapm_spectral_loss",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/modelchain.rst"
+      ],
+      "resolved_module": "pvlib.modelchain",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.sapm_temp",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/modelchain.rst"
+      ],
+      "resolved_module": "pvlib.modelchain",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.spectral_model",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/modelchain.rst"
+      ],
+      "resolved_module": "pvlib.modelchain",
+      "runtime_kind": "property"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.temperature_model",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/modelchain.rst"
+      ],
+      "resolved_module": "pvlib.modelchain",
+      "runtime_kind": "property"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.with_pvwatts",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/modelchain.rst"
+      ],
+      "resolved_module": "pvlib.modelchain",
+      "runtime_kind": "method"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.with_sapm",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/modelchain.rst"
+      ],
+      "resolved_module": "pvlib.modelchain",
+      "runtime_kind": "method"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChainResult",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/classes.rst"
+      ],
+      "resolved_module": "pvlib.modelchain",
+      "runtime_kind": "class"
+    },
+    {
+      "api_id": "pvlib.modelchain.get_orientation",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/modelchain.rst"
+      ],
+      "resolved_module": "pvlib.modelchain",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.pvarray.batzelis",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/system_models.rst"
+      ],
+      "resolved_module": "pvlib.pvarray",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.pvarray.fit_pvefficiency_adr",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/system_models.rst"
+      ],
+      "resolved_module": "pvlib.pvarray",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.pvarray.huld",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/system_models.rst"
+      ],
+      "resolved_module": "pvlib.pvarray",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.pvarray.pvefficiency_adr",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/system_models.rst"
+      ],
+      "resolved_module": "pvlib.pvarray",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.pvsystem.Array",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/classes.rst"
+      ],
+      "resolved_module": "pvlib.pvsystem",
+      "runtime_kind": "class"
+    },
+    {
+      "api_id": "pvlib.pvsystem.FixedMount",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/classes.rst"
+      ],
+      "resolved_module": "pvlib.pvsystem",
+      "runtime_kind": "class"
+    },
+    {
+      "api_id": "pvlib.pvsystem.PVSystem",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/classes.rst",
+        "upstream/docs/sphinx/source/reference/pv_modeling/index.rst"
+      ],
+      "resolved_module": "pvlib.pvsystem",
+      "runtime_kind": "class"
+    },
+    {
+      "api_id": "pvlib.pvsystem.PVSystem.get_ac",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/inverter.rst"
+      ],
+      "resolved_module": "pvlib.pvsystem",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.pvsystem.PVSystem.get_cell_temperature",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/temperature.rst"
+      ],
+      "resolved_module": "pvlib.pvsystem",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.pvsystem.SingleAxisTrackerMount",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/classes.rst"
+      ],
+      "resolved_module": "pvlib.pvsystem",
+      "runtime_kind": "class"
+    },
+    {
+      "api_id": "pvlib.pvsystem.calcparams_cec",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/sdm.rst"
+      ],
+      "resolved_module": "pvlib.pvsystem",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.pvsystem.calcparams_desoto",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/sdm.rst"
+      ],
+      "resolved_module": "pvlib.pvsystem",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.pvsystem.calcparams_pvsyst",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/sdm.rst",
+        "upstream/docs/sphinx/source/reference/pv_modeling/system_models.rst"
+      ],
+      "resolved_module": "pvlib.pvsystem",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.pvsystem.combine_loss_factors",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/effects_on_pv_system_output/loss-models.rst"
+      ],
+      "resolved_module": "pvlib.pvsystem",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.pvsystem.dc_ohmic_losses",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/system_models.rst"
+      ],
+      "resolved_module": "pvlib.pvsystem",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.pvsystem.dc_ohms_from_percent",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/effects_on_pv_system_output/loss-models.rst",
+        "upstream/docs/sphinx/source/reference/pv_modeling/system_models.rst"
+      ],
+      "resolved_module": "pvlib.pvsystem",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.pvsystem.i_from_v",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/sdm.rst"
+      ],
+      "resolved_module": "pvlib.pvsystem",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.pvsystem.max_power_point",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/sdm.rst"
+      ],
+      "resolved_module": "pvlib.pvsystem",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.pvsystem.pvwatts_dc",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/system_models.rst"
+      ],
+      "resolved_module": "pvlib.pvsystem",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.pvsystem.pvwatts_losses",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/system_models.rst"
+      ],
+      "resolved_module": "pvlib.pvsystem",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.pvsystem.retrieve_sam",
+      "classification": "excluded_io",
+      "classification_reason": "external parameter database retrieval",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/other.rst"
+      ],
+      "resolved_module": "pvlib.pvsystem",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.pvsystem.sapm",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/system_models.rst"
+      ],
+      "resolved_module": "pvlib.pvsystem",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.pvsystem.sapm_effective_irradiance",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/system_models.rst"
+      ],
+      "resolved_module": "pvlib.pvsystem",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.pvsystem.scale_voltage_current_power",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/other.rst"
+      ],
+      "resolved_module": "pvlib.pvsystem",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.pvsystem.singlediode",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/sdm.rst",
+        "upstream/docs/sphinx/source/reference/pv_modeling/system_models.rst"
+      ],
+      "resolved_module": "pvlib.pvsystem",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.pvsystem.v_from_i",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/sdm.rst"
+      ],
+      "resolved_module": "pvlib.pvsystem",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.scaling.latlon_to_xy",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/scaling.rst"
+      ],
+      "resolved_module": "pvlib.scaling",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.scaling.wvm",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/scaling.rst"
+      ],
+      "resolved_module": "pvlib.scaling",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.shading.direct_martinez",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/effects_on_pv_system_output/shading.rst"
+      ],
+      "resolved_module": "pvlib.shading",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.shading.ground_angle",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/effects_on_pv_system_output/shading.rst"
+      ],
+      "resolved_module": "pvlib.shading",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.shading.masking_angle",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/effects_on_pv_system_output/shading.rst"
+      ],
+      "resolved_module": "pvlib.shading",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.shading.masking_angle_passias",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/effects_on_pv_system_output/shading.rst"
+      ],
+      "resolved_module": "pvlib.shading",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.shading.projected_solar_zenith_angle",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/effects_on_pv_system_output/shading.rst"
+      ],
+      "resolved_module": "pvlib.shading",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.shading.shaded_fraction1d",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/effects_on_pv_system_output/shading.rst"
+      ],
+      "resolved_module": "pvlib.shading",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.shading.sky_diffuse_passias",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/effects_on_pv_system_output/shading.rst"
+      ],
+      "resolved_module": "pvlib.shading",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.singlediode.batzelis",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/sdm.rst"
+      ],
+      "resolved_module": "pvlib.singlediode",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.singlediode.bishop88",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/sdm.rst"
+      ],
+      "resolved_module": "pvlib.singlediode",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.singlediode.bishop88_i_from_v",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/sdm.rst"
+      ],
+      "resolved_module": "pvlib.singlediode",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.singlediode.bishop88_mpp",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/sdm.rst"
+      ],
+      "resolved_module": "pvlib.singlediode",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.singlediode.bishop88_v_from_i",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/sdm.rst"
+      ],
+      "resolved_module": "pvlib.singlediode",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.singlediode.estimate_voc",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/sdm.rst"
+      ],
+      "resolved_module": "pvlib.singlediode",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.snow.coverage_nrel",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/effects_on_pv_system_output/snow.rst"
+      ],
+      "resolved_module": "pvlib.snow",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.snow.dc_loss_nrel",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/effects_on_pv_system_output/snow.rst"
+      ],
+      "resolved_module": "pvlib.snow",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.snow.fully_covered_nrel",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/effects_on_pv_system_output/snow.rst"
+      ],
+      "resolved_module": "pvlib.snow",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.snow.loss_townsend",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/effects_on_pv_system_output/snow.rst"
+      ],
+      "resolved_module": "pvlib.snow",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.soiling.hsu",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/effects_on_pv_system_output/soiling.rst"
+      ],
+      "resolved_module": "pvlib.soiling",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.soiling.kimber",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/effects_on_pv_system_output/soiling.rst"
+      ],
+      "resolved_module": "pvlib.soiling",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.solarposition.calc_time",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/solarposition.rst"
+      ],
+      "resolved_module": "pvlib.solarposition",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.solarposition.declination_cooper69",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/solarposition.rst"
+      ],
+      "resolved_module": "pvlib.solarposition",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.solarposition.declination_spencer71",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/solarposition.rst"
+      ],
+      "resolved_module": "pvlib.solarposition",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.solarposition.ephemeris",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/solarposition.rst"
+      ],
+      "resolved_module": "pvlib.solarposition",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.solarposition.equation_of_time_pvcdrom",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/solarposition.rst"
+      ],
+      "resolved_module": "pvlib.solarposition",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.solarposition.equation_of_time_spencer71",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/solarposition.rst"
+      ],
+      "resolved_module": "pvlib.solarposition",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.solarposition.get_solarposition",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/solarposition.rst"
+      ],
+      "resolved_module": "pvlib.solarposition",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.solarposition.hour_angle",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/solarposition.rst"
+      ],
+      "resolved_module": "pvlib.solarposition",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.solarposition.nrel_earthsun_distance",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/solarposition.rst"
+      ],
+      "resolved_module": "pvlib.solarposition",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.solarposition.pyephem",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/solarposition.rst"
+      ],
+      "resolved_module": "pvlib.solarposition",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.solarposition.pyephem_earthsun_distance",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/solarposition.rst"
+      ],
+      "resolved_module": "pvlib.solarposition",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.solarposition.solar_azimuth_analytical",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/solarposition.rst"
+      ],
+      "resolved_module": "pvlib.solarposition",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.solarposition.solar_zenith_analytical",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/solarposition.rst"
+      ],
+      "resolved_module": "pvlib.solarposition",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.solarposition.spa_c",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/solarposition.rst"
+      ],
+      "resolved_module": "pvlib.solarposition",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.solarposition.spa_python",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/solarposition.rst"
+      ],
+      "resolved_module": "pvlib.solarposition",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.solarposition.sun_rise_set_transit_ephem",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/solarposition.rst"
+      ],
+      "resolved_module": "pvlib.solarposition",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.solarposition.sun_rise_set_transit_geometric",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/solarposition.rst"
+      ],
+      "resolved_module": "pvlib.solarposition",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.solarposition.sun_rise_set_transit_spa",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/solarposition.rst"
+      ],
+      "resolved_module": "pvlib.solarposition",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.spa",
+      "classification": "excluded_namespace",
+      "classification_reason": "documented module/namespace, not callable API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/solarposition.rst"
+      ],
+      "resolved_module": "pvlib.spa",
+      "runtime_kind": "module"
+    },
+    {
+      "api_id": "pvlib.spa.calculate_deltat",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/solarposition.rst"
+      ],
+      "resolved_module": "pvlib.spa",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.spectrum.average_photon_energy",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/effects_on_pv_system_output/spectrum.rst"
+      ],
+      "resolved_module": "pvlib.spectrum",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.spectrum.calc_spectral_mismatch_field",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/effects_on_pv_system_output/spectrum.rst"
+      ],
+      "resolved_module": "pvlib.spectrum",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.spectrum.get_example_spectral_response",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/effects_on_pv_system_output/spectrum.rst"
+      ],
+      "resolved_module": "pvlib.spectrum",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.spectrum.get_reference_spectra",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/effects_on_pv_system_output/spectrum.rst"
+      ],
+      "resolved_module": "pvlib.spectrum",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.spectrum.qe_to_sr",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/effects_on_pv_system_output/spectrum.rst"
+      ],
+      "resolved_module": "pvlib.spectrum",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.spectrum.spectral_factor_caballero",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/effects_on_pv_system_output/spectrum.rst"
+      ],
+      "resolved_module": "pvlib.spectrum",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.spectrum.spectral_factor_firstsolar",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/effects_on_pv_system_output/spectrum.rst"
+      ],
+      "resolved_module": "pvlib.spectrum",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.spectrum.spectral_factor_jrc",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/effects_on_pv_system_output/spectrum.rst"
+      ],
+      "resolved_module": "pvlib.spectrum",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.spectrum.spectral_factor_polo",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/effects_on_pv_system_output/spectrum.rst"
+      ],
+      "resolved_module": "pvlib.spectrum",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.spectrum.spectral_factor_pvspec",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/effects_on_pv_system_output/spectrum.rst"
+      ],
+      "resolved_module": "pvlib.spectrum",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.spectrum.spectral_factor_sapm",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/effects_on_pv_system_output/spectrum.rst",
+        "upstream/docs/sphinx/source/reference/pv_modeling/system_models.rst"
+      ],
+      "resolved_module": "pvlib.spectrum",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.spectrum.spectrl2",
+      "classification": "excluded_namespace",
+      "classification_reason": "documented module/namespace, not callable API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/effects_on_pv_system_output/spectrum.rst"
+      ],
+      "resolved_module": "pvlib.spectrum.spectrl2",
+      "runtime_kind": "module"
+    },
+    {
+      "api_id": "pvlib.spectrum.sr_to_qe",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/effects_on_pv_system_output/spectrum.rst"
+      ],
+      "resolved_module": "pvlib.spectrum",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.temperature.GenericLinearModel",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/temperature.rst"
+      ],
+      "resolved_module": "pvlib.temperature",
+      "runtime_kind": "class"
+    },
+    {
+      "api_id": "pvlib.temperature.faiman",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/temperature.rst"
+      ],
+      "resolved_module": "pvlib.temperature",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.temperature.faiman_rad",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/temperature.rst"
+      ],
+      "resolved_module": "pvlib.temperature",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.temperature.fuentes",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/temperature.rst"
+      ],
+      "resolved_module": "pvlib.temperature",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.temperature.generic_linear",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/temperature.rst"
+      ],
+      "resolved_module": "pvlib.temperature",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.temperature.noct_sam",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/temperature.rst"
+      ],
+      "resolved_module": "pvlib.temperature",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.temperature.prilliman",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/temperature.rst"
+      ],
+      "resolved_module": "pvlib.temperature",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.temperature.pvsyst_cell",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/system_models.rst",
+        "upstream/docs/sphinx/source/reference/pv_modeling/temperature.rst"
+      ],
+      "resolved_module": "pvlib.temperature",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.temperature.ross",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/temperature.rst"
+      ],
+      "resolved_module": "pvlib.temperature",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.temperature.sapm_cell",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/system_models.rst",
+        "upstream/docs/sphinx/source/reference/pv_modeling/temperature.rst"
+      ],
+      "resolved_module": "pvlib.temperature",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.temperature.sapm_cell_from_module",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/temperature.rst"
+      ],
+      "resolved_module": "pvlib.temperature",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.temperature.sapm_module",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/pv_modeling/temperature.rst"
+      ],
+      "resolved_module": "pvlib.temperature",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.tracking.calc_axis_tilt",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/tracking.rst"
+      ],
+      "resolved_module": "pvlib.tracking",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.tracking.calc_cross_axis_tilt",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/tracking.rst"
+      ],
+      "resolved_module": "pvlib.tracking",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.tracking.calc_surface_orientation",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/tracking.rst"
+      ],
+      "resolved_module": "pvlib.tracking",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.tracking.singleaxis",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/tracking.rst"
+      ],
+      "resolved_module": "pvlib.tracking",
+      "runtime_kind": "function"
+    },
+    {
+      "api_id": "pvlib.transformer.simple_efficiency",
+      "classification": "included_numerical",
+      "classification_reason": "documented callable numerical/modeling API",
+      "documentation_sources": [
+        "upstream/docs/sphinx/source/reference/transformer.rst"
+      ],
+      "resolved_module": "pvlib.transformer",
+      "runtime_kind": "function"
+    }
+  ],
+  "schema_version": "pvlib-documented-api-inventory-v2",
+  "upstream": {
+    "source_commit_pin": "8cc4e838298734b46067e40f00bc24ddb653e5ec",
+    "source_tree_pin": "ae48415f1b371e61eb7c5b48e4aea611a9899b2b",
+    "version": "0.15.2"
+  }
+}

@@ -1,0 +1,2116 @@
+{
+  "boundary_only_api_ids": [
+    "pvlib.ivtools.sdm.fit_cec_sam",
+    "pvlib.modelchain.ModelChain.infer_losses_model",
+    "pvlib.solarposition.spa_c"
+  ],
+  "coverage": {
+    "comprehensive_union": 1.0,
+    "direct": 0.8675213675213675,
+    "positive_original_route": 0.9871794871794872,
+    "transitive_only": 0.13247863247863248
+  },
+  "coverage_counts": {
+    "boundary_only": 3,
+    "comprehensive_union": 234,
+    "direct": 203,
+    "positive_original_route": 231,
+    "transitive_only": 31,
+    "uncovered": 0
+  },
+  "documented_api_total": 289,
+  "included_numerical_api_denominator": 234,
+  "inventory_classification_counts": {
+    "excluded_io": 53,
+    "excluded_namespace": 2,
+    "included_numerical": 234
+  },
+  "records": [
+    {
+      "api_id": "pvlib.albedo.inland_water_dvoracek",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.atmosphere.alt2pres",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.atmosphere.angstrom_alpha",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.atmosphere.angstrom_aod_at_lambda",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.atmosphere.bird_hulstrom80_aod_bb",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.atmosphere.get_absolute_airmass",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.atmosphere.get_relative_airmass",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.atmosphere.gueymard94_pw",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.atmosphere.kasten96_lt",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.atmosphere.pres2alt",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.atmosphere.rh_from_tdew",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.atmosphere.tdew_from_rh",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.atmosphere.windspeed_powerlaw",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.bifacial.infinite_sheds.get_irradiance",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.bifacial.infinite_sheds.get_irradiance_poa",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.bifacial.power_mismatch_deline",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.bifacial.pvfactors.pvfactors_timeseries",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.bifacial.utils.vf_ground_sky_2d",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.bifacial.utils.vf_ground_sky_2d_integ",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.bifacial.utils.vf_row_ground_2d",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.bifacial.utils.vf_row_ground_2d_integ",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.bifacial.utils.vf_row_sky_2d",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.bifacial.utils.vf_row_sky_2d_integ",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.clearsky.bird",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.clearsky.detect_clearsky",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.clearsky.haurwitz",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.clearsky.ineichen",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.clearsky.lookup_linke_turbidity",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.clearsky.simplified_solis",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.iam.ashrae",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.iam.convert",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.iam.fit",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.iam.interp",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.iam.marion_diffuse",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.iam.marion_integrate",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.iam.martin_ruiz",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.iam.martin_ruiz_diffuse",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.iam.physical",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.iam.sapm",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.iam.schlick",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.iam.schlick_diffuse",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.inverter.adr",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.inverter.fit_sandia",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.inverter.pvwatts",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.inverter.pvwatts_multi",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.inverter.sandia",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.inverter.sandia_multi",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.iotools.get_acis_available_stations",
+      "coverage_kind": "excluded",
+      "coverage_quality": "not_applicable",
+      "inventory_classification": "excluded_io",
+      "test_id": null
+    },
+    {
+      "api_id": "pvlib.iotools.get_acis_mpe",
+      "coverage_kind": "excluded",
+      "coverage_quality": "not_applicable",
+      "inventory_classification": "excluded_io",
+      "test_id": null
+    },
+    {
+      "api_id": "pvlib.iotools.get_acis_nrcc",
+      "coverage_kind": "excluded",
+      "coverage_quality": "not_applicable",
+      "inventory_classification": "excluded_io",
+      "test_id": null
+    },
+    {
+      "api_id": "pvlib.iotools.get_acis_prism",
+      "coverage_kind": "excluded",
+      "coverage_quality": "not_applicable",
+      "inventory_classification": "excluded_io",
+      "test_id": null
+    },
+    {
+      "api_id": "pvlib.iotools.get_acis_station_data",
+      "coverage_kind": "excluded",
+      "coverage_quality": "not_applicable",
+      "inventory_classification": "excluded_io",
+      "test_id": null
+    },
+    {
+      "api_id": "pvlib.iotools.get_bsrn",
+      "coverage_kind": "excluded",
+      "coverage_quality": "not_applicable",
+      "inventory_classification": "excluded_io",
+      "test_id": null
+    },
+    {
+      "api_id": "pvlib.iotools.get_cams",
+      "coverage_kind": "excluded",
+      "coverage_quality": "not_applicable",
+      "inventory_classification": "excluded_io",
+      "test_id": null
+    },
+    {
+      "api_id": "pvlib.iotools.get_era5",
+      "coverage_kind": "excluded",
+      "coverage_quality": "not_applicable",
+      "inventory_classification": "excluded_io",
+      "test_id": null
+    },
+    {
+      "api_id": "pvlib.iotools.get_merra2",
+      "coverage_kind": "excluded",
+      "coverage_quality": "not_applicable",
+      "inventory_classification": "excluded_io",
+      "test_id": null
+    },
+    {
+      "api_id": "pvlib.iotools.get_meteonorm_forecast_basic",
+      "coverage_kind": "excluded",
+      "coverage_quality": "not_applicable",
+      "inventory_classification": "excluded_io",
+      "test_id": null
+    },
+    {
+      "api_id": "pvlib.iotools.get_meteonorm_forecast_precision",
+      "coverage_kind": "excluded",
+      "coverage_quality": "not_applicable",
+      "inventory_classification": "excluded_io",
+      "test_id": null
+    },
+    {
+      "api_id": "pvlib.iotools.get_meteonorm_observation_realtime",
+      "coverage_kind": "excluded",
+      "coverage_quality": "not_applicable",
+      "inventory_classification": "excluded_io",
+      "test_id": null
+    },
+    {
+      "api_id": "pvlib.iotools.get_meteonorm_observation_training",
+      "coverage_kind": "excluded",
+      "coverage_quality": "not_applicable",
+      "inventory_classification": "excluded_io",
+      "test_id": null
+    },
+    {
+      "api_id": "pvlib.iotools.get_meteonorm_tmy",
+      "coverage_kind": "excluded",
+      "coverage_quality": "not_applicable",
+      "inventory_classification": "excluded_io",
+      "test_id": null
+    },
+    {
+      "api_id": "pvlib.iotools.get_nasa_power",
+      "coverage_kind": "excluded",
+      "coverage_quality": "not_applicable",
+      "inventory_classification": "excluded_io",
+      "test_id": null
+    },
+    {
+      "api_id": "pvlib.iotools.get_nsrdb_psm4_aggregated",
+      "coverage_kind": "excluded",
+      "coverage_quality": "not_applicable",
+      "inventory_classification": "excluded_io",
+      "test_id": null
+    },
+    {
+      "api_id": "pvlib.iotools.get_nsrdb_psm4_conus",
+      "coverage_kind": "excluded",
+      "coverage_quality": "not_applicable",
+      "inventory_classification": "excluded_io",
+      "test_id": null
+    },
+    {
+      "api_id": "pvlib.iotools.get_nsrdb_psm4_full_disc",
+      "coverage_kind": "excluded",
+      "coverage_quality": "not_applicable",
+      "inventory_classification": "excluded_io",
+      "test_id": null
+    },
+    {
+      "api_id": "pvlib.iotools.get_nsrdb_psm4_tmy",
+      "coverage_kind": "excluded",
+      "coverage_quality": "not_applicable",
+      "inventory_classification": "excluded_io",
+      "test_id": null
+    },
+    {
+      "api_id": "pvlib.iotools.get_pvgis_horizon",
+      "coverage_kind": "excluded",
+      "coverage_quality": "not_applicable",
+      "inventory_classification": "excluded_io",
+      "test_id": null
+    },
+    {
+      "api_id": "pvlib.iotools.get_pvgis_hourly",
+      "coverage_kind": "excluded",
+      "coverage_quality": "not_applicable",
+      "inventory_classification": "excluded_io",
+      "test_id": null
+    },
+    {
+      "api_id": "pvlib.iotools.get_pvgis_tmy",
+      "coverage_kind": "excluded",
+      "coverage_quality": "not_applicable",
+      "inventory_classification": "excluded_io",
+      "test_id": null
+    },
+    {
+      "api_id": "pvlib.iotools.get_solaranywhere",
+      "coverage_kind": "excluded",
+      "coverage_quality": "not_applicable",
+      "inventory_classification": "excluded_io",
+      "test_id": null
+    },
+    {
+      "api_id": "pvlib.iotools.get_solargis",
+      "coverage_kind": "excluded",
+      "coverage_quality": "not_applicable",
+      "inventory_classification": "excluded_io",
+      "test_id": null
+    },
+    {
+      "api_id": "pvlib.iotools.get_solcast_forecast",
+      "coverage_kind": "excluded",
+      "coverage_quality": "not_applicable",
+      "inventory_classification": "excluded_io",
+      "test_id": null
+    },
+    {
+      "api_id": "pvlib.iotools.get_solcast_historic",
+      "coverage_kind": "excluded",
+      "coverage_quality": "not_applicable",
+      "inventory_classification": "excluded_io",
+      "test_id": null
+    },
+    {
+      "api_id": "pvlib.iotools.get_solcast_live",
+      "coverage_kind": "excluded",
+      "coverage_quality": "not_applicable",
+      "inventory_classification": "excluded_io",
+      "test_id": null
+    },
+    {
+      "api_id": "pvlib.iotools.get_solcast_tmy",
+      "coverage_kind": "excluded",
+      "coverage_quality": "not_applicable",
+      "inventory_classification": "excluded_io",
+      "test_id": null
+    },
+    {
+      "api_id": "pvlib.iotools.get_solrad",
+      "coverage_kind": "excluded",
+      "coverage_quality": "not_applicable",
+      "inventory_classification": "excluded_io",
+      "test_id": null
+    },
+    {
+      "api_id": "pvlib.iotools.get_srml",
+      "coverage_kind": "excluded",
+      "coverage_quality": "not_applicable",
+      "inventory_classification": "excluded_io",
+      "test_id": null
+    },
+    {
+      "api_id": "pvlib.iotools.parse_bsrn",
+      "coverage_kind": "excluded",
+      "coverage_quality": "not_applicable",
+      "inventory_classification": "excluded_io",
+      "test_id": null
+    },
+    {
+      "api_id": "pvlib.iotools.parse_cams",
+      "coverage_kind": "excluded",
+      "coverage_quality": "not_applicable",
+      "inventory_classification": "excluded_io",
+      "test_id": null
+    },
+    {
+      "api_id": "pvlib.iotools.parse_epw",
+      "coverage_kind": "excluded",
+      "coverage_quality": "not_applicable",
+      "inventory_classification": "excluded_io",
+      "test_id": null
+    },
+    {
+      "api_id": "pvlib.iotools.read_bsrn",
+      "coverage_kind": "excluded",
+      "coverage_quality": "not_applicable",
+      "inventory_classification": "excluded_io",
+      "test_id": null
+    },
+    {
+      "api_id": "pvlib.iotools.read_cams",
+      "coverage_kind": "excluded",
+      "coverage_quality": "not_applicable",
+      "inventory_classification": "excluded_io",
+      "test_id": null
+    },
+    {
+      "api_id": "pvlib.iotools.read_crn",
+      "coverage_kind": "excluded",
+      "coverage_quality": "not_applicable",
+      "inventory_classification": "excluded_io",
+      "test_id": null
+    },
+    {
+      "api_id": "pvlib.iotools.read_epw",
+      "coverage_kind": "excluded",
+      "coverage_quality": "not_applicable",
+      "inventory_classification": "excluded_io",
+      "test_id": null
+    },
+    {
+      "api_id": "pvlib.iotools.read_midc",
+      "coverage_kind": "excluded",
+      "coverage_quality": "not_applicable",
+      "inventory_classification": "excluded_io",
+      "test_id": null
+    },
+    {
+      "api_id": "pvlib.iotools.read_midc_raw_data_from_nrel",
+      "coverage_kind": "excluded",
+      "coverage_quality": "not_applicable",
+      "inventory_classification": "excluded_io",
+      "test_id": null
+    },
+    {
+      "api_id": "pvlib.iotools.read_nsrdb_psm4",
+      "coverage_kind": "excluded",
+      "coverage_quality": "not_applicable",
+      "inventory_classification": "excluded_io",
+      "test_id": null
+    },
+    {
+      "api_id": "pvlib.iotools.read_panond",
+      "coverage_kind": "excluded",
+      "coverage_quality": "not_applicable",
+      "inventory_classification": "excluded_io",
+      "test_id": null
+    },
+    {
+      "api_id": "pvlib.iotools.read_pvgis_hourly",
+      "coverage_kind": "excluded",
+      "coverage_quality": "not_applicable",
+      "inventory_classification": "excluded_io",
+      "test_id": null
+    },
+    {
+      "api_id": "pvlib.iotools.read_pvgis_tmy",
+      "coverage_kind": "excluded",
+      "coverage_quality": "not_applicable",
+      "inventory_classification": "excluded_io",
+      "test_id": null
+    },
+    {
+      "api_id": "pvlib.iotools.read_solaranywhere",
+      "coverage_kind": "excluded",
+      "coverage_quality": "not_applicable",
+      "inventory_classification": "excluded_io",
+      "test_id": null
+    },
+    {
+      "api_id": "pvlib.iotools.read_solrad",
+      "coverage_kind": "excluded",
+      "coverage_quality": "not_applicable",
+      "inventory_classification": "excluded_io",
+      "test_id": null
+    },
+    {
+      "api_id": "pvlib.iotools.read_srml",
+      "coverage_kind": "excluded",
+      "coverage_quality": "not_applicable",
+      "inventory_classification": "excluded_io",
+      "test_id": null
+    },
+    {
+      "api_id": "pvlib.iotools.read_surfrad",
+      "coverage_kind": "excluded",
+      "coverage_quality": "not_applicable",
+      "inventory_classification": "excluded_io",
+      "test_id": null
+    },
+    {
+      "api_id": "pvlib.iotools.read_tmy2",
+      "coverage_kind": "excluded",
+      "coverage_quality": "not_applicable",
+      "inventory_classification": "excluded_io",
+      "test_id": null
+    },
+    {
+      "api_id": "pvlib.iotools.read_tmy3",
+      "coverage_kind": "excluded",
+      "coverage_quality": "not_applicable",
+      "inventory_classification": "excluded_io",
+      "test_id": null
+    },
+    {
+      "api_id": "pvlib.irradiance.aoi",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.irradiance.aoi_projection",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.irradiance.beam_component",
+      "coverage_kind": "transitive",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite",
+      "trace_artifact": "results/upstream-api-trace.json"
+    },
+    {
+      "api_id": "pvlib.irradiance.boland",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.irradiance.campbell_norman",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.irradiance.clearness_index",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.irradiance.clearness_index_zenith_independent",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.irradiance.clearsky_index",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.irradiance.complete_irradiance",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.irradiance.diffuse_par_spitters",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.irradiance.dirindex",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.irradiance.dirint",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.irradiance.disc",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.irradiance.dni",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.irradiance.erbs",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.irradiance.erbs_driesse",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.irradiance.get_extra_radiation",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.irradiance.get_ground_diffuse",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.irradiance.get_sky_diffuse",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.irradiance.get_total_irradiance",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.irradiance.ghi_from_poa_driesse_2024",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.irradiance.gti_dirint",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.irradiance.haydavies",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.irradiance.isotropic",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.irradiance.king",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.irradiance.klucher",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.irradiance.louche",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.irradiance.orgill_hollands",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.irradiance.perez",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.irradiance.perez_driesse",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.irradiance.poa_components",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.irradiance.reindl",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.ivtools.sde.fit_sandia_simple",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.ivtools.sdm.fit_cec_sam",
+      "coverage_kind": "direct",
+      "coverage_quality": "boundary_only",
+      "inventory_classification": "included_numerical",
+      "reason": "documented NREL-PySAM optional backend is not installed; ImportError contract executed",
+      "test_id": "api/test_gap_closers.py::test_fit_cec_sam_declared_optional_backend_boundary"
+    },
+    {
+      "api_id": "pvlib.ivtools.sdm.fit_desoto",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.ivtools.sdm.fit_desoto_batzelis",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.ivtools.sdm.fit_desoto_sandia",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.ivtools.sdm.fit_pvsyst_iec61853_sandia_2025",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.ivtools.sdm.fit_pvsyst_sandia",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.ivtools.sdm.pvsyst_temperature_coeff",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.ivtools.utils.astm_e1036",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.ivtools.utils.rectify_iv_curve",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.location.Location",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.location.Location.from_epw",
+      "coverage_kind": "excluded",
+      "coverage_quality": "not_applicable",
+      "inventory_classification": "excluded_io",
+      "test_id": null
+    },
+    {
+      "api_id": "pvlib.location.Location.from_tmy",
+      "coverage_kind": "excluded",
+      "coverage_quality": "not_applicable",
+      "inventory_classification": "excluded_io",
+      "test_id": null
+    },
+    {
+      "api_id": "pvlib.location.Location.get_airmass",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.location.Location.get_clearsky",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.location.Location.get_solarposition",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.location.Location.get_sun_rise_set_transit",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.location.lookup_altitude",
+      "coverage_kind": "excluded",
+      "coverage_quality": "not_applicable",
+      "inventory_classification": "excluded_io",
+      "test_id": null
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.ac_model",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.adr_inverter",
+      "coverage_kind": "transitive",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite",
+      "trace_artifact": "results/upstream-api-trace.json"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.aoi_model",
+      "coverage_kind": "transitive",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite",
+      "trace_artifact": "results/upstream-api-trace.json"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.ashrae_aoi_loss",
+      "coverage_kind": "transitive",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite",
+      "trace_artifact": "results/upstream-api-trace.json"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.cec",
+      "coverage_kind": "transitive",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite",
+      "trace_artifact": "results/upstream-api-trace.json"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.complete_irradiance",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.dc_model",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.dc_ohmic_model",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.desoto",
+      "coverage_kind": "transitive",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite",
+      "trace_artifact": "results/upstream-api-trace.json"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.effective_irradiance_model",
+      "coverage_kind": "transitive",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite",
+      "trace_artifact": "results/upstream-api-trace.json"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.faiman_temp",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.first_solar_spectral_loss",
+      "coverage_kind": "transitive",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite",
+      "trace_artifact": "results/upstream-api-trace.json"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.fuentes_temp",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.infer_ac_model",
+      "coverage_kind": "transitive",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite",
+      "trace_artifact": "results/upstream-api-trace.json"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.infer_aoi_model",
+      "coverage_kind": "transitive",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite",
+      "trace_artifact": "results/upstream-api-trace.json"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.infer_dc_model",
+      "coverage_kind": "transitive",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite",
+      "trace_artifact": "results/upstream-api-trace.json"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.infer_losses_model",
+      "coverage_kind": "direct",
+      "coverage_quality": "boundary_only",
+      "inventory_classification": "included_numerical",
+      "reason": "documented base-class method intentionally raises NotImplementedError",
+      "test_id": "api/test_gap_closers.py::test_modelchain_base_losses_inference_is_explicitly_abstract"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.infer_temperature_model",
+      "coverage_kind": "transitive",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite",
+      "trace_artifact": "results/upstream-api-trace.json"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.losses_model",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.no_aoi_loss",
+      "coverage_kind": "transitive",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite",
+      "trace_artifact": "results/upstream-api-trace.json"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.no_dc_ohmic_loss",
+      "coverage_kind": "transitive",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite",
+      "trace_artifact": "results/upstream-api-trace.json"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.no_extra_losses",
+      "coverage_kind": "transitive",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite",
+      "trace_artifact": "results/upstream-api-trace.json"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.no_spectral_loss",
+      "coverage_kind": "transitive",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite",
+      "trace_artifact": "results/upstream-api-trace.json"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.physical_aoi_loss",
+      "coverage_kind": "transitive",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite",
+      "trace_artifact": "results/upstream-api-trace.json"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.prepare_inputs",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.prepare_inputs_from_poa",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.pvsyst",
+      "coverage_kind": "transitive",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite",
+      "trace_artifact": "results/upstream-api-trace.json"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.pvsyst_temp",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.pvwatts_dc",
+      "coverage_kind": "transitive",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite",
+      "trace_artifact": "results/upstream-api-trace.json"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.pvwatts_inverter",
+      "coverage_kind": "transitive",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite",
+      "trace_artifact": "results/upstream-api-trace.json"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.pvwatts_losses",
+      "coverage_kind": "transitive",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite",
+      "trace_artifact": "results/upstream-api-trace.json"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.run_model",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.run_model_from_effective_irradiance",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.run_model_from_poa",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.sandia_inverter",
+      "coverage_kind": "transitive",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite",
+      "trace_artifact": "results/upstream-api-trace.json"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.sapm",
+      "coverage_kind": "transitive",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite",
+      "trace_artifact": "results/upstream-api-trace.json"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.sapm_aoi_loss",
+      "coverage_kind": "transitive",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite",
+      "trace_artifact": "results/upstream-api-trace.json"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.sapm_spectral_loss",
+      "coverage_kind": "transitive",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite",
+      "trace_artifact": "results/upstream-api-trace.json"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.sapm_temp",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.spectral_model",
+      "coverage_kind": "transitive",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite",
+      "trace_artifact": "results/upstream-api-trace.json"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.temperature_model",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.with_pvwatts",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChain.with_sapm",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.modelchain.ModelChainResult",
+      "coverage_kind": "transitive",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite",
+      "trace_artifact": "results/upstream-api-trace.json"
+    },
+    {
+      "api_id": "pvlib.modelchain.get_orientation",
+      "coverage_kind": "transitive",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite",
+      "trace_artifact": "results/upstream-api-trace.json"
+    },
+    {
+      "api_id": "pvlib.pvarray.batzelis",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.pvarray.fit_pvefficiency_adr",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.pvarray.huld",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.pvarray.pvefficiency_adr",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.pvsystem.Array",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.pvsystem.FixedMount",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.pvsystem.PVSystem",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.pvsystem.PVSystem.get_ac",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.pvsystem.PVSystem.get_cell_temperature",
+      "coverage_kind": "transitive",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite",
+      "trace_artifact": "results/upstream-api-trace.json"
+    },
+    {
+      "api_id": "pvlib.pvsystem.SingleAxisTrackerMount",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.pvsystem.calcparams_cec",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.pvsystem.calcparams_desoto",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.pvsystem.calcparams_pvsyst",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.pvsystem.combine_loss_factors",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.pvsystem.dc_ohmic_losses",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.pvsystem.dc_ohms_from_percent",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.pvsystem.i_from_v",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.pvsystem.max_power_point",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.pvsystem.pvwatts_dc",
+      "coverage_kind": "transitive",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite",
+      "trace_artifact": "results/upstream-api-trace.json"
+    },
+    {
+      "api_id": "pvlib.pvsystem.pvwatts_losses",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.pvsystem.retrieve_sam",
+      "coverage_kind": "excluded",
+      "coverage_quality": "not_applicable",
+      "inventory_classification": "excluded_io",
+      "test_id": null
+    },
+    {
+      "api_id": "pvlib.pvsystem.sapm",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.pvsystem.sapm_effective_irradiance",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.pvsystem.scale_voltage_current_power",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.pvsystem.singlediode",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.pvsystem.v_from_i",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.scaling.latlon_to_xy",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.scaling.wvm",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.shading.direct_martinez",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.shading.ground_angle",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.shading.masking_angle",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.shading.masking_angle_passias",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.shading.projected_solar_zenith_angle",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.shading.shaded_fraction1d",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.shading.sky_diffuse_passias",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.singlediode.batzelis",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.singlediode.bishop88",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.singlediode.bishop88_i_from_v",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.singlediode.bishop88_mpp",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.singlediode.bishop88_v_from_i",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.singlediode.estimate_voc",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.snow.coverage_nrel",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.snow.dc_loss_nrel",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.snow.fully_covered_nrel",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.snow.loss_townsend",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.soiling.hsu",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.soiling.kimber",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.solarposition.calc_time",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.solarposition.declination_cooper69",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.solarposition.declination_spencer71",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.solarposition.ephemeris",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.solarposition.equation_of_time_pvcdrom",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.solarposition.equation_of_time_spencer71",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.solarposition.get_solarposition",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.solarposition.hour_angle",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.solarposition.nrel_earthsun_distance",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.solarposition.pyephem",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.solarposition.pyephem_earthsun_distance",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.solarposition.solar_azimuth_analytical",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.solarposition.solar_zenith_analytical",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.solarposition.spa_c",
+      "coverage_kind": "direct",
+      "coverage_quality": "boundary_only",
+      "inventory_classification": "included_numerical",
+      "reason": "optional compiled SPA-C extension is absent; ImportError contract executed",
+      "test_id": "api/test_gap_closers.py::test_spa_c_declared_compiled_backend_boundary"
+    },
+    {
+      "api_id": "pvlib.solarposition.spa_python",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.solarposition.sun_rise_set_transit_ephem",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.solarposition.sun_rise_set_transit_geometric",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.solarposition.sun_rise_set_transit_spa",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.spa",
+      "coverage_kind": "excluded",
+      "coverage_quality": "not_applicable",
+      "inventory_classification": "excluded_namespace",
+      "test_id": null
+    },
+    {
+      "api_id": "pvlib.spa.calculate_deltat",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.spectrum.average_photon_energy",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.spectrum.calc_spectral_mismatch_field",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.spectrum.get_example_spectral_response",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.spectrum.get_reference_spectra",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.spectrum.qe_to_sr",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.spectrum.spectral_factor_caballero",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.spectrum.spectral_factor_firstsolar",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.spectrum.spectral_factor_jrc",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.spectrum.spectral_factor_polo",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.spectrum.spectral_factor_pvspec",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.spectrum.spectral_factor_sapm",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.spectrum.spectrl2",
+      "coverage_kind": "excluded",
+      "coverage_quality": "not_applicable",
+      "inventory_classification": "excluded_namespace",
+      "test_id": null
+    },
+    {
+      "api_id": "pvlib.spectrum.sr_to_qe",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.temperature.GenericLinearModel",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.temperature.faiman",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.temperature.faiman_rad",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.temperature.fuentes",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.temperature.generic_linear",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.temperature.noct_sam",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.temperature.prilliman",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.temperature.pvsyst_cell",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.temperature.ross",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.temperature.sapm_cell",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.temperature.sapm_cell_from_module",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.temperature.sapm_module",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.tracking.calc_axis_tilt",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.tracking.calc_cross_axis_tilt",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.tracking.calc_surface_orientation",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    },
+    {
+      "api_id": "pvlib.tracking.singleaxis",
+      "coverage_kind": "transitive",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite",
+      "trace_artifact": "results/upstream-api-trace.json"
+    },
+    {
+      "api_id": "pvlib.transformer.simple_efficiency",
+      "coverage_kind": "direct",
+      "coverage_quality": "positive_original_upstream_test",
+      "inventory_classification": "included_numerical",
+      "test_id": "pinned upstream pytest suite"
+    }
+  ],
+  "schema_version": "pvlib-original-api-coverage-ledger-v2",
+  "status": "PASS",
+  "task_shaped_seed": {
+    "authority_status": "collection_local_public_seed_not_exact_task_source_mirror",
+    "entry_shapes_exercised_on_local_seed": "1/1",
+    "entry_ids": [
+      "desoto_mpp_pvwatts_ac_energy"
+    ],
+    "products_exercised_on_local_seed": "3/3",
+    "nonclaim": "Exact Task source paths and a source-to-copy receipt were unavailable; these counts are not authoritative Task coverage.",
+    "required_products": [
+      "value",
+      "gradient",
+      "jvp"
+    ],
+    "test_id": "integration/task-entry/runtests.py",
+    "workflows_exercised_on_local_seed": "3/3",
+    "workflow_ids": [
+      "energy-yield-local-sensitivity",
+      "directional-parameter-sensitivity",
+      "degradation-state-energy-impact"
+    ]
+  },
+  "uncovered_api_ids": [],
+  "upstream": {
+    "source_commit_pin": "8cc4e838298734b46067e40f00bc24ddb653e5ec",
+    "source_tree_pin": "ae48415f1b371e61eb7c5b48e4aea611a9899b2b",
+    "version": "0.15.2"
+  }
+}

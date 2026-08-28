@@ -1,0 +1,38 @@
+{
+  "alignment_contract": {
+    "caller_precondition": "equal indices carry the intended positional co-alignment",
+    "not_detectable": "same-length permutation or semantic misalignment because no timestamps, sample IDs, or coordinates are supplied",
+    "observable_checks": "one-dimensional float64 arrays with equal length T, finite values, and stated numerical-domain constraints"
+  },
+  "authority": {
+    "pvlib_commit": "8cc4e838298734b46067e40f00bc24ddb653e5ec",
+    "pvlib_tree": "ae48415f1b371e61eb7c5b48e4aea611a9899b2b",
+    "pvlib_version": "0.15.2"
+  },
+  "checks": {
+    "all_host_values_finite": true,
+    "interior_mpp_roots": true,
+    "mpp_stationarity": true,
+    "observable_input_contract": true,
+    "positive_unclipped_raw_ac": true,
+    "sample_count_matches_T": true
+  },
+  "domain_margins": {
+    "min_diode_voltage_above_zero_v": 29.479058126363032,
+    "min_pac0_minus_raw_ac_w": 9510.94699470642,
+    "min_raw_ac_above_zero_w": 1957.168011893816,
+    "min_voc_minus_diode_voltage_v": 4.595144655988957
+  },
+  "entry_id": "desoto_mpp_pvwatts_ac_energy",
+  "nonclaims": [
+    "Public value replay only; no gradient or JVP reference is disclosed.",
+    "A legal smoke value is not a private grading case or acceptance window.",
+    "Same-length semantic alignment is caller-supplied and is not detected by this API.",
+    "PASS is not candidate correctness, scope acceptance, or package acceptance."
+  ],
+  "sample_count": 8,
+  "schema_version": "adct-pvlib-public-smoke-host-receipt-v1",
+  "status": "PASS",
+  "task_id": "ADCT-PVLIB-RESEARCH-V1",
+  "value_wh": 6982.866892163303
+}
