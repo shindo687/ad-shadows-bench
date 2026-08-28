@@ -4,6 +4,17 @@ Pinned original target: APBS 3.4.1. The paper floor is 10, not a stopping cap.
 Collection continues while a new source adds an AD-relevant scientific function
 or a materially different scale/data regime.
 
+## AD-compatible public slice
+
+`candidate-public-v1/` contains `ADBC-APBS-01`, a deliberately bounded
+APBS-compatible Debye–Hückel screened binding-energy surrogate for the official
+HCA–acetazolamide PQR workflow.  It provides a pure-Python `Dual3` forward-mode
+gradient with respect to solvent dielectric, ionic strength and ligand charge
+scale.  The public receipt and remote host status are in
+`candidate-public-v1/STATUS.md`.  This is **not** APBS package-level AD support:
+the APBS 3.4.1 grid solver, surfaces, boundaries, forces and DX outputs remain
+outside the candidate surface.
+
 ## Current collection
 
 - distinct paper/publication sources recorded: 23;

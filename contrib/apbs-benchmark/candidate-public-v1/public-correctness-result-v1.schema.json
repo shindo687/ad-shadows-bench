@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://matrixlab.invalid/schemas/adbc-apbs-01-public-correctness-v1.schema.json",
+  "title": "ADBC-APBS-01 surrogate public correctness receipt",
+  "type": "object",
+  "required": ["schema_version", "problem_id", "status", "candidate_bound", "candidate", "host", "slice", "input_sha256", "cases", "controls", "tolerances", "environment"],
+  "properties": {
+    "schema_version": {"const": "adbc-apbs-01-public-correctness-v1"},
+    "problem_id": {"const": "ADBC-APBS-01"},
+    "status": {"const": "PASS"},
+    "candidate_bound": {"const": false},
+    "cases": {"type": "array", "minItems": 3},
+    "controls": {"type": "object", "required": ["candidate_calls_in_oracle_and_fd", "coincident_coordinate_control_passed"]},
+    "slice": {"type": "object", "required": ["ligand_atoms", "receptor_atoms", "pair_count", "parameter_dimension"]},
+    "input_sha256": {"type": "object", "required": ["acet.pqr", "hca.pqr"]}
+  },
+  "additionalProperties": true
+}
