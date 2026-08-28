@@ -1,0 +1,26 @@
+{
+  "RecordID": 1,
+  "PDBFileID": "107L",
+  "DDG_kcal_mol": -0.53,
+  "AggregateType": "SingleValue",
+  "DerivedMutation": true,
+  "Mutation": {
+    "Chain": "A",
+    "ResidueID": "44",
+    "WildTypeAA": "G",
+    "MutantAA": "S",
+    "DSSPExposure": 0.435294117647059,
+    "DSSPSimpleSSType": "H"
+  },
+  "ExperimentalDDG": {
+    "reported_value_kcal_mol": 0.53,
+    "dataset_sign_convention_value_kcal_mol": -0.53,
+    "DDGType": "DDG",
+    "LocationOfValueInPublication": "Table 1",
+    "Publication": "PMID:8289284",
+    "Temperature": 51.68,
+    "pH": 3.01
+  },
+  "source_dataset": "Kortemme-Lab/ddg input/json/kellogg.json",
+  "source_dataset_sha256": "3b6bf56dce73e0945deaab827c6a96f979be3f75689760299762d54e39b5a849"
+}
