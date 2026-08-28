@@ -1,0 +1,128 @@
+{
+  "schema_version": "adbc-quspin-18-spectral-inverse-spec-independent-review-v1",
+  "reviewed_at_utc": "2026-08-28T01:20:38Z",
+  "problem_id": "ADBC-QUSPIN-18",
+  "workflow_id": "QUSPIN-WF-15",
+  "extension_id": "QUSPIN-WF-15-SPECTRAL-INVERSE-V1",
+  "decision": "FAIL",
+  "release_authorized": false,
+  "candidate_accessed": false,
+  "candidate_call_count": 0,
+  "quspin_executed_during_review": false,
+  "performance_measured": false,
+  "performance_trial_count": 0,
+  "reviewed_base": {
+    "commit": "e18e421444c56f988a299b41f3debc8819f88e2d",
+    "tree": "b648219271ca309fa3c48e6ec169e82be84662ab",
+    "reviewed_files_were_new_uncommitted_construction_files": true
+  },
+  "bindings": [
+    {
+      "role": "machine_specification",
+      "path": "benchmark/adbc-quspin-18-spectral-inverse-v1.json",
+      "sha256": "4d793cce6c91840efb2f617b35cb0e599a8373150eec2375c10c320ec5497cc5",
+      "size_bytes": 30149
+    },
+    {
+      "role": "closed_json_schema",
+      "path": "benchmark/adbc-quspin-18-spectral-inverse-v1.schema.json",
+      "sha256": "64cc6459683df199c0adbf27ebcaeb3c85c53310fd6616b38ef574d4860a0e9c",
+      "size_bytes": 39597
+    },
+    {
+      "role": "human_specification",
+      "path": "docs/performance/quspin/adbc-quspin-18-spectral-inverse-v1.md",
+      "sha256": "7718931c73b3d5a1484087dc1edbdc24c70f2248f4a98cf36facb79436105c1a",
+      "size_bytes": 15896
+    },
+    {
+      "role": "structural_and_mutation_tests",
+      "path": "tests/test_adbc_quspin_18_spectral_inverse_spec.py",
+      "sha256": "2c518f5290cca382f2486a2c9e5a35c3b9b0140d654031ea296451b93ccc7e33",
+      "size_bytes": 27235
+    }
+  ],
+  "passed_checks": {
+    "repository_structural_tests": {
+      "passed": 21,
+      "failed": 0
+    },
+    "independent_semantic_mutations": {
+      "designed": 30,
+      "rejected": 30,
+      "accepted": 0
+    },
+    "final_paper_v2_is_only_numeric_authority": true,
+    "wtn_v1_values_are_isolated_from_numeric_targets": true,
+    "existing_forward_evidence_binding_count": 6,
+    "existing_forward_evidence_binding_mismatch_count": 0,
+    "synthetic_inverse_is_not_claimed_as_a_paper_or_experimental_result": true,
+    "candidate_independence_preserved": true
+  },
+  "blocking_findings": [
+    {
+      "finding_id": "Q18-SPEC-R1-FAIL-01",
+      "classification": "scientific_domain_contradiction",
+      "title": "The L3 and L5 scaling points cannot use the registered nondegenerate total-Sz-zero ground-state branch.",
+      "evidence": "An odd number of local spin-7/2 factors has half-integer total Sz, so exact enumeration gives zero states in the twice-Sz=0 sector for both L3 and L5. At zero field, time-reversal symmetry also enforces Kramers degeneracy. The current single-state definition r_n=(S0+)^n|g> and its ordinary derivative are therefore undefined at these two registered scales.",
+      "candidate_attribution": false
+    },
+    {
+      "finding_id": "Q18-SPEC-R1-FAIL-02",
+      "classification": "strong_baseline_not_executable",
+      "title": "The registered total-Sz-block eigensubspace perturbation comparator is described but not implemented.",
+      "evidence": "The specification records implementation_status as pending. Structural tests only verify that this pending statement is present; they cannot establish that a working comparator returns the complete invariant derivatives or that the implementation has not fallen back to coordinate finite differences.",
+      "candidate_attribution": false
+    },
+    {
+      "finding_id": "Q18-SPEC-R1-FAIL-03",
+      "classification": "scientific_observable_definition_mismatch",
+      "title": "The energy feature alternates between excitation energies and absolute-energy power traces.",
+      "evidence": "The consumer and target are written in terms of excitation-energy clusters, while the cluster invariants are Tr(P_c H^r). The specification must instead use Tr[P_c(H-E_g I)^r], or explicitly adopt absolute energies everywhere; the two choices have different targets and derivatives.",
+      "candidate_attribution": false
+    },
+    {
+      "finding_id": "Q18-SPEC-R1-FAIL-04",
+      "classification": "parameter_dependent_consumer_ambiguity",
+      "title": "The spectral grid and Gaussian width are not uniquely defined when J1 is an inferred parameter.",
+      "evidence": "The specification states a 0 to 5.5|J1| grid and FWHM 0.02|J1| but does not say whether both are fixed at the target coefficient J1* or change with the current optimization parameter J1. These definitions produce different profile values and derivatives.",
+      "candidate_attribution": false
+    },
+    {
+      "finding_id": "Q18-SPEC-R1-FAIL-05",
+      "classification": "degenerate_subspace_output_contradiction",
+      "title": "Per-eigenvector spectral weights conflict with the rotation-invariant cluster contract.",
+      "evidence": "The correctness archive requires four rows of 4096 per-eigenstate weights, but weights assigned to individual vectors inside an unresolved degenerate subspace change under an allowed basis rotation. The scientific authority must use cluster-aggregated weights, or an explicitly non-authoritative mechanical distribution whose individual-column derivatives are forbidden.",
+      "candidate_attribution": false
+    },
+    {
+      "finding_id": "Q18-SPEC-R1-FAIL-06",
+      "classification": "registered_scale_domain_incomplete",
+      "title": "P6, P12, L3, and L5 do not yet have complete target, gap, and differentiable-neighborhood definitions.",
+      "evidence": "Parameter names and Hamiltonian directions are registered, but each scale still has NO_MEASURED_BASIS for its target rule, numeric domain, cluster partition, gap and differentiable neighborhood. Honest pending labels are retained, but these points cannot yet be approved as executable correctness or performance scales.",
+      "candidate_attribution": false
+    }
+  ],
+  "required_repair": [
+    "Replace the invalid odd-L single-ground-state scaling contract with an even-L sequence or define and implement a rotation-invariant Kramers-ground-subspace density or projector consumer.",
+    "Implement and independently verify the exact total-Sz block eigensubspace perturbation comparator before performance release.",
+    "Use one explicit excitation-energy invariant definition consistently in values, derivatives, targets, archives and documentation.",
+    "Freeze the spectral grid and Gaussian-width dependence on J1 before target generation.",
+    "Make all authoritative spectral weights cluster-aggregated and basis-rotation invariant.",
+    "Numerically freeze every registered scale's target, valid neighborhood, cluster partition and positive gap before enabling it."
+  ],
+  "failure_classification": {
+    "candidate_scientific_error_found": false,
+    "candidate_interface_error_found": false,
+    "candidate_engineering_error_found": false,
+    "benchmark_scientific_definition_error_found": true,
+    "benchmark_engineering_error_found": false,
+    "candidate_conclusion_available": false
+  },
+  "nonclaims": [
+    "Passing the 21 repository tests and rejecting 30 additional mutations did not establish scientific completeness.",
+    "This review is not a Candidate result and does not identify a Candidate defect.",
+    "The already reviewed Q18 paper-forward reproduction remains valid; this failure applies to the new inverse extension only.",
+    "No acceleration, scaling improvement, parameter recovery, or newly tractable capability was measured."
+  ]
+}

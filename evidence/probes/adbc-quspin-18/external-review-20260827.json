@@ -1,0 +1,1434 @@
+{
+  "candidate_accessed": false,
+  "candidate_call_count": 0,
+  "lock_acquired_at": "2026-08-26T19:35:11.167082+00:00",
+  "nonclaims": [
+    "The paper comparison uses digitized Figure 2 points and Figure 3 peak positions, not author-supplied numeric arrays.",
+    "This review did not read or call any AD Candidate.",
+    "This review does not establish Candidate correctness, derivatives, acceleration, scaling, or newly tractable capability."
+  ],
+  "problem_id": "ADBC-QUSPIN-18",
+  "readiness": {
+    "candidate_evaluated": false,
+    "clean_checkout_reproduction_pending": true,
+    "exact_benchmark_git_commit_and_tree_pending": true,
+    "performance_evaluated": false,
+    "scientific_external_review_passed": true,
+    "workflow_release_ready": false
+  },
+  "resource_review": {
+    "construction_or_review_timings_are_performance_results": false,
+    "lock_contention_check_passed": true,
+    "lock_path": "/tmp/codex-quspin-workflows-resource.lock",
+    "memory_limit_bytes_per_worker": 3221225472,
+    "numeric_runtime_threads": 1,
+    "observations": [
+      {
+        "busy_reasons": [],
+        "clear": true,
+        "load_average_1_5_15": [
+          0.658203125,
+          0.24267578125,
+          0.1689453125
+        ],
+        "logical_cpu_count": 8,
+        "memory_available_bytes": 6888894464,
+        "observed_at": "2026-08-26T19:34:56.155253+00:00",
+        "top_processes": [
+          {
+            "cpu_percent_of_one_logical_cpu": 4.5,
+            "elapsed_seconds": 42208,
+            "executable_basename": "codex",
+            "memory_percent": 3.5,
+            "pid": 7873,
+            "ppid": 7856,
+            "rss_kib": 280468,
+            "state": "Sl+"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 2.0,
+            "elapsed_seconds": 43809,
+            "executable_basename": "MainThread",
+            "memory_percent": 2.0,
+            "pid": 992,
+            "ppid": 417,
+            "rss_kib": 166056,
+            "state": "Sl+"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43811,
+            "executable_basename": "MainThread",
+            "memory_percent": 1.1,
+            "pid": 417,
+            "ppid": 413,
+            "rss_kib": 91860,
+            "state": "Sl+"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.9,
+            "elapsed_seconds": 13218,
+            "executable_basename": "codex",
+            "memory_percent": 0.7,
+            "pid": 265738,
+            "ppid": 265727,
+            "rss_kib": 59816,
+            "state": "Sl+"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 3.6,
+            "elapsed_seconds": 14867,
+            "executable_basename": "codex",
+            "memory_percent": 0.7,
+            "pid": 250128,
+            "ppid": 250117,
+            "rss_kib": 59060,
+            "state": "Sl+"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 58.7,
+            "elapsed_seconds": 1,
+            "executable_basename": "python",
+            "memory_percent": 0.4,
+            "pid": 394541,
+            "ppid": 7873,
+            "rss_kib": 37112,
+            "state": "Ssl"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43809,
+            "executable_basename": "MainThread",
+            "memory_percent": 0.3,
+            "pid": 998,
+            "ppid": 417,
+            "rss_kib": 28568,
+            "state": "Sl+"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43814,
+            "executable_basename": "snapd",
+            "memory_percent": 0.2,
+            "pid": 228,
+            "ppid": 1,
+            "rss_kib": 19780,
+            "state": "Ssl"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 41865,
+            "executable_basename": "codex-code-mode",
+            "memory_percent": 0.1,
+            "pid": 10213,
+            "ppid": 7873,
+            "rss_kib": 15452,
+            "state": "Sl"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43811,
+            "executable_basename": "MainThread",
+            "memory_percent": 0.1,
+            "pid": 475,
+            "ppid": 470,
+            "rss_kib": 14784,
+            "state": "Ssl+"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43810,
+            "executable_basename": "MainThread",
+            "memory_percent": 0.1,
+            "pid": 638,
+            "ppid": 417,
+            "rss_kib": 14268,
+            "state": "Sl+"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43814,
+            "executable_basename": "snapfuse",
+            "memory_percent": 0.1,
+            "pid": 132,
+            "ppid": 1,
+            "rss_kib": 13064,
+            "state": "Ssl"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43806,
+            "executable_basename": "MainThread",
+            "memory_percent": 0.1,
+            "pid": 1082,
+            "ppid": 992,
+            "rss_kib": 11308,
+            "state": "Sl+"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43810,
+            "executable_basename": "MainThread",
+            "memory_percent": 0.1,
+            "pid": 566,
+            "ppid": 561,
+            "rss_kib": 11176,
+            "state": "Ssl+"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43813,
+            "executable_basename": "unattended-upgr",
+            "memory_percent": 0.1,
+            "pid": 265,
+            "ppid": 1,
+            "rss_kib": 8576,
+            "state": "Ssl"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43797,
+            "executable_basename": "MainThread",
+            "memory_percent": 0.1,
+            "pid": 1591,
+            "ppid": 992,
+            "rss_kib": 8288,
+            "state": "Sl+"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43808,
+            "executable_basename": "MainThread",
+            "memory_percent": 0.0,
+            "pid": 1033,
+            "ppid": 998,
+            "rss_kib": 6460,
+            "state": "Sl+"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43814,
+            "executable_basename": "wsl-pro-service",
+            "memory_percent": 0.0,
+            "pid": 231,
+            "ppid": 1,
+            "rss_kib": 6320,
+            "state": "Ssl"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43811,
+            "executable_basename": "bash",
+            "memory_percent": 0.0,
+            "pid": 465,
+            "ppid": 385,
+            "rss_kib": 6260,
+            "state": "S+"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43815,
+            "executable_basename": "systemd",
+            "memory_percent": 0.0,
+            "pid": 1,
+            "ppid": 0,
+            "rss_kib": 5712,
+            "state": "Ss"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43814,
+            "executable_basename": "systemd-resolve",
+            "memory_percent": 0.0,
+            "pid": 208,
+            "ppid": 1,
+            "rss_kib": 5120,
+            "state": "Ss"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43811,
+            "executable_basename": "systemd",
+            "memory_percent": 0.0,
+            "pid": 446,
+            "ppid": 1,
+            "rss_kib": 4736,
+            "state": "Ss"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43814,
+            "executable_basename": "systemd-journal",
+            "memory_percent": 0.0,
+            "pid": 40,
+            "ppid": 1,
+            "rss_kib": 4484,
+            "state": "S<s"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 0,
+            "executable_basename": "ps",
+            "memory_percent": 0.0,
+            "pid": 394596,
+            "ppid": 394541,
+            "rss_kib": 3968,
+            "state": "R"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43814,
+            "executable_basename": "systemd-logind",
+            "memory_percent": 0.0,
+            "pid": 229,
+            "ppid": 1,
+            "rss_kib": 3840,
+            "state": "Ss"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43814,
+            "executable_basename": "systemd-udevd",
+            "memory_percent": 0.0,
+            "pid": 93,
+            "ppid": 1,
+            "rss_kib": 3712,
+            "state": "Ss"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43814,
+            "executable_basename": "systemd-timesyn",
+            "memory_percent": 0.0,
+            "pid": 212,
+            "ppid": 1,
+            "rss_kib": 3584,
+            "state": "Ssl"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 33395,
+            "executable_basename": "polkitd",
+            "memory_percent": 0.0,
+            "pid": 64582,
+            "ppid": 1,
+            "rss_kib": 3456,
+            "state": "Ssl"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43814,
+            "executable_basename": "rsyslogd",
+            "memory_percent": 0.0,
+            "pid": 246,
+            "ppid": 1,
+            "rss_kib": 2944,
+            "state": "Ssl"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43814,
+            "executable_basename": "dbus-daemon",
+            "memory_percent": 0.0,
+            "pid": 222,
+            "ppid": 1,
+            "rss_kib": 2816,
+            "state": "Ss"
+          }
+        ]
+      },
+      {
+        "busy_reasons": [],
+        "clear": true,
+        "load_average_1_5_15": [
+          0.802734375,
+          0.29638671875,
+          0.1884765625
+        ],
+        "logical_cpu_count": 8,
+        "memory_available_bytes": 6894170112,
+        "observed_at": "2026-08-26T19:35:11.166964+00:00",
+        "top_processes": [
+          {
+            "cpu_percent_of_one_logical_cpu": 4.5,
+            "elapsed_seconds": 42223,
+            "executable_basename": "codex",
+            "memory_percent": 3.6,
+            "pid": 7873,
+            "ppid": 7856,
+            "rss_kib": 289268,
+            "state": "Sl+"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 2.0,
+            "elapsed_seconds": 43824,
+            "executable_basename": "MainThread",
+            "memory_percent": 2.0,
+            "pid": 992,
+            "ppid": 417,
+            "rss_kib": 166056,
+            "state": "Sl+"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43826,
+            "executable_basename": "MainThread",
+            "memory_percent": 1.1,
+            "pid": 417,
+            "ppid": 413,
+            "rss_kib": 91860,
+            "state": "Sl+"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.9,
+            "elapsed_seconds": 13233,
+            "executable_basename": "codex",
+            "memory_percent": 0.7,
+            "pid": 265738,
+            "ppid": 265727,
+            "rss_kib": 60328,
+            "state": "Sl+"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 3.6,
+            "elapsed_seconds": 14882,
+            "executable_basename": "codex",
+            "memory_percent": 0.7,
+            "pid": 250128,
+            "ppid": 250117,
+            "rss_kib": 60212,
+            "state": "Sl+"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 4.7,
+            "elapsed_seconds": 16,
+            "executable_basename": "python",
+            "memory_percent": 0.4,
+            "pid": 394541,
+            "ppid": 7873,
+            "rss_kib": 37240,
+            "state": "Ssl"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43824,
+            "executable_basename": "MainThread",
+            "memory_percent": 0.3,
+            "pid": 998,
+            "ppid": 417,
+            "rss_kib": 28568,
+            "state": "Sl+"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43829,
+            "executable_basename": "snapd",
+            "memory_percent": 0.2,
+            "pid": 228,
+            "ppid": 1,
+            "rss_kib": 19780,
+            "state": "Ssl"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 41880,
+            "executable_basename": "codex-code-mode",
+            "memory_percent": 0.1,
+            "pid": 10213,
+            "ppid": 7873,
+            "rss_kib": 15680,
+            "state": "Sl"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43826,
+            "executable_basename": "MainThread",
+            "memory_percent": 0.1,
+            "pid": 475,
+            "ppid": 470,
+            "rss_kib": 14784,
+            "state": "Ssl+"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43825,
+            "executable_basename": "MainThread",
+            "memory_percent": 0.1,
+            "pid": 638,
+            "ppid": 417,
+            "rss_kib": 14268,
+            "state": "Sl+"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43829,
+            "executable_basename": "snapfuse",
+            "memory_percent": 0.1,
+            "pid": 132,
+            "ppid": 1,
+            "rss_kib": 13064,
+            "state": "Ssl"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43821,
+            "executable_basename": "MainThread",
+            "memory_percent": 0.1,
+            "pid": 1082,
+            "ppid": 992,
+            "rss_kib": 11308,
+            "state": "Sl+"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43825,
+            "executable_basename": "MainThread",
+            "memory_percent": 0.1,
+            "pid": 566,
+            "ppid": 561,
+            "rss_kib": 11176,
+            "state": "Ssl+"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43828,
+            "executable_basename": "unattended-upgr",
+            "memory_percent": 0.1,
+            "pid": 265,
+            "ppid": 1,
+            "rss_kib": 8576,
+            "state": "Ssl"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43812,
+            "executable_basename": "MainThread",
+            "memory_percent": 0.1,
+            "pid": 1591,
+            "ppid": 992,
+            "rss_kib": 8288,
+            "state": "Sl+"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43823,
+            "executable_basename": "MainThread",
+            "memory_percent": 0.0,
+            "pid": 1033,
+            "ppid": 998,
+            "rss_kib": 6460,
+            "state": "Sl+"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43829,
+            "executable_basename": "wsl-pro-service",
+            "memory_percent": 0.0,
+            "pid": 231,
+            "ppid": 1,
+            "rss_kib": 6448,
+            "state": "Ssl"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43826,
+            "executable_basename": "bash",
+            "memory_percent": 0.0,
+            "pid": 465,
+            "ppid": 385,
+            "rss_kib": 6260,
+            "state": "S+"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43830,
+            "executable_basename": "systemd",
+            "memory_percent": 0.0,
+            "pid": 1,
+            "ppid": 0,
+            "rss_kib": 5712,
+            "state": "Ss"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43829,
+            "executable_basename": "systemd-resolve",
+            "memory_percent": 0.0,
+            "pid": 208,
+            "ppid": 1,
+            "rss_kib": 5120,
+            "state": "Ss"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43826,
+            "executable_basename": "systemd",
+            "memory_percent": 0.0,
+            "pid": 446,
+            "ppid": 1,
+            "rss_kib": 4736,
+            "state": "Ss"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43830,
+            "executable_basename": "systemd-journal",
+            "memory_percent": 0.0,
+            "pid": 40,
+            "ppid": 1,
+            "rss_kib": 4484,
+            "state": "S<s"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 0,
+            "executable_basename": "ps",
+            "memory_percent": 0.0,
+            "pid": 394772,
+            "ppid": 394541,
+            "rss_kib": 3968,
+            "state": "R"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43829,
+            "executable_basename": "systemd-logind",
+            "memory_percent": 0.0,
+            "pid": 229,
+            "ppid": 1,
+            "rss_kib": 3840,
+            "state": "Ss"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43829,
+            "executable_basename": "systemd-udevd",
+            "memory_percent": 0.0,
+            "pid": 93,
+            "ppid": 1,
+            "rss_kib": 3712,
+            "state": "Ss"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43829,
+            "executable_basename": "systemd-timesyn",
+            "memory_percent": 0.0,
+            "pid": 212,
+            "ppid": 1,
+            "rss_kib": 3584,
+            "state": "Ssl"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 33410,
+            "executable_basename": "polkitd",
+            "memory_percent": 0.0,
+            "pid": 64582,
+            "ppid": 1,
+            "rss_kib": 3456,
+            "state": "Ssl"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43829,
+            "executable_basename": "rsyslogd",
+            "memory_percent": 0.0,
+            "pid": 246,
+            "ppid": 1,
+            "rss_kib": 2944,
+            "state": "Ssl"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43829,
+            "executable_basename": "dbus-daemon",
+            "memory_percent": 0.0,
+            "pid": 222,
+            "ppid": 1,
+            "rss_kib": 2816,
+            "state": "Ss"
+          }
+        ]
+      },
+      {
+        "busy_reasons": [],
+        "clear": true,
+        "load_average_1_5_15": [
+          0.802734375,
+          0.29638671875,
+          0.1884765625
+        ],
+        "logical_cpu_count": 8,
+        "memory_available_bytes": 6893481984,
+        "observed_at": "2026-08-26T19:35:11.173358+00:00",
+        "top_processes": [
+          {
+            "cpu_percent_of_one_logical_cpu": 4.5,
+            "elapsed_seconds": 42223,
+            "executable_basename": "codex",
+            "memory_percent": 3.6,
+            "pid": 7873,
+            "ppid": 7856,
+            "rss_kib": 289268,
+            "state": "Sl+"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 2.0,
+            "elapsed_seconds": 43824,
+            "executable_basename": "MainThread",
+            "memory_percent": 2.0,
+            "pid": 992,
+            "ppid": 417,
+            "rss_kib": 166056,
+            "state": "Sl+"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43826,
+            "executable_basename": "MainThread",
+            "memory_percent": 1.1,
+            "pid": 417,
+            "ppid": 413,
+            "rss_kib": 91860,
+            "state": "Sl+"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.9,
+            "elapsed_seconds": 13233,
+            "executable_basename": "codex",
+            "memory_percent": 0.7,
+            "pid": 265738,
+            "ppid": 265727,
+            "rss_kib": 60328,
+            "state": "Sl+"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 3.6,
+            "elapsed_seconds": 14882,
+            "executable_basename": "codex",
+            "memory_percent": 0.7,
+            "pid": 250128,
+            "ppid": 250117,
+            "rss_kib": 60212,
+            "state": "Sl+"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 4.7,
+            "elapsed_seconds": 16,
+            "executable_basename": "python",
+            "memory_percent": 0.4,
+            "pid": 394541,
+            "ppid": 7873,
+            "rss_kib": 37368,
+            "state": "Ssl"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43824,
+            "executable_basename": "MainThread",
+            "memory_percent": 0.3,
+            "pid": 998,
+            "ppid": 417,
+            "rss_kib": 28568,
+            "state": "Sl+"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43829,
+            "executable_basename": "snapd",
+            "memory_percent": 0.2,
+            "pid": 228,
+            "ppid": 1,
+            "rss_kib": 19780,
+            "state": "Ssl"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 41880,
+            "executable_basename": "codex-code-mode",
+            "memory_percent": 0.1,
+            "pid": 10213,
+            "ppid": 7873,
+            "rss_kib": 15680,
+            "state": "Sl"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43826,
+            "executable_basename": "MainThread",
+            "memory_percent": 0.1,
+            "pid": 475,
+            "ppid": 470,
+            "rss_kib": 14784,
+            "state": "Ssl+"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43825,
+            "executable_basename": "MainThread",
+            "memory_percent": 0.1,
+            "pid": 638,
+            "ppid": 417,
+            "rss_kib": 14268,
+            "state": "Sl+"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43829,
+            "executable_basename": "snapfuse",
+            "memory_percent": 0.1,
+            "pid": 132,
+            "ppid": 1,
+            "rss_kib": 13064,
+            "state": "Ssl"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43821,
+            "executable_basename": "MainThread",
+            "memory_percent": 0.1,
+            "pid": 1082,
+            "ppid": 992,
+            "rss_kib": 11308,
+            "state": "Sl+"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43825,
+            "executable_basename": "MainThread",
+            "memory_percent": 0.1,
+            "pid": 566,
+            "ppid": 561,
+            "rss_kib": 11176,
+            "state": "Ssl+"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43828,
+            "executable_basename": "unattended-upgr",
+            "memory_percent": 0.1,
+            "pid": 265,
+            "ppid": 1,
+            "rss_kib": 8576,
+            "state": "Ssl"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43812,
+            "executable_basename": "MainThread",
+            "memory_percent": 0.1,
+            "pid": 1591,
+            "ppid": 992,
+            "rss_kib": 8288,
+            "state": "Sl+"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43823,
+            "executable_basename": "MainThread",
+            "memory_percent": 0.0,
+            "pid": 1033,
+            "ppid": 998,
+            "rss_kib": 6460,
+            "state": "Sl+"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43829,
+            "executable_basename": "wsl-pro-service",
+            "memory_percent": 0.0,
+            "pid": 231,
+            "ppid": 1,
+            "rss_kib": 6448,
+            "state": "Ssl"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43826,
+            "executable_basename": "bash",
+            "memory_percent": 0.0,
+            "pid": 465,
+            "ppid": 385,
+            "rss_kib": 6260,
+            "state": "S+"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43830,
+            "executable_basename": "systemd",
+            "memory_percent": 0.0,
+            "pid": 1,
+            "ppid": 0,
+            "rss_kib": 5712,
+            "state": "Ss"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43829,
+            "executable_basename": "systemd-resolve",
+            "memory_percent": 0.0,
+            "pid": 208,
+            "ppid": 1,
+            "rss_kib": 5120,
+            "state": "Ss"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43826,
+            "executable_basename": "systemd",
+            "memory_percent": 0.0,
+            "pid": 446,
+            "ppid": 1,
+            "rss_kib": 4736,
+            "state": "Ss"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43830,
+            "executable_basename": "systemd-journal",
+            "memory_percent": 0.0,
+            "pid": 40,
+            "ppid": 1,
+            "rss_kib": 4484,
+            "state": "S<s"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 0,
+            "executable_basename": "ps",
+            "memory_percent": 0.0,
+            "pid": 394773,
+            "ppid": 394541,
+            "rss_kib": 3968,
+            "state": "R"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43829,
+            "executable_basename": "systemd-logind",
+            "memory_percent": 0.0,
+            "pid": 229,
+            "ppid": 1,
+            "rss_kib": 3840,
+            "state": "Ss"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43829,
+            "executable_basename": "systemd-udevd",
+            "memory_percent": 0.0,
+            "pid": 93,
+            "ppid": 1,
+            "rss_kib": 3712,
+            "state": "Ss"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43829,
+            "executable_basename": "systemd-timesyn",
+            "memory_percent": 0.0,
+            "pid": 212,
+            "ppid": 1,
+            "rss_kib": 3584,
+            "state": "Ssl"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 33410,
+            "executable_basename": "polkitd",
+            "memory_percent": 0.0,
+            "pid": 64582,
+            "ppid": 1,
+            "rss_kib": 3456,
+            "state": "Ssl"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43829,
+            "executable_basename": "rsyslogd",
+            "memory_percent": 0.0,
+            "pid": 246,
+            "ppid": 1,
+            "rss_kib": 2944,
+            "state": "Ssl"
+          },
+          {
+            "cpu_percent_of_one_logical_cpu": 0.0,
+            "elapsed_seconds": 43829,
+            "executable_basename": "dbus-daemon",
+            "memory_percent": 0.0,
+            "pid": 222,
+            "ppid": 1,
+            "rss_kib": 2816,
+            "state": "Ss"
+          }
+        ]
+      }
+    ],
+    "two_independent_processes_byte_identical": true,
+    "workers": [
+      {
+        "command_template_sha256": "4f3b3cd3ecb38c9e58b0bd76db6cbf11731a652e3926cdfcb0e7f1cdaa3e793b",
+        "elapsed_wall_clock_text": "0:06.96",
+        "exit_status": 0,
+        "maximum_resident_set_kib": 1193028,
+        "science_sha256": "ff465476d79419f26218f8c74a07c39ccf9c4e8b910cd74e7ce930d57f80817d",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "worker": 1
+      },
+      {
+        "command_template_sha256": "4f3b3cd3ecb38c9e58b0bd76db6cbf11731a652e3926cdfcb0e7f1cdaa3e793b",
+        "elapsed_wall_clock_text": "0:06.75",
+        "exit_status": 0,
+        "maximum_resident_set_kib": 1192800,
+        "science_sha256": "ff465476d79419f26218f8c74a07c39ccf9c4e8b910cd74e7ce930d57f80817d",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "worker": 2
+      }
+    ]
+  },
+  "review_completed_at": "2026-08-26T19:35:24.988020+00:00",
+  "review_role": "independent person who did not construct Q18",
+  "review_started_at": "2026-08-26T19:35:11.167002+00:00",
+  "schema": "adbc-quspin-18-external-review-20260827-v1",
+  "science": {
+    "all_independent_checks_accepted": true,
+    "analytic_and_symmetry_invariants": {
+      "analytic_isotropic_ground_energy": -3.7117500000000008,
+      "analytic_matrix_traces": [
+        0.0,
+        4300.8
+      ],
+      "figure_2_max_abs_difference_over_abs_j1": 0.015821736499401773,
+      "figure_2_window": 0.03,
+      "figure_3_expected_peaks_over_abs_j1": [
+        0.114814815,
+        0.459259259,
+        1.025925926,
+        1.822222222,
+        1.948148148,
+        2.281481481,
+        2.82962963,
+        3.596296296,
+        4.185185185,
+        4.7,
+        5.422222222
+      ],
+      "figure_3_max_abs_difference_over_abs_j1": 0.011777777999999905,
+      "figure_3_observed_peaks_over_abs_j1": [
+        0.114,
+        0.457,
+        1.028,
+        1.826,
+        1.955,
+        2.2840000000000003,
+        2.832,
+        3.599,
+        4.186,
+        4.707,
+        5.434
+      ],
+      "figure_3_window": 0.025,
+      "first_four_excited_cluster_total_sz": [
+        [
+          -1,
+          1
+        ],
+        [
+          -2,
+          2
+        ],
+        [
+          -3,
+          3
+        ],
+        [
+          -4,
+          4
+        ]
+      ],
+      "isotropic_ground_degeneracy": 29,
+      "isotropic_ground_energy": -3.71175000000002,
+      "matrix_symmetry_max_abs": 0.0,
+      "matrix_traces": [
+        0.0,
+        4300.8
+      ],
+      "physical_ground_cluster_size": 1,
+      "physical_ground_total_sz": 0.0,
+      "profile_recomputation_max_abs": 0.0,
+      "raising_wrong_sector_fractions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "spectral_weight_completeness_max_abs": 1.2732925824820995e-11,
+      "spectrum_frobenius_residuals": [
+        3.637978807091713e-12,
+        1.8189894035458565e-12
+      ],
+      "spectrum_trace_residuals": [
+        9.094947017729282e-13,
+        0.0
+      ],
+      "total_sz_forbidden_matrix_max_abs": 0.0
+    },
+    "artifact_sha256": {
+      "host": "a2c953525592e6783d7d5aa04b0827e3f1749fb3a015fa866bf3336b79de38a9",
+      "independent": "1b50008be16218926a76714c832ce066f31385eb34084ad8bf3bbe47a9ffc8cd"
+    },
+    "candidate_accessed": false,
+    "candidate_call_count": 0,
+    "exact_complete_array_comparisons": {
+      "basis_digits": {
+        "element_count": 16384,
+        "host_equals_reference": true,
+        "host_equals_reviewer": true,
+        "reference_equals_reviewer": true
+      },
+      "basis_total_sz_twice": {
+        "element_count": 4096,
+        "host_equals_reference": true,
+        "host_equals_reviewer": true,
+        "reference_equals_reviewer": true
+      },
+      "model_parameters_meV": {
+        "element_count": 6,
+        "host_equals_reference": true,
+        "host_equals_reviewer": true,
+        "reference_equals_reviewer": true
+      },
+      "profile_energy_over_abs_J1": {
+        "element_count": 5501,
+        "host_equals_reference": true,
+        "host_equals_reviewer": true,
+        "reference_equals_reviewer": true
+      },
+      "raising_orders": {
+        "element_count": 4,
+        "host_equals_reference": true,
+        "host_equals_reviewer": true,
+        "reference_equals_reviewer": true
+      }
+    },
+    "floating_complete_array_comparisons": {
+      "hamiltonian_values": {
+        "accepted": true,
+        "element_count": 33554432,
+        "host_reference_max_abs_difference": 1.1102230246251565e-16,
+        "host_reviewer_max_abs_difference": 1.7763568394002505e-15,
+        "quality_limit": 9.948387742042544e-08,
+        "recomputed_construction_atol": 5.684341886080802e-14,
+        "reference_reviewer_max_abs_difference": 1.7763568394002505e-15
+      },
+      "nearest_only_isotropic_energies_meV": {
+        "accepted": true,
+        "element_count": 4096,
+        "host_reference_max_abs_difference": 7.283063041541027e-14,
+        "host_reviewer_max_abs_difference": 6.972200594645983e-14,
+        "quality_limit": 6.373237575584522e-08,
+        "recomputed_construction_atol": 2.3305801732931286e-12,
+        "reference_reviewer_max_abs_difference": 2.3092638912203256e-14
+      },
+      "physical_energies_meV": {
+        "accepted": true,
+        "element_count": 4096,
+        "host_reference_max_abs_difference": 8.881784197001252e-15,
+        "host_reviewer_max_abs_difference": 8.881784197001252e-15,
+        "quality_limit": 1.0307582362053036e-07,
+        "recomputed_construction_atol": 2.8421709430404007e-13,
+        "reference_reviewer_max_abs_difference": 6.217248937900877e-15
+      },
+      "physical_excitation_energies_meV": {
+        "accepted": true,
+        "element_count": 4096,
+        "host_reference_max_abs_difference": 8.881784197001252e-15,
+        "host_reviewer_max_abs_difference": 1.0658141036401503e-14,
+        "quality_limit": 1.4741251592480673e-07,
+        "recomputed_construction_atol": 2.8421709430404007e-13,
+        "reference_reviewer_max_abs_difference": 7.105427357601002e-15
+      },
+      "raised_state_norms": {
+        "accepted": true,
+        "element_count": 4,
+        "host_reference_max_abs_difference": 2.546585164964199e-11,
+        "host_reviewer_max_abs_difference": 4.001776687800884e-11,
+        "quality_limit": 0.00019327695777860733,
+        "recomputed_construction_atol": 8.149072527885437e-10,
+        "reference_reviewer_max_abs_difference": 1.4551915228366852e-11
+      },
+      "resolved_total_sz": {
+        "accepted": true,
+        "element_count": 4096,
+        "host_reference_max_abs_difference": 0.0,
+        "host_reviewer_max_abs_difference": 0.0,
+        "quality_limit": 2.086162567138672e-07,
+        "recomputed_construction_atol": 5.684341886080802e-14,
+        "reference_reviewer_max_abs_difference": 0.0
+      },
+      "resolved_total_sz_variance": {
+        "accepted": true,
+        "element_count": 4096,
+        "host_reference_max_abs_difference": 5.100559974380303e-10,
+        "host_reviewer_max_abs_difference": 5.100559974380303e-10,
+        "quality_limit": 1.4901161193847656e-08,
+        "recomputed_construction_atol": 1.632179191801697e-08,
+        "reference_reviewer_max_abs_difference": 0.0
+      },
+      "site_raising_broadened_profiles": {
+        "accepted": true,
+        "element_count": 22004,
+        "host_reference_max_abs_difference": 2.5938788894563913e-09,
+        "host_reviewer_max_abs_difference": 4.332378011895344e-09,
+        "quality_limit": 4.058876997030109e-05,
+        "recomputed_construction_atol": 8.300412446260452e-08,
+        "reference_reviewer_max_abs_difference": 6.921254680491984e-09
+      },
+      "site_raising_spectral_weights": {
+        "accepted": true,
+        "element_count": 16384,
+        "host_reference_max_abs_difference": 1.4006928950038855e-10,
+        "host_reviewer_max_abs_difference": 1.4141221527097514e-10,
+        "quality_limit": 4.061186958357719e-05,
+        "recomputed_construction_atol": 4.482217264012434e-09,
+        "reference_reviewer_max_abs_difference": 2.5920599000528455e-11
+      }
+    },
+    "invariant_acceptance": {
+      "analytic_traces": true,
+      "full_spectra_match_frobenius_norms": true,
+      "full_spectra_match_matrix_traces": true,
+      "isotropic_ground_energy_and_degeneracy": true,
+      "paper_figure_2": true,
+      "paper_figure_3": true,
+      "physical_ground_and_doublets": true,
+      "profiles_recomputed": true,
+      "real_symmetric": true,
+      "total_sz_conserved": true,
+      "weights_complete_and_selection_rule": true
+    },
+    "negative_mutations": {
+      "off_diagonal_entry": {
+        "added_value": 8.300412446260452e-07,
+        "complete_array_comparison_rejects": true,
+        "index": [
+          1,
+          1,
+          8
+        ],
+        "matrix_window": 5.684341886080802e-14,
+        "symmetry_invariant_rejects": true
+      },
+      "wrong_total_sz_weight": {
+        "complete_array_comparison_rejects": true,
+        "destination_index": 0,
+        "moved_weight": 0.1256791056837209,
+        "row_sum_preserved": true,
+        "selection_rule_rejects": true,
+        "source_index": 2,
+        "weight_window": 4.482217264012434e-09
+      }
+    },
+    "portability": {
+      "host": {
+        "allow_pickle_false_load_succeeded": true,
+        "numeric_byte_orders": [
+          "<",
+          "|"
+        ],
+        "object_dtype_count": 0,
+        "safe_flat_npy_members": true,
+        "zip_crc_error_member": null
+      },
+      "independent": {
+        "allow_pickle_false_load_succeeded": true,
+        "numeric_byte_orders": [
+          "<",
+          "|"
+        ],
+        "object_dtype_count": 0,
+        "safe_flat_npy_members": true,
+        "zip_crc_error_member": null
+      }
+    },
+    "problem_id": "ADBC-QUSPIN-18",
+    "provenance_interface_and_isolation": {
+      "candidate_accessed_flags": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "contract_authority": {
+        "host_commit": "f0a5bf4adeb84a12855760059ee20078d2aa0d63",
+        "host_name": "QuSpin",
+        "host_tree": "ff0516a4ef8a97222c470569bc83a80d9a8f3cfb",
+        "host_version": "1.0.1",
+        "paper_arxiv": "2212.08772v2",
+        "paper_doi": "10.1103/PhysRevB.108.085407"
+      },
+      "current_doc_contract_clarifications_present": true,
+      "current_doc_sha256": "1218e9e2bf4703a8a71453b4bfab078ffbcadcc077b5f28168c17ade936b96db",
+      "expected_host_direct_calls": [
+        "hamiltonian.dot",
+        "hamiltonian.eigh",
+        "hamiltonian.eigvalsh",
+        "hamiltonian.toarray",
+        "quspin.basis.spin_basis_1d",
+        "quspin.operators.hamiltonian"
+      ],
+      "host_direct_calls": [
+        "hamiltonian.dot",
+        "hamiltonian.eigh",
+        "hamiltonian.eigvalsh",
+        "hamiltonian.toarray",
+        "quspin.basis.spin_basis_1d",
+        "quspin.operators.hamiltonian"
+      ],
+      "independent_import_roots": [
+        "__future__",
+        "fractions",
+        "numpy",
+        "typing"
+      ],
+      "input_host_identity": {
+        "license": "BSD-3-Clause",
+        "name": "QuSpin",
+        "repository": "https://github.com/QuSpin/QuSpin",
+        "source_commit": "f0a5bf4adeb84a12855760059ee20078d2aa0d63",
+        "source_tag": "v1.0.1",
+        "source_tree": "ff0516a4ef8a97222c470569bc83a80d9a8f3cfb",
+        "version": "1.0.1"
+      },
+      "input_paper_identity": {
+        "arxiv": "2212.08772v2",
+        "doi": "10.1103/PhysRevB.108.085407",
+        "license": "CC BY 4.0 for arXiv v2",
+        "paper_id": "867751811367306091",
+        "primary_source_url": "https://arxiv.org/abs/2212.08772",
+        "source_pdf_sha256": "a2d682114f478dff7422e483b903fcc27a4fe1440ee71bfcf8dd8aa224c0223f",
+        "source_tar_sha256": "5b1627cf2a5f59692ff5d12ad44321618b05bf674a003a8fdd9455706b55fc2a",
+        "source_version_date": "2023-07-19",
+        "title": "Spin and electronic excitations in 4f atomic chains on Au(111) substrates"
+      },
+      "maintained_calibrator_sha256": "41ac37dc8637f278390033c5ac84e9bb1101160d45034e45b476442b6b41194a",
+      "maintenance_record_sha256": "41ac37dc8637f278390033c5ac84e9bb1101160d45034e45b476442b6b41194a",
+      "refreeze_chain": {
+        "evidence/inputs/adbc-quspin-18/input.json": {
+          "current_sha256": "533f43c2d0b5ffee5a1674eac22c503ca0a70917f1379256f1e0fbe300f166bf",
+          "matches": true,
+          "refrozen_sha256": "533f43c2d0b5ffee5a1674eac22c503ca0a70917f1379256f1e0fbe300f166bf"
+        },
+        "evidence/inputs/adbc-quspin-18/paper-figure-reference.json": {
+          "current_sha256": "4f827622a15a270e69e42e8c489a1af188e5ff64f60677738d6acea50d2b6ad6",
+          "matches": true,
+          "refrozen_sha256": "4f827622a15a270e69e42e8c489a1af188e5ff64f60677738d6acea50d2b6ad6"
+        },
+        "evidence/inputs/adbc-quspin-18/strict-reproduction-contract.json": {
+          "current_sha256": "b898e9869d511832f74740354704590d81c4302d8e598d989769f4627a1a11bd",
+          "matches": true,
+          "refrozen_sha256": "b898e9869d511832f74740354704590d81c4302d8e598d989769f4627a1a11bd"
+        },
+        "src/ad_shadows_bench/quspin_workflow_18_strict_host.py": {
+          "current_sha256": "b2b675d1d459b8807e6f7337593b259f6f14f20ba1d741d6ac7a453195869fe8",
+          "matches": true,
+          "refrozen_sha256": "b2b675d1d459b8807e6f7337593b259f6f14f20ba1d741d6ac7a453195869fe8"
+        },
+        "src/ad_shadows_bench/quspin_workflow_18_strict_independent.py": {
+          "current_sha256": "7ae0c3cdee59092469f37f14bf8de8499e5f6538811d2d7513ce7a2b7c655fc6",
+          "matches": true,
+          "refrozen_sha256": "7ae0c3cdee59092469f37f14bf8de8499e5f6538811d2d7513ce7a2b7c655fc6"
+        },
+        "tools/run_adbc_quspin_18_strict_host.py": {
+          "current_sha256": "40dfc00b28f341447d6a9c926dd864e1dd41f5754434ef7f5c62f424a9d157d8",
+          "matches": true,
+          "refrozen_sha256": "40dfc00b28f341447d6a9c926dd864e1dd41f5754434ef7f5c62f424a9d157d8"
+        },
+        "tools/run_adbc_quspin_18_strict_independent.py": {
+          "current_sha256": "b1db02aeb333b095404d5c92ade24ea27ec745c0f0682265cf6d3b473ffc3f0f",
+          "matches": true,
+          "refrozen_sha256": "b1db02aeb333b095404d5c92ade24ea27ec745c0f0682265cf6d3b473ffc3f0f"
+        }
+      }
+    },
+    "reviewer_array_sha256": {
+      "basis_digits": "daf4e2578c56fbe835e687463b2261935a10b227b724a549ee94f18d0a7cbc7e",
+      "basis_total_sz_twice": "1116198543dbcb68f2769455dbd87977e2609a155d9a395b5c2be9c0a985eae5",
+      "hamiltonian_values": "aaf37226c6c972ac77886df09035eba59718b4e0b1e8f1e8aa2e28eedfcc30b5",
+      "model_parameters_meV": "587443464854c75b878f88cb62938944ac211c8397fb20d732668c8016b32f8a",
+      "nearest_only_isotropic_energies_meV": "79d1401171b312a4a70bf252c453af6366ed99273d744cd9045eb9dee948179c",
+      "physical_energies_meV": "dac954377882448c74c60d46f5b04bd2dbaec1f38f0b739d0a1073a3b1e9ed26",
+      "physical_excitation_energies_meV": "c9c4672536ee39f02c6fd0b5b8cfb48202293c264e81e83c5d54ad98acd266d9",
+      "profile_energy_over_abs_J1": "cbca82c32479847d136ca060fc5f5102f1b6bfd339e25c3c36a98052731c97c9",
+      "raised_state_norms": "b88f0aae7f5021ebd00d675986c7c18c2a51432993cfae830eda63beb387cdc0",
+      "raising_orders": "b1a144c09ef5818c03e80c5a6298262059173b39b4cfda2f713de6e3be504b35",
+      "resolved_total_sz": "8c86273d5b4d0b825835cd2027d61eb00dfaa4877b8d979fd27133e790dcb2e7",
+      "resolved_total_sz_variance": "b790d5bcfdb58b10449d0c5aa2251bcabab831b18e5bc5029f106b5158bd87fe",
+      "site_raising_broadened_profiles": "41b4b569c2a1a39e226682654f856b75722c4f5940f8cfacf2ec258600bd6947",
+      "site_raising_spectral_weights": "2e393156d720ef7cdc331136beb0da927eba5ffddaf1bf154a5763c5b7fd0530"
+    },
+    "schema": "adbc-quspin-18-external-science-review-v1",
+    "workflow_id": "QUSPIN-WF-15"
+  },
+  "source_manifest": [
+    {
+      "path": "docs/problems/adbc-quspin-18.md",
+      "sha256": "1218e9e2bf4703a8a71453b4bfab078ffbcadcc077b5f28168c17ade936b96db"
+    },
+    {
+      "path": "evidence/inputs/adbc-quspin-18/input.json",
+      "sha256": "533f43c2d0b5ffee5a1674eac22c503ca0a70917f1379256f1e0fbe300f166bf"
+    },
+    {
+      "path": "evidence/inputs/adbc-quspin-18/paper-figure-reference.json",
+      "sha256": "4f827622a15a270e69e42e8c489a1af188e5ff64f60677738d6acea50d2b6ad6"
+    },
+    {
+      "path": "evidence/inputs/adbc-quspin-18/strict-reproduction-contract.json",
+      "sha256": "b898e9869d511832f74740354704590d81c4302d8e598d989769f4627a1a11bd"
+    },
+    {
+      "path": "evidence/probes/adbc-quspin-18/strict-v2-refreeze.json",
+      "sha256": "335904f5ce23ec174aad613cbc574deb26e78230df0188d9a01b2e423a419239"
+    },
+    {
+      "path": "evidence/probes/adbc-quspin-18/post-freeze-json-serialization-maintenance.json",
+      "sha256": "76e1b9be99ae6fcfda94964f5faf06f21b44dd63058f2c1f7d845b23667b5c96"
+    },
+    {
+      "path": "evidence/probes/adbc-quspin-18/resource-observations.json",
+      "sha256": "3b431eda7f88dd87eb343b314cf3febdd4a66db9b026163964a9cae585b5ba60"
+    },
+    {
+      "path": "src/ad_shadows_bench/quspin_workflow_18_strict_host.py",
+      "sha256": "b2b675d1d459b8807e6f7337593b259f6f14f20ba1d741d6ac7a453195869fe8"
+    },
+    {
+      "path": "src/ad_shadows_bench/quspin_workflow_18_strict_independent.py",
+      "sha256": "7ae0c3cdee59092469f37f14bf8de8499e5f6538811d2d7513ce7a2b7c655fc6"
+    },
+    {
+      "path": "tools/run_adbc_quspin_18_strict_host.py",
+      "sha256": "40dfc00b28f341447d6a9c926dd864e1dd41f5754434ef7f5c62f424a9d157d8"
+    },
+    {
+      "path": "tools/run_adbc_quspin_18_strict_independent.py",
+      "sha256": "b1db02aeb333b095404d5c92ade24ea27ec745c0f0682265cf6d3b473ffc3f0f"
+    },
+    {
+      "path": "tools/external_review_adbc_quspin_18_20260827.py",
+      "sha256": "3f9028e0c591f9957bfe07ae9ff74de043f30882017907e358dfb44f6f172a26"
+    },
+    {
+      "path": "tests/test_adbc_quspin_18_external_review_20260827.py",
+      "sha256": "56f864089536d01960624a8fbefd14ceb4dbd28581f5192255123c0d96734b12"
+    }
+  ],
+  "verdict": "SCIENTIFIC_EXTERNAL_REVIEW_PASSED_RELEASE_IDENTITY_PENDING",
+  "workflow_id": "QUSPIN-WF-15"
+}

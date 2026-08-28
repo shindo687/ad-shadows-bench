@@ -1,0 +1,51 @@
+{
+  "baseline_internal_passed": true,
+  "baseline_reference_comparison_passed": true,
+  "candidate_accessed": false,
+  "formal_performance_measurement_count": 0,
+  "mutation_count": 7,
+  "mutations": {
+    "current_J1_moves_grid_and_fwhm": {
+      "comparison_accepted": false,
+      "internal_consistency_passed": false,
+      "passed": true
+    },
+    "ground_state_response_omitted_from_raised_norms": {
+      "comparison_accepted": false,
+      "internal_consistency_passed": false,
+      "passed": true
+    },
+    "missing_ground_energy_derivative_in_K": {
+      "comparison_accepted": false,
+      "internal_consistency_passed": false,
+      "passed": true
+    },
+    "one_rotated_column_reported_instead_of_cluster_weight": {
+      "cluster_index": 1,
+      "comparison_accepted": false,
+      "internal_consistency_passed": false,
+      "passed": true
+    },
+    "only_18_low_clusters_used_for_complete_profile": {
+      "comparison_accepted": false,
+      "internal_consistency_passed": false,
+      "passed": true
+    },
+    "rotated_degenerate_basis_column_output": {
+      "comparison_accepted": false,
+      "passed": true,
+      "projector_weight_abs_difference": 1.1102230246251565e-16,
+      "reason": "only the invariant projector weight is an allowed output",
+      "single_column_weight_abs_difference": 0.23447565041563728
+    },
+    "unit_area_Gaussian_replaces_unit_peak_height": {
+      "comparison_accepted": false,
+      "internal_consistency_passed": false,
+      "passed": true
+    }
+  },
+  "passed": true,
+  "problem_id": "ADBC-QUSPIN-18",
+  "reference_archive_sha256": "40b4efe2a9d97bf735220dcad588c8ea34419c217914aca039ecb4dc93f78eed",
+  "schema": "adbc-quspin-18-spectral-inverse-negative-mutations-v1"
+}

@@ -1,0 +1,15 @@
+{
+  "all_points_passed": true,
+  "candidate_accessed": false,
+  "continuous_box_proof_claimed": false,
+  "independent_numeric_review_required": true,
+  "maximum_registered_excitation_meV": 0.5518755894545975,
+  "minimum_ground_gap_meV": 0.011512753710517742,
+  "minimum_registered_external_gap_meV": 0.0003071625723949367,
+  "minimum_same_sector_gap_meV": 9.556695190759967e-08,
+  "point_count": 125,
+  "problem_id": "ADBC-QUSPIN-18",
+  "registered_order_changed_point_count": 0,
+  "registered_outside_fixed_grid_point_count": 0,
+  "schema": "adbc-quspin-18-spectral-inverse-domain-audit-v1"
+}

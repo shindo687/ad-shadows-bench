@@ -1,0 +1,192 @@
+{
+  "schema_version": "adbc-quspin-18-spectral-inverse-scale-feasibility-review-v1",
+  "recorded_at_utc": "2026-08-28T05:45:00Z",
+  "problem_id": "ADBC-QUSPIN-18",
+  "workflow_id": "QUSPIN-WF-15",
+  "review_kind": "candidate_independent_read_only_scale_feasibility_review",
+  "base_benchmark_identity": {
+    "commit": "9f42cdab00dcf809be6780833947c9c3871efd8b",
+    "tree": "219b751c241f96af4bbcaa0a22473dadfc845fef"
+  },
+  "source_bindings": [
+    {
+      "path": "docs/performance/quspin/adbc-quspin-18-spectral-inverse-v1.md",
+      "sha256": "b5c5d209e99ba7d844657cc2f93b58ef927db14cd44c6c6a6fcd183f47b47de3",
+      "role": "historical_construction_spec"
+    },
+    {
+      "path": "benchmark/adbc-quspin-18-spectral-inverse-v1.json",
+      "sha256": "7412163af092c5d3258181d4a98e9ea99aece257ccf9cbc6facdb9430eafe3b8",
+      "role": "machine_construction_spec"
+    },
+    {
+      "path": "evidence/probes/adbc-quspin-18-spectral-inverse-v1/numeric-reference-summary.json",
+      "sha256": "362ab921e871c2e434e43e9d5655312e209f3a88e8d0dc00cb34b41080e40164",
+      "role": "reviewed_L4_P3_numeric_summary"
+    },
+    {
+      "path": "evidence/probes/adbc-quspin-18/spectral-inverse-trust-independent-review-r3-pass-20260828.json",
+      "sha256": "783535bdd1744620dff40cb6b5948591ee63b1f898633bc9920e47fb97ab2807",
+      "role": "numeric_authority_independent_review"
+    },
+    {
+      "path": "src/ad_shadows_bench/quspin_q18_spectral_inverse_reference.py",
+      "sha256": "2be38c6c60073e57f92948d17194951ce44e01f53203f94c4a1e0b85b4e97feb",
+      "role": "candidate_independent_reference_implementation"
+    },
+    {
+      "path": "tools/build_adbc_quspin_18_spectral_inverse_reference.py",
+      "sha256": "53220383a669ceb532abe56ed4a9f5546d4c2627429406da8e0eb8a39a0eb481",
+      "role": "candidate_independent_reference_builder"
+    }
+  ],
+  "current_L4_P3_evidence": {
+    "registered_for_correctness": true,
+    "registered_for_performance": false,
+    "parameter_count": 3,
+    "scaled_jacobian_rank": 3,
+    "scaled_jacobian_singular_values": [
+      0.06419289723679958,
+      0.015641319008118524,
+      0.00040182582195689146
+    ],
+    "scaled_jacobian_condition_number": 159.75304156457696,
+    "J1_J2_column_angle_degrees": 0.9897847509034907,
+    "globally_identifiable_claimed": false,
+    "interpretation": "The reviewed P3 target is locally full rank but J1 and J2 have nearly collinear scaled sensitivities. This is a scientific conditioning warning, not a correctness failure."
+  },
+  "P12_L4_definition": {
+    "parameter_names": [
+      "J1xy_01",
+      "J1xy_12",
+      "J1xy_23",
+      "J1z_01",
+      "J1z_12",
+      "J1z_23",
+      "J2xy_02",
+      "J2xy_13",
+      "J2z_02",
+      "J2z_13",
+      "A_end",
+      "A_inner"
+    ],
+    "parameter_count": 12,
+    "Hermitian": true,
+    "conserves_total_Sz": true,
+    "contains_P3_as_exact_embedding": true,
+    "execution_status": "proposed_not_registered_for_execution",
+    "performance_status": "not_run",
+    "required_before_registration": [
+      "candidate-independent 12-dimensional target and parameter box",
+      "fixed energy scale, grid, broadening, initial points, optimizer and stopping rules",
+      "registered clusters, multiplicities, total-Sz labels and positive external gaps",
+      "complete weighted-and-scaled observable Jacobian with rank 12",
+      "minimum singular value above an independently calibrated derivative-error threshold",
+      "condition number, column correlations, minimum column angle and family-removal rank checks",
+      "symmetry-equivalent-solution audit and multi-start parameter recovery",
+      "all-coordinate and mixed-direction derivative checks at non-target points"
+    ],
+    "symmetric_P3_embedding_may_be_used_as_target_without_rank_evidence": false
+  },
+  "L6_structure": {
+    "site_count": 6,
+    "local_spin": "7/2",
+    "local_dimension": 8,
+    "full_hilbert_dimension": 262144,
+    "total_Sz_block_count": 43,
+    "total_Sz_range": [-21, 21],
+    "largest_blocks": [
+      {"total_Sz": 0, "dimension": 18152},
+      {"total_Sz": 1, "dimension": 17892},
+      {"total_Sz": -1, "dimension": 17892},
+      {"total_Sz": 2, "dimension": 17136},
+      {"total_Sz": -2, "dimension": 17136},
+      {"total_Sz": 3, "dimension": 15946},
+      {"total_Sz": -3, "dimension": 15946},
+      {"total_Sz": 4, "dimension": 14412},
+      {"total_Sz": -4, "dimension": 14412}
+    ],
+    "dense_float64_storage_bytes": {
+      "full_matrix": 549755813888,
+      "largest_single_block": 2635960832,
+      "all_blocks": 27273704128,
+      "nonnegative_total_Sz_blocks": 14954832480
+    },
+    "structured_nonzero_upper_bound": 3874816,
+    "estimated_CSR_float64_int32_bytes_including_row_pointer": 47546372,
+    "required_algorithm_class": [
+      "sparse or matrix-free Hamiltonian action",
+      "block Lanczos, block Krylov or an equivalent low-energy eigensubspace method",
+      "proof that the registered energy window contains no omitted states",
+      "Krylov, Chebyshev or error-bounded rational matrix-function action for complete broadened profiles",
+      "rotation-invariant low-rank subspace evidence instead of dense projector storage",
+      "analytic adjoint or matrix-function Frechet derivatives"
+    ],
+    "execution_status": "proposed_not_registered_for_execution",
+    "performance_status": "not_run"
+  },
+  "L2_P3_defect": {
+    "classification": "scientific_scale_definition_error",
+    "reason": "An open two-site chain has no next-nearest-neighbour bond, so the J2 operator is identically zero and a fixed P3 observable Jacobian has rank at most two.",
+    "allowed_role": "small implementation check only after reducing the parameter family to P2=(J1,A)",
+    "allowed_as_fixed_P3_scaling_point": false,
+    "historical_frozen_spec_rewritten": false,
+    "repair_rule": "Future scale registration must exclude L2/P3 and preserve this finding as an append-only correction."
+  },
+  "recommended_minimum_scale_sequence": [
+    {
+      "scale": "L4/P3",
+      "role": "paper-model complete correctness anchor",
+      "current_status": "candidate-independent reference reviewed"
+    },
+    {
+      "scale": "L4/P6",
+      "role": "intermediate parameter-count point",
+      "current_status": "not registered"
+    },
+    {
+      "scale": "L4/P12",
+      "role": "primary parameter-resolved inverse-spectroscopy application",
+      "current_status": "not registered; identifiability evidence required"
+    },
+    {
+      "scale": "L6/P3",
+      "role": "later sparse or matrix-free system-size capability point",
+      "current_status": "not registered"
+    }
+  ],
+  "strong_non_AD_comparator": {
+    "same_total_Sz_blocks_and_same_sparse_or_matrix_free_forward_solver": true,
+    "isolated_and_degenerate_subspaces": "Hellmann-Feynman, reduced-resolvent response and Kato projector perturbation",
+    "scalar_objective": "hand-derived analytic adjoint reusing eigensolutions and preconditioners",
+    "complete_output_jacobian": "batched analytic eigensubspace perturbation",
+    "complete_profiles": "the same matrix-function approximation and its analytic Frechet derivative",
+    "coordinate_finite_difference_is_official_performance_comparator": false,
+    "unblocked_dense_full_space_failure_may_support_newly_tractable_claim": false
+  },
+  "claim_readiness": {
+    "L4_P3_complete_correctness": "candidate-independent reference available; Candidate workflow evaluation pending",
+    "L4_P3_acceleration": "not established",
+    "L4_P12_correctness": "not registered",
+    "parameter_scaling": "not established",
+    "L6_P3_correctness": "not registered",
+    "system_size_scaling": "not established",
+    "newly_tractable_capability": "not established",
+    "official_performance_trial_count": 0
+  },
+  "review_actions": {
+    "candidate_repository_read_count": 0,
+    "candidate_import_count": 0,
+    "candidate_call_count": 0,
+    "scientific_solver_run_count": 0,
+    "performance_timing_count": 0,
+    "official_performance_trial_count": 0
+  },
+  "nonclaims": [
+    "This review does not register P6, P12, L2, L6 or any performance scale.",
+    "Local full rank at L4/P3 is not a global parameter-identifiability result.",
+    "A larger parameter count does not by itself establish acceleration or scaling.",
+    "A dense implementation failing at L6 cannot establish a newly tractable automatic-differentiation capability.",
+    "No Candidate correctness, acceleration, scaling or newly tractable capability was measured in this review."
+  ]
+}

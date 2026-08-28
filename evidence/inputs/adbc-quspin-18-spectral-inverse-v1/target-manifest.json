@@ -1,0 +1,227 @@
+{
+  "schema": "adbc-quspin-18-spectral-inverse-target-manifest-v1",
+  "problem_id": "ADBC-QUSPIN-18",
+  "workflow_id": "QUSPIN-WF-15-SPECTRAL-INVERSE",
+  "candidate_accessed": false,
+  "candidate_observations_used": false,
+  "registered_execution": {
+    "scale": "L4_P3",
+    "site_count": 4,
+    "local_spin": "7/2",
+    "hilbert_dimension": 4096,
+    "parameter_names": [
+      "J1_meV",
+      "J2_meV",
+      "A_meV"
+    ],
+    "correctness_execution_enabled": true,
+    "performance_timing_enabled": false
+  },
+  "source_specification": {
+    "commit": "c6628bcbcb519ac15269e33ee115e0c355adf483",
+    "tree": "e2dd8b7c9c40a06d3240a94ec593d80ab791c9d3",
+    "path": "benchmark/adbc-quspin-18-spectral-inverse-v1.json",
+    "sha256": "7412163af092c5d3258181d4a98e9ea99aece257ccf9cbc6facdb9430eafe3b8",
+    "passing_independent_review": {
+      "path": "evidence/probes/quspin-performance-v1/q18-spectral-inverse-spec-5109c00-independent-review-20260828.json",
+      "sha256": "c89d6f10ce04c7173cc3afdd46b90fca91f5ed9741a043e2a30563c48c43e89c",
+      "decision": "PASS"
+    }
+  },
+  "host_authority": {
+    "name": "QuSpin",
+    "version": "1.0.1",
+    "source_commit": "f0a5bf4adeb84a12855760059ee20078d2aa0d63",
+    "source_tree": "ff0516a4ef8a97222c470569bc83a80d9a8f3cfb"
+  },
+  "target": {
+    "kind": "noiseless_candidate_independent_forward_generated_synthetic_target",
+    "theta_star_meV": [
+      -0.101,
+      0.021,
+      0.05
+    ],
+    "numeric_authority": "final DOI/arXiv-v2 parameter set",
+    "E_scale_star_meV": 0.101,
+    "E_scale_freeze_precedes_target_generation": true,
+    "dimensionless_x_grid": {
+      "minimum": 0.0,
+      "maximum": 5.5,
+      "point_count": 5501
+    },
+    "physical_grid_formula": "omega=x*E_scale_star",
+    "physical_grid_minimum_meV": 0.0,
+    "physical_grid_maximum_meV": 0.5555,
+    "gaussian_fwhm_formula": "FWHM=0.02*E_scale_star",
+    "gaussian_fwhm_meV": 0.00202,
+    "gaussian_convention": "unit_peak_height_exp_minus_half_delta_over_sigma_squared",
+    "unit_area_normalization_used": false,
+    "current_J1_changes_grid_or_fwhm": false,
+    "experimental_data_claimed": false,
+    "noise_model": "none"
+  },
+  "cluster_registration": {
+    "identity": "absolute_total_Sz_and_rank_inside_that_exact_total_Sz_sector",
+    "full_space_multiplicity": "one for total-Sz zero and two for each spin-inversion pair plus/minus total-Sz",
+    "target_partition_discovery": "sort the complete 4096-state target spectrum after pairing exact spin-inversion partners",
+    "numeric_cluster_tolerance_formula": "256*4096*float64_epsilon*max(1,max_abs_excitation_energy)",
+    "tolerance_role": "target_partition_discovery_only_not_a_gap_or_neighborhood",
+    "registered_low_energy_rule": "all target clusters with excitation energy no greater than 5.5*E_scale_star",
+    "expected_registered_low_cluster_count": 18,
+    "expected_registered_low_state_count_with_multiplicity": 33,
+    "energy_invariants": "Tr(P_c*(H-E_g*I)^r) for r=1 through multiplicity",
+    "ground_energy_derivative_required": true,
+    "ordered_eigenvector_columns_are_outputs": false,
+    "per_eigenstate_weight_outputs_are_allowed": false
+  },
+  "parameter_domain": {
+    "bounds_meV": [
+      [
+        -0.1012,
+        -0.1008
+      ],
+      [
+        0.0209,
+        0.0211
+      ],
+      [
+        0.0499,
+        0.0501
+      ]
+    ],
+    "half_widths_meV": [
+      0.0002,
+      0.0001,
+      0.0001
+    ],
+    "branch_requirements": [
+      "unique total-Sz-zero ground state",
+      "same-total-Sz eigenvalues used by the consumer remain isolated",
+      "all 18 registered low-energy clusters retain positive external gaps",
+      "the 18 registered target branches retain their target energy order",
+      "all 18 registered branches remain inside the fixed physical grid"
+    ],
+    "calibration_grid_coordinates_per_axis": [
+      -1.0,
+      -0.5,
+      0.0,
+      0.5,
+      1.0
+    ],
+    "calibration_grid_point_count": 125,
+    "continuous_box_proof_claimed": false,
+    "independent_numeric_review_required": true
+  },
+  "deterministic_initial_points_meV": [
+    [
+      -0.10115,
+      0.02105,
+      0.04995
+    ],
+    [
+      -0.10085,
+      0.02095,
+      0.05005
+    ],
+    [
+      -0.10105,
+      0.020925,
+      0.050075
+    ],
+    [
+      -0.10095,
+      0.021075,
+      0.049925
+    ]
+  ],
+  "objective": {
+    "formula": "one_half_squared_norm_of_family_balanced_dimensionless_residual",
+    "energy_normalization": "divide Tr(P_c*K^r) by multiplicity*E_scale_star^r and divide the complete energy family by sqrt(feature_count)",
+    "weight_normalization": "divide cluster weights by the target raised-state norm and divide the complete weight family by sqrt(4*registered_low_cluster_count)",
+    "profile_normalization": "divide by the target raised-state norm and use uniform rectangle quadrature dx/(x_max-x_min), with the complete four-profile family divided by sqrt(4)",
+    "target_raised_state_norms_are_fixed_during_optimization": true,
+    "current_raised_state_norms_may_renormalize_outputs": false,
+    "family_weights": {
+      "excitation_trace_invariants": 1.0,
+      "registered_low_cluster_weights": 1.0,
+      "complete_fixed_grid_profiles": 1.0
+    },
+    "inverse_noise_covariance_claimed": false
+  },
+  "finite_difference": {
+    "scheme": "five_point_centered",
+    "dimensionless_step_ladder": [
+      0.2,
+      0.1,
+      0.05,
+      0.025,
+      0.0125,
+      0.00625,
+      0.003125,
+      0.0015625
+    ],
+    "coordinate_directions_in_scaled_parameter_space": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "mixed_direction_in_scaled_parameter_space": [
+      0.4082482904638631,
+      -0.8164965809277261,
+      0.4082482904638631
+    ],
+    "selection_rule": "minimum complete relative-L2 error before the two smallest steps, subject to every perturbed point passing the registered domain gates",
+    "window_rule": "max(32*selected_candidate_independent_discrepancy,256*float64_epsilon*max(1,maximum_absolute_reference_derivative))",
+    "role": "correctness_check_only_not_performance_baseline"
+  },
+  "strong_non_ad_reference": {
+    "method": "direct total-Sz-block affine Hamiltonian plus isolated-sector eigensubspace perturbation, aggregated into full-space spin-inversion clusters",
+    "ground_state_response_included": true,
+    "ground_energy_response_included": true,
+    "degenerate_cluster_basis_columns_differentiated": false,
+    "cluster_projector_or_equivalent_invariant_response": true,
+    "complete_profile_gradient_on_fixed_grid": true,
+    "candidate_independent": true
+  },
+  "existing_forward_evidence": {
+    "quspin_host_archive": {
+      "path": "evidence/probes/adbc-quspin-18/artifacts/host-science-outputs.npz",
+      "sha256": "a2c953525592e6783d7d5aa04b0827e3f1749fb3a015fa866bf3336b79de38a9"
+    },
+    "independent_kronecker_archive": {
+      "path": "evidence/probes/adbc-quspin-18/artifacts/independent-reference-outputs.npz",
+      "sha256": "1b50008be16218926a76714c832ce066f31385eb34084ad8bf3bbe47a9ffc8cd"
+    },
+    "strict_calibration": {
+      "path": "evidence/probes/adbc-quspin-18/strict-calibration.json",
+      "sha256": "54dc10d96b07b59a339e2ae1ef73b31ec5aad88e3cb5ff43bd1acdc069dd54a1"
+    }
+  },
+  "excluded_execution": [
+    "L2_P3",
+    "L4_P6",
+    "L4_P12",
+    "L6_P3"
+  ],
+  "status": {
+    "numeric_reference_construction": "registered_for_candidate_independent_generation",
+    "independent_numeric_review": "pending",
+    "candidate_access_count": 0,
+    "candidate_call_count": 0,
+    "formal_performance_measurement_count": 0,
+    "formal_scaling_registration_count": 0,
+    "performance_release_ready": false
+  }
+}

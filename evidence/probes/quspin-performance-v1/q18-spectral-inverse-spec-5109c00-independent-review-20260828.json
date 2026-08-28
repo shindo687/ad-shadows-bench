@@ -1,0 +1,117 @@
+{
+  "schema_version": "adbc-quspin-18-spectral-inverse-spec-independent-review-v1",
+  "reviewed_at_utc": "2026-08-28T01:53:52Z",
+  "problem_id": "ADBC-QUSPIN-18",
+  "workflow_id": "QUSPIN-WF-15",
+  "decision": "PASS",
+  "approved_scope": "candidate-independent scientific construction specification may enter numerical implementation",
+  "candidate_evaluation_authorized": false,
+  "performance_evaluation_authorized": false,
+  "numerical_reproduction_complete": false,
+  "release_ready": false,
+  "candidate_accessed": false,
+  "candidate_imported": false,
+  "candidate_executed": false,
+  "quspin_executed": false,
+  "performance_measured": false,
+  "performance_trial_count": 0,
+  "reviewed_source": {
+    "commit": "5109c0015822fb008440e7673cfeee0a85fbfa66",
+    "tree": "713c97c928d6f98639febd0449a40f30111faf30",
+    "working_tree_clean": true
+  },
+  "bindings": [
+    {
+      "role": "scientific_specification",
+      "path": "benchmark/adbc-quspin-18-spectral-inverse-v1.json",
+      "sha256": "7412163af092c5d3258181d4a98e9ea99aece257ccf9cbc6facdb9430eafe3b8",
+      "size_bytes": 37998
+    },
+    {
+      "role": "specification_schema",
+      "path": "benchmark/adbc-quspin-18-spectral-inverse-v1.schema.json",
+      "sha256": "80dc45e2199ad71334c254c26f4ad9494bab36ae9c50c699098cdb622ea8ecda",
+      "size_bytes": 48045
+    },
+    {
+      "role": "human_documentation",
+      "path": "docs/performance/quspin/adbc-quspin-18-spectral-inverse-v1.md",
+      "sha256": "b5c5d209e99ba7d844657cc2f93b58ef927db14cd44c6c6a6fcd183f47b47de3",
+      "size_bytes": 20501
+    },
+    {
+      "role": "semantic_tests",
+      "path": "tests/test_adbc_quspin_18_spectral_inverse_spec.py",
+      "sha256": "6561275cef527fcb4c01064c4a98f990304b5212e54f988350833ee733662333",
+      "size_bytes": 37996
+    }
+  ],
+  "verification": {
+    "repository_test_command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=.:src python -m pytest -q -p no:cacheprovider tests/test_adbc_quspin_18_spectral_inverse_spec.py",
+    "repository_tests_passed": 27,
+    "repository_tests_failed": 0,
+    "independent_semantic_mutations_constructed": 24,
+    "independent_semantic_mutations_rejected": 24,
+    "independent_semantic_mutations_accepted": 0,
+    "existing_forward_evidence_binding_count": 6,
+    "existing_forward_evidence_binding_mismatch_count": 0
+  },
+  "resolved_findings": [
+    {
+      "finding_id": "Q18-R1-01",
+      "result": "L3 and L5 are forbidden for the zero-field single-ground-state consumer; L2, L4, and L6 are even, and only L4/P3 is currently registered for correctness execution."
+    },
+    {
+      "finding_id": "Q18-R1-02",
+      "result": "The strong non-AD eigensubspace reference and independent numerical review remain explicitly pending, so performance release remains false."
+    },
+    {
+      "finding_id": "Q18-R1-03",
+      "result": "Every energy-cluster invariant uses K=H-Eg I and every directional derivative includes -dEg I together with the ground-state response."
+    },
+    {
+      "finding_id": "Q18-R1-04",
+      "result": "The physical spectral grid and Gaussian width derive from frozen target E_scale_star=0.101 meV; the current inferred J1 cannot move them."
+    },
+    {
+      "finding_id": "Q18-R1-05",
+      "result": "Only degenerate-cluster-aggregated spectral weights are authoritative inverse targets; historical per-eigenvector weights may only be regrouped after cluster verification."
+    },
+    {
+      "finding_id": "Q18-R1-06",
+      "result": "P6, P12, L2, and L6 remain proposed_not_registered_for_execution; official performance and scaling registration counts are zero."
+    }
+  ],
+  "source_version_isolation": {
+    "numeric_authority": "paper DOI and arXiv version 2",
+    "target_J1_meV": -0.101,
+    "target_J2_meV": 0.021,
+    "target_A_meV": 0.05,
+    "WTN_old_version_values_used_for_discovery_only": true,
+    "old_version_values_allowed_in_target": false
+  },
+  "remaining_blockers": [
+    "Generate and freeze the complete L4/P3 inverse-target manifest, cluster partition, positive gaps, and differentiable neighborhood.",
+    "Freeze target normalization, Gaussian-kernel amplitude normalization, parameter bounds, initial point, optimizer tolerances, finite-difference steps, and derivative error windows.",
+    "Implement the total-Sz block eigensubspace perturbation reference and obtain independent numerical review.",
+    "Produce inverse-reproduction evidence, negative tests, release-interface mapping, governance review, and a fresh-checkout rerun."
+  ],
+  "future_scale_condition": {
+    "scale": "L2/P3",
+    "blocking_before_registration": true,
+    "reason": "L=2 has no next-nearest-neighbour bond, so J2 has identically zero Hamiltonian sensitivity and the three parameters are not jointly identifiable.",
+    "allowed_resolution": "Use a smaller identifiable parameter family or register it explicitly as a zero-sensitivity diagnostic rather than parameter recovery."
+  },
+  "failure_attribution": {
+    "candidate_scientific_error_found": false,
+    "candidate_interface_error_found": false,
+    "candidate_engineering_error_found": false,
+    "new_benchmark_specification_error_found": false,
+    "candidate_conclusion_available": false
+  },
+  "nonclaims": [
+    "This PASS approves only the repaired construction specification for numerical implementation.",
+    "It is not a numerical reproduction, Candidate evaluation, performance result, or release decision.",
+    "No acceleration, scaling advantage, optimization success, or newly tractable capability is established."
+  ]
+}

@@ -1,0 +1,285 @@
+{
+  "all_checks_passed": true,
+  "append_only": {
+    "predecessor_bound_files_modified": false,
+    "predecessor_path": "evidence/probes/adbc-quspin-18/external-review-20260827.json",
+    "predecessor_preserved": true,
+    "predecessor_sha256": "8cc36fc7f286896d459876bf50d4c1884929bab606a09e9b1ca2b6f9166a5b0c"
+  },
+  "artifact_identity_metadata": {
+    "host": {
+      "all_metadata_match": true,
+      "artifact_sha256": "a2c953525592e6783d7d5aa04b0827e3f1749fb3a015fa866bf3336b79de38a9",
+      "inventory_member_count": 18,
+      "metadata": {
+        "contract_sha256": {
+          "dtype": "<U64",
+          "expected": "b898e9869d511832f74740354704590d81c4302d8e598d989769f4627a1a11bd",
+          "matches": true,
+          "observed": "b898e9869d511832f74740354704590d81c4302d8e598d989769f4627a1a11bd",
+          "shape": []
+        },
+        "input_sha256": {
+          "dtype": "<U64",
+          "expected": "533f43c2d0b5ffee5a1674eac22c503ca0a70917f1379256f1e0fbe300f166bf",
+          "matches": true,
+          "observed": "533f43c2d0b5ffee5a1674eac22c503ca0a70917f1379256f1e0fbe300f166bf",
+          "shape": []
+        },
+        "problem_id": {
+          "dtype": "<U14",
+          "expected": "ADBC-QUSPIN-18",
+          "matches": true,
+          "observed": "ADBC-QUSPIN-18",
+          "shape": []
+        },
+        "workflow_id": {
+          "dtype": "<U12",
+          "expected": "QUSPIN-WF-15",
+          "matches": true,
+          "observed": "QUSPIN-WF-15",
+          "shape": []
+        }
+      },
+      "path": "evidence/probes/adbc-quspin-18/artifacts/host-science-outputs.npz",
+      "scientific_array_members_loaded": 0
+    },
+    "independent_reference": {
+      "all_metadata_match": true,
+      "artifact_sha256": "1b50008be16218926a76714c832ce066f31385eb34084ad8bf3bbe47a9ffc8cd",
+      "inventory_member_count": 18,
+      "metadata": {
+        "contract_sha256": {
+          "dtype": "<U64",
+          "expected": "b898e9869d511832f74740354704590d81c4302d8e598d989769f4627a1a11bd",
+          "matches": true,
+          "observed": "b898e9869d511832f74740354704590d81c4302d8e598d989769f4627a1a11bd",
+          "shape": []
+        },
+        "input_sha256": {
+          "dtype": "<U64",
+          "expected": "533f43c2d0b5ffee5a1674eac22c503ca0a70917f1379256f1e0fbe300f166bf",
+          "matches": true,
+          "observed": "533f43c2d0b5ffee5a1674eac22c503ca0a70917f1379256f1e0fbe300f166bf",
+          "shape": []
+        },
+        "problem_id": {
+          "dtype": "<U14",
+          "expected": "ADBC-QUSPIN-18",
+          "matches": true,
+          "observed": "ADBC-QUSPIN-18",
+          "shape": []
+        },
+        "workflow_id": {
+          "dtype": "<U12",
+          "expected": "QUSPIN-WF-15",
+          "matches": true,
+          "observed": "QUSPIN-WF-15",
+          "shape": []
+        }
+      },
+      "path": "evidence/probes/adbc-quspin-18/artifacts/independent-reference-outputs.npz",
+      "scientific_array_members_loaded": 0
+    }
+  },
+  "candidate_accessed": false,
+  "candidate_call_count": 0,
+  "maintenance_field_semantics": {
+    "clarified_semantic_name": "maintenance_record_recorded_maintained_calibrator_sha256",
+    "current_calibrator_sha256": "41ac37dc8637f278390033c5ac84e9bb1101160d45034e45b476442b6b41194a",
+    "historical_external_review_field": "maintenance_record_sha256",
+    "historical_external_review_value": "41ac37dc8637f278390033c5ac84e9bb1101160d45034e45b476442b6b41194a",
+    "historical_field_is_not_the_maintenance_record_file_sha256": true,
+    "historical_value_matches_recorded_calibrator_sha256": true,
+    "maintenance_record_file_sha256": "76e1b9be99ae6fcfda94964f5faf06f21b44dd63058f2c1f7d845b23667b5c96",
+    "recorded_calibrator_sha256_matches_current_calibrator": true,
+    "recorded_maintained_calibrator_sha256": "41ac37dc8637f278390033c5ac84e9bb1101160d45034e45b476442b6b41194a",
+    "scientific_definition_or_array_changed": false
+  },
+  "nonclaims": [
+    "This receipt does not rerun or broaden the scientific review.",
+    "This receipt does not make workflow_release_ready true.",
+    "This receipt did not read or call any AD Candidate.",
+    "This receipt is not a Candidate correctness or performance result."
+  ],
+  "predecessor_checks": {
+    "candidate_accessed_is_false": true,
+    "candidate_call_count_is_zero": true,
+    "host_artifact_sha256_matches": true,
+    "independent_artifact_sha256_matches": true,
+    "problem_id_matches": true,
+    "source_manifest_still_matches": true,
+    "workflow_id_matches": true
+  },
+  "predecessor_source_manifest_recheck": [
+    {
+      "current_sha256": "1218e9e2bf4703a8a71453b4bfab078ffbcadcc077b5f28168c17ade936b96db",
+      "matches": true,
+      "path": "docs/problems/adbc-quspin-18.md",
+      "recorded_sha256": "1218e9e2bf4703a8a71453b4bfab078ffbcadcc077b5f28168c17ade936b96db"
+    },
+    {
+      "current_sha256": "533f43c2d0b5ffee5a1674eac22c503ca0a70917f1379256f1e0fbe300f166bf",
+      "matches": true,
+      "path": "evidence/inputs/adbc-quspin-18/input.json",
+      "recorded_sha256": "533f43c2d0b5ffee5a1674eac22c503ca0a70917f1379256f1e0fbe300f166bf"
+    },
+    {
+      "current_sha256": "4f827622a15a270e69e42e8c489a1af188e5ff64f60677738d6acea50d2b6ad6",
+      "matches": true,
+      "path": "evidence/inputs/adbc-quspin-18/paper-figure-reference.json",
+      "recorded_sha256": "4f827622a15a270e69e42e8c489a1af188e5ff64f60677738d6acea50d2b6ad6"
+    },
+    {
+      "current_sha256": "b898e9869d511832f74740354704590d81c4302d8e598d989769f4627a1a11bd",
+      "matches": true,
+      "path": "evidence/inputs/adbc-quspin-18/strict-reproduction-contract.json",
+      "recorded_sha256": "b898e9869d511832f74740354704590d81c4302d8e598d989769f4627a1a11bd"
+    },
+    {
+      "current_sha256": "335904f5ce23ec174aad613cbc574deb26e78230df0188d9a01b2e423a419239",
+      "matches": true,
+      "path": "evidence/probes/adbc-quspin-18/strict-v2-refreeze.json",
+      "recorded_sha256": "335904f5ce23ec174aad613cbc574deb26e78230df0188d9a01b2e423a419239"
+    },
+    {
+      "current_sha256": "76e1b9be99ae6fcfda94964f5faf06f21b44dd63058f2c1f7d845b23667b5c96",
+      "matches": true,
+      "path": "evidence/probes/adbc-quspin-18/post-freeze-json-serialization-maintenance.json",
+      "recorded_sha256": "76e1b9be99ae6fcfda94964f5faf06f21b44dd63058f2c1f7d845b23667b5c96"
+    },
+    {
+      "current_sha256": "3b431eda7f88dd87eb343b314cf3febdd4a66db9b026163964a9cae585b5ba60",
+      "matches": true,
+      "path": "evidence/probes/adbc-quspin-18/resource-observations.json",
+      "recorded_sha256": "3b431eda7f88dd87eb343b314cf3febdd4a66db9b026163964a9cae585b5ba60"
+    },
+    {
+      "current_sha256": "b2b675d1d459b8807e6f7337593b259f6f14f20ba1d741d6ac7a453195869fe8",
+      "matches": true,
+      "path": "src/ad_shadows_bench/quspin_workflow_18_strict_host.py",
+      "recorded_sha256": "b2b675d1d459b8807e6f7337593b259f6f14f20ba1d741d6ac7a453195869fe8"
+    },
+    {
+      "current_sha256": "7ae0c3cdee59092469f37f14bf8de8499e5f6538811d2d7513ce7a2b7c655fc6",
+      "matches": true,
+      "path": "src/ad_shadows_bench/quspin_workflow_18_strict_independent.py",
+      "recorded_sha256": "7ae0c3cdee59092469f37f14bf8de8499e5f6538811d2d7513ce7a2b7c655fc6"
+    },
+    {
+      "current_sha256": "40dfc00b28f341447d6a9c926dd864e1dd41f5754434ef7f5c62f424a9d157d8",
+      "matches": true,
+      "path": "tools/run_adbc_quspin_18_strict_host.py",
+      "recorded_sha256": "40dfc00b28f341447d6a9c926dd864e1dd41f5754434ef7f5c62f424a9d157d8"
+    },
+    {
+      "current_sha256": "b1db02aeb333b095404d5c92ade24ea27ec745c0f0682265cf6d3b473ffc3f0f",
+      "matches": true,
+      "path": "tools/run_adbc_quspin_18_strict_independent.py",
+      "recorded_sha256": "b1db02aeb333b095404d5c92ade24ea27ec745c0f0682265cf6d3b473ffc3f0f"
+    },
+    {
+      "current_sha256": "3f9028e0c591f9957bfe07ae9ff74de043f30882017907e358dfb44f6f172a26",
+      "matches": true,
+      "path": "tools/external_review_adbc_quspin_18_20260827.py",
+      "recorded_sha256": "3f9028e0c591f9957bfe07ae9ff74de043f30882017907e358dfb44f6f172a26"
+    },
+    {
+      "current_sha256": "56f864089536d01960624a8fbefd14ceb4dbd28581f5192255123c0d96734b12",
+      "matches": true,
+      "path": "tests/test_adbc_quspin_18_external_review_20260827.py",
+      "recorded_sha256": "56f864089536d01960624a8fbefd14ceb4dbd28581f5192255123c0d96734b12"
+    }
+  ],
+  "problem_id": "ADBC-QUSPIN-18",
+  "readiness_unchanged": {
+    "candidate_evaluated": false,
+    "clean_checkout_reproduction_pending": true,
+    "exact_benchmark_git_commit_and_tree_pending": true,
+    "performance_evaluated": false,
+    "scientific_external_review_passed": true,
+    "workflow_release_ready": false
+  },
+  "recorded_at_utc": "2026-08-26T19:51:46.482578+00:00",
+  "review_scope": "scalar NPZ identity metadata and historical maintenance-field semantics only",
+  "schema": "adbc-quspin-18-identity-binding-review-20260827-v1",
+  "scientific_array_members_loaded": 0,
+  "scientific_computation_rerun": false,
+  "sha256_checks": {
+    "calibrator": {
+      "expected": "41ac37dc8637f278390033c5ac84e9bb1101160d45034e45b476442b6b41194a",
+      "matches": true,
+      "observed": "41ac37dc8637f278390033c5ac84e9bb1101160d45034e45b476442b6b41194a"
+    },
+    "contract": {
+      "expected": "b898e9869d511832f74740354704590d81c4302d8e598d989769f4627a1a11bd",
+      "matches": true,
+      "observed": "b898e9869d511832f74740354704590d81c4302d8e598d989769f4627a1a11bd"
+    },
+    "external_review": {
+      "expected": "8cc36fc7f286896d459876bf50d4c1884929bab606a09e9b1ca2b6f9166a5b0c",
+      "matches": true,
+      "observed": "8cc36fc7f286896d459876bf50d4c1884929bab606a09e9b1ca2b6f9166a5b0c"
+    },
+    "host": {
+      "expected": "a2c953525592e6783d7d5aa04b0827e3f1749fb3a015fa866bf3336b79de38a9",
+      "matches": true,
+      "observed": "a2c953525592e6783d7d5aa04b0827e3f1749fb3a015fa866bf3336b79de38a9"
+    },
+    "input": {
+      "expected": "533f43c2d0b5ffee5a1674eac22c503ca0a70917f1379256f1e0fbe300f166bf",
+      "matches": true,
+      "observed": "533f43c2d0b5ffee5a1674eac22c503ca0a70917f1379256f1e0fbe300f166bf"
+    },
+    "maintenance": {
+      "expected": "76e1b9be99ae6fcfda94964f5faf06f21b44dd63058f2c1f7d845b23667b5c96",
+      "matches": true,
+      "observed": "76e1b9be99ae6fcfda94964f5faf06f21b44dd63058f2c1f7d845b23667b5c96"
+    },
+    "reference": {
+      "expected": "1b50008be16218926a76714c832ce066f31385eb34084ad8bf3bbe47a9ffc8cd",
+      "matches": true,
+      "observed": "1b50008be16218926a76714c832ce066f31385eb34084ad8bf3bbe47a9ffc8cd"
+    }
+  },
+  "source_manifest": [
+    {
+      "path": "evidence/inputs/adbc-quspin-18/input.json",
+      "sha256": "533f43c2d0b5ffee5a1674eac22c503ca0a70917f1379256f1e0fbe300f166bf"
+    },
+    {
+      "path": "evidence/inputs/adbc-quspin-18/strict-reproduction-contract.json",
+      "sha256": "b898e9869d511832f74740354704590d81c4302d8e598d989769f4627a1a11bd"
+    },
+    {
+      "path": "evidence/probes/adbc-quspin-18/artifacts/host-science-outputs.npz",
+      "sha256": "a2c953525592e6783d7d5aa04b0827e3f1749fb3a015fa866bf3336b79de38a9"
+    },
+    {
+      "path": "evidence/probes/adbc-quspin-18/artifacts/independent-reference-outputs.npz",
+      "sha256": "1b50008be16218926a76714c832ce066f31385eb34084ad8bf3bbe47a9ffc8cd"
+    },
+    {
+      "path": "evidence/probes/adbc-quspin-18/external-review-20260827.json",
+      "sha256": "8cc36fc7f286896d459876bf50d4c1884929bab606a09e9b1ca2b6f9166a5b0c"
+    },
+    {
+      "path": "evidence/probes/adbc-quspin-18/post-freeze-json-serialization-maintenance.json",
+      "sha256": "76e1b9be99ae6fcfda94964f5faf06f21b44dd63058f2c1f7d845b23667b5c96"
+    },
+    {
+      "path": "tools/calibrate_adbc_quspin_18_strict.py",
+      "sha256": "41ac37dc8637f278390033c5ac84e9bb1101160d45034e45b476442b6b41194a"
+    },
+    {
+      "path": "tools/review_adbc_quspin_18_identity_20260827.py",
+      "sha256": "c0eb04f296e612888a39cac8a08ab1093837997ea6d7a22968e8889c4fe9c443"
+    },
+    {
+      "path": "tests/test_adbc_quspin_18_identity_binding_review_20260827.py",
+      "sha256": "dc5ddeb1fcde31d553864ae22cf70738df9b90c60f9ab3b4817dc295e9fe4357"
+    }
+  ],
+  "verdict": "IDENTITY_BINDING_REVIEW_PASSED_APPEND_ONLY",
+  "workflow_id": "QUSPIN-WF-15"
+}

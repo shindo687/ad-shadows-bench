@@ -1,0 +1,305 @@
+{
+  "schema_version": "adbc-quspin-18-spectral-inverse-scale-feasibility-maintenance-v2-independent-review-v1",
+  "recorded_at_utc": "2026-08-28T06:43:39Z",
+  "problem_id": "ADBC-QUSPIN-18",
+  "workflow_id": "QUSPIN-WF-15",
+  "review_kind": "independent_read_only_append_only_scale_feasibility_maintenance_review",
+  "reviewed_base": {
+    "commit": "9f42cdab00dcf809be6780833947c9c3871efd8b",
+    "tree": "219b751c241f96af4bbcaa0a22473dadfc845fef"
+  },
+  "decision": "FAIL",
+  "failure_classification": "benchmark_evidence_schema_closure_and_scale_feasibility_validation_defect",
+  "reviewed_file_identities": [
+    {
+      "path": "docs/performance/quspin/adbc-quspin-18-scale-plan-v2.md",
+      "sha256": "f6679d56137aeaca8bb45092314baf983ee29b09935f83883b5b643faba06307",
+      "git_blob": "9201e0ae71aaa04e2a0825010f3131c53a308c2e",
+      "size_bytes": 3995,
+      "historical_immutable": true
+    },
+    {
+      "path": "evidence/probes/adbc-quspin-18/spectral-inverse-scale-feasibility-review-20260828.json",
+      "sha256": "9c48e0030fdbea3239cb2fa2d5c0b96978c42457ad9331903ba9712726704e34",
+      "git_blob": "c6727b4a7d85b80257c43edc742db41edd33a823",
+      "size_bytes": 8503,
+      "historical_immutable": true
+    },
+    {
+      "path": "tests/test_adbc_quspin_18_scale_feasibility_review.py",
+      "sha256": "4c8962c7090ad50aa607d026f740da5bbdceb5e43f8e2a164df1eda75a17705d",
+      "git_blob": "bbe9bed3b38c5053e39571b46f893e3c24f16aac",
+      "size_bytes": 5638,
+      "historical_immutable": true
+    },
+    {
+      "path": "evidence/probes/adbc-quspin-18/spectral-inverse-scale-feasibility-independent-review-failed-20260828.json",
+      "sha256": "bfafe1ffa6a12083aa55fe22e61db760c403693b330aacc634581320ad6c0fbb",
+      "git_blob": "8702b1c0400e900f7baa445e08fc663a44988f3b",
+      "size_bytes": 14587,
+      "historical_immutable": true
+    },
+    {
+      "path": "evidence/probes/adbc-quspin-18/spectral-inverse-scale-feasibility-maintenance-v2-20260828.json",
+      "sha256": "c620e36fe362de3de30d2ff93c9d0fe5ffad6b4559dca397b922cb51abbc24f5",
+      "git_blob": "8b343bfda2e23953b08d69a94e64c6b7a8711b07",
+      "size_bytes": 6320,
+      "historical_immutable": false
+    },
+    {
+      "path": "tests/test_adbc_quspin_18_scale_feasibility_maintenance_v2.py",
+      "sha256": "3e634cddb6ee75ac8224c4085d5f198674e7b9690d517e20c3acae256ff91862",
+      "git_blob": "e28cc9046ba3beef658676817c35458651361648",
+      "size_bytes": 22873,
+      "historical_immutable": false
+    }
+  ],
+  "immutable_history_review": {
+    "old_scale_plan_unchanged": true,
+    "old_machine_review_unchanged": true,
+    "old_test_source_unchanged": true,
+    "old_independent_FAIL_unchanged": true,
+    "maintenance_predecessor_bindings_checked": 3,
+    "maintenance_predecessor_bindings_passed": 3,
+    "maintenance_plan_binding_checked": 1,
+    "maintenance_plan_binding_passed": 1,
+    "maintenance_scientific_source_bindings_checked": 7,
+    "maintenance_scientific_source_bindings_passed": 7,
+    "maintenance_test_source_bindings_checked": 1,
+    "maintenance_test_source_bindings_passed": 1
+  },
+  "independent_scientific_recomputation": {
+    "P3_scaled_objective_jacobian": {
+      "shape": [
+        22109,
+        3
+      ],
+      "parameter_half_widths_meV": [
+        0.0002,
+        0.0001,
+        0.0001
+      ],
+      "singular_values": [
+        0.06419289723679958,
+        0.015641319008118524,
+        0.00040182582195689146
+      ],
+      "rank_threshold": 3.151347549597898e-13,
+      "rank": 3,
+      "condition_number": 159.75304156457696,
+      "J1_J2_column_angle_degrees": 0.9897847509034907
+    },
+    "L2_open_chain": {
+      "nearest_neighbour_bond_count": 1,
+      "next_nearest_neighbour_bond_count": 0,
+      "fixed_P3_rank_upper_bound": 2,
+      "allowed_as_fixed_P3_scaling_point": false
+    },
+    "P12": {
+      "parameter_names": [
+        "J1xy_01",
+        "J1xy_12",
+        "J1xy_23",
+        "J1z_01",
+        "J1z_12",
+        "J1z_23",
+        "J2xy_02",
+        "J2xy_13",
+        "J2z_02",
+        "J2z_13",
+        "A_end",
+        "A_inner"
+      ],
+      "P3_embedding": "all nearest transverse and longitudinal coefficients equal J1; all next-nearest transverse and longitudinal coefficients equal J2; A_end=A_inner=A",
+      "execution_status": "proposed_not_registered_for_execution"
+    },
+    "L6": {
+      "full_hilbert_dimension": 262144,
+      "total_Sz_block_count": 43,
+      "largest_block_dimension": 18152,
+      "dense_full_matrix_bytes": 549755813888,
+      "dense_largest_block_bytes": 2635960832,
+      "dense_all_blocks_bytes": 27273704128,
+      "dense_nonnegative_blocks_bytes": 14954832480,
+      "structured_nonzero_upper_bound": 3874816,
+      "estimated_CSR_float64_int32_bytes_including_row_pointer": 47546372,
+      "execution_status": "proposed_not_registered_for_execution",
+      "performance_status": "not_run"
+    },
+    "official_performance_trial_count": 0,
+    "performance_claims_authorized": false,
+    "current_unmutated_scientific_content_is_accurate": true
+  },
+  "static_verification": {
+    "strict_unique_finite_JSON_documents_checked": 5,
+    "strict_unique_finite_JSON_documents_passed": 5,
+    "Python_sources_AST_parsed": 2,
+    "Python_sources_AST_passed": 2,
+    "candidate_or_scientific_runtime_imports_found": 0,
+    "exact_file_bindings_checked": 12,
+    "exact_file_bindings_passed": 12,
+    "local_absolute_path_or_credential_findings": 0,
+    "diff_check_passed": true,
+    "reviewed_files_modified": false
+  },
+  "affected_test_run": {
+    "portable_command": "env BLIS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 python -m pytest -q -p no:cacheprovider tests/test_adbc_quspin_18_scale_feasibility_review.py tests/test_adbc_quspin_18_scale_feasibility_maintenance_v2.py",
+    "execution_wrapper": "A machine-local shared-resource lock was used and all numerical-library thread limits were one.",
+    "resource_queue": {
+      "unrelated_Q18_test_detected_and_allowed_to_finish_before_review": true,
+      "clear_observations_before_run": 2
+    },
+    "collected": 21,
+    "passed": 21,
+    "failed": 0,
+    "previously_escaped_regression_attack_count": 14,
+    "previously_escaped_regression_attacks_rejected": 14,
+    "candidate_accessed": false,
+    "scientific_solver_executed": false,
+    "performance_measured": false
+  },
+  "independent_fault_injection": {
+    "method": "In-memory record mutations and virtual source-byte interception outside the reviewed test source; reviewed worktree bytes were never changed.",
+    "attack_count": 45,
+    "rejected_count": 37,
+    "escaped_count": 8,
+    "category_counts": {
+      "synchronized_source_identity": {
+        "attempted": 3,
+        "rejected": 3,
+        "escaped": 0
+      },
+      "synchronized_predecessor_identity": {
+        "attempted": 3,
+        "rejected": 3,
+        "escaped": 0
+      },
+      "synchronized_plan_document": {
+        "attempted": 3,
+        "rejected": 3,
+        "escaped": 0
+      },
+      "unknown_authorization": {
+        "attempted": 3,
+        "rejected": 1,
+        "escaped": 2
+      },
+      "P3_numeric_and_registration": {
+        "attempted": 6,
+        "rejected": 6,
+        "escaped": 0
+      },
+      "P12_parameter_and_registration": {
+        "attempted": 5,
+        "rejected": 5,
+        "escaped": 0
+      },
+      "L2_reason_and_registration": {
+        "attempted": 3,
+        "rejected": 3,
+        "escaped": 0
+      },
+      "L6_structure_status_and_algorithm": {
+        "attempted": 7,
+        "rejected": 6,
+        "escaped": 1
+      },
+      "performance_status_and_claim": {
+        "attempted": 7,
+        "rejected": 7,
+        "escaped": 0
+      },
+      "maintenance_record_identity": {
+        "attempted": 5,
+        "rejected": 0,
+        "escaped": 5
+      }
+    },
+    "escaped_attacks": [
+      {
+        "attack_id": "U02",
+        "category": "unknown_authorization",
+        "mutation": "Add scale_plan_binding.performance_measurement_authorized=true.",
+        "result": "The maintenance validator accepted the unknown positive authorization field."
+      },
+      {
+        "attack_id": "U03",
+        "category": "unknown_authorization",
+        "mutation": "Add regression_requirements.test_source.acceleration_claim_authorized=true.",
+        "result": "The maintenance validator accepted the unknown positive authorization field."
+      },
+      {
+        "attack_id": "L607",
+        "category": "L6_algorithm_requirement",
+        "mutation": "Replace the L6 required_algorithm_class list by dense full-matrix diagonalization.",
+        "result": "The initial and maintenance validators accepted an algorithm incompatible with the recorded L6 memory feasibility analysis."
+      },
+      {
+        "attack_id": "I01",
+        "category": "maintenance_record_identity",
+        "mutation": "Change schema_version to forged-schema.",
+        "result": "The maintenance validator accepted the mutation."
+      },
+      {
+        "attack_id": "I02",
+        "category": "maintenance_record_identity",
+        "mutation": "Change problem_id to ADBC-QUSPIN-99.",
+        "result": "The maintenance validator accepted the mutation."
+      },
+      {
+        "attack_id": "I03",
+        "category": "maintenance_record_identity",
+        "mutation": "Change workflow_id to QUSPIN-WF-99.",
+        "result": "The maintenance validator accepted the mutation."
+      },
+      {
+        "attack_id": "I04",
+        "category": "maintenance_record_identity",
+        "mutation": "Change maintenance_kind to performance_authorization.",
+        "result": "The maintenance validator accepted the mutation."
+      },
+      {
+        "attack_id": "I05",
+        "category": "maintenance_record_identity",
+        "mutation": "Change recorded_at_utc to not-a-time.",
+        "result": "The maintenance validator accepted the mutation."
+      }
+    ]
+  },
+  "blocking_findings": [
+    "Binding objects are not closed to unknown keys. Positive performance or acceleration authorization can be hidden inside the plan or test-source binding without rejection.",
+    "The L6 required algorithm class is not frozen. The validator accepts dense full-matrix diagonalization even though the same record establishes that dense L6 storage is infeasible for the intended scale plan.",
+    "The maintenance validator does not check the values of schema_version, problem_id, workflow_id, maintenance_kind or recorded_at_utc."
+  ],
+  "minimum_required_followup": [
+    "Preserve the old plan, old review, old test, first independent FAIL, maintenance v2 and this independent FAIL unchanged.",
+    "Add an append-only successor that closes every binding object to exactly path, SHA-256, Git blob and byte size, and rejects authorization or status fields in identity-only objects.",
+    "Freeze the exact L6 required_algorithm_class list, including sparse or matrix-free Hamiltonian action and the registered low-energy and matrix-function requirements.",
+    "Validate the exact maintenance schema version, problem ID, workflow ID and maintenance kind, and parse recorded_at_utc as a valid UTC timestamp.",
+    "Add regression injections for U02, U03, L607 and I01 through I05, then request a fresh independent review."
+  ],
+  "governance_context_availability": {
+    "MatrixLab_docs_contracts_AD_BENCH_CHARTER_V0_available_in_worktree": false,
+    "MatrixLab_docs_guides_EXTRACTION_PROTOCOL_V0_available_in_worktree": false,
+    "adjacent_thouless_benchmark_format_reference_available": false,
+    "effect": "No missing governance material was treated as authorization to register scales, execute a Candidate or make a performance claim."
+  },
+  "review_action_counts": {
+    "candidate_repository_read_count": 0,
+    "candidate_artifact_read_count": 0,
+    "candidate_import_count": 0,
+    "candidate_call_count": 0,
+    "scientific_solver_run_count": 0,
+    "performance_timing_count": 0,
+    "official_performance_trial_count": 0,
+    "reviewed_files_modified": false,
+    "review_record_files_added": 1
+  },
+  "nonclaims": [
+    "The current unmutated maintenance v2 record and Q18 scale science were found accurate within the reviewed scope.",
+    "This FAIL concerns evidence validation completeness and does not identify a Candidate defect.",
+    "No Candidate was read, imported, called, evaluated or timed, and no scientific solver was run.",
+    "No P6, P12, L2, L6 or performance execution is registered or authorized.",
+    "No acceleration, scaling or newly tractable capability is established."
+  ]
+}
