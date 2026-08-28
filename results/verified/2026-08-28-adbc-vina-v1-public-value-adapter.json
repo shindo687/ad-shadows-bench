@@ -1,0 +1,251 @@
+{
+  "artifact": {
+    "artifact_sha256": "085bcc8b4672c9afb06cb1d944d3339ae9cd3fd56695f30c5a93d55dc39f3d1a",
+    "installed_package_root": "/tmp/adct-vina-public-benchmark-adapter-2og6Rd/venv/lib/python3.12/site-packages/vina_ad",
+    "installed_python_files_byte_checked": [
+      "vina_ad/__init__.py",
+      "vina_ad/core.py",
+      "vina_ad/maps.py",
+      "vina_ad/pdbqt.py",
+      "vina_ad/pose.py",
+      "vina_ad/systems.py",
+      "vina_ad/workflow.py"
+    ],
+    "version": "0.1.2"
+  },
+  "correctness": {
+    "applicable_blocked": 4,
+    "counts_by_status": {
+      "applicable_blocked_missing_public_fixture": 4,
+      "not_applicable_product_mismatch": 6,
+      "not_applicable_public_surface": 18
+    },
+    "public_correctness_pass": false,
+    "status": "blocked_missing_candidate_neutral_typed_fixture",
+    "total_contract_entries": 28,
+    "value_checked": 0
+  },
+  "entries": [
+    {
+      "entry_id": "vina_current_score_cache_absolute",
+      "reason_code": "cache_path_not_public",
+      "status": "not_applicable_public_surface"
+    },
+    {
+      "entry_id": "vina_current_score_cache_left",
+      "reason_code": "cache_path_not_public",
+      "status": "not_applicable_public_surface"
+    },
+    {
+      "entry_id": "vina_current_score_explicit_absolute",
+      "reason_code": "host_components8_vs_candidate_scalar_or_features6",
+      "status": "not_applicable_product_mismatch"
+    },
+    {
+      "entry_id": "vina_current_score_explicit_left",
+      "reason_code": "host_components8_vs_candidate_scalar_or_features6",
+      "status": "not_applicable_product_mismatch"
+    },
+    {
+      "entry_id": "vina_current_score_loaded_absolute",
+      "reason_code": "loaded_map_path_not_public",
+      "status": "not_applicable_public_surface"
+    },
+    {
+      "entry_id": "vina_current_score_loaded_left",
+      "reason_code": "loaded_map_path_not_public",
+      "status": "not_applicable_public_surface"
+    },
+    {
+      "entry_id": "vina_local_scalar_cache_absolute",
+      "reason_code": "cache_path_not_public",
+      "status": "not_applicable_public_surface"
+    },
+    {
+      "entry_id": "vina_local_scalar_cache_left",
+      "reason_code": "cache_path_not_public",
+      "status": "not_applicable_public_surface"
+    },
+    {
+      "entry_id": "vina_local_scalar_explicit_absolute",
+      "fixture_path": null,
+      "reason_code": "existing_fixture_has_pdbqt_but_no_independent_xs_typed_edge_graph",
+      "status": "applicable_blocked_missing_public_fixture"
+    },
+    {
+      "entry_id": "vina_local_scalar_explicit_left",
+      "fixture_path": null,
+      "reason_code": "existing_fixture_has_pdbqt_but_no_independent_xs_typed_edge_graph",
+      "status": "applicable_blocked_missing_public_fixture"
+    },
+    {
+      "entry_id": "vina_local_scalar_loaded_absolute",
+      "reason_code": "loaded_map_path_not_public",
+      "status": "not_applicable_public_surface"
+    },
+    {
+      "entry_id": "vina_local_scalar_loaded_left",
+      "reason_code": "loaded_map_path_not_public",
+      "status": "not_applicable_public_surface"
+    },
+    {
+      "entry_id": "vinardo_current_score_cache_absolute",
+      "reason_code": "cache_path_not_public",
+      "status": "not_applicable_public_surface"
+    },
+    {
+      "entry_id": "vinardo_current_score_cache_left",
+      "reason_code": "cache_path_not_public",
+      "status": "not_applicable_public_surface"
+    },
+    {
+      "entry_id": "vinardo_current_score_explicit_absolute",
+      "reason_code": "host_components8_vs_candidate_scalar_or_features6",
+      "status": "not_applicable_product_mismatch"
+    },
+    {
+      "entry_id": "vinardo_current_score_explicit_left",
+      "reason_code": "host_components8_vs_candidate_scalar_or_features6",
+      "status": "not_applicable_product_mismatch"
+    },
+    {
+      "entry_id": "vinardo_current_score_loaded_absolute",
+      "reason_code": "loaded_map_path_not_public",
+      "status": "not_applicable_public_surface"
+    },
+    {
+      "entry_id": "vinardo_current_score_loaded_left",
+      "reason_code": "loaded_map_path_not_public",
+      "status": "not_applicable_public_surface"
+    },
+    {
+      "entry_id": "vinardo_local_scalar_cache_absolute",
+      "reason_code": "cache_path_not_public",
+      "status": "not_applicable_public_surface"
+    },
+    {
+      "entry_id": "vinardo_local_scalar_cache_left",
+      "reason_code": "cache_path_not_public",
+      "status": "not_applicable_public_surface"
+    },
+    {
+      "entry_id": "vinardo_local_scalar_explicit_absolute",
+      "fixture_path": null,
+      "reason_code": "existing_fixture_has_pdbqt_but_no_independent_xs_typed_edge_graph",
+      "status": "applicable_blocked_missing_public_fixture"
+    },
+    {
+      "entry_id": "vinardo_local_scalar_explicit_left",
+      "fixture_path": null,
+      "reason_code": "existing_fixture_has_pdbqt_but_no_independent_xs_typed_edge_graph",
+      "status": "applicable_blocked_missing_public_fixture"
+    },
+    {
+      "entry_id": "vinardo_local_scalar_loaded_absolute",
+      "reason_code": "loaded_map_path_not_public",
+      "status": "not_applicable_public_surface"
+    },
+    {
+      "entry_id": "vinardo_local_scalar_loaded_left",
+      "reason_code": "loaded_map_path_not_public",
+      "status": "not_applicable_public_surface"
+    },
+    {
+      "entry_id": "vina_loaded_map_active_cells",
+      "reason_code": "active_map_cells_not_public",
+      "status": "not_applicable_public_surface"
+    },
+    {
+      "entry_id": "vinardo_loaded_map_active_cells",
+      "reason_code": "active_map_cells_not_public",
+      "status": "not_applicable_public_surface"
+    },
+    {
+      "entry_id": "vina_explicit_weight_unbound_calibration",
+      "reason_code": "host_parameters8_components8_vs_candidate_pair_weights6_scalar",
+      "status": "not_applicable_product_mismatch"
+    },
+    {
+      "entry_id": "vinardo_explicit_weight_unbound_calibration",
+      "reason_code": "host_parameters7_components8_vs_candidate_pair_weights6_scalar",
+      "status": "not_applicable_product_mismatch"
+    }
+  ],
+  "environment": {
+    "hostname": "DESKTOP-7UGAIPV",
+    "jax": "0.11.1",
+    "jaxlib": "0.11.1",
+    "numpy": "2.5.1",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python": "3.12.8",
+    "scipy": "1.17.1",
+    "thread_environment": {
+      "BLIS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    }
+  },
+  "implementation_inputs": {
+    "adapter_sha256": "cd973630de4f60b26574192c3a9ed0ec0efe159e0c738644efaf10075b94f115",
+    "runner_sha256": "0b403d3c480e860f1737f529f57938a7f41563257f6608b1b6372f1b5529cd37",
+    "spec_sha256": "f03b56315717b90912aa44137b8c70860ed3c09ad4e4d894d7d91e98bb300678"
+  },
+  "manifest_sha256": "4e171302bc5a5dcfb01ef900653d83d1087dcda1cc742c4338c39afc0845234f",
+  "nonclaims": [
+    "candidate_acceptance",
+    "examiner_or_custody_access",
+    "registration_or_release",
+    "formal_timing_on_current_loaded_host",
+    "map_cache_ad4_or_stochastic_docking_support",
+    "full_28_entry_compatibility"
+  ],
+  "observed_at_utc": "2026-08-28T12:38:54.760812+00:00",
+  "problem_id": "ADBC-VINA-V1-PUBLIC-VALUE-ADAPTER",
+  "public_inputs": {
+    "candidate_repo": {
+      "commit": "d50369f76db5060ba874ed7c0d3e3d991ecd6402",
+      "status_porcelain": "",
+      "tree": "cf426a20736db596d7ce91f41000c62067016525"
+    },
+    "collaborator_repo": {
+      "commit": "9faaf41f6bf036d1e9c5c11345f72ac76b0b9e27",
+      "status_porcelain": "",
+      "tree": "64ec5fb8103ed9854fb2f6380ebd8720c641a7d6"
+    },
+    "fd_baseline_sha256": "af126948f98bbd2aadf32bb48495e00ef1bf7e89f85a6e5acebbc2c3b8ad54c3",
+    "groundtruth_sha256": "84b5e8cddc6070713b876eb24a47ad5878cf6fd4caf63c361b7376cab1bc4a0c",
+    "paper_fixture_repo": {
+      "commit": "dc8531fe0b5a9b4032e22a7304f18caa16653e67",
+      "status_porcelain": "",
+      "tree": "822dfcd4283d4dc8471d9629cf588cf8f8c2f6db"
+    },
+    "paper_ligand_sha256": "e8cf5b79bffc2564e75e6c7937042dc94cce908423d1e40555af961014fe3715",
+    "paper_receptor_sha256": "1c8ee6553b77d391950260247fda048fec17a76b6c2deb92766f9b49d9b31e42"
+  },
+  "schema_version": "adbc-vina-v1-public-adapter-result-v1",
+  "utility": {
+    "execution": "not_run_correctness_prerequisite_failed",
+    "families": [
+      {
+        "family_id": "local_pose_gradient",
+        "status": "blocked_missing_typed_pose_and_torsion_fixture"
+      },
+      {
+        "family_id": "explicit_weight_gradient",
+        "status": "blocked_product_mismatch_and_correctness_prerequisite"
+      },
+      {
+        "family_id": "loaded_map_active_cells",
+        "status": "unsupported_public_surface"
+      },
+      {
+        "family_id": "workflow_150_value_gradient",
+        "status": "blocked_missing_same_product_pose_correctness"
+      }
+    ],
+    "formal_timing_published": false
+  }
+}
