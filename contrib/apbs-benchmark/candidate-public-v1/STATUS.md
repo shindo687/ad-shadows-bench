@@ -2,9 +2,11 @@
 
 Status: `public_correctness_pass_surrogate_only`  
 Problem: `ADBC-APBS-01`  
-Candidate source identity used by the remote runner: commit `524d7c8`, tree
-`0893173327cb9ed5ae462d05e4433ad4c037e019`.  Delivery commit `9801012` adds
-the four receipts and this status record; the source files are unchanged.
+The remote runner and all four receipts are bound to candidate source commit
+`524d7c8`, tree `0893173327cb9ed5ae462d05e4433ad4c037e019`.  Historical
+delivery commit `9801012` added the receipts and this status record; it is not
+the current branch tip.  The current branch carries the same candidate source
+blobs plus the append-only receipt/status history.
 
 ## Remote execution
 
